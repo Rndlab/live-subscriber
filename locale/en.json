@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Live Subscriber",
+    "description": "An installable DeepSeek Harness plugin skeleton that shows a small Live Subscriber status badge below the message composer."
+  }
+}

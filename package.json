@@ -1,0 +1,48 @@
+{
+  "name": "live-subscriber",
+  "version": "0.1.0",
+  "description": "An installable DeepSeek Harness plugin skeleton for Live Subscriber: a host entry, a localized composer-dock badge, and tests.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rndlab/live-subscriber.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rndlab/live-subscriber/issues"
+  },
+  "homepage": "https://github.com/Rndlab/live-subscriber#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
