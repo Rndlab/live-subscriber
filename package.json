@@ -1,7 +1,7 @@
 {
   "name": "live-subscriber",
-  "version": "0.1.0",
-  "description": "An installable DeepSeek Harness plugin skeleton for Live Subscriber: a host entry, a localized composer-dock badge, and tests.",
+  "version": "0.2.0-demo",
+  "description": "A DeepSeek Harness plugin that follows Bilibili uploaders, reads Bilibili subtitles, and turns new videos into AI-summarized daily reports.",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -18,6 +18,8 @@
   "files": [
     "index.js",
     "client.js",
+    "lib",
+    "skills",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg"
@@ -44,5 +46,8 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
   }
 }

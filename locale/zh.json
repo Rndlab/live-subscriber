@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Live Subscriber",
-    "description": "可安装的 DeepSeek Harness 插件骨架：在消息输入区下方显示一个 Live Subscriber 状态徽标。"
+    "description": "订阅 B 站 UP 主，读取 B 站字幕，并用当前 DeepSeek Harness 默认模型生成每日视频日报。"
   }
 }

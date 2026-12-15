@@ -1,0 +1,475 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { BiliError } from '../lib/bilibili.js';
+import {
+  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, normalizeFilters, normalizeReportDate,
+  parseSummaryOutput, shanghaiDate, transcriptForModel, yesterdayShanghai,
+} from '../lib/service.js';
+
+const DAY = 86400;
+const NOW = Date.UTC(2026, 11, 15, 4, 0, 0); // 2026-12-15 12:00 in Asia/Shanghai
+const NOW_SEC = Math.floor(NOW / 1000);
+const YESTERDAY = '2026-12-14';
+const YESTERDAY_PUB = Date.UTC(2026, 11, 14, 12, 0, 0) / 1000; // 2026-12-14 20:00 in Asia/Shanghai
+const TODAY_PUB = Date.UTC(2026, 11, 15, 1, 0, 0) / 1000; // 2026-12-15 09:00 in Asia/Shanghai
+
+async function makeDir(t) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'live-subscriber-test-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+function makeCredentials(initial = {}) {
+  const records = new Map(Object.entries(initial));
+  const calls = { reads: 0, writes: 0, deletes: 0 };
+  return {
+    records, calls,
+    async readRecord(key) { calls.reads++; return records.get(key); },
+    async modifyRecord(key, mutate) {
+      calls.writes++;
+      const next = await mutate(records.get(key));
+      if (next !== undefined) records.set(key, next);
+      return records.get(key);
+    },
+    async deleteRecord(key) { calls.deletes++; records.delete(key); },
+  };
+}
+
+function fakeLlm(responder) {
+  const calls = [];
+  return {
+    calls,
+    async stream(options) {
+      calls.push(options);
+      const output = responder(options, calls.length - 1);
+      return (async function* generate() {
+        if (Array.isArray(output)) {
+          for (const chunk of output) yield chunk;
+        } else if (typeof output === 'string') {
+          yield { type: 'text-delta', text: output };
+          yield { type: 'finish', reason: { kind: 'stop' } };
+        }
+      })();
+    },
+  };
+}
+
+function makeCtx({ credentials = makeCredentials(), llm, selection = null } = {}) {
+  return {
+    credentials,
+    llm: llm ?? { stream: async () => { throw new Error('model must not be called'); } },
+    agentDefaultModel: { currentSelection: () => selection },
+  };
+}
+
+function subscription(overrides = {}) {
+  return {
+    mid: 42, name: '测试主播', face: '', filters: { mode: 'all', keywords: [], seasonId: null },
+    baselineAt: NOW_SEC, createdAt: NOW - 100000, lastSyncAt: null, lastError: null, ...overrides,
+  };
+}
+
+function video(bvid = 'BV1', overrides = {}) {
+  return {
+    bvid, title: '直播回放：测试直播', description: '', cover: 'https://i0.hdslb.com/cover.jpg',
+    durationSec: 3600, pubdate: YESTERDAY_PUB, tname: '直播', ownerMid: 42, ownerName: '测试主播',
+    url: `https://www.bilibili.com/video/${bvid}`, discoveredAt: NOW,
+    subtitle: { status: 'ready', lan: 'ai-zh', lanDoc: 'AI 字幕', lines: [{ from: 65, to: 70, text: '今天我们聊了三件事。' }] },
+    summary: null, ...overrides,
+  };
+}
+
+test('date, filter, transcript and summary parsing helpers follow the documented rules', () => {
+  assert.equal(shanghaiDate(NOW_SEC), '2026-12-15');
+  assert.equal(shanghaiDate(Date.UTC(2026, 11, 14, 16, 0, 0) / 1000), '2026-12-15');
+  assert.equal(yesterdayShanghai(NOW), YESTERDAY);
+  assert.equal(normalizeReportDate(undefined, NOW), YESTERDAY);
+  assert.equal(normalizeReportDate('2026-12-13', NOW), '2026-12-13');
+  assert.equal(normalizeReportDate('2024-02-29', NOW), '2024-02-29');
+  for (const invalid of ['2026-2-1', '2026-02-30', '2026-12-15', '2026-12-16', 'not-a-date']) {
+    assert.throws(() => normalizeReportDate(invalid, NOW), (error) => error.code === 'BAD_DATE', invalid);
+  }
+
+  assert.deepEqual(normalizeFilters({}), { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null });
+  assert.deepEqual(
+    normalizeFilters({ keywords: ' 直播回放, 录播，直播回放、 字幕版 ' }),
+    { mode: 'keywords', keywords: ['直播回放', '录播', '字幕版'], seasonId: null },
+  );
+  assert.deepEqual(normalizeFilters({ keywords: [] }), { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null });
+  assert.deepEqual(normalizeFilters({ mode: 'all', keywords: ['ignored'] }), { mode: 'all', keywords: [], seasonId: null });
+  assert.deepEqual(normalizeFilters({ mode: 'collection', seasonId: 123 }), { mode: 'collection', keywords: [], seasonId: '123' });
+  assert.throws(() => normalizeFilters({ mode: 'collection' }), (error) => error.code === 'BAD_FILTER');
+  assert.deepEqual(
+    normalizeFilters({}, { mode: 'keywords', keywords: ['旧关键词'], seasonId: null }),
+    { mode: 'keywords', keywords: ['旧关键词'], seasonId: null },
+  );
+  assert.deepEqual(
+    normalizeFilters({}, { mode: 'collection', keywords: [], seasonId: '88' }),
+    { mode: 'collection', keywords: [], seasonId: '88' },
+  );
+
+  assert.equal(
+    transcriptForModel([{ from: 65.9, to: 70, text: '今天我们聊了三件事。' }, { from: 3605, to: 3610, text: '第二句' }]),
+    '[01:05] 今天我们聊了三件事。\n[1:00:05] 第二句',
+  );
+  const long = Array.from({ length: 600 }, (_, index) => ({ from: index * 3, text: `第${index}行字幕内容` }));
+  const compact = transcriptForModel(long, 5000);
+  assert.ok(compact.includes('[中间内容因篇幅省略]'));
+  assert.ok(compact.length < long.map((line) => line.text).join('\n').length);
+  assert.ok(compact.startsWith('[00:00] 第0行字幕内容'));
+  assert.ok(compact.endsWith('[29:57] 第599行字幕内容'));
+
+  const raw = `\`\`\`json\n${JSON.stringify({
+    summary: ' 这是摘要。 ', points: ['一', '二', '三', '四', '五', '六'],
+    highlights: [
+      { time: '01:05', note: '亮点一' }, { time: 'bad', note: '无效' }, { time: '1:00:05', note: '亮点二' },
+      { time: '12:30', note: '亮点三' }, { time: '02:00', note: '亮点四' }, { time: '03:00', note: '' },
+    ],
+  })}\n\`\`\``;
+  assert.deepEqual(parseSummaryOutput(raw), {
+    summary: '这是摘要。', points: ['一', '二', '三', '四', '五'],
+    highlights: [{ time: '01:05', note: '亮点一' }, { time: '1:00:05', note: '亮点二' }, { time: '12:30', note: '亮点三' }],
+  });
+  assert.throws(() => parseSummaryOutput('这不是 JSON'), (error) => error.code === 'MODEL_BAD_OUTPUT');
+  assert.throws(() => parseSummaryOutput('{"summary":""}'), (error) => error.code === 'MODEL_BAD_OUTPUT');
+});
+
+test('QR login stores only the grant in credentials and logout removes it', async (t) => {
+  const credentials = makeCredentials();
+  const ctx = makeCtx({ credentials });
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW });
+  let pollCode = 86101;
+  const fake = {
+    async qrGenerate() { return { url: 'https://example.test/qr', qrcode_key: 'qr-key-1' }; },
+    async qrPoll(key) { assert.equal(key, 'qr-key-1'); return { data: { code: pollCode, message: '' } }; },
+    async nav() { return { mid: 1001, uname: '测试UP主', face: 'https://face.example/x.jpg' }; },
+    snapshot() { return { cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' }, refreshToken: 'refresh-token', acTimeValue: 123 }; },
+  };
+  service._newClient = () => fake;
+
+  const started = await service.loginStart();
+  assert.equal(started.qrcodeKey, 'qr-key-1');
+  assert.equal(started.url, 'https://example.test/qr');
+  assert.match(started.image, /^data:image\/png;base64,/);
+  assert.ok(started.image.length > 100);
+  await assert.rejects(service.loginPoll({ qrcodeKey: 'unknown-key' }), (error) => error.code === 'QR_EXPIRED');
+  assert.equal((await service.loginPoll({ qrcodeKey: 'qr-key-1' })).status, 'waiting');
+  pollCode = 86090;
+  assert.equal((await service.loginPoll({ qrcodeKey: 'qr-key-1' })).status, 'scanned');
+
+  pollCode = 0;
+  const confirmed = await service.loginPoll({ qrcodeKey: 'qr-key-1' });
+  assert.equal(confirmed.status, 'confirmed');
+  assert.equal(confirmed.account.mid, 1001);
+  assert.equal(confirmed.account.uname, '测试UP主');
+  assert.equal(confirmed.account.needsRelogin, false);
+  assert.deepEqual(credentials.records.get(CREDENTIAL_KEY), {
+    kind: 'grant',
+    payload: { cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' }, refreshToken: 'refresh-token', acTimeValue: 123 },
+  });
+  await assert.rejects(service.loginPoll({ qrcodeKey: 'qr-key-1' }), (error) => error.code === 'QR_EXPIRED');
+
+  const status = await service.getStatus();
+  assert.equal(status.hasCredential, true);
+  assert.equal(status.account.hasCredential, true);
+  assert.equal(status.account.mid, 1001);
+  assert.equal(status.yesterday, YESTERDAY);
+  const persisted = await readFile(path.join(service.home, 'data.json'), 'utf8');
+  assert.ok(!persisted.includes('session-secret'));
+  assert.ok(!persisted.includes('refresh-token'));
+  assert.ok(!persisted.includes('SESSDATA'));
+
+  pollCode = 86038;
+  await service.loginStart();
+  const expired = await service.loginPoll({ qrcodeKey: 'qr-key-1' });
+  assert.equal(expired.status, 'expired');
+  await assert.rejects(service.loginPoll({ qrcodeKey: 'qr-key-1' }), (error) => error.code === 'QR_EXPIRED');
+
+  await service.logout();
+  assert.equal(credentials.records.has(CREDENTIAL_KEY), false);
+  assert.equal(credentials.calls.deletes, 1);
+  const after = await service.getStatus();
+  assert.equal(after.hasCredential, false);
+  assert.equal(after.account, null);
+});
+
+test('without a saved credential, status is usable and protected operations return AUTH_REQUIRED', async (t) => {
+  const ctx = makeCtx({ credentials: makeCredentials(), selection: { provider: 'deepseek', model: 'deepseek-chat' } });
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW });
+  const status = await service.dispatch('status', {});
+  assert.equal(status.hasCredential, false);
+  assert.equal(status.account, null);
+  assert.deepEqual(status.defaultModel, { provider: 'deepseek', model: 'deepseek-chat' });
+  await assert.rejects(service.addSubscription({ mid: 42, mode: 'all' }), (error) => error.code === 'AUTH_REQUIRED');
+  await assert.rejects(service.dispatch('does.not.exist', {}), (error) => error.code === 'UNKNOWN_ENDPOINT');
+});
+
+test('subscriptions normalize filters and sync only adds new matching uploads unless backfilling', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const ctx = makeCtx({ credentials });
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW });
+  let uploads = [];
+  let detailCalls = 0;
+  const fake = {
+    async userCard(mid) { return { mid, uname: `UP ${mid}`, face: '', fans: 10 }; },
+    async uploadsPage(mid, page, pageSize) {
+      assert.equal(page, 1);
+      assert.equal(pageSize, 30);
+      if (mid === 77) {
+        return [{ bvid: 'BVKW', title: '周末聊天', description: '', tname: '生活', pubdate: NOW_SEC + 200, durationSec: 100, cover: '' }];
+      }
+      return uploads;
+    },
+    async videoDetail(bvid) {
+      detailCalls++;
+      assert.equal(bvid, 'BVKW');
+      return { aid: 7, cid: 8, desc: '普通直播，带字幕版回顾', tname: '生活', durationSec: 100, pubdate: NOW_SEC + 200, cover: '' };
+    },
+    async videoTags(bvid) { assert.equal(bvid, 'BVKW'); return ['聊天', '日常']; },
+    async collectionPage() { throw new Error('collectionPage should not be called'); },
+  };
+  service._newClient = () => fake;
+
+  const first = await service.addSubscription({ mid: 42, mode: 'all' });
+  assert.equal(first.name, 'UP 42');
+  assert.deepEqual(first.filters, { mode: 'all', keywords: [], seasonId: null });
+  assert.equal(first.baselineAt, NOW_SEC);
+  await assert.rejects(service.addSubscription({ mid: 42, mode: 'all' }), (error) => error.code === 'ALREADY_SUBSCRIBED');
+  await assert.rejects(service.addSubscription({ mid: 'abc' }), (error) => error.code === 'BAD_UID');
+
+  const updated = await service.updateSubscription({ mid: 42, mode: 'collection', seasonId: '123' });
+  assert.deepEqual(updated.filters, { mode: 'collection', keywords: [], seasonId: '123' });
+  // Editing only keywords on an existing collection subscription keeps its seasonId.
+  assert.deepEqual((await service.updateSubscription({ mid: 42, mode: 'collection' })).filters.seasonId, '123');
+  const keywordSub = await service.updateSubscription({ mid: 42, mode: 'keywords', keywords: ['直播回放', '录播'] });
+  assert.deepEqual(keywordSub.filters, { mode: 'keywords', keywords: ['直播回放', '录播'], seasonId: null });
+  await assert.rejects(service.updateSubscription({ mid: 42, mode: 'collection' }), (error) => error.code === 'BAD_FILTER');
+  const allAgain = await service.updateSubscription({ mid: 42, mode: 'all' });
+  assert.deepEqual(allAgain.filters, { mode: 'all', keywords: [], seasonId: null });
+
+  uploads = [
+    { bvid: 'BVOLD', title: '旧录像', description: '', tname: '直播', pubdate: NOW_SEC - 100, durationSec: 60, cover: '' },
+    { bvid: 'BVNEW', title: '新录像', description: '', tname: '直播', pubdate: NOW_SEC + 100, durationSec: 60, cover: '' },
+    { bvid: 'BVFUTURE', title: '未来录像', description: '', tname: '直播', pubdate: NOW_SEC + 7200, durationSec: 60, cover: '' },
+  ];
+  const synced = await service.sync({ mid: 42 });
+  assert.equal(synced.mode, 'new');
+  assert.equal(synced.added, 1);
+  assert.equal(synced.checked, 3);
+  assert.deepEqual(synced.results[0], { mid: 42, ok: true, checked: 3, added: 1, skipped: 1, duplicates: 0, pages: 1 });
+  assert.ok(service.state.videos.BVNEW);
+  assert.equal(service.state.videos.BVNEW.subtitle.status, 'pending');
+  assert.equal(service.state.videos.BVNEW.url, 'https://www.bilibili.com/video/BVNEW');
+  assert.equal(service.state.videos.BVOLD, undefined);
+  assert.equal(service.state.videos.BVFUTURE, undefined);
+  assert.ok(service.state.subscriptions[0].lastSyncAt > 0);
+  assert.equal(service.state.subscriptions[0].lastError, null);
+
+  const repeat = await service.sync({ mid: 42 });
+  assert.equal(repeat.added, 0);
+  assert.equal(repeat.results[0].duplicates, 1);
+  assert.equal(repeat.results[0].skipped, 1);
+
+  uploads = [
+    { bvid: 'BVH1', title: '一天前', description: '', tname: '直播', pubdate: NOW_SEC - DAY, durationSec: 60, cover: '' },
+    { bvid: 'BVH2', title: '两天前', description: '', tname: '直播', pubdate: NOW_SEC - 2 * DAY, durationSec: 60, cover: '' },
+    { bvid: 'BVHOLD', title: '四天前', description: '', tname: '直播', pubdate: NOW_SEC - 4 * DAY, durationSec: 60, cover: '' },
+  ];
+  const backfilled = await service.sync({ mid: 42, mode: 'backfill', days: 3 });
+  assert.equal(backfilled.mode, 'backfill');
+  assert.equal(backfilled.days, 3);
+  assert.equal(backfilled.added, 2);
+  assert.equal(backfilled.results[0].added, 2);
+  assert.equal(backfilled.results[0].skipped, 1);
+  assert.ok(service.state.videos.BVH1);
+  assert.ok(service.state.videos.BVH2);
+  assert.equal(service.state.videos.BVHOLD, undefined);
+  await assert.rejects(service.sync({ mid: 42, mode: 'bad' }), (error) => error.code === 'BAD_MODE');
+  await assert.rejects(service.sync({ mid: 999 }), (error) => error.code === 'NOT_FOUND');
+
+  const keywords = await service.addSubscription({ mid: 77 });
+  assert.deepEqual(keywords.filters, { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null });
+  const kwResult = await service.sync({ mid: 77 });
+  assert.equal(kwResult.added, 1);
+  assert.equal(detailCalls, 1);
+  assert.equal(service.state.videos.BVKW.description, '普通直播，带字幕版回顾');
+  assert.equal(service.state.videos.BVKW.cid, 8);
+  assert.equal(service.state.videos.BVKW.aid, 7);
+
+  const removed = await service.removeSubscription({ mid: 77 });
+  assert.deepEqual(removed, { ok: true });
+  assert.equal(service.state.subscriptions.some((sub) => sub.mid === 77), false);
+});
+
+test('an expired cookie is refreshed once and saved; failed refresh marks the account for re-login', async (t) => {
+  const grant = { cookies: { SESSDATA: 'old-session' }, bili_jct: 'csrf', refreshToken: 'rt-1' };
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: grant } });
+  const ctx = makeCtx({ credentials });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: { mid: 7, uname: 'UP', face: '', needsRelogin: false, updatedAt: NOW }, subscriptions: [], videos: {}, reports: {} },
+  });
+  let attempts = 0;
+  let refreshCalls = 0;
+  service._newClient = () => ({
+    async userCard(mid) {
+      attempts++;
+      if (attempts === 1) throw new BiliError('账号未登录', 'AUTH_REQUIRED');
+      return { mid, uname: 'UP', face: '', fans: 9 };
+    },
+    async refreshCookie() {
+      refreshCalls++;
+      const payload = credentials.records.get(CREDENTIAL_KEY).payload;
+      payload.cookies.SESSDATA = 'new-session';
+      payload.refreshToken = 'rt-2';
+      payload.acTimeValue = 999;
+      return payload;
+    },
+    snapshot() { return credentials.records.get(CREDENTIAL_KEY).payload; },
+  });
+  const added = await service.addSubscription({ mid: 42, mode: 'all' });
+  assert.equal(added.name, 'UP');
+  assert.equal(attempts, 2);
+  assert.equal(refreshCalls, 1);
+  assert.equal(credentials.records.get(CREDENTIAL_KEY).payload.cookies.SESSDATA, 'new-session');
+  assert.equal(credentials.records.get(CREDENTIAL_KEY).payload.refreshToken, 'rt-2');
+  assert.equal(service.state.account.needsRelogin, false);
+
+  const failedCtx = makeCtx({ credentials: makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'old' } } } }) });
+  const failed = new LiveSubscriberService(failedCtx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: { mid: 7, uname: 'UP', face: '', needsRelogin: false, updatedAt: NOW }, subscriptions: [], videos: {}, reports: {} },
+  });
+  failed._newClient = () => ({
+    async userCard() { throw new BiliError('账号未登录', 'AUTH_REQUIRED'); },
+    async refreshCookie() { throw new BiliError('refresh token 已失效', 'AUTH_REQUIRED'); },
+    snapshot() { return { cookies: {} }; },
+  });
+  await assert.rejects(failed.addSubscription({ mid: 42, mode: 'all' }), (error) => error.code === 'AUTH_REQUIRED' && /重新扫码登录/.test(error.message));
+  assert.equal(failed.state.account.needsRelogin, true);
+  const persisted = JSON.parse(await readFile(path.join(failed.home, 'data.json'), 'utf8'));
+  assert.equal(persisted.account.needsRelogin, true);
+  assert.equal(persisted.subscriptions.length, 0);
+});
+
+test('generateReport summarizes yesterday videos through the default model, then reuses summaries on repeat', async (t) => {
+  const dir = await makeDir(t);
+  const selection = { provider: 'deepseek', model: 'deepseek-chat', reasoningEffort: 'high' };
+  const llm = fakeLlm((_options, index) => (index === 0
+    ? JSON.stringify({
+      summary: '本期直播围绕测试主题展开，主播介绍了三个关键内容，并回答了观众的问题。',
+      points: ['介绍了测试主题的背景', '演示了主要流程', '回答了观众提问'],
+      highlights: [{ time: '01:05', note: '测试主题开场' }, { time: 'not-a-time', note: '无效时间不应该出现在这里' }],
+    })
+    : JSON.stringify({ points: ['今日要点一', '今日要点二', '今日要点三'] })));
+  const ctx = makeCtx({ llm, selection });
+  const state = {
+    version: 1, account: null,
+    subscriptions: [subscription()],
+    videos: { BV1: video(), BVTODAY: video('BVTODAY', { pubdate: TODAY_PUB }) },
+    reports: {},
+  };
+  const service = new LiveSubscriberService(ctx, { dataDir: dir, now: () => NOW, initialState: state });
+  const syncResult = { mode: 'new', days: 3, added: 0, checked: 0, results: [] };
+  service._syncInternal = async () => syncResult;
+
+  const result = await service.generateReport({});
+  assert.equal(result.report.date, YESTERDAY);
+  assert.deepEqual(result.sync, { added: 0, checked: 0, results: [] });
+  assert.equal(result.report.overview.newVideos, 1);
+  assert.equal(result.report.overview.streamers, 1);
+  assert.deepEqual(result.report.overview.points, ['今日要点一', '今日要点二', '今日要点三']);
+  assert.equal(result.report.items.length, 1);
+  const item = result.report.items[0];
+  assert.equal(item.bvid, 'BV1');
+  assert.equal(item.summaryStatus, 'ok');
+  assert.equal(item.summary, '本期直播围绕测试主题展开，主播介绍了三个关键内容，并回答了观众的问题。');
+  assert.deepEqual(item.points, ['介绍了测试主题的背景', '演示了主要流程', '回答了观众提问']);
+  assert.deepEqual(item.highlights, [{ time: '01:05', note: '测试主题开场' }]);
+  assert.deepEqual(item.model, selection);
+  assert.deepEqual(result.report.model, selection);
+  assert.deepEqual(item.subtitle, { lan: 'ai-zh', lanDoc: 'AI 字幕' });
+
+  assert.equal(llm.calls.length, 2);
+  const summaryCall = llm.calls[0];
+  assert.equal(summaryCall.provider, 'deepseek');
+  assert.equal(summaryCall.model, 'deepseek-chat');
+  assert.equal(summaryCall.reasoningEffort, 'high');
+  assert.equal(summaryCall.messages[0].role, 'user');
+  assert.equal(summaryCall.messages[0].content[0].type, 'text');
+  assert.ok(summaryCall.messages[0].content[0].text.includes('[01:05] 今天我们聊了三件事。'));
+  assert.ok(summaryCall.messages[0].content[0].text.includes('150-300字'));
+  assert.match(llm.calls[1].messages[0].content[0].text, /下面是 2026-12-14/);
+
+  const persisted = JSON.parse(await readFile(path.join(dir, 'data.json'), 'utf8'));
+  assert.equal(persisted.reports[YESTERDAY].items.length, 1);
+  assert.equal(persisted.videos.BV1.summary.summary, item.summary);
+  assert.equal(persisted.videos.BVTODAY.summary, null);
+
+  const again = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 2, 'unchanged summaries must reuse the previously generated overview');
+  assert.deepEqual(again.report.overview.points, result.report.overview.points);
+  assert.equal(again.report.items[0].summary, item.summary);
+
+  const reloaded = new LiveSubscriberService(ctx, { dataDir: dir, now: () => NOW });
+  const saved = await reloaded.getReport({ date: YESTERDAY });
+  assert.equal(saved.date, YESTERDAY);
+  assert.equal(saved.report.items[0].summaryStatus, 'ok');
+  assert.deepEqual(saved.report.overview.points, result.report.overview.points);
+  const defaultReport = await reloaded.getReport({});
+  assert.equal(defaultReport.date, YESTERDAY);
+  assert.equal(defaultReport.report.items.length, 1);
+  await assert.rejects(service.generateReport({ date: '2026-12-15' }), (error) => error.code === 'BAD_DATE');
+});
+
+test('a video without Bilibili subtitles is marked no_subtitle and never calls the model', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const llm = fakeLlm(() => { throw new Error('model must not be called for videos without subtitles'); });
+  const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
+  const noSubtitleVideo = video('BVNOSUB', { cid: 999, subtitle: { status: 'pending' } });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: null, subscriptions: [subscription()], videos: { BVNOSUB: noSubtitleVideo }, reports: {} },
+  });
+  const sealed = [];
+  service._syncInternal = async () => ({ mode: 'new', days: 3, added: 0, checked: 0, results: [] });
+  service._newClient = () => ({
+    async subtitleMeta(bvid, cid) { sealed.push([bvid, cid]); return []; },
+  });
+
+  const result = await service.generateReport({ date: YESTERDAY });
+  assert.deepEqual(sealed, [['BVNOSUB', 999]]);
+  assert.equal(llm.calls.length, 0);
+  assert.equal(result.report.items.length, 1);
+  assert.equal(result.report.items[0].summaryStatus, 'no_subtitle');
+  assert.match(result.report.items[0].message, /暂未提供可用中文字幕/);
+  assert.equal(result.report.overview.newVideos, 1);
+  assert.equal(result.report.overview.streamers, 1);
+  assert.deepEqual(result.report.overview.points, []);
+  assert.equal(result.report.items[0].summary, undefined);
+  assert.equal(result.report.model, undefined);
+
+  const again = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 0);
+  assert.equal(again.report.items[0].summaryStatus, 'no_subtitle');
+  assert.equal(sealed.length, 2);
+});
+
+test('readiness errors are contained per video when the default model is missing', async (t) => {
+  const ctx = makeCtx({ selection: null });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: null, subscriptions: [subscription()], videos: { BV1: video() }, reports: {} },
+  });
+  service._syncInternal = async () => ({ mode: 'new', days: 3, added: 0, checked: 0, results: [] });
+  const result = await service.generateReport({ date: YESTERDAY });
+  assert.equal(result.report.items[0].summaryStatus, 'error');
+  assert.match(result.report.items[0].message, /尚未配置默认模型/);
+  assert.equal(result.report.overview.newVideos, 1);
+  assert.deepEqual(result.report.overview.points, []);
+  assert.equal(service.state.videos.BV1.summary, null);
+  assert.equal(result.report.model, undefined);
+});

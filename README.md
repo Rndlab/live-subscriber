@@ -1,93 +1,167 @@
 # Live Subscriber
 
-面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的可安装插件工程骨架。
+面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 B 站 UP 主订阅与直播日报插件。
 
-> **状态：`0.1.0` 骨架就绪。** 当前只打通一条最小可验证链路：bundle 可被 DSH 安装和加载，Host 入口就位，Client 在消息输入区下方渲染一个双语状态徽标。真正的订阅能力尚未实现。
+> **状态：`0.2.0-demo`（第一版 demo）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填、B 站字幕获取、使用 DSH 当前默认模型总结，以及侧栏日报页、订阅页、账号页和 4 个对话工具。自动化测试覆盖全部核心流程，但使用模拟的 B 站/模型接口；真实账号与真实模型的全链路尚需自行验收，B 站接口和风控也可能随时变化。
 
-产品的 MVP 范围、已确认决策与验收场景见 [`docs/requirements.md`](docs/requirements.md)。
+需求与边界见 [`docs/requirements.md`](docs/requirements.md)。
 
-## 当前能力
+## 它能做什么
 
-- 以 DSH bundle 形式声明自身：`package.json` 的 `dsh.bundle.patch` + `cordis.patch.yml`。
-- **Host 入口** [`index.js`](index.js)：预留 `apply(ctx)` 生命周期，后续可在这里通过 `ctx.tools.register(...)`、`ctx.on(...)`、`ctx.effect(...)` 注册工具、事件与服务。
-- **Client 入口** [`client.js`](client.js)：通过 `conversation.composer.dock` 槽位，在消息输入区下方显示「Live Subscriber · 骨架就绪」状态徽标；配色取自 DSH 主题 token，字号与行高随宿主文字大小设置缩放。
-- **双语词典**：界面文案提供 `en` / `zh` 两套（`ctx.locale.register`），其他界面语言回退到英文；插件元数据见 [`locale/en.json`](locale/en.json)、[`locale/zh.json`](locale/zh.json)。
-- **测试**：使用 Node.js 内置测试运行器覆盖 manifest、loader patch、locale、图标、Host 入口与 Client 注册行为，零第三方依赖。
+- **B 站扫码登录**：用 B 站手机 App 扫码确认。Cookie 只写入本机 DSH 凭据库，通过 B 站自身的 refresh 流程尽量保持登录；刷新失败会提示重新扫码。
+- **订阅 UP 主**：输入数字 UID，海报、昵称等资料从 B 站获取。支持三种收录规则：
+  - 按关键词识别（默认：`直播回放`、`录播`、`直播录像`、`直播实录`、`字幕版`、`全程回放`，匹配标题、简介、标签和分区）；
+  - 收录全部投稿；
+  - 只跟指定合集。
+- **只追新增，回填需手动**：添加订阅时记录基线，之后只收录基线之后的新投稿；每个订阅提供「回填最近 3 天」。界面上还有「立即追新」。
+- **只取 B 站字幕**：优先使用 B 站已有的中文 AI/ASR 字幕，也可使用该视频已有的中文 CC 字幕。**不做本地 ASR，不下载、不保存视频或音频。** 没有可用中文台词的字幕时，该条标记为「无可用字幕」且不调用模型；稍后重新生成同一天日报会重试。
+- **默认模型日报**：在生成时刻读取 DSH 全局默认模型，对当日（Asia/Shanghai 自然日）新增且已收录的录像逐条总结，生成 150–300 字摘要、3–5 条要点、可选的可靠时间戳亮点，并汇总今日速览。没有新增已收录录像时不会调用模型。
+- **先缓存，少花钱**：已生成的摘要与速览持久化在本地，对同一天重复「生成日报」会复用已有结果；个别视频失败的条目可下次重试。
+- **侧栏页面**：左侧栏 `Live Subscriber` 入口，提供「日报 / 订阅 / 账号」三个标签页；输入区下方的 `Live Subscriber · 打开日报` 徽标可直接打开日报页。
+- **在对话里使用**：随包注册一个 `live-subscriber` skill 和 4 个工具，可直接让当前 DSH 模型帮你查状态、管理订阅、追新或生成/读取日报：
+  - `live_subscriber_status`
+  - `live_subscriber_subscriptions`
+  - `live_subscriber_sync`
+  - `live_subscriber_report`
 
 ## 环境要求
 
 - DeepSeek Harness `0.3.0-rc.1` 或满足 `^0.3.0-rc.1` 的兼容版本（见 `engines.dsh`）。
-- Node.js 22+（仅运行测试需要；工程零第三方依赖）。
+- Node.js 22+，仅用于开发/测试。
+- 一个可用的 B 站账号（扫码登录）和可用的中文/双语字幕；未登录时仍可打开侧栏，但添加、同步和生成日报会被拒绝。
 
-## 安装到 DSH
+## 安装
 
-在 DSH 的插件管理器中从本地目录安装本仓库目录即可；loader patch 会向当前 profile 注册一条 `live-subscriber` 配置。
+本仓库目前**不发布到 npm**，`private: true`。获取源码后：
 
-安装后开启或刷新任一对话，输入框下方出现状态徽标即加载成功。如果没有出现：
+```powershell
+npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登录二维码
+```
 
-1. 在插件管理器中确认 `live-subscriber` 已启用；
-2. 检查 DSH 版本是否满足 `engines.dsh`，以及 Host / Client 是否都已被加载。
+然后在 DeepSeek Harness 的插件管理器中从本地目录安装/启用 `live-subscriber`（DSH 会将该目录链接进当前 profile）。若修改代码后插件没有生效，在插件管理器里重新启用一次；Web Client 开发时支持热更新。
 
-卸载时在插件管理器中停用或移除 `live-subscriber` 即可。
+当前开发者机器的本地路径是 `D:\lyw\live-subscriber`。其他机器请使用自己的仓库路径。
 
-> 本仓库暂时没有发布到 npm（`package.json` 中 `private: true`），从源码目录安装即可。准备发布时移除 `private`，并同步更新版本号。
+安装后：
+
+1. 在 DSH 左侧栏找到 `Live Subscriber`，或点击消息输入区下方的日报徽标；
+2. 进入「账号」页获取二维码并用 B 站 App 扫码确认；
+3. 进入「订阅」页添加 UID；首次添加会同步一次基线之后的新投稿；
+4. 进入「日报」页查看/生成昨天的日报，也可以选择更早的日期。
+
+命令行验证插件是否已注册（在本机 DSH 的 CUA/Cordis 环境中）可检查 `cordis_inspect` 的 Host `Config.listConfigs({ name: 'live-subscriber' })` 与 Client `Slots.listSubTree({ root: 'sidebar.panellist' })`。
+
+## 数据、隐私与安全
+
+- **Cookie**：通过 `ctx.credentials` 的 grant 记录保存在本机 DSH 凭据库，键为 `live-subscriber/bilibili`。不会出现在页面、工具返回值、日志或 `data.json` 中。
+- **业务数据**：保存在 `~/.dsh/live-subscriber/data.json`（可用环境变量 `LIVE_SUBSCRIBER_HOME` 覆盖，测试即使用临时目录）。包含账号公开资料摘要、订阅、已收录视频的 metadata 与字幕文本、摘要与日报缓存。**不包含 Cookie、refresh token 或登录密码。**
+- **字幕文本**属于视频内容，会发给 DSH 当前配置的默认模型用于总结。请确认这是你愿意发送的数据；本地不调用任何 ASR 服务。除 B 站接口与 DSH 自身配置的模型 provider 外，插件不接入第三方服务。
+- **模型**：只使用 DSH 当前全局默认模型；如果未配置默认模型，条目会标记为失败，不会偷偷选择别的模型。
+- **退出登录**：删除凭据并保留订阅与历史日报；要再次同步需重新扫码。
+- **写操作只在本地**：订阅、同步、生成日报均由你在界面或对话中手动触发（demo 不注册定时任务），插件不会自动向 B 站发布任何内容。
+
+## 使用细节
+
+### 账号页
+
+- 点击「获取登录二维码」，用 B 站 App 扫码并在手机上确认；页面会轮询等待扫码、确认或过期。
+- Cookie 在 B 站接口提示过期时自动尝试刷新；刷新失败会把账号标记为需要重新扫码登录。
+- 页面和工具只会返回登录状态与公开昵称/UID，不返回 Cookie。
+
+### 订阅页
+
+- 先登录 B 站，再输入数字 UID。
+- 关键词规则匹配标题、简介、标签与分区；添加订阅时使用默认关键词或你填写的关键词。
+- 合集模式通过合集的 season ID 收录，不按关键词筛选。
+- 「立即追新」读取第一页投稿，只处理上次基线之后的新内容；「回填最近 3 天」会额外处理 3 天内（最多 30 天）的投稿，只在你明确点击时执行。
+- 取消订阅会保留历史日报；重复订阅同一 UID 会合并/拒绝，不会产生两份订阅。
+
+### 日报页
+
+- 默认日期是昨天（Asia/Shanghai）；只能生成昨天或更早的日期，今天及未来日期会被拒绝。
+- 生成前会先追新一次；没有可用字幕的视频进入日报条目但状态是「无可用字幕」，不调用模型；同步或模型调用失败的条目会保留可见错误状态，重新生成同一天可重试。
+- 日报条目包含：标题与原视频 B 站链接、UP 主、发布时间、时长、字幕状态、摘要、要点、可选亮点、字幕语言和使用的模型。
+- 只有日报中有模型生成（或已缓存）的成功摘要时才记录模型署名；空日、无可用字幕或全部失败时不会显示模型。
+- 同一天重复生成会复用已成功保存的条目摘要；没有新增时会直接返回已有日报。
+- 用对话使用工具时，省略日期同样表示昨天；`live_subscriber_report` 的 `action` 可为 `generate` 或 `get`。
+
+## 已知限制（demo）
+
+- 仅支持单个 B 站账号；不做实时开播提醒、弹幕、直播流录制、视频/音频下载。
+- **仅用 B 站自身提供的可用中文字幕**；不下载音轨、不自建 ASR。B 站尚未生成字幕或只提供不可用字幕的视频无法总结，只能稍后重试。
+- 日报只在手动触发时生成，没有定时任务；订阅的日常追新也需手动点击同步或调用工具。
+- B 站登录、投稿列表、字幕、合集与 WBI 校验接口属于非官方公开接口，可能变动或触发风控；接口异常会返回可见错误信息，不保证在所有账号/网络环境下可用。
+- 摘要由模型生成，可能遗漏或出错；请以原视频为准。工具和页面不会修改 B 站账号内容。
+- 自动化测试使用模拟 B 站响应和模拟模型流，不访问网络也不调用真实模型；没有真实账号的端到端验收记录，也未配置 GitHub Actions CI。参见 Roadmap。
 
 ## 开发
 
 ```powershell
-node --test        # 或 npm test；无需 npm install
+npm install
+npm test          # node --test
 ```
+
+当前 5 个测试文件共 23 个测试，全部通过：
+
+- `test/manifest.test.mjs`：manifest、loader patch、双语元数据、图标、Host 导出与关键静态约束；
+- `test/client.test.mjs`：Client 模块注册、词典、槽位与界面行为；
+- `test/bilibili.test.mjs`：WBI 签名、二维码登录与刷新、投稿/合集解析、字幕选择与解析、Cookie 刷新等逻辑；
+- `test/service.test.mjs`：日期/筛选/摘要解析、登录持久化、订阅与追新/回填、Cookie 刷新、日报生成与缓存、无字幕与缺默认模型降级等；
+- `test/host.test.mjs`：Host 实际注册 RPC、4 个工具、skill、错误封装与 disposer 清理。
+
+测试均使用临时数据目录、内存凭据库、假的 B 站/模型接口，不读取或污染 `~/.dsh`。
 
 目录结构：
 
 ```text
 live-subscriber/
 ├─ docs/
-│  └─ requirements.md          # MVP 需求文档（已达成共识）
+│  └─ requirements.md           # MVP 需求与验收基线（v0.1.1）
+├─ lib/
+│  ├─ bilibili.js               # B 站接口：WBI、扫码登录/刷新、投稿、合集、字幕
+│  ├─ service.js                # 业务服务：订阅规则、同步、日报、模型总结、RPC dispatch
+│  └─ store.js                  # JSON 原子持久化
 ├─ locale/
-│  ├─ en.json                 # 插件管理器元数据（英文）
-│  └─ zh.json                 # 插件管理器元数据（中文）
-├─ test/
-│  ├─ manifest.test.mjs       # manifest / patch / locale / icon / Host 入口
-│  └─ client.test.mjs         # Client 注册与渲染行为
-├─ client.js                  # Client 入口：槽位注册 + 双语词典 + 徽标组件
-├─ cordis.patch.yml           # DSH loader patch
-├─ icon.svg                   # 原创广播信号图标（36×36）
-├─ index.js                   # Host 入口（当前为空骨架）
+│  ├─ en.json                   # 插件管理器元数据（英文）
+│  └─ zh.json                   # 插件管理器元数据（中文）
+├─ skills/
+│  └─ live-subscriber/SKILL.md  # 随包注册的对话 skill 使用手册
+├─ test/                        # 上述 5 个 .test.mjs 文件
+├─ client.js                    # Client 半区：侧栏页、输入区徽标、双语词典、样式
+├─ cordis.patch.yml             # DSH loader patch
+├─ icon.svg                     # 原创广播信号图标（36×36）
+├─ index.js                     # Host 半区：私有 RPC、4 个工具、skill 注册
 ├─ LICENSE
 └─ package.json
 ```
 
-## 工程约定
+### 架构约定
 
-- **名称保持一致**：`package.json` 的 `name`、`client.js` 中 `window.__ModuleLoader__.load({ id })`、`cordis.patch.yml` 的 `name` 必须同为 `live-subscriber`。
-- **双入口**：Host 代码放 `index.js`（Node 侧）；Web UI 代码放 `client.js`，通过 `require('react')` 使用 React，不要直接 import Harness 内部 Client 包。
-- **样式用主题 token**：UI 颜色取 `--dsw-alias-*` 变量，不写死明暗主题色；图标绘制文件 `icon.svg` 使用自有颜色。
-- **文案走 locale**：可见文字通过 `ctx.locale.register` 注册的词典与 `t()` 读取；新增语言时保证 key 与 `en` 对齐。
-- **发布清单**：`package.json` 的 `files` 列出 bundle 必需资产；新增运行期文件时同步加入，并用测试兜底。
-- **资源回收**：Host / Client 中注册的工具、事件、词典都应通过 `ctx.effect(...)` 或 `ctx.on(...)` 挂到插件生命周期上。
-
-### 下一步扩展点
-
-1. 按需求文档实现 MVP：B 站扫码登录与 Cookie 刷新、UID 订阅、B 站字幕获取、默认模型总结与日报。
-2. 在 Host 侧实现服务 / 工具与持久化；在 `index.js` 的 `apply(ctx)` 中注册。
-3. 把 Client 徽标从静态骨架升级为真实状态展示与交互（`conversation.composer.dock` 或其他槽位）。
-4. 按语义化版本发布，并补齐发布 / Release 流程。
+- **Host 半区** `index.js` 的 `apply(ctx)` 通过 `ctx.connection.rpc.handle('/live-subscriber', ...)` 注册包私有 RPC，只给本插件 Client 使用；业务逻辑在 `lib/service.js`。
+- **Client 半区** `client.js` 使用 `window.__ModuleLoader__.load({ id: 'live-subscriber', factory(require) { ... } })`，只从 `require('react')` 取 React，通过 `ctx.connection.rpc.call` 调 Host；不直接 import Harness 内部 Client 包。注册位置：`sidebar.panellist`（侧栏入口）、`main`（日报/订阅/账号主面板）、`conversation.composer.dock`（输入区徽标）。
+- **名称保持一致**：`package.json` 的 `name`、`cordis.patch.yml` 的 `name`、Client loader 的 `id`、RPC channel 的拥有者必须对齐。
+- **样式用主题 token**：UI 颜色取 `--dsw-alias-*` 变量，不写死明暗主题色；字号随 DSH 内容字号变量缩放。
+- **文案走 locale**：可见文字用 `ctx.locale.register` 注册的 `en` / `zh` 词典与 `t()` 读取；新增语言时保证 key 对齐。
+- **资源回收**：Host 的工具、RPC、skill、登录会话清理，以及 Client 的词典与槽位注册都通过 `ctx.effect(...)` / `ctx.slots.inject(...)` 挂到插件生命周期。
+- **发布清单**：`package.json` 的 `files` 列出运行期必需资产（`index.js`、`client.js`、`lib`、`skills` 等）；新增运行期文件时同步加入，并由测试兜底。
 
 ## Roadmap
 
-- [x] 可安装的 DSH bundle 骨架
-- [x] Host / Client 双入口与示例槽位
-- [x] 双语词典、原创图标、单元测试
-- [x] 明确订阅源与领域模型（见需求文档）
-- [ ] Host 服务 / 工具与持久化
-- [ ] 真实订阅流与界面交互
+- [x] 可安装的 DSH bundle 骨架与双语元数据
+- [x] 需求文档与 MVP 范围确认（v0.1.1，B 站字幕限定）
+- [x] B 站扫码登录、凭据保存与 Cookie 刷新
+- [x] UID 订阅、关键词/全部/合集规则、追新与手动回填
+- [x] B 站字幕获取（无本地 ASR、无音视频下载）
+- [x] DSH 默认模型总结、日报持久化与重复生成复用
+- [x] 侧栏日报/订阅/账号界面、输入区徽标、4 个工具与随包 skill
+- [x] 核心流程自动化测试（模拟接口）
+- [ ] 真实 B 站账号与真实 DSH 默认模型的端到端验收
 - [ ] 版本发布流程（npm / GitHub Release）
 - [ ] GitHub Actions CI（推送 workflow 文件需要带 `workflow` scope 的 gh 授权）
 
 ## English
 
-An installable DeepSeek Harness plugin skeleton for **Live Subscriber**. It ships a host entry, a localized status badge below the message composer, bilingual metadata and dictionaries (`en` / `zh`), and zero-dependency Node tests. The badge is intentionally static until the subscription domain is defined.
+**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating daily livestream reports. Version `0.2.0-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters; manual sync and a manual three-day backfill; and summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in `data.json`, UI responses, or tool output. `npm install` then `npm test` runs 23 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, real-account end-to-end validation is still pending, and there is no scheduling, live alerting, or danmaku support yet. Full details and documented limitations are in Chinese above.
 
 ## License
 

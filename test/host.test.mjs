@@ -1,0 +1,159 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { apply, inject, name } from '../index.js';
+import { yesterdayShanghai } from '../lib/service.js';
+
+async function invokeTool(tool, args = {}, signal = new AbortController().signal) {
+  const value = await tool.execute(args, { signal });
+  const blocks = tool.output.render(args, value);
+  assert.ok(Array.isArray(blocks) && blocks.length > 0);
+  assert.equal(blocks[0].type, 'text');
+  assert.equal(blocks[0].text, value);
+  return value;
+}
+
+test('host registers private RPC, four tools and one runtime skill, then cleans them up', async (t) => {
+  assert.equal(name, 'live-subscriber');
+  for (const service of ['connection', 'credentials', 'tools', 'skills', 'llm', 'agentDefaultModel']) {
+    assert.ok(inject.includes(service), `missing injected service ${service}`);
+  }
+
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'live-subscriber-host-'));
+  const previousHome = process.env.LIVE_SUBSCRIBER_HOME;
+  process.env.LIVE_SUBSCRIBER_HOME = dir;
+  t.after(async () => {
+    if (previousHome === undefined) delete process.env.LIVE_SUBSCRIBER_HOME;
+    else process.env.LIVE_SUBSCRIBER_HOME = previousHome;
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  let rpcHandler;
+  let rpcChannel;
+  let unhandled = false;
+  const tools = new Map();
+  const removedTools = new Set();
+  const skills = [];
+  let removedSkill = false;
+  const cleanups = [];
+  const records = new Map();
+  const ctx = {
+    logger: { info() {}, warn() {}, error() {}, debug() {} },
+    connection: {
+      rpc: {
+        handle(channel, handler) {
+          rpcChannel = channel;
+          rpcHandler = handler;
+          return async () => { unhandled = true; };
+        },
+      },
+    },
+    credentials: {
+      async readRecord(key) { return records.get(key); },
+      async modifyRecord(key, mutate) { const next = await mutate(records.get(key)); if (next !== undefined) records.set(key, next); return records.get(key); },
+      async deleteRecord(key) { records.delete(key); },
+    },
+    tools: {
+      register(tool) {
+        assert.equal(tools.has(tool.name), false, `tool registered twice: ${tool.name}`);
+        tools.set(tool.name, tool);
+        return () => { removedTools.add(tool.name); };
+      },
+    },
+    skills: {
+      register(skill) {
+        skills.push(skill);
+        return () => { removedSkill = true; };
+      },
+    },
+    llm: {
+      stream: async () => { throw new Error('the model must not be called without any collected videos'); },
+    },
+    agentDefaultModel: { currentSelection: () => ({ provider: 'deepseek', model: 'deepseek-chat' }) },
+    effect(factory) {
+      const cleanup = factory();
+      if (typeof cleanup === 'function') cleanups.push(cleanup);
+      return cleanup;
+    },
+  };
+
+  apply(ctx);
+
+  assert.equal(rpcChannel, '/live-subscriber');
+  assert.equal(typeof rpcHandler, 'function');
+  assert.equal(cleanups.length, 7, 'RPC, login cleanup, 4 tools and 1 skill should have disposers');
+
+  // Private UI RPC: success and stable error envelopes.
+  const status = await rpcHandler('status', {}, new AbortController().signal);
+  assert.equal(status.ok, true);
+  assert.equal(status.value.hasCredential, false);
+  assert.equal(status.value.yesterday, yesterdayShanghai(Date.now()));
+  assert.deepEqual(status.value.defaultModel, { provider: 'deepseek', model: 'deepseek-chat' });
+  assert.deepEqual(status.value.subscriptions, []);
+  const unknown = await rpcHandler('not.an.endpoint', {}, new AbortController().signal);
+  assert.equal(unknown.ok, false);
+  assert.equal(unknown.error.code, 'UNKNOWN_ENDPOINT');
+  assert.match(unknown.error.message, /未知的接口/);
+  assert.equal(typeof unknown.error.details, 'object');
+  const missingQr = await rpcHandler('login.poll', { qrcodeKey: 'missing' }, new AbortController().signal);
+  assert.equal(missingQr.ok, false);
+  assert.equal(missingQr.error.code, 'QR_EXPIRED');
+
+  // Tool metadata and read-only tool calls.
+  assert.deepEqual([...tools.keys()].sort(), [
+    'live_subscriber_report', 'live_subscriber_status', 'live_subscriber_subscriptions', 'live_subscriber_sync',
+  ]);
+  for (const tool of tools.values()) {
+    assert.equal(typeof tool.description, 'string');
+    assert.ok(tool.description.length > 20);
+    assert.equal(tool.parameters.type, 'object');
+    assert.equal(typeof tool.execute, 'function');
+    assert.equal(typeof tool.output.render, 'function');
+    assert.equal(tool.output.schema.type, 'string');
+  }
+  for (const tool of tools.values()) {
+    if (tool.name === 'live_subscriber_report') continue;
+    const text = await invokeTool(tool, tool.name === 'live_subscriber_subscriptions' ? { action: 'list' } : {});
+    assert.equal(typeof text, 'string');
+    assert.ok(text.length > 0);
+    assert.ok(!text.includes('SESSDATA'));
+  }
+  const statusText = await invokeTool(tools.get('live_subscriber_status'));
+  assert.match(statusText, /B 站账号：未登录/);
+  assert.match(statusText, /deepseek\/deepseek-chat/);
+  assert.match(statusText, /已订阅 0 位 UP 主/);
+  const syncText = await invokeTool(tools.get('live_subscriber_sync'), {});
+  assert.match(syncText, /检查 0 条投稿，新收录 0 条/);
+  assert.match(syncText, /还没有订阅任何 UP 主/);
+  await assert.rejects(invokeTool(tools.get('live_subscriber_report'), { action: 'get', date: '2026-13-99' }), (error) => error.code === 'BAD_DATE');
+
+  // Generating a report for an empty day should not need credentials or a model call.
+  const generated = await invokeTool(tools.get('live_subscriber_report'), { action: 'generate' });
+  assert.match(generated, /直播日报/);
+  assert.match(generated, /新增已收录录像 0 条，来自 0 位主播/);
+  assert.match(generated, /当天没有已收录的新增录像/);
+  const fetched = await invokeTool(tools.get('live_subscriber_report'), { action: 'get' });
+  assert.match(fetched, /当天没有已收录的新增录像/);
+  const persisted = JSON.parse(await readFile(path.join(dir, 'data.json'), 'utf8'));
+  assert.equal(Object.keys(persisted.reports).length, 1);
+  assert.equal(persisted.reports[yesterdayShanghai(Date.now())].overview.newVideos, 0);
+  assert.equal(persisted.reports[yesterdayShanghai(Date.now())].model, undefined);
+
+  // Bundled skill.
+  assert.equal(skills.length, 1);
+  const skill = skills[0];
+  assert.equal(skill.name, 'live-subscriber');
+  assert.equal(skill.source, 'runtime');
+  assert.match(skill.description, /Live Subscriber/);
+  assert.match(skill.whenToUse, /直播日报/);
+  assert.match(skill.content, /^---\nname: live-subscriber\n/);
+  assert.match(skill.content, /live_subscriber_report/);
+
+  // Every registration is disposed through its ctx.effect disposer.
+  for (const cleanup of cleanups.reverse()) await cleanup();
+  assert.equal(unhandled, true);
+  assert.equal(removedSkill, true);
+  assert.deepEqual([...removedTools].sort(), [...tools.keys()].sort());
+});

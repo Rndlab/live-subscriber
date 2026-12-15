@@ -8,8 +8,30 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relativePath) => readFileSync(path.join(root, relativePath), 'utf8');
 const pkg = JSON.parse(read('package.json'));
 
-test('manifest describes the Live Subscriber DSH bundle', () => {
+function publishedFiles(entry) {
+  if (entry.includes('*')) {
+    const dir = path.dirname(entry);
+    const fullDir = path.join(root, dir);
+    if (!existsSync(fullDir)) return [];
+    const suffix = path.basename(entry).replace('*', '');
+    return readdirSync(fullDir)
+      .filter((name) => name.endsWith(suffix))
+      .map((name) => path.join(dir, name));
+  }
+  const fullPath = path.join(root, entry);
+  if (!existsSync(fullPath) || !statSync(fullPath).isDirectory()) return [entry];
+  const out = [];
+  for (const name of readdirSync(fullPath)) {
+    const relativePath = path.join(entry, name);
+    out.push(...publishedFiles(relativePath));
+  }
+  return out;
+}
+
+test('manifest describes the Live Subscriber demo bundle', () => {
   assert.equal(pkg.name, 'live-subscriber');
+  assert.equal(pkg.version, '0.2.0-demo');
+  assert.match(pkg.description, /Bilibili/i);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');
   assert.equal(pkg.dsh?.client?.platform, 'web');
@@ -21,6 +43,11 @@ test('manifest describes the Live Subscriber DSH bundle', () => {
   assert.equal(pkg.exports?.['./icon'], './icon.svg');
   assert.equal(pkg.exports?.['./locale/*.json'], './locale/*.json');
   assert.equal(pkg.scripts?.test, 'node --test');
+  assert.match(pkg.dependencies?.qrcode ?? '', /^\^1\.5/);
+  for (const requiredFile of ['index.js', 'client.js', 'lib', 'skills', 'skills/live-subscriber/SKILL.md', 'cordis.patch.yml', 'locale/*.json', 'icon.svg']) {
+    if (requiredFile === 'skills/live-subscriber/SKILL.md') assert.ok(pkg.files.includes('skills'));
+    else assert.ok(pkg.files.includes(requiredFile), `files is missing ${requiredFile}`);
+  }
 });
 
 test('loader patch inserts exactly one live-subscriber row', () => {
@@ -32,39 +59,54 @@ test('loader patch inserts exactly one live-subscriber row', () => {
   assert.deepEqual(names, ['live-subscriber']);
 });
 
-test('every published asset exists', () => {
+test('every published asset exists and is covered by files', () => {
+  const entries = [];
   for (const entry of pkg.files ?? []) {
-    let matches = [entry];
-    if (entry.includes('*')) {
-      const dir = path.dirname(entry);
-      const suffix = path.basename(entry).replace('*', '');
-      matches = readdirSync(path.join(root, dir))
-        .filter((name) => name.endsWith(suffix))
-        .map((name) => path.join(dir, name));
-    }
-    assert.ok(matches.length > 0, `published pattern ${entry} matched nothing`);
-    for (const relativePath of matches) {
-      const fullPath = path.join(root, relativePath);
-      assert.ok(existsSync(fullPath) && statSync(fullPath).isFile(), `missing published asset ${relativePath}`);
-    }
+    const expanded = publishedFiles(entry);
+    assert.ok(expanded.length > 0, `published pattern ${entry} matched nothing`);
+    entries.push(...expanded);
   }
-  const localeFiles = readdirSync(path.join(root, 'locale')).sort();
-  assert.deepEqual(localeFiles, ['en.json', 'zh.json']);
+  for (const relativePath of entries) {
+    const fullPath = path.join(root, relativePath);
+    assert.ok(existsSync(fullPath) && statSync(fullPath).isFile(), `missing published asset ${relativePath}`);
+  }
+  const normalized = new Set(entries.map((entry) => entry.split(path.sep).join('/')));
+  for (const expected of [
+    'index.js', 'client.js', 'cordis.patch.yml', 'icon.svg',
+    'lib/bilibili.js', 'lib/service.js', 'lib/store.js',
+    'skills/live-subscriber/SKILL.md',
+    'locale/en.json', 'locale/zh.json',
+  ]) {
+    assert.ok(normalized.has(expected), `${expected} is not published by package.json files`);
+  }
+  assert.deepEqual(readdirSync(path.join(root, 'locale')).sort(), ['en.json', 'zh.json']);
 });
 
-test('locale resources are bilingual and free of invisible markers', () => {
+test('locale resources describe the demo and stay bilingual', () => {
   const en = JSON.parse(read('locale/en.json'));
   const zh = JSON.parse(read('locale/zh.json'));
   for (const [locale, resource] of [['en', en], ['zh', zh]]) {
     assert.ok(resource.meta?.title?.trim(), `${locale} meta.title is required`);
     assert.ok(resource.meta?.description?.trim(), `${locale} meta.description is required`);
-    assert.doesNotMatch(resource.meta.description, /composer decoration|my-decoration/i);
     const raw = read(`locale/${locale}.json`);
     assert.ok(!raw.includes('\u200b'), `${locale} locale contains U+200B`);
     assert.ok(!raw.startsWith('\ufeff'), `${locale} locale starts with a BOM`);
+    assert.doesNotMatch(raw, /skeleton|骨架/i);
   }
-  assert.match(en.meta.description, /skeleton/i);
-  assert.match(zh.meta.description, /骨架/);
+  assert.match(en.meta.description, /Bilibili/);
+  assert.match(en.meta.description, /daily report/i);
+  assert.match(zh.meta.description, /B 站/);
+  assert.match(zh.meta.description, /日报/);
+});
+
+test('bundled skill explains login, subscriptions, subtitles and report rules', () => {
+  const skill = read('skills/live-subscriber/SKILL.md');
+  assert.match(skill, /^---\s*\nname:\s*live-subscriber\s*\n/m);
+  assert.match(skill, /description:/);
+  for (const phrase of ['扫码', 'UID', '字幕', '默认模型', '日报', '不要']) {
+    assert.ok(skill.includes(phrase), `skill is missing guidance about ${phrase}`);
+  }
+  assert.match(skill, /本地 ASR/);
 });
 
 test('icon is an original, safe, compact 36px SVG', () => {
@@ -79,9 +121,12 @@ test('icon is an original, safe, compact 36px SVG', () => {
   assert.match(svg, /<path\b/);
 });
 
-test('host entry exports a callable apply()', async () => {
+test('host entry exports the bundle identity and a callable apply()', async () => {
   const host = await import(pathToFileURL(path.join(root, 'index.js')).href);
+  assert.equal(host.name, 'live-subscriber');
   assert.equal(typeof host.apply, 'function');
   assert.equal(host.apply.length, 1);
-  assert.doesNotThrow(() => host.apply({}));
+  for (const service of ['connection', 'credentials', 'tools', 'skills', 'llm', 'agentDefaultModel']) {
+    assert.ok(host.inject.includes(service), `host inject is missing ${service}`);
+  }
 });
