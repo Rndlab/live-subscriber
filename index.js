@@ -51,6 +51,23 @@ function formatSync(result) {
     if (item.ok) lines.push(`- ${item.mid}：检查 ${item.checked}，新收录 ${item.added}，未命中或被跳过 ${item.skipped}，已存在 ${item.duplicates}`);
     else lines.push(`- ${item.mid}：失败（${item.code}）${item.message}`);
   }
+  const collections = [];
+  for (const item of result.results) {
+    if (!item.ok) continue;
+    for (const collection of item.replayCollections ?? []) collections.push({ mid: item.mid, ...collection });
+  }
+  if (collections.length) {
+    lines.push('', `已自动检查回放合集/列表 ${collections.length} 个：`);
+    for (const collection of collections) {
+      const label = collection.kind === 'season' ? '合集' : '列表';
+      lines.push(`- UID ${collection.mid}「${collection.title}」（${label} ${collection.id}）：检查 ${collection.checked}，新收录 ${collection.added}，跳过 ${collection.skipped}，已存在 ${collection.duplicates}${collection.error ? `，失败：${collection.error}` : ''}`);
+    }
+  }
+  const warnings = result.results.flatMap((item) => item.ok ? (item.warnings ?? []) : []);
+  if (warnings.length) {
+    lines.push('', '同步提示：');
+    for (const warning of warnings) lines.push(`- ${warning}`);
+  }
   if (!result.results.length) lines.push('还没有订阅任何 UP 主。');
   return lines.join('\n');
 }
@@ -80,13 +97,13 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_subscriptions',
-      description: '管理 Live Subscriber 的 B 站 UP 主订阅：list 查看，add 添加 UID，update 修改筛选规则（关键词 keywords / 全部 all / 合集 collection + seasonId），remove 取消。添加或修改订阅前确认用户意图；关键词未指定时默认使用直播回放类关键词；添加后只追新投稿，不自动回填历史。',
+      description: '管理 Live Subscriber 的 B 站 UP 主订阅：list 查看，add 添加 UID，update 修改筛选规则（关键词 keywords / 全部 all / 合集 collection + seasonId），remove 取消。keywords 和 all 还会自动检查该 UP 主单独存放直播回放的合集/列表，即使回放不在普通投稿列表里；collection 只检查填写的 seasonId 合集。添加或修改订阅前确认用户意图；关键词未指定时默认使用直播回放类关键词；添加后只追新投稿，不自动回填历史。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {
           action: { type: 'string', enum: ['list', 'add', 'update', 'remove'] },
           mid: { type: 'integer', minimum: 1, description: 'B 站 UP 主 UID' },
-          mode: { type: 'string', enum: ['keywords', 'all', 'collection'] },
+          mode: { type: 'string', enum: ['keywords', 'all', 'collection'], description: 'keywords/all 同时自动检查直播回放合集与列表；collection 只检查 seasonId 指定的合集' },
           keywords: { type: 'string', description: '关键词用逗号或换行分隔；传空字符串表示使用默认关键词' },
           seasonId: { type: 'string', description: '合集订阅的合集 ID（与 mode=collection 一起用）' },
         }, required: ['action'],
@@ -114,7 +131,7 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_sync',
-      description: '立即检查已订阅 UP 主的新投稿：mode=new 只追最近一次基线之后的新投稿；mode=backfill 才回填最近 days 天（默认 3 天，仅用户明确要求回填时使用）。可按 mid 限定单个订阅。不下载视频或音频，不做本地 ASR。',
+      description: '立即检查已订阅 UP 主的新投稿及单独存放的直播回放合集/列表：mode=new 只追最近一次基线之后的新投稿；mode=backfill 才回填最近 days 天（默认 3 天，仅用户明确要求回填时使用）。可按 mid 限定单个订阅。keywords/all 会先同步普通投稿，再自动扫描名称含直播回放/录播等的小合集或列表；不下载视频或音频，不做本地 ASR。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {

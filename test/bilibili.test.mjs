@@ -81,6 +81,67 @@ test('Bilibili login errors surface as AUTH_REQUIRED', async () => {
   await assert.rejects(() => client.userCard(42), (error) => error instanceof BiliError && error.code === 'AUTH_REQUIRED');
 });
 
+test('collectionDirectory and seriesPage use WBI and map standalone replay entries', async () => {
+  const requests = [];
+  const fakeFetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    requests.push(url);
+    if (url.pathname === '/x/web-interface/nav') {
+      return jsonResponse({ code: 0, data: { wbi_img: {
+        img_url: `https://i0.hdslb.com/bfs/wbi/${IMG_KEY}.png`,
+        sub_url: `https://i0.hdslb.com/bfs/wbi/${SUB_KEY}.png`,
+      } } });
+    }
+    if (url.pathname === '/x/polymer/web-space/seasons_series_list') {
+      return jsonResponse({ code: 0, data: { items_lists: {
+        page: { page_num: 1, page_size: 20, total: 4 },
+        seasons_list: [
+          { meta: { season_id: 123, name: '<em>往期录播</em>', description: '完整直播录像', total: '6' } },
+          { meta: { name: '没有 id 的条目' } },
+        ],
+        series_list: [
+          { meta: { series_id: 214408, name: '直播回放', description: '直播回放 &amp; 杂谈', total: 1267 } },
+        ],
+      } } });
+    }
+    if (url.pathname === '/x/series/archives') {
+      return jsonResponse({ code: 0, data: { archives: [
+        { bvid: 'BV1REPLAY', title: '<em>昨晚直播回放</em>', desc: '完整录像', pic: 'https://i0.hdslb.com/replay.jpg', duration: 3723, pubdate: 1797266402 },
+        { bvid: 'BV1NOSUBTITLE', title: '另一场回放', desc: '', duration: 61, pubdate: 1797266500 },
+      ] } });
+    }
+    throw new Error(`unexpected request ${url.href}`);
+  };
+  const client = new BiliClient({}, { fetchImpl: fakeFetch });
+  const directory = await client.collectionDirectory(52522, 1, 50);
+  assert.deepEqual(directory, {
+    items: [
+      { kind: 'season', id: '123', title: '往期录播', description: '完整直播录像', total: 6 },
+      { kind: 'series', id: '214408', title: '直播回放', description: '直播回放 & 杂谈', total: 1267 },
+    ],
+    page: { num: 1, size: 20, total: 4 },
+  });
+  const list = await client.seriesPage(52522, 214408, 2, 30);
+  assert.deepEqual(list, [
+    { bvid: 'BV1REPLAY', title: '昨晚直播回放', description: '完整录像', cover: 'https://i0.hdslb.com/replay.jpg', durationSec: 3723, pubdate: 1797266402, tname: '', seriesId: 214408 },
+    { bvid: 'BV1NOSUBTITLE', title: '另一场回放', description: '', cover: '', durationSec: 61, pubdate: 1797266500, tname: '', seriesId: 214408 },
+  ]);
+
+  const directoryRequest = requests.find((url) => url.pathname === '/x/polymer/web-space/seasons_series_list');
+  assert.equal(directoryRequest.searchParams.get('mid'), '52522');
+  assert.equal(directoryRequest.searchParams.get('page_num'), '1');
+  assert.equal(directoryRequest.searchParams.get('page_size'), '20', 'Bilibili rejects directory page sizes above 20');
+  assert.equal(directoryRequest.searchParams.get('web_location'), '333.999');
+  assert.match(directoryRequest.searchParams.get('w_rid') ?? '', /^[a-f0-9]{32}$/);
+  const seriesRequest = requests.find((url) => url.pathname === '/x/series/archives');
+  assert.equal(seriesRequest.searchParams.get('mid'), '52522');
+  assert.equal(seriesRequest.searchParams.get('series_id'), '214408');
+  assert.equal(seriesRequest.searchParams.get('pn'), '2');
+  assert.equal(seriesRequest.searchParams.get('ps'), '30');
+  assert.equal(seriesRequest.searchParams.get('sort'), 'desc');
+  assert.match(seriesRequest.searchParams.get('w_rid') ?? '', /^[a-f0-9]{32}$/);
+});
+
 test('credential snapshot omits unavailable optional fields and is JSON-representable', () => {
   const client = new BiliClient({ cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' } });
   const snapshot = client.snapshot();

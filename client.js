@@ -32,11 +32,12 @@ window.__ModuleLoader__.load({
         noSubtitleHint: 'Bilibili has no usable Chinese subtitles for this video yet; it was skipped without a model call. Try again later.',
         itemErrorHint: 'This item failed; regenerate the report for the same date to retry.', openVideo: 'Open original video on Bilibili',
         reportGenerated: 'Report generated.', viewReportFailed: 'Could not read the report.',
-        subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads are followed. To fetch the last few days, use “Backfill last 3 days” on that subscription.',
+        subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads are followed. Standalone livestream-replay collections and lists are checked automatically. To fetch the last few days, use “Backfill last 3 days” on that subscription.',
         addTitle: 'Add a subscription', uidLabel: 'Bilibili UID', uidPlaceholder: 'Numeric UID, e.g. 2', filterModeLabel: 'Which uploads to collect',
         modeKeywords: 'Match keywords', modeAll: 'All uploads', modeCollection: 'One collection only', keywordsLabel: 'Keywords (comma or line break separated)', seasonLabel: 'Collection ID',
         defaultKeywordsNote: 'Default keywords: 直播回放, 录播, 直播录像, 直播实录, 字幕版, 全程回放. Matches title, description, tags and category.',
         keywordsHint: 'Keywords are matched against title, description, tags and category.', collectionHint: 'Only uploads in this collection are collected; no keyword filtering.',
+        autoReplayHint: '“Match keywords” and “All uploads” also check this creator’s standalone livestream-replay collections and lists, even when those replays are hidden from the upload list.',
         addButton: 'Add subscription', adding: 'Adding…', subsEmpty: 'No subscriptions yet. Add a Bilibili UID to get started.', subsLoginNeeded: 'Sign in to Bilibili before adding or syncing subscriptions.',
         goAccount: 'Go to Account', syncNow: 'Sync new uploads', syncing: 'Syncing…', backfillBtn: 'Backfill last 3 days', editFilters: 'Edit rules', save: 'Save', cancel: 'Cancel',
         remove: 'Unsubscribe', removeConfirm: 'Unsubscribe this creator? Existing reports will be kept.', removed: 'Subscription removed.', saved: 'Saved.',
@@ -67,11 +68,12 @@ window.__ModuleLoader__.load({
         generatedAt: '生成时间', modelLabel: '模型', subtitleFrom: '字幕来源', statusOk: '已总结', statusNoSubtitle: '无可用字幕', statusError: '生成失败',
         noSubtitleHint: 'B 站暂未提供可用中文字幕，本次不调用模型，稍后重试即可。', itemErrorHint: '这一条生成失败，重新生成同一天日报可重试。', openVideo: '打开 B 站原视频',
         reportGenerated: '日报已生成。', viewReportFailed: '读取日报失败。',
-        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新投稿。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”。',
+        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新投稿；也会自动检查单独存放直播回放的合集与列表。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”。',
         addTitle: '添加订阅', uidLabel: 'UP 主 UID', uidPlaceholder: '输入数字 UID，例如 2', filterModeLabel: '收录规则',
         modeKeywords: '按关键词识别', modeAll: '收录全部投稿', modeCollection: '只跟指定合集', keywordsLabel: '关键词（逗号或换行分隔）', seasonLabel: '合集 ID',
         defaultKeywordsNote: '默认关键词：直播回放、录播、直播录像、直播实录、字幕版、全程回放。匹配标题、简介、标签和分区。',
         keywordsHint: '关键词会匹配标题、简介、标签和分区。', collectionHint: '只收录这个合集里的投稿，不再按关键词筛选。',
+        autoReplayHint: '“按关键词识别”和“收录全部投稿”还会自动检查该 UP 主单独存放直播回放的合集与列表，即使回放不显示在普通投稿里。',
         addButton: '添加订阅', adding: '正在添加…', subsEmpty: '还没有订阅。添加一个 B 站 UID 吧。', subsLoginNeeded: '登录 B 站后才能添加和同步订阅。',
         goAccount: '去账号页登录', syncNow: '立即追新', syncing: '同步中…', backfillBtn: '回填最近 3 天', editFilters: '编辑规则', save: '保存', cancel: '取消',
         remove: '取消订阅', removeConfirm: '确定取消订阅这个 UP 主吗？已有历史日报会保留。', removed: '已取消订阅。', saved: '已保存。',
@@ -211,7 +213,8 @@ window.__ModuleLoader__.load({
 
     function syncSummary(result) {
       if (!result) return '';
-      const lines = [`检查 ${result.checked ?? 0} 条投稿，新收录 ${result.added ?? 0} 条。`];
+      const collections = (result.results ?? []).reduce((count, item) => count + (item.ok ? (item.replayCollections?.length ?? 0) : 0), 0);
+      const lines = [`检查 ${result.checked ?? 0} 条投稿${collections ? `及 ${collections} 个回放合集/列表` : ''}，新收录 ${result.added ?? 0} 条。`];
       for (const item of result.results ?? []) if (item.ok && item.added) lines.push(`UID ${item.mid}：新增 ${item.added} 条`);
       return lines.join(' ');
     }
@@ -255,7 +258,8 @@ window.__ModuleLoader__.load({
         mode === 'collection' ? h('div', { style: { marginTop: 10 } },
           h('label', { className: 'ls-label', htmlFor: `${idPrefix}-season` }, t('seasonLabel')),
           h('input', { id: `${idPrefix}-season`, className: 'ls-input', style: { maxWidth: 260 }, value: seasonId, inputMode: 'numeric', onChange: (event) => setSeasonId(event.target.value) }),
-          h('div', { className: 'ls-muted', style: { marginTop: 4 } }, t('collectionHint'))) : null);
+          h('div', { className: 'ls-muted', style: { marginTop: 4 } }, t('collectionHint'))) : null,
+        mode !== 'collection' ? h('div', { className: 'ls-muted', style: { marginTop: 8, maxWidth: 720 } }, t('autoReplayHint')) : null);
     }
 
     function ReportItem({ t, item }) {

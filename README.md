@@ -2,7 +2,7 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 B 站 UP 主订阅与直播日报插件。
 
-> **状态：`0.2.0-demo`（第一版 demo）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填、B 站字幕获取、使用 DSH 当前默认模型总结，以及侧栏日报页、订阅页、账号页和 4 个对话工具。自动化测试覆盖全部核心流程，但使用模拟的 B 站/模型接口；真实账号与真实模型的全链路尚需自行验收，B 站接口和风控也可能随时变化。
+> **状态：`0.2.0-demo`（第一版 demo）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填（含自动检查单独的直播回放合集/列表）、B 站字幕获取、使用 DSH 当前默认模型总结，以及侧栏日报页、订阅页、账号页和 4 个对话工具。自动化测试覆盖全部核心流程，但使用模拟的 B 站/模型接口；真实账号与真实模型的全链路尚需自行验收，B 站接口和风控也可能随时变化。
 
 需求与边界见 [`docs/requirements.md`](docs/requirements.md)。
 
@@ -10,9 +10,10 @@
 
 - **B 站扫码登录**：用 B 站手机 App 扫码确认。Cookie 只写入本机 DSH 凭据库，通过 B 站自身的 refresh 流程尽量保持登录；刷新失败会提示重新扫码。
 - **订阅 UP 主**：输入数字 UID，海报、昵称等资料从 B 站获取。支持三种收录规则：
-  - 按关键词识别（默认：`直播回放`、`录播`、`直播录像`、`直播实录`、`字幕版`、`全程回放`，匹配标题、简介、标签和分区）；
-  - 收录全部投稿；
-  - 只跟指定合集。
+  - 按关键词识别（默认：`直播回放`、`录播`、`直播录像`、`直播实录`、`字幕版`、`全程回放`，匹配标题、简介、标签和分区）；同时自动检查该 UP 主的直播回放合集/列表（例如单独的“直播回放”列表），其中的回放不需要再次命中关键词；
+  - 收录全部投稿；同样自动检查直播回放合集/列表；
+  - 只跟指定合集（seasonId）；只检查所选合集，不自动发现其他合集/列表。
+  - 自动发现只挑标题/简介明确是直播回放/录播类的合集/列表，并忽略标题含“切片”“精选”“混剪”等字样的条目；无法确认的回放仍可手动指定合集。目录或单个合集读取失败只记一条提示，不影响普通投稿。
 - **只追新增，回填需手动**：添加订阅时记录基线，之后只收录基线之后的新投稿；每个订阅提供「回填最近 3 天」。界面上还有「立即追新」。
 - **只取 B 站字幕**：优先使用 B 站已有的中文 AI/ASR 字幕，也可使用该视频已有的中文 CC 字幕。**不做本地 ASR，不下载、不保存视频或音频。** 没有可用中文台词的字幕时，该条标记为「无可用字幕」且不调用模型；稍后重新生成同一天日报会重试。
 - **默认模型日报**：在生成时刻读取 DSH 全局默认模型，对当日（Asia/Shanghai 自然日）新增且已收录的录像逐条总结，生成 150–300 字摘要、3–5 条要点、可选的可靠时间戳亮点，并汇总今日速览。没有新增已收录录像时不会调用模型。
@@ -46,7 +47,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 
 1. 在 DSH 左侧栏找到 `Live Subscriber`，或点击消息输入区下方的日报徽标；
 2. 进入「账号」页获取二维码并用 B 站 App 扫码确认；
-3. 进入「订阅」页添加 UID；首次添加会同步一次基线之后的新投稿；
+3. 进入「订阅」页添加 UID；首次添加会同步一次基线之后的新投稿及识别到的回放合集/列表；
 4. 进入「日报」页查看/生成昨天的日报，也可以选择更早的日期。
 
 命令行验证插件是否已注册（在本机 DSH 的 CUA/Cordis 环境中）可检查 `cordis_inspect` 的 Host `Config.listConfigs({ name: 'live-subscriber' })` 与 Client `Slots.listSubTree({ root: 'sidebar.panellist' })`。
@@ -72,14 +73,15 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 
 - 先登录 B 站，再输入数字 UID。
 - 关键词规则匹配标题、简介、标签与分区；添加订阅时使用默认关键词或你填写的关键词。
-- 合集模式通过合集的 season ID 收录，不按关键词筛选。
-- 「立即追新」读取第一页投稿，只处理上次基线之后的新内容；「回填最近 3 天」会额外处理 3 天内（最多 30 天）的投稿，只在你明确点击时执行。
+- 在「按关键词识别」或「收录全部投稿」下，「立即追新」除了普通投稿列表，还会读取 UP 主的合集/列表目录并自动检查直播回放类条目；这些回放即使不在普通投稿列表里、或不含关键词，也可按同一基线收录。自动发现不会把普通合集、歌单、切片或混剪当成回放。
+- 「指定合集」模式通过合集的 season ID 收录，只检查所选合集，不自动发现其他合集/列表，也不按关键词筛选。
+- 「立即追新」逐页检查到基线为止（单个来源最多 5 页），只处理上次基线之后的新内容；「回填最近 3 天」会额外处理最近 3 天内（最多 30 天）的投稿（单个来源最多 10 页），只在你明确点击时执行，回填完成后仍会按各视频发布日期归属日报。
 - 取消订阅会保留历史日报；重复订阅同一 UID 会合并/拒绝，不会产生两份订阅。
 
 ### 日报页
 
 - 默认日期是昨天（Asia/Shanghai）；只能生成昨天或更早的日期，今天及未来日期会被拒绝。
-- 生成前会先追新一次；没有可用字幕的视频进入日报条目但状态是「无可用字幕」，不调用模型；同步或模型调用失败的条目会保留可见错误状态，重新生成同一天可重试。
+- 生成前会先追新一次（也会自动检查回放合集/列表）；没有可用字幕的视频进入日报条目但状态是「无可用字幕」，不调用模型；同步或模型调用失败的条目会保留可见错误状态，重新生成同一天可重试。
 - 日报条目包含：标题与原视频 B 站链接、UP 主、发布时间、时长、字幕状态、摘要、要点、可选亮点、字幕语言和使用的模型。
 - 只有日报中有模型生成（或已缓存）的成功摘要时才记录模型署名；空日、无可用字幕或全部失败时不会显示模型。
 - 同一天重复生成会复用已成功保存的条目摘要；没有新增时会直接返回已有日报。
@@ -90,7 +92,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 - 仅支持单个 B 站账号；不做实时开播提醒、弹幕、直播流录制、视频/音频下载。
 - **仅用 B 站自身提供的可用中文字幕**；不下载音轨、不自建 ASR。B 站尚未生成字幕或只提供不可用字幕的视频无法总结，只能稍后重试。
 - 日报只在手动触发时生成，没有定时任务；订阅的日常追新也需手动点击同步或调用工具。
-- B 站登录、投稿列表、字幕、合集与 WBI 校验接口属于非官方公开接口，可能变动或触发风控；接口异常会返回可见错误信息，不保证在所有账号/网络环境下可用。
+- B 站登录、投稿列表、字幕、合集、回放合集/列表目录与 WBI 校验接口属于非官方公开接口，可能变动或触发风控；接口异常会返回可见错误信息，不保证在所有账号/网络环境下可用。
 - 摘要由模型生成，可能遗漏或出错；请以原视频为准。工具和页面不会修改 B 站账号内容。
 - 自动化测试使用模拟 B 站响应和模拟模型流，不访问网络也不调用真实模型；没有真实账号的端到端验收记录，也未配置 GitHub Actions CI。参见 Roadmap。
 
@@ -101,12 +103,12 @@ npm install
 npm test          # node --test
 ```
 
-当前 5 个测试文件共 24 个测试，全部通过：
+当前 5 个测试文件共 29 个测试，全部通过：
 
 - `test/manifest.test.mjs`：manifest、loader patch、双语元数据、图标、Host 导出与关键静态约束；
 - `test/client.test.mjs`：Client 模块注册、词典、槽位与界面行为；
-- `test/bilibili.test.mjs`：WBI 签名、二维码登录与刷新、投稿/合集解析、字幕选择与解析、Cookie 刷新等逻辑；
-- `test/service.test.mjs`：日期/筛选/摘要解析、登录持久化、订阅与追新/回填、Cookie 刷新、日报生成与缓存、无字幕与缺默认模型降级等；
+- `test/bilibili.test.mjs`：WBI 签名、二维码登录与刷新、投稿/合集/回放目录/回放列表解析、字幕选择与解析、Cookie 刷新等逻辑；
+- `test/service.test.mjs`：日期/筛选/摘要解析、登录持久化、订阅与追新/回填、自动发现回放合集/列表与容错、Cookie 刷新、日报生成与缓存、无字幕与缺默认模型降级等；
 - `test/host.test.mjs`：Host 实际注册 RPC、4 个工具、skill、错误封装与 disposer 清理。
 
 测试均使用临时数据目录、内存凭据库、假的 B 站/模型接口，不读取或污染 `~/.dsh`。
@@ -118,7 +120,7 @@ live-subscriber/
 ├─ docs/
 │  └─ requirements.md           # MVP 需求与验收基线（v0.1.1）
 ├─ lib/
-│  ├─ bilibili.js               # B 站接口：WBI、扫码登录/刷新、投稿、合集、字幕
+│  ├─ bilibili.js               # B 站接口：WBI、扫码登录/刷新、投稿、合集、回放目录/列表、字幕
 │  ├─ service.js                # 业务服务：订阅规则、同步、日报、模型总结、RPC dispatch
 │  └─ store.js                  # JSON 原子持久化
 ├─ locale/
@@ -151,6 +153,7 @@ live-subscriber/
 - [x] 需求文档与 MVP 范围确认（v0.1.1，B 站字幕限定）
 - [x] B 站扫码登录、凭据保存与 Cookie 刷新
 - [x] UID 订阅、关键词/全部/合集规则、追新与手动回填
+- [x] 关键词/全部投稿模式自动检查单独的直播回放合集/列表，目录或列表失败不拖垮普通投稿
 - [x] B 站字幕获取（无本地 ASR、无音视频下载）
 - [x] DSH 默认模型总结、日报持久化与重复生成复用
 - [x] 侧栏日报/订阅/账号界面、输入区徽标、4 个工具与随包 skill
@@ -161,7 +164,7 @@ live-subscriber/
 
 ## English
 
-**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating daily livestream reports. Version `0.2.0-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters; manual sync and a manual three-day backfill; and summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in `data.json`, UI responses, or tool output. `npm install` then `npm test` runs 24 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, real-account end-to-end validation is still pending, and there is no scheduling, live alerting, or danmaku support yet. Full details and documented limitations are in Chinese above.
+**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating daily livestream reports. Version `0.2.0-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); manual sync and a manual three-day backfill; and summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in `data.json`, UI responses, or tool output. `npm install` then `npm test` runs 29 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, real-account end-to-end validation is still pending, and there is no scheduling, live alerting, or danmaku support yet. Full details and documented limitations are in Chinese above.
 
 ## License
 

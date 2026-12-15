@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { BiliError } from '../lib/bilibili.js';
 import {
-  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, normalizeFilters, normalizeReportDate,
+  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, isReplayCollection, normalizeFilters, normalizeReportDate,
   parseSummaryOutput, shanghaiDate, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
 
@@ -253,6 +253,8 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
     },
     async videoTags(bvid) { assert.equal(bvid, 'BVKW'); return ['聊天', '日常']; },
     async collectionPage() { throw new Error('collectionPage should not be called'); },
+    async collectionDirectory() { return { items: [], page: { num: 1, size: 20, total: 0 } }; },
+    async seriesPage() { throw new Error('seriesPage should not be called'); },
   };
   service._newClient = () => fake;
 
@@ -282,7 +284,9 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
   assert.equal(synced.mode, 'new');
   assert.equal(synced.added, 1);
   assert.equal(synced.checked, 3);
-  assert.deepEqual(synced.results[0], { mid: 42, ok: true, checked: 3, added: 1, skipped: 1, duplicates: 0, pages: 1 });
+  assert.deepEqual(synced.results[0], {
+    mid: 42, ok: true, checked: 3, added: 1, skipped: 1, duplicates: 0, pages: 1, replayCollections: [], warnings: [],
+  });
   assert.ok(service.state.videos.BVNEW);
   assert.equal(service.state.videos.BVNEW.subtitle.status, 'pending');
   assert.equal(service.state.videos.BVNEW.url, 'https://www.bilibili.com/video/BVNEW');
@@ -495,4 +499,162 @@ test('readiness errors are contained per video when the default model is missing
   assert.deepEqual(result.report.overview.points, []);
   assert.equal(service.state.videos.BV1.summary, null);
   assert.equal(result.report.model, undefined);
+});
+
+test('replay collection detection keeps replay-focused entries and ignores clips and compilations', () => {
+  assert.equal(isReplayCollection({ title: '直播回放', description: '直播回放' }), true);
+  assert.equal(isReplayCollection({ title: '往期录播', description: '' }), true);
+  assert.equal(isReplayCollection({ title: '深夜电台', description: '完整直播录像都在这里' }), true);
+  assert.equal(isReplayCollection({ title: '咕咕切片', description: '直播回放中的精彩片段' }), false);
+  assert.equal(isReplayCollection({ title: '直播回放精选', description: '' }), false);
+  assert.equal(isReplayCollection({ title: '日常杂谈', description: '杂谈与闲聊' }), false);
+});
+
+test('sync auto-discovers livestream-replay collections/lists and applies the normal baseline rules', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const ctx = makeCtx({ credentials });
+  const sub = subscription({
+    filters: { mode: 'keywords', keywords: ['绝不会出现的关键词'], seasonId: null },
+    baselineAt: NOW_SEC - DAY,
+  });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: { mid: 7, uname: 'UP', face: '', needsRelogin: false, updatedAt: NOW }, subscriptions: [sub], videos: {}, reports: {} },
+  });
+  const calls = { directory: [], seasons: [], series: [] };
+  service._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory(mid, page, pageSize) {
+      calls.directory.push([mid, page, pageSize]);
+      assert.equal(mid, 42);
+      assert.equal(pageSize, 20);
+      assert.equal(page, 1);
+      return {
+        items: [
+          { kind: 'season', id: '1340362', title: '咕咕切片', description: '直播回放中的精彩片段', total: 57 },
+          { kind: 'season', id: '517323', title: '咕咕音乐放送♪', description: '歌单', total: 55 },
+          { kind: 'season', id: '6331503', title: '往期录播', description: '完整直播录像', total: 6 },
+          { kind: 'season', id: '777', title: '直播回放精选', description: '', total: 1 },
+          { kind: 'series', id: '214408', title: '直播回放', description: '直播回放', total: 1267 },
+        ],
+        page: { num: 1, size: 20, total: 5 },
+      };
+    },
+    async collectionPage(mid, id, page) {
+      calls.seasons.push([id, page]);
+      assert.equal(mid, 42);
+      assert.equal(id, '6331503');
+      return [{ bvid: 'BVSEASON', title: '日常杂谈', description: '', tname: '', pubdate: NOW_SEC - 3600, durationSec: 60, cover: '', seasonId: id }];
+    },
+    async seriesPage(mid, id, page) {
+      calls.series.push([id, page]);
+      assert.equal(mid, 42);
+      assert.equal(id, '214408');
+      return [
+        { bvid: 'BVREPLAYNEW', title: '【直播回放】昨晚聊天', description: '', tname: '', pubdate: NOW_SEC - 1800, durationSec: 60, cover: '', seriesId: id },
+        { bvid: 'BVREPLAYOLD', title: '【直播回放】一周前', description: '', tname: '', pubdate: NOW_SEC - 7 * DAY, durationSec: 60, cover: '', seriesId: id },
+      ];
+    },
+    async videoDetail() { throw new Error('replay collection items must not need keyword lookup'); },
+    async videoTags() { throw new Error('replay collection items must not need keyword lookup'); },
+  });
+
+  const result = await service.sync({ mid: 42 });
+  assert.equal(result.added, 2);
+  assert.equal(result.checked, 3);
+  assert.equal(result.results[0].ok, true);
+  assert.equal(result.results[0].skipped, 1);
+  assert.equal(result.results[0].duplicates, 0);
+  assert.equal(result.results[0].pages, 3, 'one uploads page plus one page for each matching replay collection');
+  assert.deepEqual(result.results[0].warnings, []);
+  assert.deepEqual(calls.directory, [[42, 1, 20]]);
+  assert.deepEqual(calls.seasons, [['6331503', 1]]);
+  assert.deepEqual(calls.series, [['214408', 1]]);
+  assert.deepEqual(result.results[0].replayCollections, [
+    { kind: 'season', id: '6331503', title: '往期录播', checked: 1, added: 1, skipped: 0, duplicates: 0, pages: 1 },
+    { kind: 'series', id: '214408', title: '直播回放', checked: 2, added: 1, skipped: 1, duplicates: 0, pages: 1 },
+  ]);
+  assert.deepEqual(service.state.videos.BVREPLAYNEW.replayCollection, { kind: 'series', id: '214408', title: '直播回放' });
+  assert.deepEqual(service.state.videos.BVSEASON.replayCollection, { kind: 'season', id: '6331503', title: '往期录播' });
+  assert.equal(service.state.videos.BVREPLAYNEW.ownerMid, 42);
+  assert.equal(service.state.videos.BVREPLAYNEW.subtitle.status, 'pending');
+  assert.equal(service.state.videos.BVREPLAYOLD, undefined, 'baseline still applies outside backfill');
+});
+
+test('a failed replay list or directory is a warning and does not discard normal uploads', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const ctx = makeCtx({ credentials });
+  const sub = subscription({ baselineAt: NOW_SEC - DAY });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: { mid: 7, uname: 'UP', face: '', needsRelogin: false, updatedAt: NOW }, subscriptions: [sub], videos: {}, reports: {} },
+  });
+  let uploads = [{ bvid: 'BVUPLOAD', title: '今天的直播录像', description: '', tname: '直播', pubdate: NOW_SEC - 100, durationSec: 60, cover: '' }];
+  let directoryFails = false;
+  service._newClient = () => ({
+    async uploadsPage() { return uploads; },
+    async collectionDirectory() {
+      if (directoryFails) throw new Error('目录暂时不可用');
+      return {
+        items: [
+          { kind: 'season', id: '6331503', title: '往期录播', description: '', total: 1 },
+          { kind: 'series', id: '214408', title: '直播回放', description: '', total: 1 },
+        ],
+        page: { num: 1, size: 20, total: 2 },
+      };
+    },
+    async collectionPage() { return [{ bvid: 'BVSEASON', title: '杂谈', description: '', tname: '', pubdate: NOW_SEC - 200, durationSec: 60, cover: '', seasonId: '6331503' }]; },
+    async seriesPage() { throw new Error('列表接口暂时不可用'); },
+  });
+
+  const first = await service.sync({ mid: 42 });
+  assert.equal(first.added, 2);
+  assert.equal(first.results[0].ok, true);
+  const failedSeries = first.results[0].replayCollections.find((item) => item.kind === 'series');
+  assert.equal(failedSeries.error, '列表接口暂时不可用');
+  assert.equal(failedSeries.added, 0);
+  assert.match(first.results[0].warnings.join('\n'), /回放合集「直播回放」同步失败：列表接口暂时不可用/);
+  assert.ok(service.state.videos.BVUPLOAD);
+  assert.ok(service.state.videos.BVSEASON);
+  assert.equal(service.state.subscriptions[0].lastError, null);
+
+  uploads = [{ bvid: 'BVUPLOAD2', title: '今天的直播录像 2', description: '', tname: '直播', pubdate: NOW_SEC - 50, durationSec: 60, cover: '' }];
+  directoryFails = true;
+  const second = await service.sync({ mid: 42 });
+  assert.equal(second.added, 1);
+  assert.equal(second.results[0].ok, true);
+  assert.deepEqual(second.results[0].replayCollections, []);
+  assert.match(second.results[0].warnings.join('\n'), /读取回放合集目录失败：目录暂时不可用/);
+  assert.ok(service.state.videos.BVUPLOAD2);
+});
+
+test('manual collection mode reads only its chosen season and never auto-discovers other collections', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const ctx = makeCtx({ credentials });
+  const sub = subscription({ filters: { mode: 'collection', keywords: [], seasonId: '6331503' }, baselineAt: NOW_SEC - DAY });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: { mid: 7, uname: 'UP', face: '', needsRelogin: false, updatedAt: NOW }, subscriptions: [sub], videos: {}, reports: {} },
+  });
+  let directoryCalls = 0;
+  service._newClient = () => ({
+    async uploadsPage() { throw new Error('uploads must not be read in manual collection mode'); },
+    async collectionDirectory() { directoryCalls++; return { items: [], page: { total: 0 } }; },
+    async seriesPage() { throw new Error('series must not be read in manual collection mode'); },
+    async collectionPage(mid, seasonId, page, pageSize) {
+      assert.equal(mid, 42);
+      assert.equal(seasonId, '6331503');
+      assert.equal(page, 1);
+      assert.equal(pageSize, 30);
+      return [{ bvid: 'BVCHOSEN', title: '只属于这个合集的录像', description: '', tname: '', pubdate: NOW_SEC - 100, durationSec: 60, cover: '', seasonId }];
+    },
+  });
+  const result = await service.sync({ mid: 42 });
+  assert.equal(result.added, 1);
+  assert.equal(result.checked, 1);
+  assert.deepEqual(result.results[0].replayCollections, []);
+  assert.deepEqual(result.results[0].warnings, []);
+  assert.equal(directoryCalls, 0);
+  assert.ok(service.state.videos.BVCHOSEN);
+  assert.equal(service.state.videos.BVCHOSEN.replayCollection, undefined);
 });
