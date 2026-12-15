@@ -4,6 +4,8 @@
 
 > **状态：`0.1.0` 骨架就绪。** 当前只打通一条最小可验证链路：bundle 可被 DSH 安装和加载，Host 入口就位，Client 在消息输入区下方渲染一个双语状态徽标。真正的订阅能力尚未实现。
 
+产品的 MVP 范围、已确认决策与验收场景见 [`docs/requirements.md`](docs/requirements.md)。
+
 ## 当前能力
 
 - 以 DSH bundle 形式声明自身：`package.json` 的 `dsh.bundle.patch` + `cordis.patch.yml`。
@@ -40,6 +42,8 @@ node --test        # 或 npm test；无需 npm install
 
 ```text
 live-subscriber/
+├─ docs/
+│  └─ requirements.md          # MVP 需求文档（已达成共识）
 ├─ locale/
 │  ├─ en.json                 # 插件管理器元数据（英文）
 │  └─ zh.json                 # 插件管理器元数据（中文）
@@ -65,7 +69,7 @@ live-subscriber/
 
 ### 下一步扩展点
 
-1. 明确订阅源与领域模型（订阅什么、何时刷新、如何通知）。
+1. 按需求文档实现 MVP：B 站扫码登录与 Cookie 刷新、UID 订阅、字幕/本地 ASR、默认模型总结与日报。
 2. 在 Host 侧实现服务 / 工具与持久化；在 `index.js` 的 `apply(ctx)` 中注册。
 3. 把 Client 徽标从静态骨架升级为真实状态展示与交互（`conversation.composer.dock` 或其他槽位）。
 4. 按语义化版本发布，并补齐发布 / Release 流程。
@@ -75,7 +79,7 @@ live-subscriber/
 - [x] 可安装的 DSH bundle 骨架
 - [x] Host / Client 双入口与示例槽位
 - [x] 双语词典、原创图标、单元测试
-- [ ] 明确订阅源与领域模型
+- [x] 明确订阅源与领域模型（见需求文档）
 - [ ] Host 服务 / 工具与持久化
 - [ ] 真实订阅流与界面交互
 - [ ] 版本发布流程（npm / GitHub Release）
