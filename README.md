@@ -69,7 +69,7 @@ live-subscriber/
 
 ### 下一步扩展点
 
-1. 按需求文档实现 MVP：B 站扫码登录与 Cookie 刷新、UID 订阅、字幕/本地 ASR、默认模型总结与日报。
+1. 按需求文档实现 MVP：B 站扫码登录与 Cookie 刷新、UID 订阅、B 站字幕获取、默认模型总结与日报。
 2. 在 Host 侧实现服务 / 工具与持久化；在 `index.js` 的 `apply(ctx)` 中注册。
 3. 把 Client 徽标从静态骨架升级为真实状态展示与交互（`conversation.composer.dock` 或其他槽位）。
 4. 按语义化版本发布，并补齐发布 / Release 流程。
