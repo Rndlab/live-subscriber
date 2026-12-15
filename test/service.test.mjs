@@ -6,7 +6,7 @@ import test from 'node:test';
 import { BiliError } from '../lib/bilibili.js';
 import {
   CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, isReplayCollection, normalizeFilters, normalizeReportDate,
-  parseSummaryOutput, shanghaiDate, transcriptForModel, yesterdayShanghai,
+  parseSummaryOutput, shanghaiDate, todayShanghai, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
 
 const DAY = 86400;
@@ -109,10 +109,13 @@ test('date, filter, transcript and summary parsing helpers follow the documented
   assert.equal(shanghaiDate(NOW_SEC), '2026-12-15');
   assert.equal(shanghaiDate(Date.UTC(2026, 11, 14, 16, 0, 0) / 1000), '2026-12-15');
   assert.equal(yesterdayShanghai(NOW), YESTERDAY);
+  assert.equal(todayShanghai(NOW), '2026-12-15');
+  assert.equal(todayShanghai(Date.UTC(2026, 11, 14, 15, 59, 59)), '2026-12-14');
   assert.equal(normalizeReportDate(undefined, NOW), YESTERDAY);
   assert.equal(normalizeReportDate('2026-12-13', NOW), '2026-12-13');
+  assert.equal(normalizeReportDate('2026-12-15', NOW), '2026-12-15');
   assert.equal(normalizeReportDate('2024-02-29', NOW), '2024-02-29');
-  for (const invalid of ['2026-2-1', '2026-02-30', '2026-12-15', '2026-12-16', 'not-a-date']) {
+  for (const invalid of ['2026-2-1', '2026-02-30', '2026-12-16', '2026-12-20', 'not-a-date']) {
     assert.throws(() => normalizeReportDate(invalid, NOW), (error) => error.code === 'BAD_DATE', invalid);
   }
 
@@ -232,7 +235,13 @@ test('without a saved credential, status is usable and protected operations retu
 
 test('subscriptions normalize filters and sync only adds new matching uploads unless backfilling', async (t) => {
   const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
-  const ctx = makeCtx({ credentials });
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    return prompt.includes('请为下面这条')
+      ? JSON.stringify({ summary: '这是一段测试直播回放的中文摘要。', points: ['测试要点一', '测试要点二'], highlights: [] })
+      : JSON.stringify({ points: ['测试速览一', '测试速览二'] });
+  });
+  const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
   const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW });
   let uploads = [];
   let detailCalls = 0;
@@ -247,10 +256,15 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
       return uploads;
     },
     async videoDetail(bvid) {
-      detailCalls++;
-      assert.equal(bvid, 'BVKW');
-      return { aid: 7, cid: 8, desc: '普通直播，带字幕版回顾', tname: '生活', durationSec: 100, pubdate: NOW_SEC + 200, cover: '' };
+      if (bvid === 'BVKW') {
+        detailCalls++;
+        return { aid: 7, cid: 8, desc: '普通直播，带字幕版回顾', tname: '生活', durationSec: 100, pubdate: NOW_SEC + 200, cover: '' };
+      }
+      const stored = service.state.videos[bvid];
+      return { aid: 100, cid: 200 + Object.keys(service.state.videos).indexOf(bvid), desc: '', tname: '直播', durationSec: 60, pubdate: stored?.pubdate ?? NOW_SEC, cover: '' };
     },
+    async subtitleMeta() { return [{ lan: 'ai-zh', lan_doc: 'AI 字幕', subtitle_url: 'https://example.test/subtitle.json' }]; },
+    async subtitleBody() { return [{ from: 5, to: 10, text: '这是一段用于测试的直播字幕。' }]; },
     async videoTags(bvid) { assert.equal(bvid, 'BVKW'); return ['聊天', '日常']; },
     async collectionPage() { throw new Error('collectionPage should not be called'); },
     async collectionDirectory() { return { items: [], page: { num: 1, size: 20, total: 0 } }; },
@@ -314,6 +328,12 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
   assert.ok(service.state.videos.BVH1);
   assert.ok(service.state.videos.BVH2);
   assert.equal(service.state.videos.BVHOLD, undefined);
+  assert.deepEqual(backfilled.reports.map((report) => [report.date, report.ok, report.newVideos]), [
+    ['2026-12-13', true, 1], [YESTERDAY, true, 1], ['2026-12-15', true, 1],
+  ]);
+  assert.equal(service.state.reports[YESTERDAY].items[0].bvid, 'BVH1');
+  assert.equal(service.state.reports[YESTERDAY].items[0].summaryStatus, 'ok');
+  assert.equal(service.state.videos.BVH2.summary.summary, '这是一段测试直播回放的中文摘要。');
   await assert.rejects(service.sync({ mid: 42, mode: 'bad' }), (error) => error.code === 'BAD_MODE');
   await assert.rejects(service.sync({ mid: 999 }), (error) => error.code === 'NOT_FOUND');
 
@@ -385,13 +405,17 @@ test('an expired cookie is refreshed once and saved; failed refresh marks the ac
 test('generateReport summarizes yesterday videos through the default model, then reuses summaries on repeat', async (t) => {
   const dir = await makeDir(t);
   const selection = { provider: 'deepseek', model: 'deepseek-chat', reasoningEffort: 'high' };
-  const llm = fakeLlm((_options, index) => (index === 0
-    ? JSON.stringify({
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    if (prompt.includes('请为下面这条')) {
+      return JSON.stringify({
       summary: '本期直播围绕测试主题展开，主播介绍了三个关键内容，并回答了观众的问题。',
       points: ['介绍了测试主题的背景', '演示了主要流程', '回答了观众提问'],
       highlights: [{ time: '01:05', note: '测试主题开场' }, { time: 'not-a-time', note: '无效时间不应该出现在这里' }],
-    })
-    : JSON.stringify({ points: ['今日要点一', '今日要点二', '今日要点三'] })));
+      });
+    }
+    return JSON.stringify({ points: ['今日要点一', '今日要点二', '今日要点三'] });
+  });
   const ctx = makeCtx({ llm, selection });
   const state = {
     version: 1, account: null,
@@ -449,7 +473,105 @@ test('generateReport summarizes yesterday videos through the default model, then
   const defaultReport = await reloaded.getReport({});
   assert.equal(defaultReport.date, YESTERDAY);
   assert.equal(defaultReport.report.items.length, 1);
-  await assert.rejects(service.generateReport({ date: '2026-12-15' }), (error) => error.code === 'BAD_DATE');
+  await assert.rejects(service.generateReport({ date: '2026-12-16' }), (error) => error.code === 'BAD_DATE');
+
+  // Today is allowed (not yet ended); it covers videos whose publication
+  // timestamp falls in today's Shanghai natural day.
+  const today = await service.generateReport({ date: '2026-12-15' });
+  assert.equal(today.report.date, '2026-12-15');
+  assert.equal(today.report.items.length, 1);
+  assert.equal(today.report.items[0].bvid, 'BVTODAY');
+  assert.equal(today.report.items[0].summaryStatus, 'ok');
+  assert.equal(today.report.items[0].summary, item.summary);
+  assert.equal(llm.calls.length, 4);
+  assert.match(llm.calls[2].messages[0].content[0].text, /请为下面这条/);
+  assert.match(llm.calls[3].messages[0].content[0].text, /下面是 2026-12-15/);
+  assert.equal((await service.getReport({ date: '2026-12-15' })).report.items[0].bvid, 'BVTODAY');
+  assert.equal((await service.getReport({ date: '2026-12-16' }).catch((error) => error.code)), 'BAD_DATE');
+});
+
+test('backfill generates or refreshes reports even when no new uploads were added', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    return prompt.includes('请为下面这条')
+      ? JSON.stringify({ summary: '回填自动生成的直播回放摘要。', points: ['回填要点一', '回填要点二'], highlights: [] })
+      : JSON.stringify({ points: ['回填速览一', '回填速览二'] });
+  });
+  const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
+  const state = {
+    version: 1, account: null, subscriptions: [subscription()],
+    videos: {
+      BVTODAY: video('BVTODAY', { pubdate: TODAY_PUB }),
+      BVNOSUB: video('BVNOSUB', { pubdate: YESTERDAY_PUB, cid: 999, subtitle: { status: 'pending' } }),
+    },
+    reports: {},
+  };
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW, initialState: state });
+  service._syncInternal = async (input) => ({
+    mode: input?.mode ?? 'backfill', days: input?.days ?? 3, added: 0, checked: 0, skipped: 2,
+    results: [{ mid: 42, ok: true, added: 0, checked: 0, pages: 1, replayCollections: [], warnings: [] }],
+  });
+  const sealed = [];
+  service._newClient = () => ({
+    async subtitleMeta(bvid, cid) { sealed.push([bvid, cid]); return []; },
+  });
+
+  const result = await service.sync({ mid: 42, mode: 'backfill', days: 3 });
+  assert.equal(result.added, 0);
+  assert.deepEqual(result.reports.map((report) => [report.date, report.ok, report.newVideos]), [
+    [YESTERDAY, true, 1], ['2026-12-15', true, 1],
+  ]);
+  assert.equal(service.state.reports[YESTERDAY].items[0].bvid, 'BVNOSUB');
+  assert.equal(service.state.reports[YESTERDAY].items[0].summaryStatus, 'no_subtitle');
+  assert.equal(service.state.reports['2026-12-15'].items[0].bvid, 'BVTODAY');
+  assert.equal(service.state.reports['2026-12-15'].items[0].summaryStatus, 'ok');
+  assert.equal(service.state.videos.BVTODAY.summary.summary, '回填自动生成的直播回放摘要。');
+  assert.equal(llm.calls.length, 2, 'only the video with subtitles should call the model and overview');
+  assert.deepEqual(sealed, [['BVNOSUB', 999]]);
+
+  const again = await service.sync({ mid: 42, mode: 'backfill', days: 3 });
+  assert.deepEqual(again.reports.map((report) => report.date), [YESTERDAY, '2026-12-15']);
+  assert.equal(llm.calls.length, 2, 'a repeated backfill must reuse summaries and the cached overview');
+  assert.equal(service.state.reports[YESTERDAY].items[0].summaryStatus, 'no_subtitle');
+});
+
+test('backfill report generation reports failures per date and keeps successful dates', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    return prompt.includes('请为下面这条')
+      ? JSON.stringify({ summary: '本日直播回放中文摘要。', points: ['要点一'], highlights: [] })
+      : JSON.stringify({ points: ['速览一'] });
+  });
+  const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
+  const state = {
+    version: 1, account: null, subscriptions: [subscription()],
+    videos: {
+      BVOK: video('BVOK', { pubdate: YESTERDAY_PUB }),
+      BVFAIL: video('BVFAIL', { pubdate: TODAY_PUB }),
+    },
+    reports: {},
+  };
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW, initialState: state });
+  service._syncInternal = async () => ({
+    mode: 'backfill', days: 3, added: 0, checked: 0, results: [{ mid: 42, ok: true, added: 0, checked: 0, pages: 1, replayCollections: [], warnings: [] }],
+  });
+  const realBuildReport = service._buildReport.bind(service);
+  service._buildReport = async (date, signal) => {
+    if (date === '2026-12-15') throw new BiliError('今天的概览生成失败', 'OVERVIEW_FAILED');
+    return realBuildReport(date, signal);
+  };
+
+  const result = await service.sync({ mode: 'backfill', days: 3 });
+  assert.equal(result.added, 0);
+  assert.deepEqual(result.reports.map((report) => [report.date, report.ok]), [[YESTERDAY, true], ['2026-12-15', false]]);
+  const failure = result.reports[1];
+  assert.equal(failure.code, 'OVERVIEW_FAILED');
+  assert.match(failure.message, /今天的概览生成失败/);
+  assert.equal(service.state.reports[YESTERDAY].items[0].summaryStatus, 'ok');
+  assert.equal(service.state.reports['2026-12-15'], undefined);
+  assert.equal(service.state.videos.BVFAIL.summary, null);
 });
 
 test('a video without Bilibili subtitles is marked no_subtitle and never calls the model', async (t) => {

@@ -22,17 +22,17 @@ window.__ModuleLoader__.load({
         tabReports: 'Daily reports', tabSubscriptions: 'Subscriptions', tabAccount: 'Account', refresh: 'Refresh', refreshing: 'Refreshing…',
         loading: 'Loading…', loadFailed: 'Failed to load Live Subscriber.', retry: 'Retry', notLoggedInChip: 'Not signed in', open: 'Open',
         notLoggedInTitle: 'Not signed in to Bilibili',
-        reportTitle: 'Daily report', reportHint: 'Pick a date to view or generate a report. The default is yesterday (Asia/Shanghai); models are only called when new collected videos exist for that day.',
+        reportTitle: 'Daily report', reportHint: 'Pick a date to view or generate a report. The default is yesterday (Asia/Shanghai); you can also pick today for a partial report up to now. Models are only called when collected videos for that day have usable subtitles.',
         dateLabel: 'Report date', viewReport: 'View report', generateReport: 'Generate report', generating: 'Syncing and summarizing…', reportLoading: 'Reading report…',
         generatingHint: 'Trying to fetch new uploads first. Videos without subtitles are skipped and do not call the model.', invalidDate: 'Please choose a valid date.',
         noReport: 'There is no report for this date yet. Click “Generate report” to create one.', emptyDay: 'No new collected videos for this date; the model was not called.',
-        reportsList: 'Existing reports', todayUnavailable: 'Only yesterday or earlier can be generated.',
+        reportsList: 'Existing reports', todayHint: 'Today is still in progress. Generating today covers 00:00 until the current moment; you can regenerate it later.',
         overviewTitle: 'Today at a glance', overviewNew: 'New collected videos', overviewStreamers: 'Creators covered',
         generatedAt: 'Generated', modelLabel: 'Model', subtitleFrom: 'Subtitles', statusOk: 'Summarized', statusNoSubtitle: 'No subtitles', statusError: 'Generation failed',
         noSubtitleHint: 'Bilibili has no usable Chinese subtitles for this video yet; it was skipped without a model call. Try again later.',
         itemErrorHint: 'This item failed; regenerate the report for the same date to retry.', openVideo: 'Open original video on Bilibili',
         reportGenerated: 'Report generated.', viewReportFailed: 'Could not read the report.',
-        subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads are followed. Standalone livestream-replay collections and lists are checked automatically. To fetch the last few days, use “Backfill last 3 days” on that subscription.',
+        subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads are followed. Standalone livestream-replay collections and lists are checked automatically. “Backfill last 3 days” also fetches recent videos and automatically generates or refreshes reports for their publication dates.',
         addTitle: 'Add a subscription', uidLabel: 'Bilibili UID', uidPlaceholder: 'Numeric UID, e.g. 2', filterModeLabel: 'Which uploads to collect',
         modeKeywords: 'Match keywords', modeAll: 'All uploads', modeCollection: 'One collection only', keywordsLabel: 'Keywords (comma or line break separated)', seasonLabel: 'Collection ID',
         defaultKeywordsNote: 'Default keywords: 直播回放, 录播, 直播录像, 直播实录, 字幕版, 全程回放. Matches title, description, tags and category.',
@@ -42,6 +42,7 @@ window.__ModuleLoader__.load({
         goAccount: 'Go to Account', syncNow: 'Sync new uploads', syncing: 'Syncing…', backfillBtn: 'Backfill last 3 days', editFilters: 'Edit rules', save: 'Save', cancel: 'Cancel',
         remove: 'Unsubscribe', removeConfirm: 'Unsubscribe this creator? Existing reports will be kept.', removed: 'Subscription removed.', saved: 'Saved.',
         lastSync: 'Last synced', neverSynced: 'Never', lastError: 'Last error', noKeywords: 'No keywords', subscriptionAdded: 'Subscribed.', syncFailed: 'Sync failed', syncPartial: 'Sync finished',
+        reportsUpdated: 'Reports generated or updated', reportDatesFailed: 'Failed to generate reports for', backfillNoReports: 'No collected videos in the backfill window belong to a report; no report was generated.',
         invalidUid: 'Please enter a numeric Bilibili UID.', invalidSeason: 'Collection mode needs a numeric collection ID.', saving: 'Saving…',
         accountTitle: 'Bilibili account', accountHint: 'Sign in by scanning a QR code with the Bilibili mobile app. Cookies are stored only in this machine’s DSH credential store and are never returned or shown in this page.',
         notLoggedInHint: 'Click below to get a login QR code, then scan and confirm it in the Bilibili mobile app.', scanTitle: 'Sign in with Bilibili app',
@@ -59,16 +60,16 @@ window.__ModuleLoader__.load({
         tabReports: '日报', tabSubscriptions: '订阅', tabAccount: '账号', refresh: '刷新', refreshing: '刷新中…',
         loading: '正在加载…', loadFailed: '加载 Live Subscriber 失败。', retry: '重试', notLoggedInChip: '未登录', open: '打开',
         notLoggedInTitle: '尚未登录 B 站',
-        reportTitle: '直播日报', reportHint: '选择日期生成或查看日报。默认是昨天（Asia/Shanghai）；只有当天有新增已收录录像时才会调用模型。',
+        reportTitle: '直播日报', reportHint: '选择日期生成或查看日报。默认是昨天（Asia/Shanghai）；也可以选择今天，生成截至当前时刻的当日版本。只有当天的已收录录像有可用字幕时才会调用模型。',
         dateLabel: '日报日期', viewReport: '查看已有日报', generateReport: '生成日报', generating: '正在追新并总结…', reportLoading: '正在读取日报…',
         generatingHint: '会先追新投稿；没有可用字幕的视频会跳过，不调用模型。', invalidDate: '请选择有效日期。',
         noReport: '这一天还没有日报。点击“生成日报”即可创建。', emptyDay: '这一天没有已收录的新增录像，未调用模型。',
-        reportsList: '已有日报', todayUnavailable: '只能生成昨天或更早的日期。',
+        reportsList: '已有日报', todayHint: '今天尚未结束：现在生成的是 00:00 至当前时刻的当日版本，稍后可以重新生成。',
         overviewTitle: '今日速览', overviewNew: '新增已收录录像', overviewStreamers: '涉及主播',
         generatedAt: '生成时间', modelLabel: '模型', subtitleFrom: '字幕来源', statusOk: '已总结', statusNoSubtitle: '无可用字幕', statusError: '生成失败',
         noSubtitleHint: 'B 站暂未提供可用中文字幕，本次不调用模型，稍后重试即可。', itemErrorHint: '这一条生成失败，重新生成同一天日报可重试。', openVideo: '打开 B 站原视频',
         reportGenerated: '日报已生成。', viewReportFailed: '读取日报失败。',
-        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新投稿；也会自动检查单独存放直播回放的合集与列表。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”。',
+        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新投稿；也会自动检查单独存放直播回放的合集与列表。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按投稿发布日生成或更新对应日期的日报。',
         addTitle: '添加订阅', uidLabel: 'UP 主 UID', uidPlaceholder: '输入数字 UID，例如 2', filterModeLabel: '收录规则',
         modeKeywords: '按关键词识别', modeAll: '收录全部投稿', modeCollection: '只跟指定合集', keywordsLabel: '关键词（逗号或换行分隔）', seasonLabel: '合集 ID',
         defaultKeywordsNote: '默认关键词：直播回放、录播、直播录像、直播实录、字幕版、全程回放。匹配标题、简介、标签和分区。',
@@ -78,6 +79,7 @@ window.__ModuleLoader__.load({
         goAccount: '去账号页登录', syncNow: '立即追新', syncing: '同步中…', backfillBtn: '回填最近 3 天', editFilters: '编辑规则', save: '保存', cancel: '取消',
         remove: '取消订阅', removeConfirm: '确定取消订阅这个 UP 主吗？已有历史日报会保留。', removed: '已取消订阅。', saved: '已保存。',
         lastSync: '上次同步', neverSynced: '还没同步', lastError: '上次错误', noKeywords: '无关键词', subscriptionAdded: '已添加订阅。', syncFailed: '同步失败', syncPartial: '同步完成',
+        reportsUpdated: '已按投稿发布日期生成/更新日报', reportDatesFailed: '以下日期的日报生成失败', backfillNoReports: '回填窗口内没有可归入日报的已收录录像，本次没有生成日报。',
         invalidUid: '请输入有效的数字 UID。', invalidSeason: '合集订阅需要填写数字合集 ID。', saving: '正在保存…',
         accountTitle: 'B 站账号', accountHint: '使用手机 B 站 App 扫码登录。Cookie 只保存在本机 DSH 凭据库，由插件在需要时向 B 站刷新，页面和工具都不会返回或显示它。',
         notLoggedInHint: '点击下方按钮获取登录二维码，用手机 B 站 App 扫码并确认。', scanTitle: '使用 B 站 App 扫码登录',
@@ -211,11 +213,19 @@ window.__ModuleLoader__.load({
       return response.value;
     }
 
-    function syncSummary(result) {
+    function syncSummary(result, t) {
       if (!result) return '';
       const collections = (result.results ?? []).reduce((count, item) => count + (item.ok ? (item.replayCollections?.length ?? 0) : 0), 0);
       const lines = [`检查 ${result.checked ?? 0} 条投稿${collections ? `及 ${collections} 个回放合集/列表` : ''}，新收录 ${result.added ?? 0} 条。`];
       for (const item of result.results ?? []) if (item.ok && item.added) lines.push(`UID ${item.mid}：新增 ${item.added} 条`);
+      if (result.mode === 'backfill') {
+        const reports = result.reports ?? [];
+        const succeeded = reports.filter((report) => report.ok);
+        const failed = reports.filter((report) => !report.ok);
+        if (!reports.length) lines.push(t('backfillNoReports'));
+        else if (succeeded.length) lines.push(`${t('reportsUpdated')}: ${succeeded.map((report) => report.date).join(', ')}.`);
+        if (failed.length) lines.push(`${t('reportDatesFailed')}: ${failed.map((report) => `${report.date} (${report.message})`).join('; ')}.`);
+      }
       return lines.join(' ');
     }
 
@@ -303,7 +313,7 @@ window.__ModuleLoader__.load({
     }
 
     function ReportsTab({ t, ctx, status, refresh, notify }) {
-      const [date, setDate] = useState(status.yesterday || '');
+      const [date, setDate] = useState(status.yesterday || status.today || '');
       const [report, setReport] = useState(null);
       const [loading, setLoading] = useState(false);
       const [generating, setGenerating] = useState(false);
@@ -324,8 +334,10 @@ window.__ModuleLoader__.load({
         setGenerating(true); setError(null);
         try {
           const result = await rpcCall(ctx, 'report.generate', { date });
-          setReport(result.report ?? null);
-          notify('ok', t('reportGenerated'));
+          const nextReport = result.report ?? null;
+          setReport(nextReport);
+          if (nextReport?.items?.length) notify('ok', t('reportGenerated'));
+          else notify('info', t('emptyDay'));
           await refresh({ silent: true });
         } catch (err) { setError(errorMessage(err)); notify('error', errorMessage(err)); }
         finally { setGenerating(false); }
@@ -338,9 +350,10 @@ window.__ModuleLoader__.load({
           h('div', { className: 'ls-row', style: { marginTop: 12 } },
             h('div', { className: 'ls-field' },
               h('label', { className: 'ls-label', htmlFor: 'ls-report-date' }, t('dateLabel')),
-              h('input', { id: 'ls-report-date', className: 'ls-input', type: 'date', value: date, max: status.yesterday, onChange: (event) => setDate(event.target.value) })),
+              h('input', { id: 'ls-report-date', className: 'ls-input', type: 'date', value: date, max: status.today || status.yesterday, onChange: (event) => setDate(event.target.value) })),
             h('button', { type: 'button', className: 'ls-btn', disabled: loading || generating, onClick: () => loadReport(date) }, loading ? t('reportLoading') : t('viewReport')),
             h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading, onClick: onGenerate }, generating ? t('generating') : t('generateReport'))),
+          status.today && date === status.today ? h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('todayHint')) : null,
           generating ? h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, t('generatingHint')) : null,
           error ? h('div', { className: 'ls-banner ls-banner-error', style: { margin: '12px 0 0' }, role: 'alert' }, error) : null),
         dates.length ? h('div', { className: 'ls-date-row' },
@@ -421,7 +434,7 @@ window.__ModuleLoader__.load({
           await refresh({ silent: true });
           try {
             const sync = await rpcCall(ctx, 'sync', { mid: sub.mid, mode: 'new' });
-            notify('ok', `${t('subscriptionAdded')} ${syncSummary(sync)}`);
+            notify('ok', `${t('subscriptionAdded')} ${syncSummary(sync, t)}`);
           } catch (err) { notify('error', `${t('syncFailed')}: ${errorMessage(err)}`); }
           await refresh({ silent: true });
         } catch (err) { notify('error', errorMessage(err)); }
@@ -432,7 +445,7 @@ window.__ModuleLoader__.load({
         setBusyMid(`${sub.mid}:${syncMode}`);
         try {
           const result = await rpcCall(ctx, 'sync', syncMode === 'backfill' ? { mid: sub.mid, mode: 'backfill', days: 3 } : { mid: sub.mid, mode: 'new' });
-          notify('ok', `${syncMode === 'backfill' ? `${t('backfillBtn')}: ` : ''}${syncSummary(result)}`);
+          notify('ok', `${syncMode === 'backfill' ? `${t('backfillBtn')}: ` : ''}${syncSummary(result, t)}`);
           await refresh({ silent: true });
         } catch (err) { notify('error', `${t('syncFailed')}: ${errorMessage(err)}`); }
         finally { setBusyMid(null); }
@@ -595,7 +608,7 @@ window.__ModuleLoader__.load({
           key: item.id, type: 'button', role: 'tab', 'aria-selected': tab === item.id, className: 'ls-tab',
           onClick: () => { setTab(item.id); setFeedback(null); },
         }, t(item.key)))),
-        feedback ? h('div', { className: `ls-banner ${feedback.type === 'error' ? 'ls-banner-error' : 'ls-banner-ok'}`, role: 'status' }, feedback.text) : null,
+        feedback ? h('div', { className: `ls-banner ${feedback.type === 'error' ? 'ls-banner-error' : feedback.type === 'info' ? 'ls-banner-warn' : 'ls-banner-ok'}`, role: 'status' }, feedback.text) : null,
         loadError ? h('div', { className: 'ls-banner ls-banner-error', role: 'alert' }, loadError) : null,
         tab === 'reports' ? h(ReportsTab, { t, ctx, status, refresh, notify }) : null,
         tab === 'subscriptions' ? h(SubscriptionsTab, { t, ctx, status, refresh, notify, goAccount: () => setTab('account') }) : null,

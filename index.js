@@ -19,7 +19,8 @@ function formatStatus(status) {
     lines.push(`- ${sub.name}（UID ${sub.mid}）｜${filters}｜上次同步：${sub.lastSyncAt ? new Date(sub.lastSyncAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) : '还没同步'}${sub.lastError ? `｜上次错误：${sub.lastError}` : ''}`);
   }
   if (!status.subscriptions.length) lines.push('- 暂无');
-  lines.push(`可生成日报的默认日期：${status.yesterday}（昨天，Asia/Shanghai）`);
+  lines.push(`默认日报日期：${status.yesterday}（昨天，Asia/Shanghai）`);
+  lines.push(`今天 ${status.today} 也可以生成：今天尚未结束，日报覆盖 00:00 到生成时刻，稍后可重新生成。`);
   if (status.reports.length) lines.push(`已有日报：${status.reports.map((report) => report.date).join('、')}`);
   return lines.join('\n');
 }
@@ -67,6 +68,21 @@ function formatSync(result) {
   if (warnings.length) {
     lines.push('', '同步提示：');
     for (const warning of warnings) lines.push(`- ${warning}`);
+  }
+  if (result.mode === 'backfill') {
+    const reports = result.reports ?? [];
+    const succeeded = reports.filter((report) => report.ok);
+    const failed = reports.filter((report) => !report.ok);
+    lines.push('');
+    if (!reports.length) {
+      lines.push('回填窗口内没有可归入日报的已收录录像，本次没有生成日报。');
+    } else if (succeeded.length) {
+      lines.push(`已按投稿发布日期生成或更新日报：${succeeded.map((report) => `${report.date}（${report.newVideos} 条录像）`).join('、')}`);
+    }
+    if (failed.length) {
+      lines.push('以下日期的日报生成失败：');
+      for (const report of failed) lines.push(`- ${report.date}：${report.code} ${report.message}`);
+    }
   }
   if (!result.results.length) lines.push('还没有订阅任何 UP 主。');
   return lines.join('\n');
@@ -131,7 +147,7 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_sync',
-      description: '立即检查已订阅 UP 主的新投稿及单独存放的直播回放合集/列表：mode=new 只追最近一次基线之后的新投稿；mode=backfill 才回填最近 days 天（默认 3 天，仅用户明确要求回填时使用）。可按 mid 限定单个订阅。keywords/all 会先同步普通投稿，再自动扫描名称含直播回放/录播等的小合集或列表；不下载视频或音频，不做本地 ASR。',
+      description: '立即检查已订阅 UP 主的新投稿及单独存放的直播回放合集/列表：mode=new 只追最近一次基线之后的新投稿；mode=backfill 才回填最近 days 天（默认 3 天，仅用户明确要求回填时使用）。可按 mid 限定单个订阅。keywords/all 会先同步普通投稿，再自动扫描名称含直播回放/录播等的小合集或列表；不下载视频或音频，不做本地 ASR。回填完成后会按投稿发布日（Asia/Shanghai）自动生成或更新对应自然日的日报（包括今天截至生成时刻的版本），并在结果中列出实际日期；日报中的每条录像仍须有 B 站字幕才会调用模型总结。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {
@@ -145,7 +161,7 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_report',
-      description: '生成或读取 Live Subscriber 的直播日报。action=generate 会先追新，再用 B 站自身字幕（优先中文 AI/ASR，其次已有中文 CC）和 DSH 当前默认模型总结；action=get 读取已有日报。date 用 YYYY-MM-DD，默认昨天（Asia/Shanghai）；今天和未来日期不能生成。没有字幕的视频不会调用模型，稍后重新生成即可重试。',
+      description: '生成或读取 Live Subscriber 的直播日报。action=generate 会先追新，再用 B 站自身字幕（优先中文 AI/ASR，其次已有中文 CC）和 DSH 当前默认模型总结；action=get 读取已有日报。date 用 YYYY-MM-DD，默认昨天（Asia/Shanghai）；可以选择今天或过去的日期，今天为 00:00 至生成时刻的当日版本，尚未结束且可重新生成，不能选择未来日期。没有字幕的视频不会调用模型，稍后重新生成即可重试。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {

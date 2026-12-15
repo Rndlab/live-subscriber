@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { apply, inject, name } from '../index.js';
-import { yesterdayShanghai } from '../lib/service.js';
+import { todayShanghai, yesterdayShanghai } from '../lib/service.js';
 
 async function invokeTool(tool, args = {}, signal = new AbortController().signal) {
   const value = await tool.execute(args, { signal });
@@ -90,6 +90,7 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.equal(status.ok, true);
   assert.equal(status.value.hasCredential, false);
   assert.equal(status.value.yesterday, yesterdayShanghai(Date.now()));
+  assert.equal(status.value.today, todayShanghai(Date.now()));
   assert.deepEqual(status.value.defaultModel, { provider: 'deepseek', model: 'deepseek-chat' });
   assert.deepEqual(status.value.subscriptions, []);
   const unknown = await rpcHandler('not.an.endpoint', {}, new AbortController().signal);
@@ -124,6 +125,14 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.match(statusText, /B 站账号：未登录/);
   assert.match(statusText, /deepseek\/deepseek-chat/);
   assert.match(statusText, /已订阅 0 位 UP 主/);
+  assert.match(statusText, /今天 \d{4}-\d{2}-\d{2} 也可以生成/);
+  const reportTool = tools.get('live_subscriber_report');
+  assert.match(reportTool.description, /今天/);
+  assert.match(reportTool.description, /未来日期/);
+  assert.doesNotMatch(reportTool.description, /只能生成昨天或更早/);
+  const syncTool = tools.get('live_subscriber_sync');
+  assert.match(syncTool.description, /回填/);
+  assert.match(syncTool.description, /自动生成/);
   const syncText = await invokeTool(tools.get('live_subscriber_sync'), {});
   assert.match(syncText, /检查 0 条投稿，新收录 0 条/);
   assert.match(syncText, /还没有订阅任何 UP 主/);
@@ -136,10 +145,18 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.match(generated, /当天没有已收录的新增录像/);
   const fetched = await invokeTool(tools.get('live_subscriber_report'), { action: 'get' });
   assert.match(fetched, /当天没有已收录的新增录像/);
+  const today = todayShanghai(Date.now());
+  const generatedToday = await invokeTool(reportTool, { action: 'generate', date: today });
+  assert.match(generatedToday, /直播日报/);
+  assert.match(generatedToday, /新增已收录录像 0 条，来自 0 位主播/);
+  const fetchedToday = await invokeTool(reportTool, { action: 'get', date: today });
+  assert.match(fetchedToday, /当天没有已收录的新增录像/);
   const persisted = JSON.parse(await readFile(path.join(dir, 'data.json'), 'utf8'));
-  assert.equal(Object.keys(persisted.reports).length, 1);
+  assert.equal(Object.keys(persisted.reports).length, 2);
   assert.equal(persisted.reports[yesterdayShanghai(Date.now())].overview.newVideos, 0);
   assert.equal(persisted.reports[yesterdayShanghai(Date.now())].model, undefined);
+  assert.equal(persisted.reports[today].overview.newVideos, 0);
+  assert.equal(persisted.reports[today].model, undefined);
 
   // Bundled skill.
   assert.equal(skills.length, 1);
