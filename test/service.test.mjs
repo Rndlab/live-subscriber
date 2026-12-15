@@ -22,6 +22,24 @@ async function makeDir(t) {
   return dir;
 }
 
+function assertJsonValue(value, where, seen = new Set()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
+  if (typeof value === 'number') {
+    if (Number.isFinite(value)) return;
+    throw new TypeError(`credentials-local: ${where} holds a non-finite number`);
+  }
+  if (typeof value === 'object') {
+    if (seen.has(value)) throw new TypeError(`credentials-local: ${where} is cyclic`);
+    if (Object.getPrototypeOf(value) === Object.prototype || Array.isArray(value)) {
+      seen.add(value);
+      for (const nested of Object.values(value)) assertJsonValue(nested, where, seen);
+      seen.delete(value);
+      return;
+    }
+  }
+  throw new TypeError(`credentials-local: ${where} holds a value JSON cannot represent`);
+}
+
 function makeCredentials(initial = {}) {
   const records = new Map(Object.entries(initial));
   const calls = { reads: 0, writes: 0, deletes: 0 };
@@ -31,7 +49,12 @@ function makeCredentials(initial = {}) {
     async modifyRecord(key, mutate) {
       calls.writes++;
       const next = await mutate(records.get(key));
-      if (next !== undefined) records.set(key, next);
+      if (next !== undefined) {
+        // Match the real credentials-local store: nested undefined and other
+        // non-JSON values must be rejected before the record is persisted.
+        assertJsonValue(next.payload, `record "${key}" payload`);
+        records.set(key, next);
+      }
       return records.get(key);
     },
     async deleteRecord(key) { calls.deletes++; records.delete(key); },
@@ -146,7 +169,7 @@ test('QR login stores only the grant in credentials and logout removes it', asyn
     async qrGenerate() { return { url: 'https://example.test/qr', qrcode_key: 'qr-key-1' }; },
     async qrPoll(key) { assert.equal(key, 'qr-key-1'); return { data: { code: pollCode, message: '' } }; },
     async nav() { return { mid: 1001, uname: '测试UP主', face: 'https://face.example/x.jpg' }; },
-    snapshot() { return { cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' }, refreshToken: 'refresh-token', acTimeValue: 123 }; },
+    snapshot() { return { cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' }, refreshToken: 'refresh-token' }; },
   };
   service._newClient = () => fake;
 
@@ -168,7 +191,7 @@ test('QR login stores only the grant in credentials and logout removes it', asyn
   assert.equal(confirmed.account.needsRelogin, false);
   assert.deepEqual(credentials.records.get(CREDENTIAL_KEY), {
     kind: 'grant',
-    payload: { cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' }, refreshToken: 'refresh-token', acTimeValue: 123 },
+    payload: { cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' }, refreshToken: 'refresh-token' },
   });
   await assert.rejects(service.loginPoll({ qrcodeKey: 'qr-key-1' }), (error) => error.code === 'QR_EXPIRED');
 

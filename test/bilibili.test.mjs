@@ -81,6 +81,21 @@ test('Bilibili login errors surface as AUTH_REQUIRED', async () => {
   await assert.rejects(() => client.userCard(42), (error) => error instanceof BiliError && error.code === 'AUTH_REQUIRED');
 });
 
+test('credential snapshot omits unavailable optional fields and is JSON-representable', () => {
+  const client = new BiliClient({ cookies: { SESSDATA: 'session-secret', bili_jct: 'csrf' } });
+  const snapshot = client.snapshot();
+
+  assert.equal(Object.hasOwn(snapshot, 'refreshToken'), false);
+  assert.equal(Object.hasOwn(snapshot, 'acTimeValue'), false);
+  assert.deepEqual(snapshot.cookies, { SESSDATA: 'session-secret', bili_jct: 'csrf' });
+  assert.deepEqual(JSON.parse(JSON.stringify(snapshot)), snapshot);
+
+  client.refreshToken = 'refresh-token';
+  client.acTimeValue = 1765100000;
+  assert.equal(client.snapshot().refreshToken, 'refresh-token');
+  assert.equal(client.snapshot().acTimeValue, 1765100000);
+});
+
 test('refreshCookie follows Bilibili cookie/info, refresh and confirm flow', async () => {
   const calls = [];
   const fakeFetch = async (input) => {

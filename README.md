@@ -101,7 +101,7 @@ npm install
 npm test          # node --test
 ```
 
-当前 5 个测试文件共 23 个测试，全部通过：
+当前 5 个测试文件共 24 个测试，全部通过：
 
 - `test/manifest.test.mjs`：manifest、loader patch、双语元数据、图标、Host 导出与关键静态约束；
 - `test/client.test.mjs`：Client 模块注册、词典、槽位与界面行为；
@@ -161,7 +161,7 @@ live-subscriber/
 
 ## English
 
-**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating daily livestream reports. Version `0.2.0-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters; manual sync and a manual three-day backfill; and summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in `data.json`, UI responses, or tool output. `npm install` then `npm test` runs 23 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, real-account end-to-end validation is still pending, and there is no scheduling, live alerting, or danmaku support yet. Full details and documented limitations are in Chinese above.
+**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating daily livestream reports. Version `0.2.0-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters; manual sync and a manual three-day backfill; and summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in `data.json`, UI responses, or tool output. `npm install` then `npm test` runs 24 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, real-account end-to-end validation is still pending, and there is no scheduling, live alerting, or danmaku support yet. Full details and documented limitations are in Chinese above.
 
 ## License
 
