@@ -34,6 +34,7 @@ window.__ModuleLoader__.load({
         includeDynamicsLabel: 'Include creator dynamics', includeDynamicsHint: 'Dynamics enter the report and today-at-a-glance as original posts (with images and forwarded quotes); they are not summarized individually by the model. Turn this off to collect videos only.', withDynamics: 'includes dynamics', withoutDynamics: 'no dynamics',
         exportMarkdown: 'Export Markdown', exporting: 'Exporting…', exported: 'Markdown downloaded.', downloadMarkdown: 'Download Markdown',
         aggregateTitle: 'Weekly / monthly roundup', aggregateHint: 'Builds a roundup from existing daily reports in a natural week (Mon–Sun) or natural month, only up to today. The DSH default model writes the period summary.', aggregateDateLabel: 'Roundup date within the period', periodWeek: 'Natural week (Mon–Sun)', periodMonth: 'Natural month', aggregateButton: 'Generate roundup', aggregating: 'Generating roundup…', aggregateResult: 'Roundup result', aggregateGenerated: 'Roundup generated.',
+        roundupWeek: 'Weekly report', roundupMonth: 'Monthly report', aggregateSummaryTitle: 'Period summary', aggregatePointsTitle: 'Period highlights', aggregateSourcesTitle: 'Source daily reports', aggregateStatDays: 'Days with reports', viewMarkdownSource: 'View Markdown source',
         reportGenerated: 'Report generated.', viewReportFailed: 'Could not read the report.',
         subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads, standalone livestream-replay collections/lists, and (when enabled) creator dynamics are followed. “Backfill last 3 days” also fetches recent content and automatically generates or refreshes reports for its publication dates.',
         addTitle: 'Add a subscription', uidLabel: 'Bilibili UID', uidPlaceholder: 'Numeric UID, e.g. 2', filterModeLabel: 'Which uploads to collect',
@@ -75,6 +76,7 @@ window.__ModuleLoader__.load({
         includeDynamicsLabel: '收录 UP 主动态', includeDynamicsHint: '动态按原文（含配图、转发引用）进入日报与今日速览，不逐条调用模型总结；关闭后只收录视频。', withDynamics: '含动态', withoutDynamics: '不含动态',
         exportMarkdown: '导出 Markdown', exporting: '正在导出…', exported: '已导出 Markdown 文件。', downloadMarkdown: '下载 Markdown',
         aggregateTitle: '周报 / 月报聚合', aggregateHint: '将所选自然周（周一起）或自然月内已有的日报聚合成一份周期报告，只统计到当天。需要调用 DSH 默认模型撰写周期摘要。', aggregateDateLabel: '聚合依据日期（落在所选周期内）', periodWeek: '自然周（周一起）', periodMonth: '自然月', aggregateButton: '生成周报/月报', aggregating: '正在生成聚合…', aggregateResult: '聚合结果', aggregateGenerated: '聚合报告已生成。',
+        roundupWeek: '周报', roundupMonth: '月报', aggregateSummaryTitle: '周期摘要', aggregatePointsTitle: '周期要点', aggregateSourcesTitle: '来源日报', aggregateStatDays: '已生成日报', viewMarkdownSource: '查看 Markdown 源文',
         reportGenerated: '日报已生成。', viewReportFailed: '读取日报失败。',
         subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新内容：普通投稿、单独存放直播回放的合集与列表，以及收录开关开启时的 UP 主动态。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按发布日期生成或更新对应日期的日报。',
         addTitle: '添加订阅', uidLabel: 'UP 主 UID', uidPlaceholder: '输入数字 UID，例如 2', filterModeLabel: '收录规则',
@@ -140,11 +142,28 @@ window.__ModuleLoader__.load({
       .ls-stat{background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:10px 12px;}
       .ls-stat-value{font-size:22px;font-weight:650;line-height:1.3;}
       .ls-points{margin:8px 0 0;padding-left:20px;}
-      .ls-points li{margin:4px 0;}
+      .ls-points li{margin:5px 0;line-height:1.75;}
+      .ls-points li::marker{color:var(--dsw-alias-brand-primary);font-weight:600;}
       .ls-item-title{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 4px;}
       .ls-meta{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
-      .ls-summary{margin:10px 0 0;font-size:14px;line-height:1.75;}
-      .ls-dyn-text{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;}
+      .ls-byline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px;min-height:22px;}
+      .ls-byline-dot{opacity:.55;}
+      .ls-mention{display:inline-flex;align-items:center;gap:4px;margin:0 2px;font-weight:650;color:var(--dsw-alias-label-primary);white-space:nowrap;vertical-align:baseline;}
+      .ls-mention-avatar{width:18px;height:18px;border-radius:50%;object-fit:cover;flex:none;overflow:hidden;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);vertical-align:middle;}
+      .ls-mention-avatar-fallback{display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;font-weight:650;color:var(--dsw-alias-label-secondary);}
+      .ls-mention-name{font-weight:650;color:var(--dsw-alias-label-primary);}
+      .ls-summary{margin:12px 0 0;font-size:14px;line-height:1.85;overflow-wrap:anywhere;}
+      .ls-dyn-text{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.85;}
+      .ls-overview{margin-top:14px;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1);}
+      .ls-roundup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+      .ls-roundup-period{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary);margin:0 0 2px;}
+      .ls-roundup-title{font-size:17px;font-weight:650;line-height:1.4;margin:0;}
+      .ls-roundup-section{margin-top:16px;}
+      .ls-roundup-section .ls-section-title{margin:0 0 2px;}
+      .ls-roundup .ls-summary{margin-top:6px;}
+      .ls-source-dates{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:16px;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1);}
+      .ls-raw{margin-top:12px;}
+      .ls-raw summary{cursor:pointer;color:var(--dsw-alias-label-secondary);font-size:12px;}
       .ls-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px;}
       .ls-images img{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);}
       .ls-origin{margin-top:10px;padding:8px 12px;border-left:3px solid var(--dsw-alias-border-l2);border-radius:0 8px 8px 0;background:var(--dsw-alias-bg-base);font-size:13px;}
@@ -211,6 +230,103 @@ window.__ModuleLoader__.load({
       const total = Math.max(0, Math.round(Number(seconds) || 0));
       const hours = Math.floor(total / 3600), minutes = Math.floor((total % 3600) / 60), secs = total % 60;
       return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : `${minutes}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function escapeRegExp(value) {
+      return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    /**
+     * Build inline creator mentions from the current subscriptions. Besides the
+     * full display name, also accept a leading Han nickname when the creator
+     * mixes a Chinese nickname with a Latin/Japanese suffix (for example
+     * 灰泽满Hazel → 灰泽满 and 素素です → 素素), because model-written prose often
+     * shortens those names. Unknown text is left completely untouched.
+     */
+    function buildMentionCreators(subscriptions) {
+      const terms = new Map();
+      for (const sub of Array.isArray(subscriptions) ? subscriptions : []) {
+        const name = typeof sub?.name === 'string' ? sub.name.trim() : '';
+        if (!name) continue;
+        const face = typeof sub?.face === 'string' ? sub.face : '';
+        const candidates = [name];
+        const leadingHan = name.match(/^[\u3400-\u9fff]+/)?.[0];
+        if (leadingHan && leadingHan.length >= 2 && leadingHan.length < name.length) candidates.push(leadingHan);
+        for (const term of candidates) {
+          const key = term.toLocaleLowerCase();
+          if (!terms.has(key)) terms.set(key, { term, name, face });
+        }
+      }
+      return [...terms.values()].sort((a, b) => b.term.length - a.term.length);
+    }
+
+    function findCreator(creators, name) {
+      const key = String(name ?? '').trim().toLocaleLowerCase();
+      if (!key) return null;
+      return (Array.isArray(creators) ? creators : []).find((creator) =>
+        creator.term.toLocaleLowerCase() === key || creator.name.toLocaleLowerCase() === key) ?? null;
+    }
+
+    function MentionAvatar({ name, face }) {
+      if (face) {
+        return h('img', { className: 'ls-mention-avatar', src: face, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+      }
+      const initial = Array.from(String(name ?? '').trim())[0] || '·';
+      return h('span', { className: 'ls-mention-avatar ls-mention-avatar-fallback', 'aria-hidden': true }, initial);
+    }
+
+    /** Render an author attribution: circular avatar + bold creator name. */
+    function CreatorMention({ name, creators }) {
+      const label = String(name ?? '').trim() || 'Bilibili';
+      const creator = findCreator(creators, label);
+      return h('span', { className: 'ls-mention' },
+        h(MentionAvatar, { name: creator?.name || label, face: creator?.face || '' }),
+        h('strong', { className: 'ls-mention-name' }, label));
+    }
+
+    /**
+     * Replace every mention of a subscribed creator in arbitrary report prose
+     * with an inline circular avatar followed by the bold name. Plain text is
+     * preserved byte-for-byte (including whitespace/newlines) when nothing matches.
+     */
+    function MentionText({ text, creators }) {
+      if (typeof text !== 'string' || !text) return text ?? null;
+      const lookup = new Map();
+      for (const creator of Array.isArray(creators) ? creators : []) {
+        const term = typeof creator?.term === 'string' ? creator.term.trim() : '';
+        if (!term) continue;
+        const key = term.toLocaleLowerCase();
+        if (!lookup.has(key)) lookup.set(key, creator);
+      }
+      if (!lookup.size) return text;
+      const expression = [...lookup.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
+      const pattern = new RegExp(expression, 'gi');
+      const parts = [];
+      let cursor = 0;
+      let index = 0;
+      let match;
+      while ((match = pattern.exec(text)) !== null) {
+        if (!match[0]) { pattern.lastIndex += 1; continue; }
+        if (match.index > cursor) parts.push(text.slice(cursor, match.index));
+        const creator = lookup.get(match[0].toLocaleLowerCase());
+        parts.push(h('span', { key: `mention-${index++}`, className: 'ls-mention' },
+          h(MentionAvatar, { name: creator?.name || match[0], face: creator?.face || '' }),
+          h('strong', { className: 'ls-mention-name' }, match[0])));
+        cursor = match.index + match[0].length;
+      }
+      if (!parts.length) return text;
+      if (cursor < text.length) parts.push(text.slice(cursor));
+      return h(React.Fragment, null, parts);
+    }
+
+    function AuthorLine({ name, pubdate, durationSec, creators }) {
+      const date = formatPubdate(pubdate);
+      const duration = durationSec === undefined || durationSec === null ? '' : formatDuration(durationSec);
+      const metaParts = [date, duration].filter(Boolean);
+      return h('div', { className: 'ls-byline' },
+        h(CreatorMention, { name, creators }),
+        metaParts.length ? h('span', { className: 'ls-meta ls-byline-dot', 'aria-hidden': true }, '·') : null,
+        metaParts.length ? h('span', { className: 'ls-meta' }, metaParts.join(' · ')) : null);
     }
 
     function downloadMarkdown(text, filename) {
@@ -315,40 +431,40 @@ window.__ModuleLoader__.load({
         h('img', { key: index, src: url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }))) : null;
     }
 
-    function DynamicReportItem({ t, item }) {
+    function DynamicReportItem({ t, item, creators = [] }) {
       const origin = item.origin;
       return h('article', { className: 'ls-card' },
         h('div', { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 } },
-          h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, item.title || t('statusDynamic'))),
+          h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: item.title || t('statusDynamic'), creators }))),
           h('span', { className: 'ls-badge', style: { color: 'var(--dsw-alias-brand-primary)' } }, t('statusDynamic'))),
-        h('div', { className: 'ls-meta' }, [item.ownerName, formatPubdate(item.pubdate)].filter(Boolean).join(' · ')),
-        item.text ? h('p', { className: 'ls-dyn-text' }, item.text) : null,
+        h(AuthorLine, { name: item.ownerName, pubdate: item.pubdate, creators }),
+        item.text ? h('p', { className: 'ls-dyn-text' }, h(MentionText, { text: item.text, creators })) : null,
         h(ReportImages, { urls: item.images }),
         origin ? h('div', { className: 'ls-origin' },
-          h('div', { style: { fontWeight: 600 } }, `${t('forwardedFrom')} @${origin.authorName || 'Bilibili'}`),
+          h('div', { style: { fontWeight: 600 } }, h(MentionText, { text: `${t('forwardedFrom')} @${origin.authorName || 'Bilibili'}`, creators })),
           origin.title ? h('div', { style: { marginTop: 4 } }, origin.video && origin.url
-            ? h('a', { className: 'ls-link', href: origin.url, target: '_blank', rel: 'noreferrer noopener' }, origin.title) : origin.title) : null,
-          origin.text ? h('p', { className: 'ls-dyn-text' }, origin.text) : null,
+            ? h('a', { className: 'ls-link', href: origin.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: origin.title, creators })) : h(MentionText, { text: origin.title, creators })) : null,
+          origin.text ? h('p', { className: 'ls-dyn-text' }, h(MentionText, { text: origin.text, creators })) : null,
           h(ReportImages, { urls: origin.images })) : null,
         h('div', { style: { marginTop: 10 } }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener', style: { fontSize: 12 } }, `${t('openDynamic')} ↗`)));
     }
 
-    function ReportItem({ t, item }) {
-      if (item.kind === 'dynamic') return h(DynamicReportItem, { t, item });
+    function ReportItem({ t, item, creators = [] }) {
+      if (item.kind === 'dynamic') return h(DynamicReportItem, { t, item, creators });
       const badgeClass = item.summaryStatus === 'ok' ? 'ls-badge-ok' : item.summaryStatus === 'error' ? 'ls-badge-error' : 'ls-badge-warn';
       const badgeText = item.summaryStatus === 'ok' ? t('statusOk') : item.summaryStatus === 'no_subtitle' ? t('statusNoSubtitle') : t('statusError');
       const retryText = (item.summaryStatus === 'no_subtitle' || item.summaryStatus === 'error')
         ? (item.retryAt ? `${t('retryNext')}: ${formatDateTime(item.retryAt)}` : (Number(item.attempts) > 0 ? t('retryPaused') : '')) : '';
       return h('article', { className: 'ls-card' },
         h('div', { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 } },
-          h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, item.title)),
+          h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: item.title, creators }))),
           h('span', { className: `ls-badge ${badgeClass}` }, badgeText)),
-        h('div', { className: 'ls-meta' }, [item.ownerName, formatPubdate(item.pubdate), formatDuration(item.durationSec)].filter(Boolean).join(' · ')),
+        h(AuthorLine, { name: item.ownerName, pubdate: item.pubdate, durationSec: item.durationSec, creators }),
         item.summaryStatus === 'ok' ? h(React.Fragment, null,
-          h('p', { className: 'ls-summary' }, item.summary),
-          item.points?.length ? h('ul', { className: 'ls-points' }, item.points.map((point, index) => h('li', { key: index }, point))) : null,
+          h('p', { className: 'ls-summary' }, h(MentionText, { text: item.summary, creators })),
+          item.points?.length ? h('ul', { className: 'ls-points' }, item.points.map((point, index) => h('li', { key: index }, h(MentionText, { text: point, creators })))) : null,
           item.highlights?.length ? h('div', { className: 'ls-highlights' }, item.highlights.map((highlight, index) =>
-            h('div', { key: index, className: 'ls-highlight' }, h('span', { className: 'ls-time' }, highlight.time), h('span', null, highlight.note)))) : null,
+            h('div', { key: index, className: 'ls-highlight' }, h('span', { className: 'ls-time' }, highlight.time), h('span', null, h(MentionText, { text: highlight.note, creators }))))) : null,
           h('div', { className: 'ls-footer' }, [
             item.subtitle?.lanDoc || item.subtitle?.lan ? `${t('subtitleFrom')}: ${item.subtitle.lanDoc || item.subtitle.lan}` : '',
             item.model ? `${t('modelLabel')}: ${item.model.provider}/${item.model.model}` : '',
@@ -359,7 +475,7 @@ window.__ModuleLoader__.load({
         h('div', { style: { marginTop: 10 } }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener', style: { fontSize: 12 } }, `${t('openVideo')} ↗`)));
     }
 
-    function ReportView({ t, report }) {
+    function ReportView({ t, report, creators = [] }) {
       const overview = report.overview ?? {};
       const items = report.items ?? [];
       return h(React.Fragment, null,
@@ -371,11 +487,47 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(overview.newVideos ?? 0)), h('div', { className: 'ls-muted' }, t('overviewNew'))),
             h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(overview.newDynamics ?? 0)), h('div', { className: 'ls-muted' }, t('overviewDynamics'))),
             h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(overview.streamers ?? 0)), h('div', { className: 'ls-muted' }, t('overviewStreamers')))),
-          overview.points?.length ? h('div', { style: { marginTop: 14 } },
+          overview.points?.length ? h('div', { className: 'ls-overview' },
             h('div', { className: 'ls-label', style: { fontWeight: 600, marginBottom: 2 } }, t('overviewTitle')),
-            h('ul', { className: 'ls-points' }, overview.points.map((point, index) => h('li', { key: index }, point)))) : null,
+            h('ul', { className: 'ls-points' }, overview.points.map((point, index) => h('li', { key: index }, h(MentionText, { text: point, creators }))))) : null,
           report.model ? h('div', { className: 'ls-muted', style: { marginTop: 12 } }, `${t('modelLabel')}: ${report.model.provider}/${report.model.model}`) : null),
-        !items.length ? h('div', { className: 'ls-card ls-empty' }, t('emptyDay')) : items.map((item) => h(ReportItem, { key: item.kind === 'dynamic' ? `d:${item.id}` : (item.bvid || item.id), t, item })));
+        !items.length ? h('div', { className: 'ls-card ls-empty' }, t('emptyDay')) : items.map((item) => h(ReportItem, { key: item.kind === 'dynamic' ? `d:${item.id}` : (item.bvid || item.id), t, item, creators })));
+    }
+
+    function AggregateView({ t, aggregate, markdown, creators = [], currentDate, onDownload, onPickDate }) {
+      const stats = aggregate.stats ?? {};
+      const range = aggregate.from === aggregate.to ? aggregate.from : `${aggregate.from} ~ ${aggregate.to}`;
+      const periodTitle = t(aggregate.period === 'month' ? 'roundupMonth' : 'roundupWeek');
+      return h('div', { className: 'ls-card', style: { marginTop: 14 } },
+        h('div', { className: 'ls-roundup-head' },
+          h('div', null,
+            h('div', { className: 'ls-roundup-period' }, t(aggregate.period === 'month' ? 'periodMonth' : 'periodWeek')),
+            h('h3', { className: 'ls-roundup-title' }, `${periodTitle} · ${range}`)),
+          h('div', { className: 'ls-top-actions' },
+            aggregate.generatedAt ? h('span', { className: 'ls-muted' }, `${t('generatedAt')}: ${formatDateTime(aggregate.generatedAt)}`) : null,
+            h('button', { type: 'button', className: 'ls-btn', onClick: onDownload }, t('downloadMarkdown')))),
+        h('div', { className: 'ls-grid2', style: { marginTop: 12 } },
+          h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(stats.newVideos ?? 0)), h('div', { className: 'ls-muted' }, t('overviewNew'))),
+          h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(stats.newDynamics ?? 0)), h('div', { className: 'ls-muted' }, t('overviewDynamics'))),
+          h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(stats.streamers ?? 0)), h('div', { className: 'ls-muted' }, t('overviewStreamers'))),
+          h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, `${stats.days ?? 0}/${stats.totalDays ?? 0}`), h('div', { className: 'ls-muted' }, t('aggregateStatDays')))),
+        aggregate.summary ? h('div', { className: 'ls-roundup-section' },
+          h('div', { className: 'ls-section-title' }, t('aggregateSummaryTitle')),
+          h('p', { className: 'ls-summary' }, h(MentionText, { text: aggregate.summary, creators }))) : null,
+        aggregate.points?.length ? h('div', { className: 'ls-roundup-section' },
+          h('div', { className: 'ls-section-title' }, t('aggregatePointsTitle')),
+          h('ul', { className: 'ls-points' }, aggregate.points.map((point, index) => h('li', { key: index }, h(MentionText, { text: point, creators }))))) : null,
+        aggregate.sourceDates?.length ? h('div', { className: 'ls-source-dates' },
+          h('span', { className: 'ls-muted' }, `${t('aggregateSourcesTitle')}:`),
+          aggregate.sourceDates.map((value) => h('button', {
+            key: value, type: 'button',
+            className: `ls-chip ls-chip-button${value === currentDate ? ' ls-chip-selected' : ''}`,
+            onClick: () => onPickDate?.(value),
+          }, value))) : null,
+        aggregate.model ? h('div', { className: 'ls-muted', style: { marginTop: 12 } }, `${t('modelLabel')}: ${aggregate.model.provider}/${aggregate.model.model}`) : null,
+        markdown ? h('details', { className: 'ls-raw' },
+          h('summary', null, t('viewMarkdownSource')),
+          h('pre', { className: 'ls-preview' }, markdown)) : null);
     }
 
     function ReportsTab({ t, ctx, status, refresh, notify }) {
@@ -432,6 +584,7 @@ window.__ModuleLoader__.load({
         finally { setAggregating(false); }
       };
       const dates = status.reports ?? [];
+      const creators = buildMentionCreators(status.subscriptions ?? []);
       return h(React.Fragment, null,
         h('div', { className: 'ls-card' },
           h('div', { className: 'ls-section-title' }, t('reportTitle')),
@@ -450,7 +603,7 @@ window.__ModuleLoader__.load({
           h('span', { className: 'ls-muted' }, `${t('reportsList')}:`),
           dates.map((item) => h('button', { key: item.date, type: 'button', className: `ls-chip ls-chip-button${item.date === date ? ' ls-chip-selected' : ''}`, onClick: () => setDate(item.date) }, item.date))) : null,
         loading ? h('div', { className: 'ls-muted', style: { padding: '12px 2px' } }, t('reportLoading'))
-          : report ? h(ReportView, { t, report }) : h('div', { className: 'ls-card ls-empty' }, t('noReport')),
+          : report ? h(ReportView, { t, report, creators }) : h('div', { className: 'ls-card ls-empty' }, t('noReport')),
         h('div', { className: 'ls-card', style: { marginTop: 16 } },
           h('div', { className: 'ls-section-title' }, t('aggregateTitle')),
           h('p', { className: 'ls-muted', style: { margin: '0 0 4px' } }, t('aggregateHint')),
@@ -461,11 +614,11 @@ window.__ModuleLoader__.load({
                 h('option', { value: 'week' }, t('periodWeek')),
                 h('option', { value: 'month' }, t('periodMonth')))),
             h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: aggregating, onClick: onAggregate }, aggregating ? t('aggregating') : t('aggregateButton'))),
-          aggregate?.aggregate ? h('div', { style: { marginTop: 12 } },
-            h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' } },
-              h('h3', { className: 'ls-item-title', style: { margin: 0 } }, `${t('aggregateResult')} · ${aggregate.aggregate.from} ~ ${aggregate.aggregate.to}`),
-              h('button', { type: 'button', className: 'ls-btn', onClick: () => downloadMarkdown(aggregate.markdown, aggregate.filename) }, t('downloadMarkdown'))),
-            h('pre', { className: 'ls-preview' }, aggregate.markdown)) : null));
+          aggregate?.aggregate ? h(AggregateView, {
+            t, aggregate: aggregate.aggregate, markdown: aggregate.markdown, creators, currentDate: date,
+            onDownload: () => downloadMarkdown(aggregate.markdown, aggregate.filename),
+            onPickDate: (value) => setDate(value),
+          }) : null));
     }
 
     function SubscriptionCard({ t, ctx, sub, refresh, notify, loggedIn, busyMid, onSync }) {
@@ -724,6 +877,8 @@ window.__ModuleLoader__.load({
     }
 
     return {
+      // Read-only rendering helpers exposed to the Node test suite; DSH only reads inject/apply.
+      __test: { buildMentionCreators, findCreator, MentionAvatar, CreatorMention, MentionText, AuthorLine, AggregateView, ReportView, ReportItem, DynamicReportItem },
       inject: ['slots', 'locale'],
       apply(ctx) {
         for (const [locale, dictionary] of Object.entries(dictionaries)) {
