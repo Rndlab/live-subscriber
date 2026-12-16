@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Live Subscriber",
-    "description": "订阅 B 站 UP 主，读取 B 站字幕，并用当前 DeepSeek Harness 默认模型生成每日视频日报。"
+    "description": "订阅 B 站 UP 主、普通投稿与 UP 主动态，用 B 站字幕和当前 DSH 默认模型总结视频，生成可导出的图文日报、周报与月报。"
   }
 }

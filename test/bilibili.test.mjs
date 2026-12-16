@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BiliClient, BiliError, absorbSetCookie, getMixinKey, signWbi } from '../lib/bilibili.js';
+import { BiliClient, BiliError, absorbSetCookie, getMixinKey, normalizeDynamicItem, signWbi } from '../lib/bilibili.js';
 
 const IMG_KEY = '7cd084941338484aae1ad9425b84077c';
 const SUB_KEY = '4932caff0ff746eab6f01bf08b70ac45';
@@ -213,4 +213,107 @@ test('subtitleBody normalizes timestamps and never sends cookies to the subtitle
   assert.deepEqual(lines, [{ from: 5.2, to: 7.5, text: '大家好 欢迎' }]);
   assert.equal(seenHeaders.Cookie, undefined);
   assert.equal(seenHeaders.Referer, 'https://www.bilibili.com/');
+});
+
+test('dynamicsPage signs the space feed and normalizes opus, upload and forward items', async () => {
+  const requests = [];
+  const fakeFetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    requests.push({ url, headers: init.headers ?? {} });
+    if (url.pathname === '/x/web-interface/nav') {
+      return jsonResponse({ code: 0, data: { wbi_img: {
+        img_url: `https://i0.hdslb.com/bfs/wbi/${IMG_KEY}.png`,
+        sub_url: `https://i0.hdslb.com/bfs/wbi/${SUB_KEY}.png`,
+      } } });
+    }
+    if (url.pathname === '/x/polymer/web-dynamic/v1/feed/space') {
+      return jsonResponse({ code: 0, data: {
+        offset: 'next_offset', has_more: true,
+        items: [
+          {
+            id_str: '9001', type: 'DYNAMIC_TYPE_WORD',
+            basic: { jump_url: '//www.bilibili.com/opus/9001' },
+            modules: {
+              module_author: { name: '测试主播', pub_ts: '1765000000' },
+              module_dynamic: { major: { type: 'MAJOR_TYPE_OPUS', opus: {
+                title: '一条动态', summary: { text: '正文 &amp; 内容' },
+                pics: [{ url: '//i0.hdslb.com/a.jpg' }, { url: 'https://i0.hdslb.com/b.jpg' }],
+                jump_url: '//www.bilibili.com/opus/9001',
+              } } },
+              module_tag: { text: '置顶' },
+            },
+          },
+          {
+            id_str: '9002', type: 'DYNAMIC_TYPE_AV',
+            basic: { jump_url: '' },
+            modules: {
+              module_author: { name: '测试主播', pub_ts: '1765000100' },
+              module_dynamic: {
+                desc: { text: '投稿了视频' },
+                major: { type: 'MAJOR_TYPE_ARCHIVE', archive: {
+                  bvid: 'BV1DYN', title: '普通投稿', desc: '视频简介', cover: '//i0.hdslb.com/c.jpg',
+                  duration_text: '03:21', jump_url: '//www.bilibili.com/video/BV1DYN',
+                } },
+              },
+            },
+          },
+          {
+            id_str: '9003', type: 'DYNAMIC_TYPE_FORWARD',
+            basic: { jump_url: '' },
+            modules: {
+              module_author: { name: '测试主播', pub_ts: '1765000200' },
+              module_dynamic: { desc: { text: '转发评论' } },
+            },
+            orig: {
+              id_str: '8001', type: 'DYNAMIC_TYPE_DRAW', basic: { jump_url: '//www.bilibili.com/opus/8001' },
+              modules: {
+                module_author: { name: '原作者' },
+                module_dynamic: { major: { type: 'MAJOR_TYPE_OPUS', opus: {
+                  title: '原动态标题', summary: { text: '原动态正文' }, pics: [{ url: '//i0.hdslb.com/d.jpg' }],
+                } } },
+              },
+            },
+          },
+        ],
+      } });
+    }
+    throw new Error(`unexpected request ${url.href}`);
+  };
+  const client = new BiliClient({ cookies: { SESSDATA: 'session-secret' } }, { fetchImpl: fakeFetch });
+  const page = await client.dynamicsPage(52522);
+  assert.equal(page.items.length, 3);
+  assert.equal(page.offset, 'next_offset');
+  assert.equal(page.hasMore, true);
+  assert.deepEqual(page.items[0], {
+    id: '9001', type: 'DYNAMIC_TYPE_WORD', pinned: true, pubdate: 1765000000, authorName: '测试主播',
+    title: '一条动态', text: '正文 & 内容',
+    images: ['https://i0.hdslb.com/a.jpg', 'https://i0.hdslb.com/b.jpg'],
+    url: 'https://www.bilibili.com/opus/9001',
+  });
+  assert.equal(page.items[1].title, '普通投稿');
+  assert.equal(page.items[1].text, '投稿了视频\n\n视频简介');
+  assert.equal(page.items[1].images[0], 'https://i0.hdslb.com/c.jpg');
+  assert.deepEqual(page.items[1].video, {
+    bvid: 'BV1DYN', title: '普通投稿', cover: 'https://i0.hdslb.com/c.jpg', durationSec: 201,
+  });
+  assert.equal(page.items[1].pinned, false);
+  assert.equal(page.items[2].title, '转发 @原作者 的动态「原动态标题」');
+  assert.equal(page.items[2].text, '转发评论');
+  assert.equal(page.items[2].images[0], 'https://i0.hdslb.com/d.jpg');
+  assert.deepEqual(page.items[2].origin, {
+    id: '8001', type: 'DYNAMIC_TYPE_DRAW', authorName: '原作者', title: '原动态标题',
+    text: '原动态正文', images: ['https://i0.hdslb.com/d.jpg'], url: 'https://www.bilibili.com/opus/8001',
+  });
+  assert.equal(normalizeDynamicItem({ id_str: 'missing-author', type: 'DYNAMIC_TYPE_WORD', modules: {} }).title, 'B 站动态');
+  assert.equal(normalizeDynamicItem({ type: 'DYNAMIC_TYPE_WORD' }), null);
+
+  const feed = requests.find((request) => request.url.pathname === '/x/polymer/web-dynamic/v1/feed/space');
+  assert.equal(feed.url.searchParams.get('host_mid'), '52522');
+  assert.equal(feed.url.searchParams.get('offset'), '');
+  assert.equal(feed.url.searchParams.get('timezone_offset'), '-480');
+  assert.match(feed.url.searchParams.get('features') ?? '', /opusBigCover/);
+  assert.match(feed.url.searchParams.get('w_rid') ?? '', /^[a-f0-9]{32}$/);
+  assert.equal(feed.headers.Referer, 'https://space.bilibili.com/52522/dynamic');
+  assert.equal(feed.headers.Origin, 'https://space.bilibili.com');
+  assert.equal(feed.headers.Cookie, 'SESSDATA=session-secret');
 });

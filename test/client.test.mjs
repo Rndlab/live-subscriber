@@ -139,6 +139,9 @@ test('client registers dictionaries, three slots and a working composer shortcut
   for (const dictionary of dictionaries.values()) {
     for (const key of literalKeys) assert.equal(typeof dictionary[key], 'string', `missing dictionary key ${key}`);
   }
+  // The Host reports subtitle retry counts as numbers, not arrays.
+  assert.ok(!source.includes('subtitleRetry.ready?.length'));
+  assert.ok(source.includes('result.subtitleRetry.ready ?? 0'));
 
   const t = (key) => dictionaries.get('en')[key] ?? key;
   const badgeHost = composer.component({ t, ctx });

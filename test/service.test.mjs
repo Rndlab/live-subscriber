@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { BiliError } from '../lib/bilibili.js';
 import {
-  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, isReplayCollection, normalizeFilters, normalizeReportDate,
-  parseSummaryOutput, shanghaiDate, todayShanghai, transcriptForModel, yesterdayShanghai,
+  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, SUBTITLE_RETRY_DELAYS_MS, isReplayCollection,
+  normalizeFilters, normalizeReportDate, parseAggregateOutput, parseSummaryOutput, reportPeriodRange, shanghaiDate,
+  todayShanghai, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
 
 const DAY = 86400;
@@ -90,7 +91,7 @@ function makeCtx({ credentials = makeCredentials(), llm, selection = null } = {}
 
 function subscription(overrides = {}) {
   return {
-    mid: 42, name: '测试主播', face: '', filters: { mode: 'all', keywords: [], seasonId: null },
+    mid: 42, name: '测试主播', face: '', filters: { mode: 'all', keywords: [], seasonId: null, includeDynamics: true },
     baselineAt: NOW_SEC, createdAt: NOW - 100000, lastSyncAt: null, lastError: null, ...overrides,
   };
 }
@@ -102,6 +103,14 @@ function video(bvid = 'BV1', overrides = {}) {
     url: `https://www.bilibili.com/video/${bvid}`, discoveredAt: NOW,
     subtitle: { status: 'ready', lan: 'ai-zh', lanDoc: 'AI 字幕', lines: [{ from: 65, to: 70, text: '今天我们聊了三件事。' }] },
     summary: null, ...overrides,
+  };
+}
+
+function dynamic(id = 'dyn-1', overrides = {}) {
+  return {
+    id, type: 'DYNAMIC_TYPE_WORD', pinned: false, pubdate: YESTERDAY_PUB, authorName: '测试主播',
+    title: '一条测试动态', text: '今天的动态正文', images: ['https://i0.hdslb.com/dynamic.jpg'],
+    url: `https://www.bilibili.com/opus/${id}`, ...overrides,
   };
 }
 
@@ -119,22 +128,23 @@ test('date, filter, transcript and summary parsing helpers follow the documented
     assert.throws(() => normalizeReportDate(invalid, NOW), (error) => error.code === 'BAD_DATE', invalid);
   }
 
-  assert.deepEqual(normalizeFilters({}), { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null });
+  assert.deepEqual(normalizeFilters({}), { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null, includeDynamics: true });
   assert.deepEqual(
     normalizeFilters({ keywords: ' 直播回放, 录播，直播回放、 字幕版 ' }),
-    { mode: 'keywords', keywords: ['直播回放', '录播', '字幕版'], seasonId: null },
+    { mode: 'keywords', keywords: ['直播回放', '录播', '字幕版'], seasonId: null, includeDynamics: true },
   );
-  assert.deepEqual(normalizeFilters({ keywords: [] }), { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null });
-  assert.deepEqual(normalizeFilters({ mode: 'all', keywords: ['ignored'] }), { mode: 'all', keywords: [], seasonId: null });
-  assert.deepEqual(normalizeFilters({ mode: 'collection', seasonId: 123 }), { mode: 'collection', keywords: [], seasonId: '123' });
+  assert.deepEqual(normalizeFilters({ keywords: [] }), { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null, includeDynamics: true });
+  assert.deepEqual(normalizeFilters({ mode: 'all', keywords: ['ignored'] }), { mode: 'all', keywords: [], seasonId: null, includeDynamics: true });
+  assert.deepEqual(normalizeFilters({ mode: 'collection', seasonId: 123 }), { mode: 'collection', keywords: [], seasonId: '123', includeDynamics: true });
+  assert.equal(normalizeFilters({ includeDynamics: false }).includeDynamics, false);
   assert.throws(() => normalizeFilters({ mode: 'collection' }), (error) => error.code === 'BAD_FILTER');
   assert.deepEqual(
-    normalizeFilters({}, { mode: 'keywords', keywords: ['旧关键词'], seasonId: null }),
-    { mode: 'keywords', keywords: ['旧关键词'], seasonId: null },
+    normalizeFilters({}, { mode: 'keywords', keywords: ['旧关键词'], seasonId: null, includeDynamics: false }),
+    { mode: 'keywords', keywords: ['旧关键词'], seasonId: null, includeDynamics: false },
   );
   assert.deepEqual(
     normalizeFilters({}, { mode: 'collection', keywords: [], seasonId: '88' }),
-    { mode: 'collection', keywords: [], seasonId: '88' },
+    { mode: 'collection', keywords: [], seasonId: '88', includeDynamics: true },
   );
 
   assert.equal(
@@ -161,6 +171,14 @@ test('date, filter, transcript and summary parsing helpers follow the documented
   });
   assert.throws(() => parseSummaryOutput('这不是 JSON'), (error) => error.code === 'MODEL_BAD_OUTPUT');
   assert.throws(() => parseSummaryOutput('{"summary":""}'), (error) => error.code === 'MODEL_BAD_OUTPUT');
+
+  assert.deepEqual(reportPeriodRange('week', '2026-12-15', NOW), { from: '2026-12-14', to: '2026-12-15' });
+  assert.deepEqual(reportPeriodRange('week', '2026-12-10', NOW), { from: '2026-12-07', to: '2026-12-13' });
+  assert.deepEqual(reportPeriodRange('month', '2026-12-15', NOW), { from: '2026-12-01', to: '2026-12-15' });
+  assert.deepEqual(reportPeriodRange('month', '2026-11-05', NOW), { from: '2026-11-01', to: '2026-11-30' });
+  assert.throws(() => reportPeriodRange('year', '2026-12-15', NOW), (error) => error.code === 'BAD_PERIOD');
+  assert.deepEqual(parseAggregateOutput('```json\n{"summary":" 周期摘要 ","points":["要点一","要点二"]}\n```'), { summary: '周期摘要', points: ['要点一', '要点二'] });
+  assert.throws(() => parseAggregateOutput('{"summary":""}'), (error) => error.code === 'MODEL_BAD_OUTPUT');
 });
 
 test('QR login stores only the grant in credentials and logout removes it', async (t) => {
@@ -203,7 +221,7 @@ test('QR login stores only the grant in credentials and logout removes it', asyn
   assert.equal(status.account.hasCredential, true);
   assert.equal(status.account.mid, 1001);
   assert.equal(status.yesterday, YESTERDAY);
-  const persisted = await readFile(path.join(service.home, 'data.json'), 'utf8');
+  const persisted = await readFile(path.join(service.home, 'state.json'), 'utf8');
   assert.ok(!persisted.includes('session-secret'));
   assert.ok(!persisted.includes('refresh-token'));
   assert.ok(!persisted.includes('SESSDATA'));
@@ -269,25 +287,26 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
     async collectionPage() { throw new Error('collectionPage should not be called'); },
     async collectionDirectory() { return { items: [], page: { num: 1, size: 20, total: 0 } }; },
     async seriesPage() { throw new Error('seriesPage should not be called'); },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
   };
   service._newClient = () => fake;
 
   const first = await service.addSubscription({ mid: 42, mode: 'all' });
   assert.equal(first.name, 'UP 42');
-  assert.deepEqual(first.filters, { mode: 'all', keywords: [], seasonId: null });
+  assert.deepEqual(first.filters, { mode: 'all', keywords: [], seasonId: null, includeDynamics: true });
   assert.equal(first.baselineAt, NOW_SEC);
   await assert.rejects(service.addSubscription({ mid: 42, mode: 'all' }), (error) => error.code === 'ALREADY_SUBSCRIBED');
   await assert.rejects(service.addSubscription({ mid: 'abc' }), (error) => error.code === 'BAD_UID');
 
   const updated = await service.updateSubscription({ mid: 42, mode: 'collection', seasonId: '123' });
-  assert.deepEqual(updated.filters, { mode: 'collection', keywords: [], seasonId: '123' });
+  assert.deepEqual(updated.filters, { mode: 'collection', keywords: [], seasonId: '123', includeDynamics: true });
   // Editing only keywords on an existing collection subscription keeps its seasonId.
   assert.deepEqual((await service.updateSubscription({ mid: 42, mode: 'collection' })).filters.seasonId, '123');
   const keywordSub = await service.updateSubscription({ mid: 42, mode: 'keywords', keywords: ['直播回放', '录播'] });
-  assert.deepEqual(keywordSub.filters, { mode: 'keywords', keywords: ['直播回放', '录播'], seasonId: null });
+  assert.deepEqual(keywordSub.filters, { mode: 'keywords', keywords: ['直播回放', '录播'], seasonId: null, includeDynamics: true });
   await assert.rejects(service.updateSubscription({ mid: 42, mode: 'collection' }), (error) => error.code === 'BAD_FILTER');
   const allAgain = await service.updateSubscription({ mid: 42, mode: 'all' });
-  assert.deepEqual(allAgain.filters, { mode: 'all', keywords: [], seasonId: null });
+  assert.deepEqual(allAgain.filters, { mode: 'all', keywords: [], seasonId: null, includeDynamics: true });
 
   uploads = [
     { bvid: 'BVOLD', title: '旧录像', description: '', tname: '直播', pubdate: NOW_SEC - 100, durationSec: 60, cover: '' },
@@ -298,11 +317,17 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
   assert.equal(synced.mode, 'new');
   assert.equal(synced.added, 1);
   assert.equal(synced.checked, 3);
+  assert.equal(synced.dynamicsAdded, 0);
+  assert.equal(synced.dynamicsChecked, 0);
+  // A newly added video is immediately eligible for the first subtitle attempt.
+  assert.deepEqual(synced.subtitleRetry, { checked: 1, ready: 1, none: 0, error: 0, readyDates: ['2026-12-15'] });
   assert.deepEqual(synced.results[0], {
     mid: 42, ok: true, checked: 3, added: 1, skipped: 1, duplicates: 0, pages: 1, replayCollections: [], warnings: [],
+    dynamics: { checked: 0, added: 0, skipped: 0, duplicates: 0, pages: 1 },
   });
   assert.ok(service.state.videos.BVNEW);
-  assert.equal(service.state.videos.BVNEW.subtitle.status, 'pending');
+  assert.equal(service.state.videos.BVNEW.subtitle.status, 'ready');
+  assert.equal(service.state.videos.BVNEW.subtitle.attempts, undefined);
   assert.equal(service.state.videos.BVNEW.url, 'https://www.bilibili.com/video/BVNEW');
   assert.equal(service.state.videos.BVOLD, undefined);
   assert.equal(service.state.videos.BVFUTURE, undefined);
@@ -338,7 +363,7 @@ test('subscriptions normalize filters and sync only adds new matching uploads un
   await assert.rejects(service.sync({ mid: 999 }), (error) => error.code === 'NOT_FOUND');
 
   const keywords = await service.addSubscription({ mid: 77 });
-  assert.deepEqual(keywords.filters, { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null });
+  assert.deepEqual(keywords.filters, { mode: 'keywords', keywords: DEFAULT_KEYWORDS, seasonId: null, includeDynamics: true });
   const kwResult = await service.sync({ mid: 77 });
   assert.equal(kwResult.added, 1);
   assert.equal(detailCalls, 1);
@@ -397,7 +422,7 @@ test('an expired cookie is refreshed once and saved; failed refresh marks the ac
   });
   await assert.rejects(failed.addSubscription({ mid: 42, mode: 'all' }), (error) => error.code === 'AUTH_REQUIRED' && /重新扫码登录/.test(error.message));
   assert.equal(failed.state.account.needsRelogin, true);
-  const persisted = JSON.parse(await readFile(path.join(failed.home, 'data.json'), 'utf8'));
+  const persisted = JSON.parse(await readFile(path.join(failed.home, 'state.json'), 'utf8'));
   assert.equal(persisted.account.needsRelogin, true);
   assert.equal(persisted.subscriptions.length, 0);
 });
@@ -424,12 +449,15 @@ test('generateReport summarizes yesterday videos through the default model, then
     reports: {},
   };
   const service = new LiveSubscriberService(ctx, { dataDir: dir, now: () => NOW, initialState: state });
-  const syncResult = { mode: 'new', days: 3, added: 0, checked: 0, results: [] };
+  const emptyRetry = { checked: 0, ready: 0, none: 0, error: 0, readyDates: [] };
+  const syncResult = {
+    mode: 'new', days: 3, added: 0, checked: 0, dynamicsAdded: 0, dynamicsChecked: 0, results: [], subtitleRetry: emptyRetry,
+  };
   service._syncInternal = async () => syncResult;
 
   const result = await service.generateReport({});
   assert.equal(result.report.date, YESTERDAY);
-  assert.deepEqual(result.sync, { added: 0, checked: 0, results: [] });
+  assert.deepEqual(result.sync, { added: 0, checked: 0, dynamicsAdded: 0, results: [], subtitleRetry: emptyRetry });
   assert.equal(result.report.overview.newVideos, 1);
   assert.equal(result.report.overview.streamers, 1);
   assert.deepEqual(result.report.overview.points, ['今日要点一', '今日要点二', '今日要点三']);
@@ -455,8 +483,10 @@ test('generateReport summarizes yesterday videos through the default model, then
   assert.ok(summaryCall.messages[0].content[0].text.includes('150-300字'));
   assert.match(llm.calls[1].messages[0].content[0].text, /下面是 2026-12-14/);
 
-  const persisted = JSON.parse(await readFile(path.join(dir, 'data.json'), 'utf8'));
-  assert.equal(persisted.reports[YESTERDAY].items.length, 1);
+  const persisted = JSON.parse(await readFile(path.join(dir, 'state.json'), 'utf8'));
+  const persistedReport = JSON.parse(await readFile(path.join(dir, 'reports', `${YESTERDAY}.json`), 'utf8'));
+  assert.equal(persistedReport.items.length, 1);
+  assert.equal(persisted.reports[YESTERDAY].newVideos, 1);
   assert.equal(persisted.videos.BV1.summary.summary, item.summary);
   assert.equal(persisted.videos.BVTODAY.summary, null);
 
@@ -646,6 +676,7 @@ test('sync auto-discovers livestream-replay collections/lists and applies the no
   const calls = { directory: [], seasons: [], series: [] };
   service._newClient = () => ({
     async uploadsPage() { return []; },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
     async collectionDirectory(mid, page, pageSize) {
       calls.directory.push([mid, page, pageSize]);
       assert.equal(mid, 42);
@@ -699,7 +730,11 @@ test('sync auto-discovers livestream-replay collections/lists and applies the no
   assert.deepEqual(service.state.videos.BVREPLAYNEW.replayCollection, { kind: 'series', id: '214408', title: '直播回放' });
   assert.deepEqual(service.state.videos.BVSEASON.replayCollection, { kind: 'season', id: '6331503', title: '往期录播' });
   assert.equal(service.state.videos.BVREPLAYNEW.ownerMid, 42);
-  assert.equal(service.state.videos.BVREPLAYNEW.subtitle.status, 'pending');
+  // The first automatic subtitle attempt is due immediately; this fake has no
+  // videoDetail(), so it records an error with the first backoff.
+  assert.equal(service.state.videos.BVREPLAYNEW.subtitle.status, 'error');
+  assert.equal(service.state.videos.BVREPLAYNEW.subtitle.attempts, 1);
+  assert.equal(service.state.videos.BVREPLAYNEW.subtitle.nextRetryAt, NOW + SUBTITLE_RETRY_DELAYS_MS[0]);
   assert.equal(service.state.videos.BVREPLAYOLD, undefined, 'baseline still applies outside backfill');
 });
 
@@ -715,6 +750,7 @@ test('a failed replay list or directory is a warning and does not discard normal
   let directoryFails = false;
   service._newClient = () => ({
     async uploadsPage() { return uploads; },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
     async collectionDirectory() {
       if (directoryFails) throw new Error('目录暂时不可用');
       return {
@@ -761,6 +797,7 @@ test('manual collection mode reads only its chosen season and never auto-discove
   let directoryCalls = 0;
   service._newClient = () => ({
     async uploadsPage() { throw new Error('uploads must not be read in manual collection mode'); },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
     async collectionDirectory() { directoryCalls++; return { items: [], page: { total: 0 } }; },
     async seriesPage() { throw new Error('series must not be read in manual collection mode'); },
     async collectionPage(mid, seasonId, page, pageSize) {
@@ -779,4 +816,312 @@ test('manual collection mode reads only its chosen season and never auto-discove
   assert.equal(directoryCalls, 0);
   assert.ok(service.state.videos.BVCHOSEN);
   assert.equal(service.state.videos.BVCHOSEN.replayCollection, undefined);
+});
+
+test('subtitle retry backoff resumes when due and refreshes an existing daily report', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const selection = { provider: 'deepseek-account', model: 'deepseek-flash' };
+  let now = NOW;
+  const llm = fakeLlm(() => JSON.stringify({
+    summary: '恢复字幕后生成的摘要。', points: ['要点一', '要点二', '要点三'], highlights: [],
+  }));
+  const ctx = makeCtx({ credentials, llm, selection });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => now,
+    initialState: {
+      version: 1, account: null, subscriptions: [subscription({ baselineAt: NOW_SEC - DAY })],
+      videos: { BVWAIT: video('BVWAIT', { cid: 777, subtitle: { status: 'pending' }, summary: null }) },
+      reports: {},
+    },
+  });
+  let metaCalls = 0;
+  let subtitlesAvailable = false;
+  service._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory() { return { items: [], page: { total: 0 } }; },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
+    async subtitleMeta() {
+      metaCalls++;
+      return subtitlesAvailable
+        ? [{ lan: 'ai-zh', lan_doc: 'AI 字幕', subtitle_url: 'https://example.test/sub.json' }]
+        : [];
+    },
+    async subtitleBody() { return [{ from: 1, to: 2, text: '直播里聊了测试话题。' }]; },
+  });
+
+  // Syncing retries once, then the forced retry from "generate report" gets
+  // the second attempt; neither path may call the model without subtitles.
+  const first = await service.generateReport({ date: YESTERDAY });
+  assert.equal(first.report.items[0].summaryStatus, 'no_subtitle');
+  assert.equal(first.sync.subtitleRetry.checked, 1);
+  assert.equal(first.sync.subtitleRetry.none, 1);
+  const savedSubtitle = service.state.videos.BVWAIT.subtitle;
+  assert.equal(savedSubtitle.status, 'none');
+  assert.equal(savedSubtitle.attempts, 2);
+  assert.equal(savedSubtitle.nextRetryAt, NOW + SUBTITLE_RETRY_DELAYS_MS[1]);
+  assert.equal(metaCalls, 2);
+  assert.equal(llm.calls.length, 0);
+  assert.deepEqual((await service.getStatus()).retryQueue, { total: 1, due: 0, waiting: 1, exhausted: 0 });
+
+  now += 1000;
+  const early = await service.sync({ mode: 'new' });
+  assert.equal(early.subtitleRetry.checked, 0, 'a retry before nextRetryAt must be skipped');
+  assert.equal(metaCalls, 2);
+
+  now = savedSubtitle.nextRetryAt;
+  subtitlesAvailable = true;
+  const resumed = await service.sync({ mode: 'new' });
+  assert.equal(resumed.subtitleRetry.checked, 1);
+  assert.equal(resumed.subtitleRetry.ready, 1);
+  assert.deepEqual(resumed.subtitleRetry.readyDates, [YESTERDAY]);
+  assert.equal(resumed.retryReports?.length, 1);
+  assert.equal(resumed.retryReports[0].ok, true);
+  assert.equal(resumed.retryReports[0].newVideos, 1);
+  const refreshed = (await service.getReport({ date: YESTERDAY })).report;
+  assert.equal(refreshed.items[0].summaryStatus, 'ok');
+  assert.equal(refreshed.items[0].summary, '恢复字幕后生成的摘要。');
+  assert.equal(refreshed.items[0].model.model, selection.model);
+  assert.ok(refreshed.overview.points.length > 0);
+  assert.equal(service.state.videos.BVWAIT.subtitle.status, 'ready');
+  assert.equal(service.state.videos.BVWAIT.subtitle.attempts, undefined);
+  assert.equal(llm.calls.length, 2, 'one video summary plus one refreshed overview');
+  assert.equal((await service.getStatus()).retryQueue.total, 0);
+});
+
+test('subtitle retry backs off exponentially, stops after the final delay and can be forced manually', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  let now = NOW;
+  const service = new LiveSubscriberService(makeCtx({ credentials }), {
+    dataDir: await makeDir(t), now: () => now,
+    initialState: {
+      version: 1, account: null, subscriptions: [subscription({ baselineAt: NOW_SEC - DAY })],
+      videos: { BVWAIT: video('BVWAIT', { cid: 777, subtitle: { status: 'pending' }, summary: null }) },
+      reports: {},
+    },
+  });
+  let metaCalls = 0;
+  service._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory() { return { items: [], page: { total: 0 } }; },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
+    async subtitleMeta() { metaCalls++; return []; },
+  });
+
+  await service.sync({ mode: 'new' });
+  for (let attempt = 2; attempt <= SUBTITLE_RETRY_DELAYS_MS.length; attempt++) {
+    const previousNext = service.state.videos.BVWAIT.subtitle.nextRetryAt;
+    now = previousNext;
+    const result = await service.sync({ mode: 'new' });
+    assert.equal(result.subtitleRetry.none, 1, `attempt ${attempt}`);
+    assert.equal(service.state.videos.BVWAIT.subtitle.attempts, attempt);
+    assert.equal(service.state.videos.BVWAIT.subtitle.nextRetryAt, now + SUBTITLE_RETRY_DELAYS_MS[attempt - 1]);
+  }
+  now = service.state.videos.BVWAIT.subtitle.nextRetryAt;
+  const finalAttempt = await service.sync({ mode: 'new' });
+  assert.equal(finalAttempt.subtitleRetry.none, 1);
+  assert.equal(service.state.videos.BVWAIT.subtitle.attempts, SUBTITLE_RETRY_DELAYS_MS.length + 1);
+  assert.equal(service.state.videos.BVWAIT.subtitle.nextRetryAt, null);
+  assert.deepEqual((await service.getStatus()).retryQueue, { total: 1, due: 0, waiting: 0, exhausted: 1 });
+
+  const callsAtExhaustion = metaCalls;
+  now += 30 * DAY;
+  const paused = await service.sync({ mode: 'new' });
+  assert.equal(paused.subtitleRetry.checked, 0, 'exhausted videos pause automatic retries');
+  assert.equal(metaCalls, callsAtExhaustion);
+
+  const forced = await service.generateReport({ date: YESTERDAY });
+  assert.equal(forced.report.items[0].summaryStatus, 'no_subtitle');
+  assert.equal(forced.report.items[0].attempts, SUBTITLE_RETRY_DELAYS_MS.length + 2);
+  assert.equal(metaCalls, callsAtExhaustion + 1, 'manual report generation still forces one subtitle retry');
+  assert.equal(service.state.videos.BVWAIT.subtitle.nextRetryAt, null);
+});
+
+test('dynamics are synced into state and daily reports, respect the baseline, and can be disabled', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const selection = { provider: 'deepseek-account', model: 'deepseek-flash' };
+  const llm = fakeLlm(() => JSON.stringify({ points: ['今天主播发布了一条新动态'] }));
+  const ctx = makeCtx({ credentials, llm, selection });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: {
+      version: 1, account: null, subscriptions: [subscription({ baselineAt: NOW_SEC - DAY })],
+      videos: {}, reports: {},
+    },
+  });
+  let dynamicsCalls = 0;
+  service._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory() { return { items: [], page: { total: 0 } }; },
+    async dynamicsPage(mid) {
+      dynamicsCalls++;
+      assert.equal(mid, 42);
+      return {
+        offset: 'next-offset', hasMore: true,
+        items: [
+          dynamic('dyn-new', { title: '今天的新动态', text: '今天的新内容', pubdate: YESTERDAY_PUB, ownerName: '测试主播' }),
+          dynamic('dyn-old', { pubdate: NOW_SEC - DAY - 100 }),
+          dynamic('dyn-future', { pubdate: NOW_SEC + 7200 }),
+        ],
+      };
+    },
+  });
+
+  const synced = await service.sync({ mid: 42 });
+  assert.equal(synced.added, 0);
+  assert.equal(synced.dynamicsAdded, 1);
+  assert.equal(synced.dynamicsChecked, 3);
+  assert.deepEqual(synced.results[0].dynamics, { checked: 3, added: 1, skipped: 1, duplicates: 0, pages: 1 });
+  assert.equal(service.state.dynamics['dyn-new'].ownerMid, 42);
+  assert.equal(service.state.dynamics['dyn-new'].ownerName, '测试主播');
+  assert.equal(service.state.dynamics['dyn-old'], undefined);
+  assert.equal(service.state.dynamics['dyn-future'], undefined);
+
+  const generated = await service.generateReport({ date: YESTERDAY });
+  assert.equal(generated.report.overview.newVideos, 0);
+  assert.equal(generated.report.overview.newDynamics, 1);
+  assert.equal(generated.report.overview.streamers, 1);
+  assert.equal(generated.report.items.length, 1);
+  assert.equal(generated.report.items[0].kind, 'dynamic');
+  assert.equal(generated.report.items[0].id, 'dyn-new');
+  assert.equal(generated.report.items[0].summaryStatus, 'dynamic');
+  assert.equal(generated.report.model.model, selection.model);
+  assert.equal(llm.calls.length, 1, 'a day with only dynamics still gets a model-written overview');
+  assert.match(llm.calls[0].messages[0].content[0].text, /UP 主动态/);
+  assert.match(llm.calls[0].messages[0].content[0].text, /今天的新内容/);
+
+  const repeated = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 1, 'an unchanged report reuses its overview without another model call');
+  assert.deepEqual(repeated.report.overview.points, ['今天主播发布了一条新动态']);
+
+  await service.updateSubscription({ mid: 42, includeDynamics: false });
+  assert.equal(service.state.subscriptions[0].filters.includeDynamics, false);
+  const callsBeforeDisabled = dynamicsCalls;
+  service._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory() { return { items: [], page: { total: 0 } }; },
+    async dynamicsPage() { throw new Error('disabled dynamics must not be fetched'); },
+  });
+  const disabled = await service.generateReport({ date: YESTERDAY });
+  assert.equal(dynamicsCalls, callsBeforeDisabled);
+  assert.equal(disabled.report.overview.newDynamics, 0);
+  assert.equal(disabled.report.items.length, 0);
+  assert.equal(disabled.sync.dynamicsAdded, 0);
+  assert.equal(llm.calls.length, 1);
+});
+
+test('legacy data.json migrates to version 2 state and per-date report shards', async (t) => {
+  const dir = await makeDir(t);
+  const oldReport = {
+    date: YESTERDAY, generatedAt: NOW - 10, model: { provider: 'old', model: 'old-model' },
+    overview: { newVideos: 1, newDynamics: 0, streamers: 1, points: ['旧速览'] },
+    items: [{
+      kind: 'video', bvid: 'BVOLD', title: '旧日报条目', ownerName: '测试主播', ownerMid: 42,
+      summaryStatus: 'ok', summary: '旧总结', points: ['旧要点'], pubdate: YESTERDAY_PUB,
+      url: 'https://www.bilibili.com/video/BVOLD',
+    }],
+  };
+  const legacy = {
+    version: 1, account: null, subscriptions: [subscription()], videos: { BVOLD: video('BVOLD') },
+    reports: { [YESTERDAY]: oldReport },
+  };
+  await writeFile(path.join(dir, 'data.json'), JSON.stringify(legacy), 'utf8');
+
+  const service = new LiveSubscriberService(makeCtx(), { dataDir: dir, now: () => NOW });
+  const loaded = await service.getReport({ date: YESTERDAY });
+  assert.equal(loaded.report.items[0].summary, '旧总结');
+  const index = JSON.parse(await readFile(path.join(dir, 'state.json'), 'utf8'));
+  assert.equal(index.version, 2);
+  assert.equal(index.videos.BVOLD.bvid, 'BVOLD');
+  assert.deepEqual(index.dynamics, {});
+  assert.deepEqual(index.aggregates, {});
+  assert.deepEqual(index.reports[YESTERDAY], {
+    date: YESTERDAY, generatedAt: NOW - 10, newVideos: 1, newDynamics: 0, streamers: 1, ok: 1,
+  });
+  assert.equal(index.reports[YESTERDAY].items, undefined, 'full report bodies stay out of the state index');
+  const shard = JSON.parse(await readFile(path.join(dir, 'reports', `${YESTERDAY}.json`), 'utf8'));
+  assert.equal(shard.items[0].summary, '旧总结');
+  const backup = JSON.parse(await readFile(path.join(dir, 'data.v1.json.bak'), 'utf8'));
+  assert.equal(backup.version, 1);
+  assert.equal(backup.reports[YESTERDAY].items[0].summary, '旧总结');
+  await assert.rejects(readFile(path.join(dir, 'data.json'), 'utf8'), (error) => error.code === 'ENOENT');
+
+  const again = new LiveSubscriberService(makeCtx(), { dataDir: dir, now: () => NOW });
+  assert.equal((await again.getReport({ date: YESTERDAY })).report.items[0].summary, '旧总结');
+  assert.equal(again.state.version, 2);
+});
+
+test('daily report export and weekly aggregate use the persisted report data', async (t) => {
+  const dir = await makeDir(t);
+  const selection = { provider: 'deepseek-account', model: 'deepseek-flash' };
+  const llm = fakeLlm((options) => {
+    assert.match(options.messages[0].content[0].text, /周报聚合/);
+    return JSON.stringify({ summary: '本周直播内容集中在测试话题。', points: ['本周新增了测试回放', '主播还发布了一条动态'] });
+  });
+  const ctx = makeCtx({ llm, selection });
+  const report14 = {
+    date: YESTERDAY, generatedAt: NOW - 1000, model: selection,
+    overview: { newVideos: 1, newDynamics: 1, streamers: 1, points: ['昨日速览'] },
+    items: [
+      {
+        kind: 'video', bvid: 'BVEXP', title: '测试回放', ownerName: '测试主播', ownerMid: 42,
+        summaryStatus: 'ok', summary: '这是一段足够长的测试摘要。', points: ['测试要点'],
+        highlights: [{ time: '00:01', note: '亮点' }], subtitle: { lan: 'ai-zh', lanDoc: 'AI 字幕' },
+        model: selection, pubdate: YESTERDAY_PUB, url: 'https://www.bilibili.com/video/BVEXP',
+      },
+      {
+        kind: 'dynamic', id: 'dyn-exp', title: '测试动态', text: '这是动态正文', ownerName: '测试主播',
+        ownerMid: 42, pubdate: YESTERDAY_PUB, url: 'https://www.bilibili.com/opus/dyn-exp', images: [],
+        summaryStatus: 'dynamic',
+      },
+    ],
+  };
+  const report15 = {
+    date: '2026-12-15', generatedAt: NOW - 500,
+    overview: { newVideos: 1, newDynamics: 0, streamers: 1, points: ['今日速览'] },
+    items: [{
+      kind: 'video', bvid: 'BVNS', title: '无字幕视频', ownerName: '测试主播', ownerMid: 42,
+      summaryStatus: 'no_subtitle', message: '无字幕', pubdate: TODAY_PUB, url: 'https://www.bilibili.com/video/BVNS',
+    }],
+  };
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: dir, now: () => NOW,
+    initialState: {
+      version: 2, account: null, subscriptions: [subscription()], videos: {}, dynamics: {},
+      reports: { [YESTERDAY]: report14, '2026-12-15': report15 }, aggregates: {},
+    },
+  });
+
+  const exported = await service.exportReport({ date: YESTERDAY });
+  assert.equal(exported.filename, `${YESTERDAY}-live-subscriber.md`);
+  assert.equal(exported.mime, 'text/markdown;charset=utf-8');
+  assert.match(exported.markdown, /# 2026-12-14 Live Subscriber 日报/);
+  assert.match(exported.markdown, /## 收录视频/);
+  assert.match(exported.markdown, /### 测试回放/);
+  assert.match(exported.markdown, /这是一段足够长的测试摘要。/);
+  assert.match(exported.markdown, /## UP 主动态/);
+  assert.match(exported.markdown, /这是动态正文/);
+  await assert.rejects(service.exportReport({ date: '2026-12-10' }), (error) => error.code === 'REPORT_NOT_FOUND');
+
+  const aggregated = await service.aggregateReport({ period: 'week', date: '2026-12-15' });
+  assert.equal(aggregated.filename, 'week-2026-12-14-2026-12-15-live-subscriber.md');
+  assert.deepEqual(aggregated.aggregate.sourceDates, [YESTERDAY, '2026-12-15']);
+  assert.deepEqual(aggregated.aggregate.stats, {
+    days: 2, totalDays: 2, newVideos: 2, newDynamics: 1, okVideos: 1, noSubtitle: 1, errors: 0, streamers: 1,
+  });
+  assert.equal(aggregated.aggregate.model.model, selection.model);
+  assert.equal(aggregated.aggregate.summary, '本周直播内容集中在测试话题。');
+  assert.deepEqual(aggregated.aggregate.points, ['本周新增了测试回放', '主播还发布了一条动态']);
+  assert.match(aggregated.markdown, /2026-12-14 至 2026-12-15/);
+  assert.match(aggregated.markdown, /本周直播内容集中在测试话题。/);
+  assert.match(aggregated.markdown, /主播还发布了一条动态/);
+  assert.equal(llm.calls.length, 1);
+  assert.match(llm.calls[0].messages[0].content[0].text, /测试回放/);
+  assert.match(llm.calls[0].messages[0].content[0].text, /测试动态/);
+
+  await assert.rejects(service.aggregateReport({ period: 'week', date: '2026-12-08' }), (error) => error.code === 'NO_REPORTS');
+  const reloaded = new LiveSubscriberService(ctx, { dataDir: dir, now: () => NOW });
+  await reloaded.getStatus();
+  assert.equal(reloaded.state.aggregates['week:2026-12-14'].summary, '本周直播内容集中在测试话题。');
+  assert.deepEqual(reloaded.state.aggregates['week:2026-12-14'].sourceDates, [YESTERDAY, '2026-12-15']);
+  assert.equal((await reloaded.getReport({ date: YESTERDAY })).report.items[0].summary, '这是一段足够长的测试摘要。');
 });

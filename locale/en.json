@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Live Subscriber",
-    "description": "Follow Bilibili uploaders, read Bilibili subtitles, and generate AI daily reports with your DeepSeek Harness default model."
+    "description": "Follow Bilibili uploaders, uploads and creator dynamics; summarize videos from Bilibili subtitles with your DSH default model; export illustrated daily reports and weekly/monthly roundups."
   }
 }

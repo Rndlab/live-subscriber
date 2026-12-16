@@ -18,21 +18,24 @@ window.__ModuleLoader__.load({
     const dictionaries = {
       en: {
         panelLabel: 'Live Subscriber', panelTitle: 'Live Subscriber',
-        panelSubtitle: 'Follow Bilibili creators, read Bilibili-provided subtitles, and generate daily livestream reports with your DSH default model.',
+        panelSubtitle: 'Follow Bilibili creators, sync uploads, livestream replays and creator dynamics, then turn Bilibili subtitles and original posts into illustrated daily reports with your DSH default model.',
         tabReports: 'Daily reports', tabSubscriptions: 'Subscriptions', tabAccount: 'Account', refresh: 'Refresh', refreshing: 'Refreshing…',
         loading: 'Loading…', loadFailed: 'Failed to load Live Subscriber.', retry: 'Retry', notLoggedInChip: 'Not signed in', open: 'Open',
         notLoggedInTitle: 'Not signed in to Bilibili',
-        reportTitle: 'Daily report', reportHint: 'Pick a date to view or generate a report. The default is yesterday (Asia/Shanghai); you can also pick today for a partial report up to now. Models are only called when collected videos for that day have usable subtitles.',
+        reportTitle: 'Daily report', reportHint: 'Pick a date to view or generate a report. The default is yesterday (Asia/Shanghai); today is also available for a partial report up to now. Videos need usable Bilibili subtitles for per-item summaries; creator dynamics enter the report and overview as original posts.',
         dateLabel: 'Report date', viewReport: 'View report', generateReport: 'Generate report', generating: 'Syncing and summarizing…', reportLoading: 'Reading report…',
-        generatingHint: 'Trying to fetch new uploads first. Videos without subtitles are skipped and do not call the model.', invalidDate: 'Please choose a valid date.',
-        noReport: 'There is no report for this date yet. Click “Generate report” to create one.', emptyDay: 'No new collected videos for this date; the model was not called.',
+        generatingHint: 'Syncing uploads, replay collections and creator dynamics first. Due subtitle retries run automatically; videos without subtitles do not call the model.', invalidDate: 'Please choose a valid date.',
+        noReport: 'There is no report for this date yet. Click “Generate report” to create one.', emptyDay: 'No new collected videos or creator dynamics for this date; the model was not called.',
         reportsList: 'Existing reports', todayHint: 'Today is still in progress. Generating today covers 00:00 until the current moment; you can regenerate it later.',
-        overviewTitle: 'Today at a glance', overviewNew: 'New collected videos', overviewStreamers: 'Creators covered',
-        generatedAt: 'Generated', modelLabel: 'Model', subtitleFrom: 'Subtitles', statusOk: 'Summarized', statusNoSubtitle: 'No subtitles', statusError: 'Generation failed',
-        noSubtitleHint: 'Bilibili has no usable Chinese subtitles for this video yet; it was skipped without a model call. Try again later.',
-        itemErrorHint: 'This item failed; regenerate the report for the same date to retry.', openVideo: 'Open original video on Bilibili',
+        overviewTitle: 'Today at a glance', overviewNew: 'New collected videos', overviewDynamics: 'New creator dynamics', overviewStreamers: 'Creators covered',
+        generatedAt: 'Generated', modelLabel: 'Model', subtitleFrom: 'Subtitles', statusOk: 'Summarized', statusNoSubtitle: 'No subtitles', statusError: 'Generation failed', statusDynamic: 'Original post',
+        noSubtitleHint: 'Bilibili has no usable Chinese subtitles for this video yet; it was skipped and will be retried automatically.', retryNext: 'Next automatic retry', retryPaused: 'Automatic retry is paused; regenerate this report to try again now.',
+        itemErrorHint: 'This item failed; it will be retried according to the subtitle retry schedule, or regenerate this report to try now.', openVideo: 'Open original video on Bilibili', openDynamic: 'Open original post on Bilibili', forwardedFrom: 'Forwarded from',
+        includeDynamicsLabel: 'Include creator dynamics', includeDynamicsHint: 'Dynamics enter the report and today-at-a-glance as original posts (with images and forwarded quotes); they are not summarized individually by the model. Turn this off to collect videos only.', withDynamics: 'includes dynamics', withoutDynamics: 'no dynamics',
+        exportMarkdown: 'Export Markdown', exporting: 'Exporting…', exported: 'Markdown downloaded.', downloadMarkdown: 'Download Markdown',
+        aggregateTitle: 'Weekly / monthly roundup', aggregateHint: 'Builds a roundup from existing daily reports in a natural week (Mon–Sun) or natural month, only up to today. The DSH default model writes the period summary.', aggregateDateLabel: 'Roundup date within the period', periodWeek: 'Natural week (Mon–Sun)', periodMonth: 'Natural month', aggregateButton: 'Generate roundup', aggregating: 'Generating roundup…', aggregateResult: 'Roundup result', aggregateGenerated: 'Roundup generated.',
         reportGenerated: 'Report generated.', viewReportFailed: 'Could not read the report.',
-        subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads are followed. Standalone livestream-replay collections and lists are checked automatically. “Backfill last 3 days” also fetches recent videos and automatically generates or refreshes reports for their publication dates.',
+        subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads, standalone livestream-replay collections/lists, and (when enabled) creator dynamics are followed. “Backfill last 3 days” also fetches recent content and automatically generates or refreshes reports for its publication dates.',
         addTitle: 'Add a subscription', uidLabel: 'Bilibili UID', uidPlaceholder: 'Numeric UID, e.g. 2', filterModeLabel: 'Which uploads to collect',
         modeKeywords: 'Match keywords', modeAll: 'All uploads', modeCollection: 'One collection only', keywordsLabel: 'Keywords (comma or line break separated)', seasonLabel: 'Collection ID',
         defaultKeywordsNote: 'Default keywords: 直播回放, 录播, 直播录像, 直播实录, 字幕版, 全程回放. Matches title, description, tags and category.',
@@ -42,7 +45,7 @@ window.__ModuleLoader__.load({
         goAccount: 'Go to Account', syncNow: 'Sync new uploads', syncing: 'Syncing…', backfillBtn: 'Backfill last 3 days', editFilters: 'Edit rules', save: 'Save', cancel: 'Cancel',
         remove: 'Unsubscribe', removeConfirm: 'Unsubscribe this creator? Existing reports will be kept.', removed: 'Subscription removed.', saved: 'Saved.',
         lastSync: 'Last synced', neverSynced: 'Never', lastError: 'Last error', noKeywords: 'No keywords', subscriptionAdded: 'Subscribed.', syncFailed: 'Sync failed', syncPartial: 'Sync finished',
-        reportsUpdated: 'Reports generated or updated', reportDatesFailed: 'Failed to generate reports for', backfillNoReports: 'No collected videos in the backfill window belong to a report; no report was generated.',
+        reportsUpdated: 'Reports generated or updated', reportDatesFailed: 'Failed to generate reports for', backfillNoReports: 'No collected videos or creator dynamics in the backfill window belong to a report; no report was generated.',
         invalidUid: 'Please enter a numeric Bilibili UID.', invalidSeason: 'Collection mode needs a numeric collection ID.', saving: 'Saving…',
         accountTitle: 'Bilibili account', accountHint: 'Sign in by scanning a QR code with the Bilibili mobile app. Cookies are stored only in this machine’s DSH credential store and are never returned or shown in this page.',
         notLoggedInHint: 'Click below to get a login QR code, then scan and confirm it in the Bilibili mobile app.', scanTitle: 'Sign in with Bilibili app',
@@ -56,20 +59,24 @@ window.__ModuleLoader__.load({
       },
       zh: {
         panelLabel: 'Live Subscriber', panelTitle: 'Live Subscriber',
-        panelSubtitle: '订阅 B 站 UP 主，取用 B 站自身字幕，用 DSH 默认模型生成直播日报。',
+        panelSubtitle: '订阅 B 站 UP 主，同步普通投稿、直播回放与 UP 主动态；取用 B 站自身字幕，用 DSH 默认模型生成图文日报。',
         tabReports: '日报', tabSubscriptions: '订阅', tabAccount: '账号', refresh: '刷新', refreshing: '刷新中…',
         loading: '正在加载…', loadFailed: '加载 Live Subscriber 失败。', retry: '重试', notLoggedInChip: '未登录', open: '打开',
         notLoggedInTitle: '尚未登录 B 站',
-        reportTitle: '直播日报', reportHint: '选择日期生成或查看日报。默认是昨天（Asia/Shanghai）；也可以选择今天，生成截至当前时刻的当日版本。只有当天的已收录录像有可用字幕时才会调用模型。',
+        reportTitle: '图文日报', reportHint: '选择日期生成或查看日报。默认是昨天（Asia/Shanghai）；也可以选择今天，生成截至当前时刻的当日版本。视频需要 B 站可用字幕才会逐条总结；UP 主动态按原文直接进入日报与今日速览。',
         dateLabel: '日报日期', viewReport: '查看已有日报', generateReport: '生成日报', generating: '正在追新并总结…', reportLoading: '正在读取日报…',
-        generatingHint: '会先追新投稿；没有可用字幕的视频会跳过，不调用模型。', invalidDate: '请选择有效日期。',
-        noReport: '这一天还没有日报。点击“生成日报”即可创建。', emptyDay: '这一天没有已收录的新增录像，未调用模型。',
+        generatingHint: '会先同步投稿、回放合集与动态；到期的字幕重试会自动处理，没有可用字幕的视频不调用模型。', invalidDate: '请选择有效日期。',
+        noReport: '这一天还没有日报。点击“生成日报”即可创建。', emptyDay: '这一天没有已收录的新增视频或 UP 主动态，未调用模型。',
         reportsList: '已有日报', todayHint: '今天尚未结束：现在生成的是 00:00 至当前时刻的当日版本，稍后可以重新生成。',
-        overviewTitle: '今日速览', overviewNew: '新增已收录录像', overviewStreamers: '涉及主播',
-        generatedAt: '生成时间', modelLabel: '模型', subtitleFrom: '字幕来源', statusOk: '已总结', statusNoSubtitle: '无可用字幕', statusError: '生成失败',
-        noSubtitleHint: 'B 站暂未提供可用中文字幕，本次不调用模型，稍后重试即可。', itemErrorHint: '这一条生成失败，重新生成同一天日报可重试。', openVideo: '打开 B 站原视频',
+        overviewTitle: '今日速览', overviewNew: '新增已收录视频', overviewDynamics: '新增 UP 主动态', overviewStreamers: '涉及 UP 主',
+        generatedAt: '生成时间', modelLabel: '模型', subtitleFrom: '字幕来源', statusOk: '已总结', statusNoSubtitle: '无可用字幕', statusError: '生成失败', statusDynamic: '动态原文',
+        noSubtitleHint: 'B 站暂未提供可用中文字幕；这条视频本次不调用模型，稍后会按自动重试计划检查字幕。', retryNext: '下次自动重试', retryPaused: '自动重试已暂停，重新生成该日期日报可立即重试。',
+        itemErrorHint: '这一条暂时失败；到期后会自动重试，也可以重新生成该日期日报立即重试。', openVideo: '打开 B 站原视频', openDynamic: '打开 B 站原动态', forwardedFrom: '转发自',
+        includeDynamicsLabel: '收录 UP 主动态', includeDynamicsHint: '动态按原文（含配图、转发引用）进入日报与今日速览，不逐条调用模型总结；关闭后只收录视频。', withDynamics: '含动态', withoutDynamics: '不含动态',
+        exportMarkdown: '导出 Markdown', exporting: '正在导出…', exported: '已导出 Markdown 文件。', downloadMarkdown: '下载 Markdown',
+        aggregateTitle: '周报 / 月报聚合', aggregateHint: '将所选自然周（周一起）或自然月内已有的日报聚合成一份周期报告，只统计到当天。需要调用 DSH 默认模型撰写周期摘要。', aggregateDateLabel: '聚合依据日期（落在所选周期内）', periodWeek: '自然周（周一起）', periodMonth: '自然月', aggregateButton: '生成周报/月报', aggregating: '正在生成聚合…', aggregateResult: '聚合结果', aggregateGenerated: '聚合报告已生成。',
         reportGenerated: '日报已生成。', viewReportFailed: '读取日报失败。',
-        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新投稿；也会自动检查单独存放直播回放的合集与列表。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按投稿发布日生成或更新对应日期的日报。',
+        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新内容：普通投稿、单独存放直播回放的合集与列表，以及收录开关开启时的 UP 主动态。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按发布日期生成或更新对应日期的日报。',
         addTitle: '添加订阅', uidLabel: 'UP 主 UID', uidPlaceholder: '输入数字 UID，例如 2', filterModeLabel: '收录规则',
         modeKeywords: '按关键词识别', modeAll: '收录全部投稿', modeCollection: '只跟指定合集', keywordsLabel: '关键词（逗号或换行分隔）', seasonLabel: '合集 ID',
         defaultKeywordsNote: '默认关键词：直播回放、录播、直播录像、直播实录、字幕版、全程回放。匹配标题、简介、标签和分区。',
@@ -79,7 +86,7 @@ window.__ModuleLoader__.load({
         goAccount: '去账号页登录', syncNow: '立即追新', syncing: '同步中…', backfillBtn: '回填最近 3 天', editFilters: '编辑规则', save: '保存', cancel: '取消',
         remove: '取消订阅', removeConfirm: '确定取消订阅这个 UP 主吗？已有历史日报会保留。', removed: '已取消订阅。', saved: '已保存。',
         lastSync: '上次同步', neverSynced: '还没同步', lastError: '上次错误', noKeywords: '无关键词', subscriptionAdded: '已添加订阅。', syncFailed: '同步失败', syncPartial: '同步完成',
-        reportsUpdated: '已按投稿发布日期生成/更新日报', reportDatesFailed: '以下日期的日报生成失败', backfillNoReports: '回填窗口内没有可归入日报的已收录录像，本次没有生成日报。',
+        reportsUpdated: '已按发布日期生成/更新日报', reportDatesFailed: '以下日期的日报生成失败', backfillNoReports: '回填窗口内没有可归入日报的已收录视频或动态，本次没有生成日报。',
         invalidUid: '请输入有效的数字 UID。', invalidSeason: '合集订阅需要填写数字合集 ID。', saving: '正在保存…',
         accountTitle: 'B 站账号', accountHint: '使用手机 B 站 App 扫码登录。Cookie 只保存在本机 DSH 凭据库，由插件在需要时向 B 站刷新，页面和工具都不会返回或显示它。',
         notLoggedInHint: '点击下方按钮获取登录二维码，用手机 B 站 App 扫码并确认。', scanTitle: '使用 B 站 App 扫码登录',
@@ -137,6 +144,12 @@ window.__ModuleLoader__.load({
       .ls-item-title{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 4px;}
       .ls-meta{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
       .ls-summary{margin:10px 0 0;font-size:14px;line-height:1.75;}
+      .ls-dyn-text{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;}
+      .ls-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px;}
+      .ls-images img{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);}
+      .ls-origin{margin-top:10px;padding:8px 12px;border-left:3px solid var(--dsw-alias-border-l2);border-radius:0 8px 8px 0;background:var(--dsw-alias-bg-base);font-size:13px;}
+      .ls-origin .ls-images img{height:90px;}
+      .ls-preview{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px;line-height:1.75;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:12px;max-height:420px;overflow:auto;}
       .ls-highlights{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);}
       .ls-highlight{display:flex;gap:8px;font-size:13px;margin:3px 0;}
       .ls-time{font-variant-numeric:tabular-nums;color:var(--dsw-alias-brand-primary);font-weight:600;flex:none;}
@@ -200,6 +213,18 @@ window.__ModuleLoader__.load({
       return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : `${minutes}:${String(secs).padStart(2, '0')}`;
     }
 
+    function downloadMarkdown(text, filename) {
+      if (typeof document === 'undefined') return;
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url; anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     async function rpcCall(ctx, endpoint, payload, signal) {
       const connection = typeof ctx.get === 'function' ? ctx.get('connection') : ctx.connection;
       if (!connection?.rpc?.call) throw new Error('DSH connection service is unavailable');
@@ -216,8 +241,15 @@ window.__ModuleLoader__.load({
     function syncSummary(result, t) {
       if (!result) return '';
       const collections = (result.results ?? []).reduce((count, item) => count + (item.ok ? (item.replayCollections?.length ?? 0) : 0), 0);
-      const lines = [`检查 ${result.checked ?? 0} 条投稿${collections ? `及 ${collections} 个回放合集/列表` : ''}，新收录 ${result.added ?? 0} 条。`];
-      for (const item of result.results ?? []) if (item.ok && item.added) lines.push(`UID ${item.mid}：新增 ${item.added} 条`);
+      const lines = [`检查 ${result.checked ?? 0} 条投稿${collections ? `及 ${collections} 个回放合集/列表` : ''}、${result.dynamicsChecked ?? 0} 条动态，新收录 ${result.added ?? 0} 条视频、${result.dynamicsAdded ?? 0} 条动态。`];
+      for (const item of result.results ?? []) {
+        if (!item.ok) continue;
+        if (item.added || item.dynamics?.added) lines.push(`UID ${item.mid}：新增 ${item.added ?? 0} 条视频、${item.dynamics?.added ?? 0} 条动态`);
+      }
+      if (result.subtitleRetry?.checked) lines.push(`字幕自动重试：检查 ${result.subtitleRetry.checked} 条，恢复 ${result.subtitleRetry.ready ?? 0} 条。`);
+      for (const item of result.retryReports ?? []) {
+        if (item.ok) lines.push(`字幕恢复后已更新 ${item.date} 日报。`);
+      }
       if (result.mode === 'backfill') {
         const reports = result.reports ?? [];
         const succeeded = reports.filter((report) => report.ok);
@@ -253,7 +285,7 @@ window.__ModuleLoader__.load({
       h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis' } }, t('badgeHint')));
     }
 
-    function FilterFieldSet({ t, mode, setMode, keywords, setKeywords, seasonId, setSeasonId, idPrefix }) {
+    function FilterFieldSet({ t, mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics, idPrefix }) {
       return h(React.Fragment, null,
         h('div', { className: 'ls-field', style: { maxWidth: 300 } },
           h('label', { className: 'ls-label', htmlFor: `${idPrefix}-mode` }, t('filterModeLabel')),
@@ -269,12 +301,44 @@ window.__ModuleLoader__.load({
           h('label', { className: 'ls-label', htmlFor: `${idPrefix}-season` }, t('seasonLabel')),
           h('input', { id: `${idPrefix}-season`, className: 'ls-input', style: { maxWidth: 260 }, value: seasonId, inputMode: 'numeric', onChange: (event) => setSeasonId(event.target.value) }),
           h('div', { className: 'ls-muted', style: { marginTop: 4 } }, t('collectionHint'))) : null,
-        mode !== 'collection' ? h('div', { className: 'ls-muted', style: { marginTop: 8, maxWidth: 720 } }, t('autoReplayHint')) : null);
+        mode !== 'collection' ? h('div', { className: 'ls-muted', style: { marginTop: 8, maxWidth: 720 } }, t('autoReplayHint')) : null,
+        h('div', { style: { marginTop: 12, maxWidth: 720 } },
+          h('label', { className: 'ls-label', style: { display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' } },
+            h('input', { type: 'checkbox', checked: Boolean(includeDynamics), onChange: (event) => setIncludeDynamics(event.target.checked) }),
+            h('span', null, t('includeDynamicsLabel'))),
+          h('div', { className: 'ls-muted', style: { marginTop: 4 } }, t('includeDynamicsHint'))));
+    }
+
+    function ReportImages({ urls }) {
+      const images = (Array.isArray(urls) ? urls : []).filter(Boolean);
+      return images.length ? h('div', { className: 'ls-images' }, images.map((url, index) =>
+        h('img', { key: index, src: url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }))) : null;
+    }
+
+    function DynamicReportItem({ t, item }) {
+      const origin = item.origin;
+      return h('article', { className: 'ls-card' },
+        h('div', { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 } },
+          h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, item.title || t('statusDynamic'))),
+          h('span', { className: 'ls-badge', style: { color: 'var(--dsw-alias-brand-primary)' } }, t('statusDynamic'))),
+        h('div', { className: 'ls-meta' }, [item.ownerName, formatPubdate(item.pubdate)].filter(Boolean).join(' · ')),
+        item.text ? h('p', { className: 'ls-dyn-text' }, item.text) : null,
+        h(ReportImages, { urls: item.images }),
+        origin ? h('div', { className: 'ls-origin' },
+          h('div', { style: { fontWeight: 600 } }, `${t('forwardedFrom')} @${origin.authorName || 'Bilibili'}`),
+          origin.title ? h('div', { style: { marginTop: 4 } }, origin.video && origin.url
+            ? h('a', { className: 'ls-link', href: origin.url, target: '_blank', rel: 'noreferrer noopener' }, origin.title) : origin.title) : null,
+          origin.text ? h('p', { className: 'ls-dyn-text' }, origin.text) : null,
+          h(ReportImages, { urls: origin.images })) : null,
+        h('div', { style: { marginTop: 10 } }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener', style: { fontSize: 12 } }, `${t('openDynamic')} ↗`)));
     }
 
     function ReportItem({ t, item }) {
+      if (item.kind === 'dynamic') return h(DynamicReportItem, { t, item });
       const badgeClass = item.summaryStatus === 'ok' ? 'ls-badge-ok' : item.summaryStatus === 'error' ? 'ls-badge-error' : 'ls-badge-warn';
       const badgeText = item.summaryStatus === 'ok' ? t('statusOk') : item.summaryStatus === 'no_subtitle' ? t('statusNoSubtitle') : t('statusError');
+      const retryText = (item.summaryStatus === 'no_subtitle' || item.summaryStatus === 'error')
+        ? (item.retryAt ? `${t('retryNext')}: ${formatDateTime(item.retryAt)}` : (Number(item.attempts) > 0 ? t('retryPaused') : '')) : '';
       return h('article', { className: 'ls-card' },
         h('div', { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 } },
           h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, item.title)),
@@ -291,6 +355,7 @@ window.__ModuleLoader__.load({
           ].filter(Boolean).join(' · '))) : null,
         item.summaryStatus === 'no_subtitle' ? h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, `${item.message || ''} ${t('noSubtitleHint')}`) : null,
         item.summaryStatus === 'error' ? h('p', { className: 'ls-error-text', style: { marginTop: 10 } }, `${item.message || ''} ${t('itemErrorHint')}`) : null,
+        retryText ? h('p', { className: 'ls-muted', style: { margin: '6px 0 0' } }, retryText) : null,
         h('div', { style: { marginTop: 10 } }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener', style: { fontSize: 12 } }, `${t('openVideo')} ↗`)));
     }
 
@@ -304,12 +369,13 @@ window.__ModuleLoader__.load({
             report.generatedAt ? h('span', { className: 'ls-muted' }, `${t('generatedAt')}: ${formatDateTime(report.generatedAt)}`) : null),
           h('div', { className: 'ls-grid2', style: { marginTop: 12 } },
             h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(overview.newVideos ?? 0)), h('div', { className: 'ls-muted' }, t('overviewNew'))),
+            h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(overview.newDynamics ?? 0)), h('div', { className: 'ls-muted' }, t('overviewDynamics'))),
             h('div', { className: 'ls-stat' }, h('div', { className: 'ls-stat-value' }, String(overview.streamers ?? 0)), h('div', { className: 'ls-muted' }, t('overviewStreamers')))),
           overview.points?.length ? h('div', { style: { marginTop: 14 } },
             h('div', { className: 'ls-label', style: { fontWeight: 600, marginBottom: 2 } }, t('overviewTitle')),
             h('ul', { className: 'ls-points' }, overview.points.map((point, index) => h('li', { key: index }, point)))) : null,
           report.model ? h('div', { className: 'ls-muted', style: { marginTop: 12 } }, `${t('modelLabel')}: ${report.model.provider}/${report.model.model}`) : null),
-        !items.length ? h('div', { className: 'ls-card ls-empty' }, t('emptyDay')) : items.map((item) => h(ReportItem, { key: item.bvid, t, item })));
+        !items.length ? h('div', { className: 'ls-card ls-empty' }, t('emptyDay')) : items.map((item) => h(ReportItem, { key: item.kind === 'dynamic' ? `d:${item.id}` : (item.bvid || item.id), t, item })));
     }
 
     function ReportsTab({ t, ctx, status, refresh, notify }) {
@@ -318,6 +384,10 @@ window.__ModuleLoader__.load({
       const [loading, setLoading] = useState(false);
       const [generating, setGenerating] = useState(false);
       const [error, setError] = useState(null);
+      const [exporting, setExporting] = useState(false);
+      const [period, setPeriod] = useState('week');
+      const [aggregating, setAggregating] = useState(false);
+      const [aggregate, setAggregate] = useState(null);
 
       const loadReport = useCallback(async (target) => {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(target)) { setReport(null); return; }
@@ -342,6 +412,25 @@ window.__ModuleLoader__.load({
         } catch (err) { setError(errorMessage(err)); notify('error', errorMessage(err)); }
         finally { setGenerating(false); }
       };
+      const onExport = async () => {
+        setExporting(true); setError(null);
+        try {
+          const result = await rpcCall(ctx, 'report.export', { date });
+          downloadMarkdown(result.markdown, result.filename);
+          notify('ok', t('exported'));
+        } catch (err) { setError(errorMessage(err)); notify('error', errorMessage(err)); }
+        finally { setExporting(false); }
+      };
+      const onAggregate = async () => {
+        setAggregating(true); setError(null);
+        try {
+          const result = await rpcCall(ctx, 'report.aggregate', { period, date });
+          setAggregate(result);
+          notify('ok', t('aggregateGenerated'));
+          await refresh({ silent: true });
+        } catch (err) { setError(errorMessage(err)); notify('error', errorMessage(err)); }
+        finally { setAggregating(false); }
+      };
       const dates = status.reports ?? [];
       return h(React.Fragment, null,
         h('div', { className: 'ls-card' },
@@ -352,7 +441,8 @@ window.__ModuleLoader__.load({
               h('label', { className: 'ls-label', htmlFor: 'ls-report-date' }, t('dateLabel')),
               h('input', { id: 'ls-report-date', className: 'ls-input', type: 'date', value: date, max: status.today || status.yesterday, onChange: (event) => setDate(event.target.value) })),
             h('button', { type: 'button', className: 'ls-btn', disabled: loading || generating, onClick: () => loadReport(date) }, loading ? t('reportLoading') : t('viewReport')),
-            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading, onClick: onGenerate }, generating ? t('generating') : t('generateReport'))),
+            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading, onClick: onGenerate }, generating ? t('generating') : t('generateReport')),
+            h('button', { type: 'button', className: 'ls-btn', disabled: exporting || !report, onClick: onExport }, exporting ? t('exporting') : t('exportMarkdown'))),
           status.today && date === status.today ? h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('todayHint')) : null,
           generating ? h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, t('generatingHint')) : null,
           error ? h('div', { className: 'ls-banner ls-banner-error', style: { margin: '12px 0 0' }, role: 'alert' }, error) : null),
@@ -360,27 +450,44 @@ window.__ModuleLoader__.load({
           h('span', { className: 'ls-muted' }, `${t('reportsList')}:`),
           dates.map((item) => h('button', { key: item.date, type: 'button', className: `ls-chip ls-chip-button${item.date === date ? ' ls-chip-selected' : ''}`, onClick: () => setDate(item.date) }, item.date))) : null,
         loading ? h('div', { className: 'ls-muted', style: { padding: '12px 2px' } }, t('reportLoading'))
-          : report ? h(ReportView, { t, report }) : h('div', { className: 'ls-card ls-empty' }, t('noReport')));
+          : report ? h(ReportView, { t, report }) : h('div', { className: 'ls-card ls-empty' }, t('noReport')),
+        h('div', { className: 'ls-card', style: { marginTop: 16 } },
+          h('div', { className: 'ls-section-title' }, t('aggregateTitle')),
+          h('p', { className: 'ls-muted', style: { margin: '0 0 4px' } }, t('aggregateHint')),
+          h('div', { className: 'ls-row', style: { marginTop: 10 } },
+            h('div', { className: 'ls-field', style: { maxWidth: 280 } },
+              h('label', { className: 'ls-label', htmlFor: 'ls-aggregate-period' }, t('aggregateDateLabel')),
+              h('select', { id: 'ls-aggregate-period', className: 'ls-input', value: period, onChange: (event) => setPeriod(event.target.value) },
+                h('option', { value: 'week' }, t('periodWeek')),
+                h('option', { value: 'month' }, t('periodMonth')))),
+            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: aggregating, onClick: onAggregate }, aggregating ? t('aggregating') : t('aggregateButton'))),
+          aggregate?.aggregate ? h('div', { style: { marginTop: 12 } },
+            h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' } },
+              h('h3', { className: 'ls-item-title', style: { margin: 0 } }, `${t('aggregateResult')} · ${aggregate.aggregate.from} ~ ${aggregate.aggregate.to}`),
+              h('button', { type: 'button', className: 'ls-btn', onClick: () => downloadMarkdown(aggregate.markdown, aggregate.filename) }, t('downloadMarkdown'))),
+            h('pre', { className: 'ls-preview' }, aggregate.markdown)) : null));
     }
 
     function SubscriptionCard({ t, ctx, sub, refresh, notify, loggedIn, busyMid, onSync }) {
       const initialMode = sub.filters?.mode ?? 'keywords';
       const initialKeywords = (sub.filters?.keywords ?? []).join(', ');
       const initialSeason = sub.filters?.seasonId ?? '';
+      const initialIncludeDynamics = sub.filters?.includeDynamics !== false;
       const [editing, setEditing] = useState(false);
       const [mode, setMode] = useState(initialMode);
       const [keywords, setKeywords] = useState(initialKeywords);
       const [seasonId, setSeasonId] = useState(initialSeason);
+      const [includeDynamics, setIncludeDynamics] = useState(initialIncludeDynamics);
       const [saving, setSaving] = useState(false);
       const busy = Boolean(busyMid && busyMid.startsWith(`${sub.mid}:`));
-      const filterSummary = initialMode === 'all' ? t('modeAll') : initialMode === 'collection' ? `${t('modeCollection')} ${sub.filters.seasonId}` : `${initialKeywords || t('noKeywords')}`;
-      const resetDraft = () => { setMode(initialMode); setKeywords(initialKeywords); setSeasonId(initialSeason); };
+      const filterSummary = `${initialMode === 'all' ? t('modeAll') : initialMode === 'collection' ? `${t('modeCollection')} ${sub.filters.seasonId}` : `${initialKeywords || t('noKeywords')}`} · ${initialIncludeDynamics ? t('withDynamics') : t('withoutDynamics')}`;
+      const resetDraft = () => { setMode(initialMode); setKeywords(initialKeywords); setSeasonId(initialSeason); setIncludeDynamics(initialIncludeDynamics); };
 
       const onSave = async () => {
         if (mode === 'collection' && !/^\d+$/.test(String(seasonId).trim())) { notify('error', t('invalidSeason')); return; }
         setSaving(true);
         try {
-          await rpcCall(ctx, 'subscriptions.update', { mid: sub.mid, mode, keywords: mode === 'keywords' ? keywords : undefined, seasonId: mode === 'collection' ? seasonId : undefined });
+          await rpcCall(ctx, 'subscriptions.update', { mid: sub.mid, mode, keywords: mode === 'keywords' ? keywords : undefined, seasonId: mode === 'collection' ? seasonId : undefined, includeDynamics });
           notify('ok', t('saved')); setEditing(false); await refresh({ silent: true });
         } catch (err) { notify('error', errorMessage(err)); }
         finally { setSaving(false); }
@@ -402,7 +509,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'ls-meta', style: { marginTop: 8 } }, `${t('lastSync')}: ${sub.lastSyncAt ? formatDateTime(sub.lastSyncAt) : t('neverSynced')}`),
         sub.lastError ? h('div', { className: 'ls-error-text' }, `${t('lastError')}: ${sub.lastError}`) : null,
         editing ? h('div', { className: 'ls-edit-box' },
-          h(FilterFieldSet, { t, idPrefix: `ls-edit-${sub.mid}`, mode, setMode, keywords, setKeywords, seasonId, setSeasonId }),
+          h(FilterFieldSet, { t, idPrefix: `ls-edit-${sub.mid}`, mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics }),
           h('div', { className: 'ls-row', style: { marginTop: 10 } },
             h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: saving, onClick: onSave }, saving ? t('saving') : t('save')),
             h('button', { type: 'button', className: 'ls-btn', disabled: saving, onClick: () => { resetDraft(); setEditing(false); } }, t('cancel')))) : null,
@@ -419,6 +526,7 @@ window.__ModuleLoader__.load({
       const [mode, setMode] = useState('keywords');
       const [keywords, setKeywords] = useState(DEFAULT_KEYWORDS.join(', '));
       const [seasonId, setSeasonId] = useState('');
+      const [includeDynamics, setIncludeDynamics] = useState(true);
       const [adding, setAdding] = useState(false);
       const [busyMid, setBusyMid] = useState(null);
 
@@ -428,7 +536,7 @@ window.__ModuleLoader__.load({
         if (mode === 'collection' && !/^\d+$/.test(String(seasonId).trim())) { notify('error', t('invalidSeason')); return; }
         setAdding(true);
         try {
-          const sub = await rpcCall(ctx, 'subscriptions.add', { mid: Number(clean), mode, keywords: mode === 'keywords' ? keywords : undefined, seasonId: mode === 'collection' ? seasonId.trim() : undefined });
+          const sub = await rpcCall(ctx, 'subscriptions.add', { mid: Number(clean), mode, keywords: mode === 'keywords' ? keywords : undefined, seasonId: mode === 'collection' ? seasonId.trim() : undefined, includeDynamics });
           setMid('');
           notify('ok', `${t('subscriptionAdded')} ${sub.name || `UID ${sub.mid}`}`);
           await refresh({ silent: true });
@@ -461,7 +569,7 @@ window.__ModuleLoader__.load({
           h('label', { className: 'ls-label', htmlFor: 'ls-add-uid' }, t('uidLabel')),
           h('input', { id: 'ls-add-uid', className: 'ls-input', style: { maxWidth: 280 }, value: mid, inputMode: 'numeric', placeholder: t('uidPlaceholder'), onChange: (event) => setMid(event.target.value) }),
           h('div', { style: { marginTop: 10 } },
-            h(FilterFieldSet, { t, idPrefix: 'ls-add', mode, setMode, keywords, setKeywords, seasonId, setSeasonId })),
+            h(FilterFieldSet, { t, idPrefix: 'ls-add', mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics })),
           h('div', { style: { marginTop: 12 } },
             h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || !loggedIn, onClick: onAdd }, adding ? t('adding') : t('addButton'))),
           h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('subsHint'))),

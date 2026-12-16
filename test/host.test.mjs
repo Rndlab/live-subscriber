@@ -134,29 +134,37 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.match(syncTool.description, /回填/);
   assert.match(syncTool.description, /自动生成/);
   const syncText = await invokeTool(tools.get('live_subscriber_sync'), {});
-  assert.match(syncText, /检查 0 条投稿，新收录 0 条/);
+  assert.match(syncText, /检查 0 条投稿、0 条动态，新收录 0 条视频、0 条动态/);
   assert.match(syncText, /还没有订阅任何 UP 主/);
   await assert.rejects(invokeTool(tools.get('live_subscriber_report'), { action: 'get', date: '2026-13-99' }), (error) => error.code === 'BAD_DATE');
 
   // Generating a report for an empty day should not need credentials or a model call.
   const generated = await invokeTool(tools.get('live_subscriber_report'), { action: 'generate' });
-  assert.match(generated, /直播日报/);
-  assert.match(generated, /新增已收录录像 0 条，来自 0 位主播/);
-  assert.match(generated, /当天没有已收录的新增录像/);
+  assert.match(generated, /日报/);
+  assert.match(generated, /新增已收录视频 0 条、UP 主动态 0 条，来自 0 位 UP 主/);
+  assert.match(generated, /当天没有已收录的新增视频或动态/);
   const fetched = await invokeTool(tools.get('live_subscriber_report'), { action: 'get' });
-  assert.match(fetched, /当天没有已收录的新增录像/);
+  assert.match(fetched, /当天没有已收录的新增视频或动态/);
+  const exported = await invokeTool(reportTool, { action: 'export' });
+  assert.match(exported, /^# \d{4}-\d{2}-\d{2} Live Subscriber 日报/m);
+  assert.match(exported, /新增已收录视频 0 条，UP 主动态 0 条/);
+  assert.match(exported, /当天没有已收录的新增内容/);
   const today = todayShanghai(Date.now());
   const generatedToday = await invokeTool(reportTool, { action: 'generate', date: today });
-  assert.match(generatedToday, /直播日报/);
-  assert.match(generatedToday, /新增已收录录像 0 条，来自 0 位主播/);
+  assert.match(generatedToday, /日报/);
+  assert.match(generatedToday, /新增已收录视频 0 条、UP 主动态 0 条，来自 0 位 UP 主/);
   const fetchedToday = await invokeTool(reportTool, { action: 'get', date: today });
-  assert.match(fetchedToday, /当天没有已收录的新增录像/);
-  const persisted = JSON.parse(await readFile(path.join(dir, 'data.json'), 'utf8'));
+  assert.match(fetchedToday, /当天没有已收录的新增视频或动态/);
+  const persisted = JSON.parse(await readFile(path.join(dir, 'state.json'), 'utf8'));
+  assert.equal(persisted.version, 2);
   assert.equal(Object.keys(persisted.reports).length, 2);
-  assert.equal(persisted.reports[yesterdayShanghai(Date.now())].overview.newVideos, 0);
-  assert.equal(persisted.reports[yesterdayShanghai(Date.now())].model, undefined);
-  assert.equal(persisted.reports[today].overview.newVideos, 0);
-  assert.equal(persisted.reports[today].model, undefined);
+  assert.equal(persisted.reports[yesterdayShanghai(Date.now())].newVideos, 0);
+  assert.equal(persisted.reports[yesterdayShanghai(Date.now())].newDynamics, 0);
+  assert.equal(persisted.reports[today].newVideos, 0);
+  const yesterdayReport = JSON.parse(await readFile(path.join(dir, 'reports', `${yesterdayShanghai(Date.now())}.json`), 'utf8'));
+  assert.equal(yesterdayReport.overview.newVideos, 0);
+  assert.equal(yesterdayReport.overview.newDynamics, 0);
+  assert.equal(yesterdayReport.model, undefined);
 
   // Bundled skill.
   assert.equal(skills.length, 1);
@@ -164,7 +172,7 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.equal(skill.name, 'live-subscriber');
   assert.equal(skill.source, 'runtime');
   assert.match(skill.description, /Live Subscriber/);
-  assert.match(skill.whenToUse, /直播日报/);
+  assert.match(skill.whenToUse, /日报或周报月报/);
   assert.match(skill.content, /^---\nname: live-subscriber\n/);
   assert.match(skill.content, /live_subscriber_report/);
 
