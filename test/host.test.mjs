@@ -39,6 +39,7 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   let removedSkill = false;
   const cleanups = [];
   const records = new Map();
+  const timers = [];
   const ctx = {
     logger: { info() {}, warn() {}, error() {}, debug() {} },
     connection: {
@@ -72,6 +73,13 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
       stream: async () => { throw new Error('the model must not be called without any collected videos'); },
     },
     agentDefaultModel: { currentSelection: () => ({ provider: 'deepseek', model: 'deepseek-chat' }) },
+    timer: {
+      interval(fn, delay) {
+        const entry = { fn, delay, cleared: false };
+        timers.push(entry);
+        return () => { entry.cleared = true; };
+      },
+    },
     effect(factory) {
       const cleanup = factory();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
@@ -83,7 +91,10 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
 
   assert.equal(rpcChannel, '/live-subscriber');
   assert.equal(typeof rpcHandler, 'function');
-  assert.equal(cleanups.length, 7, 'RPC, login cleanup, 4 tools and 1 skill should have disposers');
+  assert.equal(cleanups.length, 9, 'RPC, login cleanup, 4 tools, 1 skill and 2 notification timers should have disposers');
+  assert.deepEqual(timers.map((timer) => timer.delay), [60000, 180000]);
+  assert.equal(typeof timers[0].fn, 'function');
+  assert.equal(typeof timers[1].fn, 'function');
 
   // Private UI RPC: success and stable error envelopes.
   const status = await rpcHandler('status', {}, new AbortController().signal);
@@ -93,6 +104,19 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.equal(status.value.today, todayShanghai(Date.now()));
   assert.deepEqual(status.value.defaultModel, { provider: 'deepseek', model: 'deepseek-chat' });
   assert.deepEqual(status.value.subscriptions, []);
+  assert.deepEqual(status.value.notifications, { enabled: true, pending: 0 });
+  const nextNotification = await rpcHandler('notifications.next', {}, new AbortController().signal);
+  assert.deepEqual(nextNotification.value, { enabled: true, notification: null });
+  const disabled = await rpcHandler('notifications.config', { enabled: false }, new AbortController().signal);
+  assert.deepEqual(disabled.value, { enabled: false, changed: true });
+  assert.equal((await rpcHandler('status', {}, new AbortController().signal)).value.notifications.enabled, false);
+  const badConfig = await rpcHandler('notifications.config', { enabled: 'false' }, new AbortController().signal);
+  assert.equal(badConfig.ok, false);
+  assert.equal(badConfig.error.code, 'BAD_INPUT');
+  const enabled = await rpcHandler('notifications.config', { enabled: true }, new AbortController().signal);
+  assert.deepEqual(enabled.value, { enabled: true, changed: true });
+  const idleNotification = await rpcHandler('notifications.next', {}, new AbortController().signal);
+  assert.deepEqual(idleNotification.value, { enabled: true, notification: null });
   const unknown = await rpcHandler('not.an.endpoint', {}, new AbortController().signal);
   assert.equal(unknown.ok, false);
   assert.equal(unknown.error.code, 'UNKNOWN_ENDPOINT');
@@ -126,6 +150,7 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.match(statusText, /deepseek\/deepseek-chat/);
   assert.match(statusText, /已订阅 0 位 UP 主/);
   assert.match(statusText, /今天 \d{4}-\d{2}-\d{2} 也可以生成/);
+  assert.match(statusText, /DSH 底部栏通知：已开启/);
   const reportTool = tools.get('live_subscriber_report');
   assert.match(reportTool.description, /今天/);
   assert.match(reportTool.description, /未来日期/);
@@ -181,4 +206,5 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.equal(unhandled, true);
   assert.equal(removedSkill, true);
   assert.deepEqual([...removedTools].sort(), [...tools.keys()].sort());
+  assert.ok(timers.every((timer) => timer.cleared), 'background notification timers must be disposed');
 });

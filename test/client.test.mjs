@@ -8,10 +8,10 @@ import vm from 'node:vm';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = readFileSync(path.join(root, 'client.js'), 'utf8');
 
-function loadClientDefinition() {
+function loadClientDefinition(extraGlobals = {}) {
   const definitions = [];
   const window = { __ModuleLoader__: { load(definition) { definitions.push(definition); } } };
-  vm.runInNewContext(source, { window }, { filename: 'client.js' });
+  vm.runInNewContext(source, { window, ...extraGlobals }, { filename: 'client.js' });
   assert.equal(definitions.length, 1);
   return definitions[0];
 }
@@ -29,6 +29,59 @@ function reactStub() {
     useRef(value) { return { current: value }; },
   };
 }
+
+/** A tiny hook runtime for exercising a stateful client component without a browser. */
+function interactiveReact() {
+  const states = [];
+  const refs = [];
+  const effects = [];
+  const pendingEffects = [];
+  let cursor = 0;
+  const React = {
+    Fragment: Symbol.for('react.fragment'),
+    createElement(type, props, ...children) {
+      return { type, props: props ?? {}, children };
+    },
+    useState(initial) {
+      const index = cursor++;
+      if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial;
+      return [states[index], (next) => { states[index] = typeof next === 'function' ? next(states[index]) : next; }];
+    },
+    useEffect(effect, deps) {
+      const index = cursor++;
+      const previous = effects[index];
+      const changed = !previous || !deps || deps.length !== previous.deps?.length
+        || deps.some((value, at) => !Object.is(value, previous.deps[at]));
+      if (!changed) return;
+      effects[index] = { effect, deps, cleanup: previous?.cleanup };
+      pendingEffects.push(index);
+    },
+    useCallback(fn) { return fn; },
+    useRef(initial) {
+      const index = cursor++;
+      if (!(index in refs)) refs[index] = { current: initial };
+      return refs[index];
+    },
+  };
+  const render = (Component, props) => {
+    cursor = 0;
+    const tree = Component(props);
+    for (const index of pendingEffects.splice(0)) {
+      const slot = effects[index];
+      if (typeof slot.cleanup === 'function') slot.cleanup();
+      slot.cleanup = slot.effect();
+    }
+    return tree;
+  };
+  const unmount = () => {
+    for (const slot of effects) {
+      if (slot && typeof slot.cleanup === 'function') { slot.cleanup(); slot.cleanup = undefined; }
+    }
+  };
+  return { React, render, unmount };
+}
+
+const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 function collectText(node, out = []) {
   if (Array.isArray(node)) {
@@ -183,13 +236,11 @@ test('client registers dictionaries, three slots and a working composer shortcut
   assert.ok(source.includes('result.subtitleRetry.ready ?? 0'));
 
   const t = (key) => dictionaries.get('en')[key] ?? key;
-  const badgeHost = composer.component({ t, ctx });
-  assert.equal(typeof badgeHost.type, 'function');
-  assert.equal(badgeHost.props.ctx, ctx);
-  const badge = badgeHost.type({ ...badgeHost.props });
-  assert.equal(badge.type, 'button');
-  assert.equal(badge.props.title, dictionaries.get('en').badgeTitle);
-  const badgeStyle = badge.props.style;
+  assert.equal(typeof composer.component, 'function');
+  const badge = client.__test.LiveSubscriberTicker({ t, notification: null, onClick: () => selected.push('live-subscriber') });
+  const button = badge.children.find((child) => child.type === 'button');
+  assert.equal(button.props.title, dictionaries.get('en').badgeTitle);
+  const badgeStyle = button.props.style;
   assert.equal(badgeStyle.fontSize, 'var(--dsh-content-font-size-secondary, 13px)');
   assert.ok(String(badgeStyle.height).includes('--dsh-content-font-delta-secondary'));
   const texts = collectText(badge);
@@ -197,7 +248,8 @@ test('client registers dictionaries, three slots and a working composer shortcut
   assert.ok(texts.includes(dictionaries.get('en').badgeHint));
   assert.ok(texts.includes('·'));
   assert.ok(!texts.some((text) => englishKeys.includes(text)), 'raw dictionary keys must not be rendered');
-  badge.props.onClick();
+  assert.ok(texts.some((text) => text.includes('.ls-ticker-track')));
+  button.props.onClick();
   assert.deepEqual(selected, ['live-subscriber']);
 
   const sidebarIcon = sidebar.component({ size: 18 });
@@ -479,4 +531,115 @@ test('a subtitle-less title brief is collapsed and labelled, while brief failure
   const notices = findNodes(daily, (node) => node.type === 'p' && textOf(node) === 'noSubtitleHint');
   assert.equal(notices.length, 2, 'both no-subtitle cards still show their direct retry notice');
   assert.ok(dailyText.includes('retryNext'));
+});
+
+test('the bottom ticker rolls the active notification and restores its idle shortcut afterwards', () => {
+  const { LiveSubscriberTicker } = loadTestables();
+  const t = (key) => `t:${key}`;
+  const clicks = [];
+  const notification = {
+    id: 'video:BVNEW', kind: 'video', text: '新视频｜测试主播：新发布的直播回放',
+    createdAt: Date.UTC(2026, 11, 16, 9, 0, 0), expiresAt: Date.UTC(2026, 11, 16, 9, 0, 30),
+  };
+  const active = expandTree(LiveSubscriberTicker({ t, notification, onClick: () => clicks.push('active') }));
+  const activeButton = findNodes(active, (node) => node.type === 'button')[0];
+  assert.equal(activeButton.props.title, 't:notificationTitle');
+  activeButton.props.onClick();
+  assert.deepEqual(clicks, ['active']);
+  const activeTrack = nodesByClass(active, 'ls-ticker-track');
+  assert.equal(activeTrack.length, 1);
+  assert.equal(textOf(activeTrack[0]), notification.text);
+  assert.equal(activeTrack[0].props?.key, notification.id);
+  assert.ok(!textOf(active).includes('t:badgeHint'), 'the idle shortcut is replaced while a notification is active');
+  const css = findNodes(active, (node) => node.type === 'style')[0].children[0];
+  assert.ok(css.includes('.ls-ticker-track{') && css.includes('animation:ls-ticker-scroll 15s linear infinite'));
+  assert.ok(css.includes('@keyframes ls-ticker-scroll'));
+
+  const idle = expandTree(LiveSubscriberTicker({ t, notification: null, onClick: () => clicks.push('idle') }));
+  findNodes(idle, (node) => node.type === 'button')[0].props.onClick();
+  assert.deepEqual(clicks, ['active', 'idle']);
+  assert.equal(nodesByClass(idle, 'ls-ticker-track').length, 0);
+  assert.ok(textOf(idle).includes('t:badgeHint'));
+  assert.equal(findNodes(idle, (node) => node.type === 'button')[0].props.title, 't:badgeTitle');
+});
+
+test('the stateful bottom button polls notifications, dismisses on click and hides at expiry', async () => {
+  const timers = new Map();
+  let nextTimer = 1;
+  const fakeSetTimeout = (fn, delay) => {
+    const id = nextTimer++;
+    timers.set(id, { fn, delay });
+    return id;
+  };
+  const fakeClearTimeout = (id) => { timers.delete(id); };
+  const definition = loadClientDefinition({ setTimeout: fakeSetTimeout, clearTimeout: fakeClearTimeout });
+  const harness = interactiveReact();
+  const client = definition.factory(() => harness.React);
+  assert.equal(typeof client.__test.LiveSubscriberBadge, 'function');
+  const { LiveSubscriberBadge } = client.__test;
+  const t = (key) => key;
+  const notification = {
+    id: 'video:BVNEW', kind: 'video', text: '新视频｜测试主播：新发布的直播回放',
+    createdAt: Date.now(), expiresAt: Date.now() + 30_000,
+  };
+  let deliveries = 0;
+  const rpcCalls = [];
+  const ctx = {
+    get(name) {
+      if (name !== 'connection') return undefined;
+      return { rpc: { async call(channel, endpoint, payload, signal) {
+        rpcCalls.push({ channel, endpoint, payload, signal });
+        if (endpoint === 'notifications.next') {
+          deliveries += 1;
+          return { ok: true, value: { enabled: true, notification: deliveries === 1 ? notification : null } };
+        }
+        if (endpoint === 'notifications.dismiss') {
+          return { ok: true, value: { enabled: true, stopped: true, notification: null } };
+        }
+        throw new Error(`unexpected endpoint ${endpoint}`);
+      } } };
+    },
+  };
+  const render = () => harness.render(LiveSubscriberBadge, { t, ctx });
+  render();
+  await flush();
+  assert.equal(rpcCalls[0].endpoint, 'notifications.next');
+  assert.equal(rpcCalls[0].channel, '/live-subscriber');
+  const active = expandTree(render());
+  assert.equal(nodesByClass(active, 'ls-ticker-track').length, 1);
+  assert.equal(textOf(nodesByClass(active, 'ls-ticker-track')[0]), notification.text);
+  assert.ok([...timers.values()].some(({ delay }) => delay > 2_000 && delay <= 30_000), 'a local expiry timer must be armed');
+  assert.ok([...timers.values()].some(({ delay }) => delay === 2_000), 'the next lightweight poll must be scheduled');
+
+  // Clicking the active ticker stops it immediately and asks the Host to dismiss it.
+  const button = findNodes(active, (node) => node.type === 'button')[0];
+  await button.props.onClick();
+  const lastCall = rpcCalls.at(-1);
+  assert.equal(lastCall.channel, '/live-subscriber');
+  assert.equal(lastCall.endpoint, 'notifications.dismiss');
+  assert.equal(lastCall.payload.id, notification.id);
+  const idleAfterClick = expandTree(render());
+  assert.equal(nodesByClass(idleAfterClick, 'ls-ticker-track').length, 0);
+  assert.ok(textOf(idleAfterClick).includes('badgeHint'));
+  harness.unmount();
+
+  // A second Harness starts with no notification; its first poll delivers one, then expiry clears it locally.
+  deliveries = 0;
+  rpcCalls.length = 0;
+  timers.clear();
+  const expiryHarness = interactiveReact();
+  const expiryClient = definition.factory(() => expiryHarness.React);
+  const ExpiringBadge = expiryClient.__test.LiveSubscriberBadge;
+  expiryHarness.render(ExpiringBadge, { t, ctx });
+  await flush();
+  const expiring = expandTree(expiryHarness.render(ExpiringBadge, { t, ctx }));
+  assert.equal(nodesByClass(expiring, 'ls-ticker-track').length, 1);
+  const expiryTimer = [...timers.entries()].find(([, timer]) => timer.delay > 2_000 && timer.delay <= 30_000);
+  assert.ok(expiryTimer, 'the badge should arm a timer for notification.expiresAt');
+  timers.delete(expiryTimer[0]);
+  expiryTimer[1].fn();
+  const expired = expandTree(expiryHarness.render(ExpiringBadge, { t, ctx }));
+  assert.equal(nodesByClass(expired, 'ls-ticker-track').length, 0);
+  assert.ok(textOf(expired).includes('badgeHint'));
+  expiryHarness.unmount();
 });

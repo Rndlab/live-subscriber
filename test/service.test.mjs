@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { BiliError } from '../lib/bilibili.js';
 import {
-  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, SUBTITLE_RETRY_DELAYS_MS, TITLE_BRIEF_PROMPT_VERSION, isReplayCollection,
+  CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, NOTIFICATION_TTL_MS, SUBTITLE_RETRY_DELAYS_MS, TITLE_BRIEF_PROMPT_VERSION, isReplayCollection,
   normalizeFilters, normalizeReportDate, parseAggregateOutput, parseBriefOutput, parseSummaryOutput, reportPeriodRange, shanghaiDate,
   todayShanghai, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
@@ -1275,4 +1275,230 @@ test('daily report export and weekly aggregate use the persisted report data', a
   assert.equal(reloaded.state.aggregates['week:2026-12-14'].summary, '本周直播内容集中在测试话题。');
   assert.deepEqual(reloaded.state.aggregates['week:2026-12-14'].sourceDates, [YESTERDAY, '2026-12-15']);
   assert.equal((await reloaded.getReport({ date: YESTERDAY })).report.items[0].summary, '这是一段足够长的测试摘要。');
+});
+
+test('notification settings default on, persist, and disabling clears the queue', async (t) => {
+  let now = NOW;
+  const dir = await makeDir(t);
+  const service = new LiveSubscriberService(makeCtx(), { dataDir: dir, now: () => now });
+  assert.deepEqual((await service.getStatus()).notifications, { enabled: true, pending: 0 });
+  await assert.rejects(service.setNotificationsEnabled({ enabled: 'false' }), (error) => error.code === 'BAD_INPUT');
+
+  const notifications = service._notificationState();
+  notifications.since = NOW - 5000;
+  notifications.live = { 42: { liveKey: '900:1', liveStatus: 1 } };
+  assert.equal(service._queueNotification({ id: 'video:BV1', text: '新视频｜测试主播：测试直播', createdAt: NOW }), true);
+  assert.equal(service._queueNotification({ id: 'video:BV1', text: '重复', createdAt: NOW }), false);
+  await service.nextNotification();
+  assert.deepEqual((await service.getStatus()).notifications, { enabled: true, pending: 1 });
+
+  assert.deepEqual(await service.setNotificationsEnabled({ enabled: false }), { enabled: false, changed: true });
+  assert.equal(service.state.notifications.current, null);
+  assert.deepEqual(service.state.notifications.pending, []);
+  assert.deepEqual((await service.getStatus()).notifications, { enabled: false, pending: 0 });
+  assert.deepEqual(await service.nextNotification(), { enabled: false, notification: null });
+  assert.deepEqual(await service.setNotificationsEnabled({ enabled: false }), { enabled: false, changed: false });
+
+  const reloaded = new LiveSubscriberService(makeCtx(), { dataDir: dir, now: () => now });
+  assert.equal((await reloaded.getStatus()).notifications.enabled, false);
+  await reloaded.setNotificationsEnabled({ enabled: true });
+  now = NOW + 5000;
+  service.state.notifications.live = { 42: { liveKey: 'stale', liveStatus: 1 } };
+  service.state.notifications.pending.push({ id: 'stale', text: '旧通知', createdAt: now });
+  assert.deepEqual(await service.setNotificationsEnabled({ enabled: true }), { enabled: true, changed: true });
+  assert.equal(service.state.notifications.since, now);
+  assert.equal(service.state.notifications.current, null);
+  assert.deepEqual(service.state.notifications.pending, []);
+  assert.deepEqual(service.state.notifications.live, {});
+  const persisted = JSON.parse(await readFile(path.join(dir, 'state.json'), 'utf8'));
+  assert.equal(persisted.settings.notifications, true);
+  assert.equal(persisted.notifications.since, now);
+
+  const stopped = await service.dismissNotification();
+  assert.deepEqual(stopped, { enabled: true, stopped: false, notification: null });
+  await service.logout();
+});
+
+test('nextNotification delivers queued alerts for 30 seconds without extending or looping them', async (t) => {
+  let now = NOW;
+  const service = new LiveSubscriberService(makeCtx(), { dataDir: await makeDir(t), now: () => now });
+  await service.getStatus();
+  await service.setNotificationsEnabled({ enabled: false });
+  await service.setNotificationsEnabled({ enabled: true });
+  service._queueNotification({ id: 'video:BV1', kind: 'video', text: '新视频｜测试主播：第一条', ownerMid: 42, createdAt: NOW });
+  service._queueNotification({ id: 'video:BV2', kind: 'video', text: '新视频｜测试主播：第二条', ownerMid: 42, createdAt: NOW });
+
+  const first = await service.nextNotification();
+  assert.equal(first.enabled, true);
+  assert.equal(first.notification.id, 'video:BV1');
+  assert.equal(first.notification.deliveredAt, now);
+  assert.equal(first.notification.expiresAt, now + NOTIFICATION_TTL_MS);
+  assert.equal(NOTIFICATION_TTL_MS, 30000);
+  assert.deepEqual((await service.getStatus()).notifications, { enabled: true, pending: 2 });
+  now += 10000;
+  const same = await service.nextNotification();
+  assert.equal(same.notification.id, 'video:BV1');
+  assert.equal(same.notification.expiresAt, NOW + NOTIFICATION_TTL_MS);
+
+  await service._queueNotification({ id: 'video:BV3', kind: 'video', text: '新视频｜测试主播：第三条', ownerMid: 42, createdAt: now });
+  now = NOW + NOTIFICATION_TTL_MS;
+  const second = await service.nextNotification();
+  assert.equal(second.notification.id, 'video:BV2');
+  assert.equal(second.notification.deliveredAt, now);
+  assert.equal(second.notification.expiresAt, now + NOTIFICATION_TTL_MS);
+  assert.equal(service.state.notifications.current.id, 'video:BV2');
+  assert.deepEqual(service.state.notifications.pending.map((item) => item.id), ['video:BV3']);
+
+  const stopped = await service.dismissNotification();
+  assert.deepEqual(stopped, { enabled: true, stopped: true, notification: null });
+  assert.equal(service.state.notifications.current, null);
+  assert.deepEqual(service.state.notifications.pending, []);
+  assert.deepEqual(await service.nextNotification(), { enabled: true, notification: null });
+
+  service._queueNotification({ id: 'video:BV4', kind: 'video', text: '新视频｜测试主播：第四条', ownerMid: 42, createdAt: now });
+  now += NOTIFICATION_TTL_MS + 1;
+  const expired = await service.nextNotification();
+  assert.equal(expired.notification.expiresAt, now + NOTIFICATION_TTL_MS);
+  now += NOTIFICATION_TTL_MS;
+  assert.deepEqual(await service.nextNotification(), { enabled: true, notification: null });
+  assert.equal(service.state.notifications.current, null);
+});
+
+test('live notification polling baselines existing rooms and only announces a new live session', async (t) => {
+  const service = new LiveSubscriberService(makeCtx(), { dataDir: await makeDir(t), now: () => NOW });
+  await service.getStatus();
+  service.state.subscriptions.push(subscription({ mid: 52522, name: '露蒂丝' }));
+  let liveStatus = 1;
+  let liveTime = 1790000000;
+  let title = '第一次开播';
+  const calls = [];
+  const fakeClient = {
+    async liveStatuses(mids, signal) {
+      calls.push({ mids: [...mids], signal });
+      return {
+        52522: {
+          mid: 52522, uname: '露蒂丝', title, roomId: 900, liveStatus, liveTime, url: 'https://live.bilibili.com/900',
+        },
+      };
+    },
+  };
+  service._newClient = () => fakeClient;
+  const controller = new AbortController();
+
+  assert.deepEqual(await service.pollLiveNotifications(controller.signal), { enabled: true, checked: 1, started: 0 });
+  assert.deepEqual(calls[0].mids, [52522]);
+  assert.equal(calls[0].signal, controller.signal);
+  assert.equal(service.state.notifications.since, NOW);
+  assert.deepEqual(service.state.notifications.live['52522'], { liveKey: '900:1790000000', liveStatus: 1 });
+  assert.deepEqual(await service.nextNotification(), { enabled: true, notification: null });
+
+  title = '只改标题不算新开播';
+  await service.pollLiveNotifications();
+  assert.equal(service.state.notifications.pending.length, 0);
+
+  liveStatus = 0;
+  await service.pollLiveNotifications();
+  assert.deepEqual(service.state.notifications.live['52522'], { liveKey: null, liveStatus: 0 });
+  liveStatus = 1;
+  liveTime = 1790003600;
+  title = '第二次开播';
+  assert.deepEqual(await service.pollLiveNotifications(), { enabled: true, checked: 1, started: 1 });
+  assert.equal(service.state.notifications.pending.length, 1);
+  assert.deepEqual(service.state.notifications.pending[0], {
+    id: 'live:52522:900:1790003600', kind: 'live', ownerMid: 52522,
+    text: '开播｜露蒂丝：第二次开播', url: 'https://live.bilibili.com/900', createdAt: NOW,
+  });
+  assert.equal((await service.nextNotification()).notification.text, '开播｜露蒂丝：第二次开播');
+  assert.deepEqual(await service.pollLiveNotifications(), { enabled: true, checked: 1, started: 0 });
+  assert.equal(service.state.notifications.current.id, 'live:52522:900:1790003600');
+  assert.equal(service.state.notifications.pending.length, 0);
+
+  await service.setNotificationsEnabled({ enabled: false });
+  assert.deepEqual(await service.pollLiveNotifications(), { enabled: false, checked: 0, started: 0 });
+  assert.equal(service.state.notifications.current, null);
+});
+
+test('background content polling queues new uploads once, without subtitles or reports, and stops when disabled', async (t) => {
+  const credentials = makeCredentials({
+    [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'session-secret' } } },
+  });
+  const ctx = makeCtx({ credentials, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
+  let clock = NOW;
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => clock });
+  let uploads = [];
+  let dynamicItems = [];
+  let subtitleCalls = 0;
+  const fakeClient = {
+    async userCard(mid) { return { mid, uname: '测试主播', face: '', fans: 10 }; },
+    async uploadsPage(mid, page, pageSize) {
+      return page === 1 ? uploads : [];
+    },
+    async videoDetail(bvid) {
+      const stored = service.state.videos[bvid];
+      return {
+        aid: 100, cid: 200, desc: '', tname: '直播', durationSec: 60,
+        pubdate: stored?.pubdate ?? NOW_SEC + 60, cover: '',
+      };
+    },
+    async subtitleMeta() { subtitleCalls++; return []; },
+    async subtitleBody() { subtitleCalls++; return []; },
+    async videoTags() { return []; },
+    async collectionPage() { throw new Error('collectionPage should not be called'); },
+    async collectionDirectory() { return { items: [], page: { num: 1, size: 20, total: 0 } }; },
+    async seriesPage() { throw new Error('seriesPage should not be called'); },
+    async dynamicsPage() { return { items: dynamicItems, offset: '', hasMore: false }; },
+  };
+  service._newClient = () => fakeClient;
+  await service.addSubscription({ mid: 42, mode: 'all' });
+
+  // First successful poll is a baseline: existing uploads must not become notifications.
+  uploads = [{ bvid: 'BVOLD', title: '旧视频', description: '', tname: '直播', pubdate: NOW_SEC - 100, durationSec: 60, cover: '' }];
+  assert.deepEqual(await service.pollContentNotifications(), {
+    enabled: true, authenticated: true, added: 0, dynamicsAdded: 0, queued: 0,
+  });
+  assert.equal(service.state.notifications.since, NOW);
+  assert.equal(service.state.notifications.pending.length, 0);
+
+  clock = NOW + 60_000;
+  uploads = [
+    { bvid: 'BVOLD', title: '旧视频', description: '', tname: '直播', pubdate: NOW_SEC - 100, durationSec: 60, cover: '' },
+    { bvid: 'BVNEW', title: '新发布的直播回放', description: '', tname: '直播', pubdate: NOW_SEC + 60, durationSec: 60, cover: '' },
+  ];
+
+  const first = await service.pollContentNotifications();
+  assert.deepEqual(first, { enabled: true, authenticated: true, added: 1, dynamicsAdded: 0, queued: 1 });
+  assert.equal(service.state.notifications.since, NOW);
+  assert.equal(service.state.notifications.pending.length, 1);
+  assert.deepEqual(service.state.notifications.pending[0], {
+    id: 'video:BVNEW', kind: 'video', ownerMid: 42,
+    text: '新视频｜测试主播：新发布的直播回放', url: 'https://www.bilibili.com/video/BVNEW', createdAt: NOW + 60_000,
+  });
+  assert.equal(service.state.videos.BVNEW.subtitle.status, 'pending');
+  assert.equal(subtitleCalls, 0);
+  assert.equal(Object.keys(service.state.reports).length, 0);
+
+  const second = await service.pollContentNotifications();
+  assert.deepEqual(second, { enabled: true, authenticated: true, added: 0, dynamicsAdded: 0, queued: 0 });
+  assert.equal(service.state.notifications.pending.length, 1);
+
+  dynamicItems = [dynamic('dyn-new', { pubdate: NOW_SEC + 60, title: '主播发布了新动态' })];
+  const withDynamic = await service.pollContentNotifications();
+  assert.deepEqual(withDynamic, { enabled: true, authenticated: true, added: 0, dynamicsAdded: 1, queued: 1 });
+  assert.equal(service.state.notifications.pending.length, 2);
+  assert.deepEqual(service.state.notifications.pending[1], {
+    id: 'dynamic:dyn-new', kind: 'dynamic', ownerMid: 42,
+    text: '新动态｜测试主播：主播发布了新动态', url: 'https://www.bilibili.com/opus/dyn-new', createdAt: NOW + 60_000,
+  });
+  const repeated = await service.pollContentNotifications();
+  assert.deepEqual(repeated, { enabled: true, authenticated: true, added: 0, dynamicsAdded: 0, queued: 0 });
+  assert.equal(service.state.notifications.pending.length, 2);
+
+  uploads = [...uploads, {
+    bvid: 'BVOFF', title: '关闭通知后的新视频', description: '', tname: '直播', pubdate: NOW_SEC + 120, durationSec: 60, cover: '',
+  }];
+  await service.setNotificationsEnabled({ enabled: false });
+  const off = await service.pollContentNotifications();
+  assert.deepEqual(off, { enabled: false, authenticated: false, added: 0, dynamicsAdded: 0, queued: 0 });
+  assert.equal(service.state.videos.BVOFF, undefined);
+  assert.equal(service.state.notifications.pending.length, 0);
 });

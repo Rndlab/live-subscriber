@@ -1,10 +1,12 @@
 /** Host half of Live Subscriber: private RPC for the UI, Agent tools and a bundled skill. */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { LiveSubscriberService, toErrorPayload } from './lib/service.js';
+import {
+  LiveSubscriberService, toErrorPayload, NOTIFICATION_CONTENT_POLL_INTERVAL_MS, NOTIFICATION_POLL_INTERVAL_MS,
+} from './lib/service.js';
 
 export const name = 'live-subscriber';
-export const inject = ['connection', 'credentials', 'tools', 'skills', 'llm', 'agentDefaultModel'];
+export const inject = ['connection', 'credentials', 'tools', 'skills', 'llm', 'agentDefaultModel', 'timer'];
 
 const RPC_CHANNEL = '/live-subscriber';
 
@@ -20,6 +22,7 @@ function formatStatus(status) {
   }
   if (!status.subscriptions.length) lines.push('- 暂无');
   if (status.retryQueue?.total) lines.push(`字幕自动重试队列：待重试 ${status.retryQueue.due}，等待中 ${status.retryQueue.waiting}，已暂停 ${status.retryQueue.exhausted}。`);
+  lines.push(`DSH 底部栏通知：${status.notifications?.enabled === false ? '已关闭' : '已开启'}${status.notifications?.pending ? `（${status.notifications.pending} 条待显示）` : ''}`);
   lines.push(`默认日报日期：${status.yesterday}（昨天，Asia/Shanghai）`);
   lines.push(`今天 ${status.today} 也可以生成：今天尚未结束，日报覆盖 00:00 到生成时刻，稍后可重新生成。`);
   if (status.reports.length) lines.push(`已有日报：${status.reports.map((report) => report.date).join('、')}`);
@@ -223,4 +226,19 @@ export function apply(ctx) {
     content: skillSource,
     source: 'runtime',
   }));
+
+  const runBackgroundPoll = (task) => {
+    if (disposed) return;
+    void Promise.resolve().then(task).catch((error) => {
+      if (disposed) return;
+      if (error?.code === 'AUTH_REQUIRED') return;
+      try { ctx.logger?.warn?.('Live Subscriber notification check failed: ' + (error?.message || String(error))); } catch { /* logging is best-effort */ }
+    });
+  };
+  ctx.effect(() => ctx.timer.interval(() => {
+    runBackgroundPoll(() => service.pollLiveNotifications());
+  }, NOTIFICATION_POLL_INTERVAL_MS));
+  ctx.effect(() => ctx.timer.interval(() => {
+    runBackgroundPoll(() => service.pollContentNotifications());
+  }, NOTIFICATION_CONTENT_POLL_INTERVAL_MS));
 }

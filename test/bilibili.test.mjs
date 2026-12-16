@@ -317,3 +317,34 @@ test('dynamicsPage signs the space feed and normalizes opus, upload and forward 
   assert.equal(feed.headers.Origin, 'https://space.bilibili.com');
   assert.equal(feed.headers.Cookie, 'SESSDATA=session-secret');
 });
+
+test('liveStatuses sends uids[] without cookies and normalizes public live-room fields', async () => {
+  const requests = [];
+  const fakeFetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    requests.push({ url, headers: init.headers ?? {} });
+    assert.equal(url.hostname, 'api.live.bilibili.com');
+    assert.equal(url.pathname, '/room/v1/Room/get_status_info_by_uids');
+    assert.deepEqual(url.searchParams.getAll('uids[]'), ['52522', '2']);
+    return jsonResponse({ code: 0, data: {
+      52522: {
+        uid: 52522, uname: '露蒂丝', face: '//i0.hdslb.com/face.jpg', title: '直播 <em>回放</em>',
+        room_id: 310, live_status: 1, live_time: 1797300000, area_v2_name: '虚拟主播',
+      },
+      2: { uid: 2, uname: '未开播', room_id: 0, live_status: 0, title: '', live_time: 0 },
+    } });
+  };
+  const client = new BiliClient({ cookies: { SESSDATA: 'must-not-leak' } }, { fetchImpl: fakeFetch });
+  const result = await client.liveStatuses([52522, 52522, 0, 2, -1, 'bad']);
+  assert.equal(requests.length, 1);
+  assert.equal(JSON.stringify(requests[0].headers).includes('must-not-leak'), false);
+  assert.deepEqual(Object.keys(result).sort(), ['2', '52522']);
+  assert.deepEqual(result['52522'], {
+    mid: 52522, uname: '露蒂丝', face: 'https://i0.hdslb.com/face.jpg', title: '直播 回放',
+    areaName: '虚拟主播', roomId: 310, liveStatus: 1, liveTime: 1797300000, url: 'https://live.bilibili.com/310',
+  });
+  assert.equal(result['2'].liveStatus, 0);
+  assert.equal(result['2'].url, '');
+  const empty = new BiliClient({}, { fetchImpl: async () => { throw new Error('should not fetch'); } });
+  assert.deepEqual(await empty.liveStatuses([]), {});
+});

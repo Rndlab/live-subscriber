@@ -57,6 +57,9 @@ window.__ModuleLoader__.load({
         relogin: 'Scan again', loginInvalid: 'Your Bilibili session is no longer valid. Please scan again below.', loggedIn: 'Signed in', signingOut: 'Signing out…', loggedOut: 'Signed out.',
         refreshLoginNote: 'When Bilibili reports an expired session, the plugin first tries Bilibili’s own refresh flow. If that fails, please sign in again with a QR code.',
         accountDefaultModel: 'Current default model', noModel: 'No default model configured', yesterdayLabel: 'Yesterday (Asia/Shanghai)',
+        notificationsTitle: 'DSH notifications', notificationsLabel: 'Show subscription notifications in the bottom bar',
+        notificationsHint: 'When a new upload, creator dynamic or livestream start is detected, the Live Subscriber pill at the bottom scrolls a brief notice. Click it or wait 30 seconds to stop. Notifications appear only inside DSH; no system desktop notifications are sent.',
+        notificationsOn: 'Notifications enabled.', notificationsOff: 'Notifications disabled.', notificationTitle: 'Click to stop this notification',
         badgeHint: 'Daily reports', badgeTitle: 'Open the Live Subscriber report panel', loadStatusFailed: 'Could not load status.',
       },
       zh: {
@@ -100,9 +103,20 @@ window.__ModuleLoader__.load({
         relogin: '重新扫码登录', loginInvalid: 'B 站登录已失效，请在下方重新扫码登录。', loggedIn: '已登录', signingOut: '正在退出…', loggedOut: '已退出登录。',
         refreshLoginNote: '当 B 站接口提示登录过期时，插件会先尝试 B 站的刷新流程；若刷新失败，需要重新扫码。',
         accountDefaultModel: '当前默认模型', noModel: '未配置默认模型', yesterdayLabel: '昨天（Asia/Shanghai）',
+        notificationsTitle: 'DSH 内通知', notificationsLabel: '在底部栏显示订阅通知',
+        notificationsHint: '发现新投稿、UP 主动态或订阅的主播开播时，底部 Live Subscriber 胶囊会滚动显示一条简短通知；点击或等待 30 秒即停止。通知只在 DSH 内显示，不发送系统桌面通知。',
+        notificationsOn: '已开启通知。', notificationsOff: '已关闭通知。', notificationTitle: '点击停止通知',
         badgeHint: '打开日报', badgeTitle: '打开 Live Subscriber 日报面板', loadStatusFailed: '无法加载状态。',
       },
     };
+
+    const TICKER_CSS = `
+      .ls-ticker-window{display:inline-block;max-width:260px;min-width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;text-align:left;}
+      .ls-ticker-track{display:inline-block;padding-left:100%;white-space:nowrap;font-weight:500;color:var(--dsw-alias-label-primary);animation:ls-ticker-scroll 15s linear infinite;will-change:transform;}
+      .ls-ticker-window:hover .ls-ticker-track{animation-play-state:paused;}
+      @keyframes ls-ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+      @media (prefers-reduced-motion:reduce){.ls-ticker-track{animation-duration:30s;}}
+    `;
 
     const CSS = `
       .ls-page{height:100%;overflow:auto;box-sizing:border-box;padding:24px 28px 44px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:14px;line-height:1.6;}
@@ -195,6 +209,7 @@ window.__ModuleLoader__.load({
       .ls-sub-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
       .ls-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--dsw-alias-bg-layer-2);}
       .ls-sub-name{font-weight:600;font-size:14px;line-height:1.5;}
+      ${TICKER_CSS}
       .ls-error-text{color:var(--dsw-alias-state-danger-primary,#d33);font-size:12px;margin-top:4px;word-break:break-word;}
       .ls-edit-box{margin-top:12px;padding:12px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base);}
       .ls-account-row{display:flex;align-items:center;gap:10px;margin:12px 0 4px;}
@@ -390,28 +405,85 @@ window.__ModuleLoader__.load({
       return lines.join(' ');
     }
 
+    function LiveSubscriberTicker({ t, notification, onClick }) {
+      const active = Boolean(notification?.text);
+      const fontDelta = 'var(--dsh-content-font-delta-secondary, 0px)';
+      return h(React.Fragment, null,
+        h('style', null, TICKER_CSS),
+        h('button', {
+          type: 'button', title: active ? t('notificationTitle') : t('badgeTitle'), onClick,
+          style: {
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, boxSizing: 'border-box',
+            height: `calc(22px + ${fontDelta})`, maxWidth: '100%', padding: '0 10px',
+            border: '1px solid var(--dsw-alias-border-l2)', borderRadius: 999, background: 'var(--dsw-alias-bg-layer-1)',
+            color: 'var(--dsw-alias-label-secondary)', fontSize: 'var(--dsh-content-font-size-secondary, 13px)',
+            lineHeight: `calc(18px + ${fontDelta})`, whiteSpace: 'nowrap', userSelect: 'none', fontFamily: 'inherit', cursor: 'pointer', appearance: 'none',
+          },
+        },
+        h(SignalMark),
+        h('span', { style: { color: 'var(--dsw-alias-label-primary)', fontWeight: 600 } }, 'Live Subscriber'),
+        h('span', { 'aria-hidden': true, style: { color: 'var(--dsw-alias-label-secondary)', opacity: 0.72 } }, '·'),
+        active
+          ? h('span', { className: 'ls-ticker-window', role: 'status', 'aria-live': 'polite', title: notification.text },
+            h('span', { key: notification.id, className: 'ls-ticker-track' }, notification.text))
+          : h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis' } }, t('badgeHint'))));
+    }
+
     function LiveSubscriberBadge({ t, ctx }) {
+      const [notification, setNotification] = useState(null);
+      const dismissRef = useRef(null);
       const open = () => {
         try {
           const layout = typeof ctx.get === 'function' ? ctx.get('layout') : ctx.layout;
           layout?.selectPanel?.(PANEL_ID);
         } catch { /* the sidebar entry remains available */ }
       };
-      const fontDelta = 'var(--dsh-content-font-delta-secondary, 0px)';
-      return h('button', {
-        type: 'button', title: t('badgeTitle'), onClick: open,
-        style: {
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, boxSizing: 'border-box',
-          height: `calc(22px + ${fontDelta})`, maxWidth: '100%', padding: '0 10px',
-          border: '1px solid var(--dsw-alias-border-l2)', borderRadius: 999, background: 'var(--dsw-alias-bg-layer-1)',
-          color: 'var(--dsw-alias-label-secondary)', fontSize: 'var(--dsh-content-font-size-secondary, 13px)',
-          lineHeight: `calc(18px + ${fontDelta})`, whiteSpace: 'nowrap', userSelect: 'none', fontFamily: 'inherit', cursor: 'pointer', appearance: 'none',
-        },
-      },
-      h(SignalMark),
-      h('span', { style: { color: 'var(--dsw-alias-label-primary)', fontWeight: 600 } }, 'Live Subscriber'),
-      h('span', { 'aria-hidden': true, style: { color: 'var(--dsw-alias-label-secondary)', opacity: 0.72 } }, '·'),
-      h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis' } }, t('badgeHint')));
+
+      useEffect(() => {
+        let stopped = false;
+        let timer = null;
+        const poll = async () => {
+          try {
+            const result = await rpcCall(ctx, 'notifications.next');
+            if (stopped) return;
+            const next = result?.enabled ? result.notification : null;
+            if (!next || dismissRef.current !== next.id) {
+              setNotification((previous) => {
+                if (!next) return previous ? null : previous;
+                if (previous && previous.id === next.id) {
+                  return previous.expiresAt === next.expiresAt ? previous : next;
+                }
+                return next;
+              });
+            }
+          } catch { /* Notifications are best-effort; the regular shortcut keeps working. */ }
+          if (!stopped) timer = setTimeout(poll, 2000);
+        };
+        void poll();
+        return () => { stopped = true; if (timer) clearTimeout(timer); };
+      }, [ctx]);
+
+      const notificationId = notification?.id ?? null;
+      const notificationExpiresAt = notification?.expiresAt ?? null;
+      useEffect(() => {
+        if (!notificationId || !Number.isFinite(Number(notificationExpiresAt))) return undefined;
+        const timer = setTimeout(() => {
+          setNotification((previous) => previous && previous.id === notificationId ? null : previous);
+        }, Math.max(0, Number(notificationExpiresAt) - Date.now()));
+        return () => clearTimeout(timer);
+      }, [notificationId, notificationExpiresAt]);
+
+      const onClick = () => {
+        if (!notification) { open(); return; }
+        const id = notification.id;
+        dismissRef.current = id;
+        setNotification(null);
+        void rpcCall(ctx, 'notifications.dismiss', { id }).catch(() => {}).finally(() => {
+          if (dismissRef.current === id) dismissRef.current = null;
+        });
+      };
+
+      return h(LiveSubscriberTicker, { t, notification, onClick });
     }
 
     function FilterFieldSet({ t, mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics, idPrefix }) {
@@ -771,9 +843,11 @@ window.__ModuleLoader__.load({
       const [login, setLogin] = useState(null);
       const [qrLoading, setQrLoading] = useState(false);
       const [busy, setBusy] = useState(false);
+      const [notifBusy, setNotifBusy] = useState(false);
       const [message, setMessage] = useState('');
       const account = status.account;
       const needsLogin = !status.hasCredential || !account || account.needsRelogin;
+      const notificationsEnabled = status.notifications?.enabled !== false;
 
       const startLogin = async () => {
         setQrLoading(true); setMessage('');
@@ -831,6 +905,17 @@ window.__ModuleLoader__.load({
         finally { setBusy(false); }
       };
 
+      const toggleNotifications = async (event) => {
+        const enabled = Boolean(event.target.checked);
+        setNotifBusy(true);
+        try {
+          await rpcCall(ctx, 'notifications.config', { enabled });
+          notify('ok', enabled ? t('notificationsOn') : t('notificationsOff'));
+          await refresh({ silent: true });
+        } catch (err) { notify('error', errorMessage(err)); }
+        finally { setNotifBusy(false); }
+      };
+
       const qrStatusText = login?.status === 'waiting' ? t('qrWaiting') : login?.status === 'scanned' ? t('qrScanned') : login?.status === 'expired' ? t('qrExpired') : login?.status === 'error' ? (login.message || t('qrError')) : '';
       return h(React.Fragment, null,
         h('div', { className: 'ls-card' },
@@ -855,7 +940,16 @@ window.__ModuleLoader__.load({
               h('p', { style: { margin: 0 } }, t('qrInstruction')),
               h('p', { className: 'ls-qr-status', role: 'status' }, qrStatusText)))) : null,
         login?.status === 'confirmed' ? h('div', { className: 'ls-banner ls-banner-ok' }, t('loginSuccess')) : null,
-        message ? h('div', { className: 'ls-muted', role: 'status' }, message) : null);
+        message ? h('div', { className: 'ls-muted', role: 'status' }, message) : null,
+        h('div', { className: 'ls-card', style: { marginTop: 14 } },
+          h('h2', { className: 'ls-heading' }, t('notificationsTitle')),
+          h('label', { style: { display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' } },
+            h('input', {
+              type: 'checkbox', checked: notificationsEnabled, disabled: notifBusy,
+              onChange: toggleNotifications,
+            }),
+            h('span', { className: 'ls-sub-name' }, t('notificationsLabel'))),
+          h('p', { className: 'ls-muted', style: { margin: '6px 0 0' } }, t('notificationsHint'))));
     }
 
     function LivePage({ t, ctx }) {
@@ -914,7 +1008,10 @@ window.__ModuleLoader__.load({
 
     return {
       // Read-only rendering helpers exposed to the Node test suite; DSH only reads inject/apply.
-      __test: { buildMentionCreators, findCreator, MentionAvatar, CreatorMention, MentionText, AuthorLine, AggregateView, ReportView, ReportItem, DynamicReportItem },
+      __test: {
+        buildMentionCreators, findCreator, MentionAvatar, CreatorMention, MentionText, AuthorLine, AggregateView,
+        ReportView, ReportItem, DynamicReportItem, LiveSubscriberTicker, LiveSubscriberBadge,
+      },
       inject: ['slots', 'locale'],
       apply(ctx) {
         for (const [locale, dictionary] of Object.entries(dictionaries)) {

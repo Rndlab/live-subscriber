@@ -30,7 +30,7 @@ function publishedFiles(entry) {
 
 test('manifest describes the Live Subscriber demo bundle', () => {
   assert.equal(pkg.name, 'live-subscriber');
-  assert.equal(pkg.version, '0.3.4-demo');
+  assert.equal(pkg.version, '0.3.5-demo');
   assert.match(pkg.description, /Bilibili/i);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');
@@ -126,7 +126,7 @@ test('host entry exports the bundle identity and a callable apply()', async () =
   assert.equal(host.name, 'live-subscriber');
   assert.equal(typeof host.apply, 'function');
   assert.equal(host.apply.length, 1);
-  for (const service of ['connection', 'credentials', 'tools', 'skills', 'llm', 'agentDefaultModel']) {
+  for (const service of ['connection', 'credentials', 'tools', 'skills', 'llm', 'agentDefaultModel', 'timer']) {
     assert.ok(host.inject.includes(service), `host inject is missing ${service}`);
   }
 });
