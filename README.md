@@ -2,7 +2,7 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 B 站 UP 主订阅与直播日报插件。
 
-> **状态：`0.3.3-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及侧栏日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片和 v2 本地数据存储。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
+> **状态：`0.3.4-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及侧栏日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片和 v2 本地数据存储。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
 
 需求与边界见 [`docs/requirements.md`](docs/requirements.md)。
 
@@ -16,9 +16,9 @@
   - 自动发现只挑标题/简介明确是直播回放/录播类的合集/列表，并忽略标题含“切片”“精选”“混剪”等字样的条目；无法确认的回放仍可手动指定合集。目录或单个合集读取失败只记一条提示，不影响普通投稿。
 - **UP 主动态**：每个订阅默认额外收录该 UP 主新发布的动态（`includeDynamics: true`），可在订阅页或工具里关闭。动态不受关键词/合集规则限制；转发动态会保留被转发内容。图文动态按原文展示，带配图链接，不逐条调用模型做摘要，但会进入当天的日报与“今日速览”。
 - **只追新增，回填需手动**：添加订阅时记录基线，之后只收录基线之后的新投稿/动态；每个订阅提供「回填最近 3 天」（也可调用工具自定义 1–30 天），回填完成后会自动按发布日生成或更新对应自然日的日报。界面上有「立即追新」。
-- **只取 B 站字幕**：优先使用 B 站已有的中文 AI/ASR 字幕，也可使用该视频已有的中文 CC 字幕。**不做本地 ASR，不下载、不保存视频或音频。** 没有可用中文字幕时，该条标记为「无可用字幕」，不会生成字幕摘要；但会依据标题、UP 主与时长，用 DSH 当前默认模型生成 30–80 字「标题速览」，并明确标注仅凭元数据推断、不代表视频实际内容。
+- **只取 B 站字幕**：优先使用 B 站已有的中文 AI/ASR 字幕，也可使用该视频已有的中文 CC 字幕。**不做本地 ASR，不下载、不保存视频或音频。** 没有可用中文字幕时，该条标记为「无可用字幕」，不会生成字幕摘要；但会依据标题、UP 主与时长，用 DSH 当前默认模型生成自然、口语化的 20–60 字「标题速览」（例如“直播了 5 个多小时，内容为玩 Galgame”）。正文直接概括标题显示的主题与时长，不堆砌“仅据标题可知”“无法判断”等免责声明；界面和导出统一标注“标题速览（根据标题与时长整理）”。
 - **字幕自动重试**：暂无字幕或字幕请求失败的视频会按 30 分钟、2 小时、6 小时、24 小时、48 小时退避。自动重试只在用户主动点击同步/生成日报时执行（没有后台定时）；5 次自动尝试后仍失败会暂停，之后手动重新生成对应日期日报可立即再试。标题速览不替代字幕摘要，重试仍会继续；字幕恢复后会自动更新该视频发布日的已有日报，并把标题速览替换为完整字幕摘要。
-- **默认模型总结**：在生成时刻读取 DSH 全局默认模型，对当日（Asia/Shanghai 自然日，按 B 站 `pubdate`）新增且已收录的视频逐条总结，生成 150–300 字摘要、3–5 条要点、可选的可靠时间戳亮点，并生成“今日速览”。无可用字幕的视频不生成字幕摘要，只按标题、UP 主与时长生成 30–80 字标题速览；概览也会明确区分标题速览与字幕总结。只有动态的日期也会生成速览；没有任何内容时不会调用模型。
+- **默认模型总结**：在生成时刻读取 DSH 全局默认模型，对当日（Asia/Shanghai 自然日，按 B 站 `pubdate`）新增且已收录的视频逐条总结，生成 150–300 字摘要、3–5 条要点、可选的可靠时间戳亮点，并生成“今日速览”。无可用字幕的视频不生成字幕摘要，只按标题、UP 主与时长生成自然概括的 20–60 字标题速览，并作为速览素材；概览同样直接、自然，不添加模板化免责声明。只有动态的日期也会生成速览；没有任何内容时不会调用模型。
 - **先缓存，少花钱**：摘要、速览、日报与聚合结果持久化在本地，同一天重复生成会复用已有结果；仅模型生成过内容时才记录模型署名。
 - **日报导出与周报/月报**：日报页或 `live_subscriber_report` 可导出某天日报的 Markdown（含标题、原文链接、摘要、要点、字幕状态和模型署名）；可按自然周（周一到周日）或自然月对已有日报生成周报/月报，在页面以结构化统计、周期摘要和要点卡片展示，并可下载 Markdown。周期统计截至今天，只汇总已生成的日报。
 - **订阅对象头像与加粗排版**：日报、周报、月报中提到的订阅对象名字前显示该 UP 主的圆形小头像，名字加粗；UP 主常用简称也能映射到对应头像。导出到 Markdown 的内容保持纯文本。
@@ -89,8 +89,8 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 ### 日报页
 
 - 默认日期是昨天（Asia/Shanghai）；可以选择今天或过去的任意日期，不能选择未来日期。选择今天时，日报覆盖 `00:00` 至生成时刻的已收录内容，界面会提示当天尚未结束，之后可再次生成以纳入新内容。
-- 生成前会先追新一次（也会自动检查回放合集/列表，并处理到期字幕重试）；没有可用字幕的视频进入日报条目但状态是「无可用字幕」，仅依据标题、UP 主与时长生成标题速览（不生成字幕摘要）；标题速览失败时保留可见错误信息与无字幕重试说明。同步或模型调用失败的条目会保留可见错误状态，重新生成同一天会立即重试字幕。
-- 视频日报条目包含：标题与原视频 B 站链接、UP 主、发布时间、时长、字幕状态、摘要、要点、可选亮点、字幕语言和使用的模型；无字幕条目以「标题速览」替代摘要，并标明仅依据标题与时长推断、不代表视频实际内容，可折叠查看。
+- 生成前会先追新一次（也会自动检查回放合集/列表，并处理到期字幕重试）；没有可用字幕的视频进入日报条目但状态是「无可用字幕」，会依据标题、UP 主与时长生成自然概括的标题速览（不生成字幕摘要）；标题速览失败时保留可见错误信息与无字幕重试说明。同步或模型调用失败的条目会保留可见错误状态，重新生成同一天会立即重试字幕。
+- 视频日报条目包含：标题与原视频 B 站链接、UP 主、发布时间、时长、字幕状态、摘要、要点、可选亮点、字幕语言和使用的模型；无字幕条目以「标题速览（根据标题与时长整理）」替代摘要，正文自然概括标题主题与时长、不重复免责声明，可折叠查看。
 - 动态条目包含：作者、发布时间、原文文本、配图链接、转发时被转发内容的原文/作者/视频链接（如有）、原动态链接与“动态原文（未做模型总结）”标识。
 - 只有日报中有模型生成（或已缓存）的成功字幕摘要、标题速览或速览时才记录模型署名；空日或全部失败（包括标题速览也失败）时不会显示模型。
 - 同一天重复生成会复用已成功保存的条目摘要与相同内容的速览；视频字幕恢复或内容集合变化时，会更新对应日报。
@@ -101,8 +101,8 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 ## 已知限制（demo）
 
 - 仅支持单个 B 站账号；不做实时开播提醒、弹幕、直播流录制、视频/音频下载。
-- **仅用 B 站自身提供的可用中文字幕**；不下载音轨、不自建 ASR。B 站尚未生成字幕或只提供不可用字幕的视频无法生成字幕摘要，只能依据标题与时长提供明确标注的标题速览，并等字幕出现后重试。
-- 自动重试只在用户主动触发同步/生成日报时检查到期项，没有后台轮询；5 次自动尝试失败后暂停，需手动重新生成触发。若视频一直无字幕，标题速览会按标题与时长生成并缓存；标题或时长变化时会重新生成，不编造视频内容。
+- **仅用 B 站自身提供的可用中文字幕**；不下载音轨、不自建 ASR。B 站尚未生成字幕或只提供不可用字幕的视频无法生成字幕摘要，仅按标题与时长生成自然概括的「标题速览（根据标题与时长整理）」，并等字幕出现后重试。
+- 自动重试只在用户主动触发同步/生成日报时检查到期项，没有后台轮询；5 次自动尝试失败后暂停，需手动重新生成触发。若视频一直无字幕，标题速览会按标题与时长生成并缓存；标题、时长或内置提示词版本变化时会重新生成，不编造标题之外的剧情、人物、观点或评价。
 - UP 主动态不会被逐条模型总结；转发、抽奖/预约等特殊动态只保存 B 站接口可读取到的文本、配图和转发引用，可能没有完整卡片信息。动态删除/编辑不会回写已保存的内容；多 P 视频只总结整期/首个 `cid` 的字幕，尚未按 P 拆分。
 - 日报只在手动触发时生成，没有定时任务；订阅的日常追新也需手动点击同步或调用工具。周报/月报只聚合已存在日报，不会为缺失日期自动补跑。
 - 存储已按日期拆分日报，但尚未实现历史清理/压缩；保留旧版 `data.v1.json.bak` 供回退。
@@ -117,7 +117,7 @@ npm install
 npm test          # node --test
 ```
 
-当前 5 个测试文件共 42 个测试，全部通过：
+当前 5 个测试文件共 43 个测试，全部通过：
 
 - `test/manifest.test.mjs`：manifest、loader patch、双语元数据、图标、Host 导出与关键静态约束；
 - `test/client.test.mjs`：Client 模块注册、词典、槽位、界面行为、订阅对象头像/加粗提及、结构化周/月报渲染、视频总结/标题速览与动态卡片默认折叠及防回归约束；
@@ -183,7 +183,7 @@ live-subscriber/
 
 ## English
 
-**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating illustrated daily and weekly/monthly reports. Version `0.3.3-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); ordinary uploads and creator dynamics (on by default and independently switchable, shown as original text/images rather than individually summarized); manual sync and backfill; and video summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. Videos without usable subtitles are still reported as “no usable subtitles”, and the plugin generates a separately labelled 30–80-character “title brief” using only the title, uploader and duration with the current default model; it never invents video content, and the brief remains distinct from a subtitle summary. These videos are retried with 30-minute, 2-hour, 6-hour, 24-hour and 48-hour backoff whenever the user triggers sync/report generation, pause after five failed automatic attempts, can be retried immediately by regenerating that day's report, and refresh the existing report with a full subtitle summary when subtitles appear. Reports accept today or any past date (never the future) by `pubdate` in Asia/Shanghai; backfill automatically creates or refreshes the report for each affected natural day. In daily and weekly/monthly reports, mentioned subscribers appear with a small circular avatar and a bold name (common short names map to the same avatar); weekly/monthly roundups render as structured cards while the Markdown remains downloadable. Individual video summaries, subtitle-less title briefs and dynamic cards are collapsed by default, with the title, author and status kept visible and keyboard-accessible expand controls; the overview and weekly/monthly digest stay expanded. Daily reports can be exported as Markdown, and existing daily reports can be aggregated into weekly (Monday–Sunday) or monthly summaries. Storage v2 keeps an index in `state.json` and one shard per report date under `reports/`, migrating `data.json` to `data.v1.json.bak` on first load. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in business data, UI responses, or tool output. `npm install` then `npm test` runs 39 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, and there is no scheduling, live alerting, or danmaku support yet. Real-account login, replay-collection sync/backfill, subtitle retrieval, real-model summarization and dynamics sync have been exercised end to end. Full details and documented limitations are in Chinese above.
+**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating illustrated daily and weekly/monthly reports. Version `0.3.4-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); ordinary uploads and creator dynamics (on by default and independently switchable, shown as original text/images rather than individually summarized); manual sync and backfill; and video summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. Videos without usable subtitles are still reported as “no usable subtitles”, and the plugin generates a natural 20–60-character “title brief” using only the title, uploader and duration with the current default model, labelled “Title brief (based on title and duration)” in the UI and exports; the brief summarizes the title and duration conversationally without stock disclaimers or invented details, and remains distinct from a subtitle summary. These videos are retried with 30-minute, 2-hour, 6-hour, 24-hour and 48-hour backoff whenever the user triggers sync/report generation, pause after five failed automatic attempts, can be retried immediately by regenerating that day's report, and refresh the existing report with a full subtitle summary when subtitles appear. Reports accept today or any past date (never the future) by `pubdate` in Asia/Shanghai; backfill automatically creates or refreshes the report for each affected natural day. In daily and weekly/monthly reports, mentioned subscribers appear with a small circular avatar and a bold name (common short names map to the same avatar); weekly/monthly roundups render as structured cards while the Markdown remains downloadable. Individual video summaries, subtitle-less title briefs and dynamic cards are collapsed by default, with the title, author and status kept visible and keyboard-accessible expand controls; the overview and weekly/monthly digest stay expanded. Daily reports can be exported as Markdown, and existing daily reports can be aggregated into weekly (Monday–Sunday) or monthly summaries. Storage v2 keeps an index in `state.json` and one shard per report date under `reports/`, migrating `data.json` to `data.v1.json.bak` on first load. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in business data, UI responses, or tool output. `npm install` then `npm test` runs 39 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, and there is no scheduling, live alerting, or danmaku support yet. Real-account login, replay-collection sync/backfill, subtitle retrieval, real-model summarization and dynamics sync have been exercised end to end. Full details and documented limitations are in Chinese above.
 
 ## License
 
