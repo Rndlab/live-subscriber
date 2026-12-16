@@ -29,6 +29,7 @@ window.__ModuleLoader__.load({
         reportsList: 'Existing reports', todayHint: 'Today is still in progress. Generating today covers 00:00 until the current moment; you can regenerate it later.',
         overviewTitle: 'Today at a glance', overviewNew: 'New collected videos', overviewDynamics: 'New creator dynamics', overviewStreamers: 'Creators covered',
         generatedAt: 'Generated', modelLabel: 'Model', subtitleFrom: 'Subtitles', statusOk: 'Summarized', statusNoSubtitle: 'No subtitles', statusError: 'Generation failed', statusDynamic: 'Original post',
+        expandSummary: 'Show summary', collapseSummary: 'Hide summary', expandDynamic: 'Show original post', collapseDynamic: 'Hide original post',
         noSubtitleHint: 'Bilibili has no usable Chinese subtitles for this video yet; it was skipped and will be retried automatically.', retryNext: 'Next automatic retry', retryPaused: 'Automatic retry is paused; regenerate this report to try again now.',
         itemErrorHint: 'This item failed; it will be retried according to the subtitle retry schedule, or regenerate this report to try now.', openVideo: 'Open original video on Bilibili', openDynamic: 'Open original post on Bilibili', forwardedFrom: 'Forwarded from',
         includeDynamicsLabel: 'Include creator dynamics', includeDynamicsHint: 'Dynamics enter the report and today-at-a-glance as original posts (with images and forwarded quotes); they are not summarized individually by the model. Turn this off to collect videos only.', withDynamics: 'includes dynamics', withoutDynamics: 'no dynamics',
@@ -71,6 +72,7 @@ window.__ModuleLoader__.load({
         reportsList: '已有日报', todayHint: '今天尚未结束：现在生成的是 00:00 至当前时刻的当日版本，稍后可以重新生成。',
         overviewTitle: '今日速览', overviewNew: '新增已收录视频', overviewDynamics: '新增 UP 主动态', overviewStreamers: '涉及 UP 主',
         generatedAt: '生成时间', modelLabel: '模型', subtitleFrom: '字幕来源', statusOk: '已总结', statusNoSubtitle: '无可用字幕', statusError: '生成失败', statusDynamic: '动态原文',
+        expandSummary: '展开总结', collapseSummary: '收起总结', expandDynamic: '展开动态原文', collapseDynamic: '收起动态原文',
         noSubtitleHint: 'B 站暂未提供可用中文字幕；这条视频本次不调用模型，稍后会按自动重试计划检查字幕。', retryNext: '下次自动重试', retryPaused: '自动重试已暂停，重新生成该日期日报可立即重试。',
         itemErrorHint: '这一条暂时失败；到期后会自动重试，也可以重新生成该日期日报立即重试。', openVideo: '打开 B 站原视频', openDynamic: '打开 B 站原动态', forwardedFrom: '转发自',
         includeDynamicsLabel: '收录 UP 主动态', includeDynamicsHint: '动态按原文（含配图、转发引用）进入日报与今日速览，不逐条调用模型总结；关闭后只收录视频。', withDynamics: '含动态', withoutDynamics: '不含动态',
@@ -164,6 +166,17 @@ window.__ModuleLoader__.load({
       .ls-source-dates{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:16px;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1);}
       .ls-raw{margin-top:12px;}
       .ls-raw summary{cursor:pointer;color:var(--dsw-alias-label-secondary);font-size:12px;}
+      .ls-disclosure{margin-top:10px;}
+      .ls-disclosure>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;padding:3px 0;font-size:13px;font-weight:600;line-height:1.5;color:var(--dsw-alias-brand-primary);user-select:none;border-radius:6px;}
+      .ls-disclosure>summary::-webkit-details-marker{display:none;}
+      .ls-disclosure>summary::before{content:"";display:inline-block;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid currentColor;transform-origin:35% 50%;transition:transform .15s ease;}
+      .ls-disclosure[open]>summary::before{transform:rotate(90deg);}
+      .ls-disclosure>summary:hover{text-decoration:underline;}
+      .ls-disclosure>summary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;}
+      .ls-disclosure-state-open{display:none;}
+      .ls-disclosure[open] .ls-disclosure-state-open{display:inline;}
+      .ls-disclosure[open] .ls-disclosure-state-closed{display:none;}
+      .ls-disclosure-body{padding-top:2px;}
       .ls-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px;}
       .ls-images img{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);}
       .ls-origin{margin-top:10px;padding:8px 12px;border-left:3px solid var(--dsw-alias-border-l2);border-radius:0 8px 8px 0;background:var(--dsw-alias-bg-base);font-size:13px;}
@@ -431,6 +444,12 @@ window.__ModuleLoader__.load({
         h('img', { key: index, src: url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }))) : null;
     }
 
+    function DisclosureToggle({ t, expandKey, collapseKey }) {
+      return h('summary', null,
+        h('span', { className: 'ls-disclosure-state-closed' }, t(expandKey)),
+        h('span', { className: 'ls-disclosure-state-open' }, t(collapseKey)));
+    }
+
     function DynamicReportItem({ t, item, creators = [] }) {
       const origin = item.origin;
       return h('article', { className: 'ls-card' },
@@ -438,15 +457,18 @@ window.__ModuleLoader__.load({
           h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: item.title || t('statusDynamic'), creators }))),
           h('span', { className: 'ls-badge', style: { color: 'var(--dsw-alias-brand-primary)' } }, t('statusDynamic'))),
         h(AuthorLine, { name: item.ownerName, pubdate: item.pubdate, creators }),
-        item.text ? h('p', { className: 'ls-dyn-text' }, h(MentionText, { text: item.text, creators })) : null,
-        h(ReportImages, { urls: item.images }),
-        origin ? h('div', { className: 'ls-origin' },
-          h('div', { style: { fontWeight: 600 } }, h(MentionText, { text: `${t('forwardedFrom')} @${origin.authorName || 'Bilibili'}`, creators })),
-          origin.title ? h('div', { style: { marginTop: 4 } }, origin.video && origin.url
-            ? h('a', { className: 'ls-link', href: origin.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: origin.title, creators })) : h(MentionText, { text: origin.title, creators })) : null,
-          origin.text ? h('p', { className: 'ls-dyn-text' }, h(MentionText, { text: origin.text, creators })) : null,
-          h(ReportImages, { urls: origin.images })) : null,
-        h('div', { style: { marginTop: 10 } }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener', style: { fontSize: 12 } }, `${t('openDynamic')} ↗`)));
+        h('details', { className: 'ls-disclosure ls-dynamic-disclosure' },
+          h(DisclosureToggle, { t, expandKey: 'expandDynamic', collapseKey: 'collapseDynamic' }),
+          h('div', { className: 'ls-disclosure-body' },
+            item.text ? h('p', { className: 'ls-dyn-text' }, h(MentionText, { text: item.text, creators })) : null,
+            h(ReportImages, { urls: item.images }),
+            origin ? h('div', { className: 'ls-origin' },
+              h('div', { style: { fontWeight: 600 } }, h(MentionText, { text: `${t('forwardedFrom')} @${origin.authorName || 'Bilibili'}`, creators })),
+              origin.title ? h('div', { style: { marginTop: 4 } }, origin.video && origin.url
+                ? h('a', { className: 'ls-link', href: origin.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: origin.title, creators })) : h(MentionText, { text: origin.title, creators })) : null,
+              origin.text ? h('p', { className: 'ls-dyn-text' }, h(MentionText, { text: origin.text, creators })) : null,
+              h(ReportImages, { urls: origin.images })) : null,
+            h('div', { style: { marginTop: 10 } }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener', style: { fontSize: 12 } }, `${t('openDynamic')} ↗`)))));
     }
 
     function ReportItem({ t, item, creators = [] }) {
@@ -460,15 +482,17 @@ window.__ModuleLoader__.load({
           h('h3', { className: 'ls-item-title' }, h('a', { className: 'ls-link', href: item.url, target: '_blank', rel: 'noreferrer noopener' }, h(MentionText, { text: item.title, creators }))),
           h('span', { className: `ls-badge ${badgeClass}` }, badgeText)),
         h(AuthorLine, { name: item.ownerName, pubdate: item.pubdate, durationSec: item.durationSec, creators }),
-        item.summaryStatus === 'ok' ? h(React.Fragment, null,
-          h('p', { className: 'ls-summary' }, h(MentionText, { text: item.summary, creators })),
-          item.points?.length ? h('ul', { className: 'ls-points' }, item.points.map((point, index) => h('li', { key: index }, h(MentionText, { text: point, creators })))) : null,
-          item.highlights?.length ? h('div', { className: 'ls-highlights' }, item.highlights.map((highlight, index) =>
-            h('div', { key: index, className: 'ls-highlight' }, h('span', { className: 'ls-time' }, highlight.time), h('span', null, h(MentionText, { text: highlight.note, creators }))))) : null,
-          h('div', { className: 'ls-footer' }, [
-            item.subtitle?.lanDoc || item.subtitle?.lan ? `${t('subtitleFrom')}: ${item.subtitle.lanDoc || item.subtitle.lan}` : '',
-            item.model ? `${t('modelLabel')}: ${item.model.provider}/${item.model.model}` : '',
-          ].filter(Boolean).join(' · '))) : null,
+        item.summaryStatus === 'ok' ? h('details', { className: 'ls-disclosure ls-summary-disclosure' },
+          h(DisclosureToggle, { t, expandKey: 'expandSummary', collapseKey: 'collapseSummary' }),
+          h('div', { className: 'ls-disclosure-body' },
+            h('p', { className: 'ls-summary' }, h(MentionText, { text: item.summary, creators })),
+            item.points?.length ? h('ul', { className: 'ls-points' }, item.points.map((point, index) => h('li', { key: index }, h(MentionText, { text: point, creators })))) : null,
+            item.highlights?.length ? h('div', { className: 'ls-highlights' }, item.highlights.map((highlight, index) =>
+              h('div', { key: index, className: 'ls-highlight' }, h('span', { className: 'ls-time' }, highlight.time), h('span', null, h(MentionText, { text: highlight.note, creators }))))) : null,
+            h('div', { className: 'ls-footer' }, [
+              item.subtitle?.lanDoc || item.subtitle?.lan ? `${t('subtitleFrom')}: ${item.subtitle.lanDoc || item.subtitle.lan}` : '',
+              item.model ? `${t('modelLabel')}: ${item.model.provider}/${item.model.model}` : '',
+            ].filter(Boolean).join(' · ')))) : null,
         item.summaryStatus === 'no_subtitle' ? h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, `${item.message || ''} ${t('noSubtitleHint')}`) : null,
         item.summaryStatus === 'error' ? h('p', { className: 'ls-error-text', style: { marginTop: 10 } }, `${item.message || ''} ${t('itemErrorHint')}`) : null,
         retryText ? h('p', { className: 'ls-muted', style: { margin: '6px 0 0' } }, retryText) : null,

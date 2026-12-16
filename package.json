@@ -1,6 +1,6 @@
 {
   "name": "live-subscriber",
-  "version": "0.3.1-demo",
+  "version": "0.3.2-demo",
   "description": "A DeepSeek Harness plugin that follows Bilibili uploaders and creator dynamics, reads Bilibili subtitles, and turns new content into AI-summarized, exportable daily and weekly/monthly reports.",
   "private": true,
   "license": "MIT",

@@ -354,3 +354,72 @@ test('daily report and weekly aggregate render structured creator mentions with 
   downloadButton.props.onClick();
   assert.equal(downloads, 1);
 });
+
+test('video summaries and dynamic cards are collapsed native disclosures by default', () => {
+  const { buildMentionCreators, ReportView } = loadTestables();
+  const t = (key) => key;
+  const creators = buildMentionCreators([{ name: '素素です', face: 'https://i0.hdslb.com/face/susu.jpg' }]);
+  const pubdate = Date.UTC(2026, 11, 15, 12, 0, 0) / 1000;
+  const video = {
+    kind: 'video', bvid: 'BV1folded', title: '标题保持可见的视频', url: 'https://www.bilibili.com/video/BV1folded',
+    ownerName: '素素です', ownerMid: 899736, pubdate, durationSec: 3600,
+    summaryStatus: 'ok', summary: '折叠区里的视频总结。', points: ['折叠区里的要点。'],
+    highlights: [{ time: '00:10:00', note: '折叠区里的高亮。' }],
+    subtitle: { lanDoc: '中文（自动生成）' }, model: { provider: 'deepseek-account', model: 'deepseek-flash' },
+  };
+  const noSubtitle = {
+    kind: 'video', bvid: 'BV1nosubtitle', title: '无字幕视频仍保留提示', url: 'https://www.bilibili.com/video/BV1nosubtitle',
+    ownerName: '素素です', ownerMid: 899736, pubdate: pubdate - 60, durationSec: 60, summaryStatus: 'no_subtitle',
+  };
+  const dynamic = {
+    kind: 'dynamic', id: 'folded-dynamic', title: '标题保持可见的动态', text: '折叠区里的动态正文。',
+    ownerName: '素素です', ownerMid: 899736, pubdate: pubdate - 120,
+    url: 'https://www.bilibili.com/opus/folded-dynamic', images: ['https://i0.hdslb.com/pic-folded.jpg'],
+  };
+  const report = {
+    date: '2026-12-15', generatedAt: Date.UTC(2026, 11, 15, 10, 0, 0),
+    model: { provider: 'deepseek-account', model: 'deepseek-flash' },
+    overview: { newVideos: 2, newDynamics: 1, streamers: 1, points: ['速览保持展开。'] },
+    items: [video, noSubtitle, dynamic],
+  };
+  const daily = expandTree(ReportView({ t, report, creators }));
+  const disclosures = nodesByClass(daily, 'ls-disclosure');
+  assert.equal(disclosures.length, 2, 'only the summarized video and the dynamic card should be collapsible');
+  assert.ok(disclosures.every((node) => node.type === 'details' && node.props.open === undefined));
+
+  const summaryDetails = nodesByClass(daily, 'ls-summary-disclosure');
+  assert.equal(summaryDetails.length, 1);
+  const summaryToggle = summaryDetails[0].children[0];
+  assert.equal(summaryToggle.type, 'summary');
+  assert.equal(summaryToggle.children[0].props.className, 'ls-disclosure-state-closed');
+  assert.equal(textOf(summaryToggle.children[0]), 'expandSummary');
+  assert.equal(summaryToggle.children[1].props.className, 'ls-disclosure-state-open');
+  assert.equal(textOf(summaryToggle.children[1]), 'collapseSummary');
+  const summaryText = textOf(summaryDetails[0]);
+  assert.ok(summaryText.includes('折叠区里的视频总结。'));
+  assert.ok(summaryText.includes('折叠区里的要点。'));
+  assert.ok(summaryText.includes('折叠区里的高亮。'));
+  assert.ok(summaryText.includes('subtitleFrom'));
+  assert.ok(summaryText.includes('deepseek-account/deepseek-flash'));
+  assert.ok(!summaryText.includes(video.title), 'the video title stays outside the collapsed body');
+  assert.ok(textOf(daily).includes(video.title));
+  assert.ok(textOf(daily).includes('statusNoSubtitle'), 'the no-subtitle notice is still rendered directly');
+
+  const dynamicDetails = nodesByClass(daily, 'ls-dynamic-disclosure');
+  assert.equal(dynamicDetails.length, 1);
+  const dynamicToggle = dynamicDetails[0].children[0];
+  assert.equal(dynamicToggle.type, 'summary');
+  assert.equal(dynamicToggle.children[0].props.className, 'ls-disclosure-state-closed');
+  assert.equal(textOf(dynamicToggle.children[0]), 'expandDynamic');
+  assert.equal(dynamicToggle.children[1].props.className, 'ls-disclosure-state-open');
+  assert.equal(textOf(dynamicToggle.children[1]), 'collapseDynamic');
+  const dynamicText = textOf(dynamicDetails[0]);
+  assert.ok(dynamicText.includes('折叠区里的动态正文。'));
+  assert.ok(dynamicText.includes('openDynamic'));
+  assert.ok(!dynamicText.includes(dynamic.title), 'the dynamic header stays outside the collapsed body');
+  assert.ok(textOf(daily).includes(dynamic.title));
+  assert.ok(textOf(daily).includes('速览保持展开。'), 'the report overview must stay visible');
+  assert.ok(source.includes('.ls-disclosure-state-open{display:none;}'));
+  assert.ok(source.includes('.ls-disclosure[open] .ls-disclosure-state-open{display:inline;}'));
+  assert.ok(source.includes('.ls-disclosure[open] .ls-disclosure-state-closed{display:none;}'));
+});
