@@ -6,7 +6,7 @@ import test from 'node:test';
 import { BiliError } from '../lib/bilibili.js';
 import {
   CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, SUBTITLE_RETRY_DELAYS_MS, isReplayCollection,
-  normalizeFilters, normalizeReportDate, parseAggregateOutput, parseSummaryOutput, reportPeriodRange, shanghaiDate,
+  normalizeFilters, normalizeReportDate, parseAggregateOutput, parseBriefOutput, parseSummaryOutput, reportPeriodRange, shanghaiDate,
   todayShanghai, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
 
@@ -171,6 +171,9 @@ test('date, filter, transcript and summary parsing helpers follow the documented
   });
   assert.throws(() => parseSummaryOutput('这不是 JSON'), (error) => error.code === 'MODEL_BAD_OUTPUT');
   assert.throws(() => parseSummaryOutput('{"summary":""}'), (error) => error.code === 'MODEL_BAD_OUTPUT');
+  assert.deepEqual(parseBriefOutput('```json\n{"summary":" 仅依据标题的简要提示。 "}\n```'), { summary: '仅依据标题的简要提示。' });
+  assert.throws(() => parseBriefOutput('{"summary":"   "}'), (error) => error.code === 'MODEL_BAD_OUTPUT');
+  assert.throws(() => parseBriefOutput('这不是 JSON'), (error) => error.code === 'MODEL_BAD_OUTPUT');
 
   assert.deepEqual(reportPeriodRange('week', '2026-12-15', NOW), { from: '2026-12-14', to: '2026-12-15' });
   assert.deepEqual(reportPeriodRange('week', '2026-12-10', NOW), { from: '2026-12-07', to: '2026-12-13' });
@@ -524,9 +527,13 @@ test('backfill generates or refreshes reports even when no new uploads were adde
   const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
   const llm = fakeLlm((options) => {
     const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
-    return prompt.includes('请为下面这条')
-      ? JSON.stringify({ summary: '回填自动生成的直播回放摘要。', points: ['回填要点一', '回填要点二'], highlights: [] })
-      : JSON.stringify({ points: ['回填速览一', '回填速览二'] });
+    if (prompt.includes('请为下面这条')) {
+      return JSON.stringify({ summary: '回填自动生成的直播回放摘要。', points: ['回填要点一', '回填要点二'], highlights: [] });
+    }
+    if (prompt.includes('暂无可用字幕')) {
+      return JSON.stringify({ summary: '标题速览：仅据标题与时长推测这是一段测试直播回放。' });
+    }
+    return JSON.stringify({ points: ['回填速览一', '回填速览二'] });
   });
   const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
   const state = {
@@ -557,13 +564,21 @@ test('backfill generates or refreshes reports even when no new uploads were adde
   assert.equal(service.state.reports['2026-12-15'].items[0].bvid, 'BVTODAY');
   assert.equal(service.state.reports['2026-12-15'].items[0].summaryStatus, 'ok');
   assert.equal(service.state.videos.BVTODAY.summary.summary, '回填自动生成的直播回放摘要。');
-  assert.equal(llm.calls.length, 2, 'only the video with subtitles should call the model and overview');
+  assert.equal(service.state.videos.BVNOSUB.summary, null, 'a title brief must never become a subtitle summary');
+  assert.equal(service.state.videos.BVNOSUB.brief.summary, '标题速览：仅据标题与时长推测这是一段测试直播回放。');
+  assert.equal(service.state.reports[YESTERDAY].items[0].brief.summary, '标题速览：仅据标题与时长推测这是一段测试直播回放。');
+  assert.equal(service.state.reports[YESTERDAY].items[0].summary, undefined);
+  assert.equal(llm.calls.length, 4, 'title brief + overview for yesterday, subtitle summary + overview for today');
+  assert.match(llm.calls[0].messages[0].content[0].text, /直播回放：测试直播/);
+  assert.match(llm.calls[0].messages[0].content[0].text, /时长：1:00:00/);
+  assert.match(llm.calls[1].messages[0].content[0].text, /仅依据标题与时长推断，不代表视频实际内容/);
   assert.deepEqual(sealed, [['BVNOSUB', 999]]);
 
   const again = await service.sync({ mid: 42, mode: 'backfill', days: 3 });
   assert.deepEqual(again.reports.map((report) => report.date), [YESTERDAY, '2026-12-15']);
-  assert.equal(llm.calls.length, 2, 'a repeated backfill must reuse summaries and the cached overview');
+  assert.equal(llm.calls.length, 4, 'a repeated backfill must reuse the cached brief, summaries and overviews');
   assert.equal(service.state.reports[YESTERDAY].items[0].summaryStatus, 'no_subtitle');
+  assert.equal(service.state.reports[YESTERDAY].items[0].brief.summary, '标题速览：仅据标题与时长推测这是一段测试直播回放。');
 });
 
 test('backfill report generation reports failures per date and keeps successful dates', async (t) => {
@@ -604,11 +619,19 @@ test('backfill report generation reports failures per date and keeps successful 
   assert.equal(service.state.videos.BVFAIL.summary, null);
 });
 
-test('a video without Bilibili subtitles is marked no_subtitle and never calls the model', async (t) => {
+test('a video without Bilibili subtitles gets a cached title brief and still retries subtitles', async (t) => {
   const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
-  const llm = fakeLlm(() => { throw new Error('model must not be called for videos without subtitles'); });
-  const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
-  const noSubtitleVideo = video('BVNOSUB', { cid: 999, subtitle: { status: 'pending' } });
+  const selection = { provider: 'deepseek', model: 'deepseek-chat' };
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    return prompt.includes('暂无可用字幕')
+      ? JSON.stringify({ summary: '标题速览：仅据标题与时长推测，这可能是一段周末杂谈直播回放。' })
+      : JSON.stringify({ points: ['速览：无字幕视频提供了标题速览'] });
+  });
+  const ctx = makeCtx({ credentials, llm, selection });
+  const noSubtitleVideo = video('BVNOSUB', {
+    cid: 999, title: '【直播回放】周末杂谈', durationSec: 3665, summary: null, subtitle: { status: 'pending' },
+  });
   const service = new LiveSubscriberService(ctx, {
     dataDir: await makeDir(t), now: () => NOW,
     initialState: { version: 1, account: null, subscriptions: [subscription()], videos: { BVNOSUB: noSubtitleVideo }, reports: {} },
@@ -621,20 +644,78 @@ test('a video without Bilibili subtitles is marked no_subtitle and never calls t
 
   const result = await service.generateReport({ date: YESTERDAY });
   assert.deepEqual(sealed, [['BVNOSUB', 999]]);
-  assert.equal(llm.calls.length, 0);
+  assert.equal(llm.calls.length, 2, 'one title brief plus one model-written overview');
   assert.equal(result.report.items.length, 1);
-  assert.equal(result.report.items[0].summaryStatus, 'no_subtitle');
-  assert.match(result.report.items[0].message, /暂未提供可用中文字幕/);
+  const item = result.report.items[0];
+  assert.equal(item.summaryStatus, 'no_subtitle');
+  assert.match(item.message, /暂未提供可用中文字幕/);
+  assert.equal(item.summary, undefined);
+  assert.equal(item.brief.summary, '标题速览：仅据标题与时长推测，这可能是一段周末杂谈直播回放。');
+  assert.equal(item.brief.basis, 'title-duration');
+  assert.deepEqual(item.brief.model, selection);
+  assert.equal(item.briefError, undefined);
+  assert.equal(service.state.videos.BVNOSUB.summary, null, 'a title brief must not be stored as a subtitle summary');
+  const briefPrompt = llm.calls[0].messages[0].content[0].text;
+  assert.match(briefPrompt, /【直播回放】周末杂谈/);
+  assert.match(briefPrompt, /UP 主：测试主播/);
+  assert.match(briefPrompt, /时长：1:01:05（约 61 分钟）/);
+  assert.doesNotMatch(briefPrompt, /今天我们聊了三件事/, 'the title brief must not contain subtitles or pretend to know actual content');
+  assert.match(llm.calls[1].messages[0].content[0].text, /仅依据标题与时长推断，不代表视频实际内容/);
+  assert.match(llm.calls[1].messages[0].content[0].text, /这可能是一段周末杂谈直播回放/);
   assert.equal(result.report.overview.newVideos, 1);
   assert.equal(result.report.overview.streamers, 1);
-  assert.deepEqual(result.report.overview.points, []);
-  assert.equal(result.report.items[0].summary, undefined);
-  assert.equal(result.report.model, undefined);
+  assert.deepEqual(result.report.overview.points, ['速览：无字幕视频提供了标题速览']);
+  assert.deepEqual(result.report.model, selection);
+  const savedSubtitle = service.state.videos.BVNOSUB.subtitle;
+  assert.equal(savedSubtitle.status, 'none');
+  assert.equal(savedSubtitle.attempts, 1);
+  assert.equal(savedSubtitle.nextRetryAt, NOW + SUBTITLE_RETRY_DELAYS_MS[0]);
+  assert.equal(item.retryAt, savedSubtitle.nextRetryAt);
+  const exported = await service.exportReport({ date: YESTERDAY });
+  assert.match(exported.markdown, /\*\*标题速览（仅依据标题与时长，不代表视频实际内容）\*\*：标题速览：仅据标题与时长推测/);
+  assert.match(exported.markdown, /> 标题速览模型：deepseek\/deepseek-chat/);
+  assert.match(exported.markdown, /> 无可用字幕：B 站暂未提供这条视频的中文字幕；字幕可用后会自动重试并生成完整总结。/);
 
   const again = await service.generateReport({ date: YESTERDAY });
-  assert.equal(llm.calls.length, 0);
+  assert.equal(llm.calls.length, 2, 'cached title brief and overview must not call the model again');
   assert.equal(again.report.items[0].summaryStatus, 'no_subtitle');
+  assert.equal(again.report.items[0].brief.summary, item.brief.summary);
+  assert.equal(again.report.items[0].brief.generatedAt, item.brief.generatedAt);
+  assert.equal(again.report.overview.points[0], '速览：无字幕视频提供了标题速览');
+  assert.equal(service.state.videos.BVNOSUB.subtitle.attempts, 2, 'retitle caching must not stop subtitle retries');
   assert.equal(sealed.length, 2);
+});
+
+test('a failed title brief is contained and does not block the report or subtitle retry', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const llm = fakeLlm(() => JSON.stringify({ summary: '', points: [] }));
+  const ctx = makeCtx({ credentials, llm, selection: { provider: 'deepseek', model: 'deepseek-chat' } });
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: {
+      version: 1, account: null, subscriptions: [subscription()],
+      videos: { BVNOSUB: video('BVNOSUB', { cid: 999, subtitle: { status: 'pending' }, summary: null }) }, reports: {},
+    },
+  });
+  service._syncInternal = async () => ({ mode: 'new', days: 3, added: 0, checked: 0, results: [] });
+  service._newClient = () => ({ async subtitleMeta() { return []; } });
+
+  const result = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 1);
+  const item = result.report.items[0];
+  assert.equal(item.summaryStatus, 'no_subtitle');
+  assert.equal(item.brief, undefined);
+  assert.match(item.briefError, /标题速览为空/);
+  assert.equal(result.report.model, undefined, 'a failed title brief must not claim a model-written report');
+  assert.deepEqual(result.report.overview.points, []);
+  assert.equal(service.state.videos.BVNOSUB.summary, null);
+  assert.equal(service.state.videos.BVNOSUB.brief, undefined);
+  assert.equal(service.state.videos.BVNOSUB.briefError.code, 'MODEL_BAD_OUTPUT');
+  assert.equal(service.state.videos.BVNOSUB.subtitle.status, 'none');
+  assert.ok(service.state.videos.BVNOSUB.subtitle.nextRetryAt > NOW);
+  const exported = await service.exportReport({ date: YESTERDAY });
+  assert.match(exported.markdown, /> 标题速览生成失败：默认模型返回的标题速览为空/);
+  assert.doesNotMatch(exported.markdown, /\*\*标题速览（/);
 });
 
 test('readiness errors are contained per video when the default model is missing', async (t) => {
@@ -822,9 +903,18 @@ test('subtitle retry backoff resumes when due and refreshes an existing daily re
   const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
   const selection = { provider: 'deepseek-account', model: 'deepseek-flash' };
   let now = NOW;
-  const llm = fakeLlm(() => JSON.stringify({
-    summary: '恢复字幕后生成的摘要。', points: ['要点一', '要点二', '要点三'], highlights: [],
-  }));
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    if (prompt.includes('暂无可用字幕')) {
+      return JSON.stringify({ summary: '标题速览：仅据标题与时长推测这是一段等待字幕的直播回放。' });
+    }
+    if (prompt.includes('请为下面这条')) {
+      return JSON.stringify({
+        summary: '恢复字幕后生成的摘要。', points: ['要点一', '要点二', '要点三'], highlights: [],
+      });
+    }
+    return JSON.stringify({ points: ['恢复字幕后更新速览'] });
+  });
   const ctx = makeCtx({ credentials, llm, selection });
   const service = new LiveSubscriberService(ctx, {
     dataDir: await makeDir(t), now: () => now,
@@ -850,9 +940,11 @@ test('subtitle retry backoff resumes when due and refreshes an existing daily re
   });
 
   // Syncing retries once, then the forced retry from "generate report" gets
-  // the second attempt; neither path may call the model without subtitles.
+  // the second attempt. Without subtitles the report may only use the
+  // explicitly labelled title-and-duration brief, never a fabricated summary.
   const first = await service.generateReport({ date: YESTERDAY });
   assert.equal(first.report.items[0].summaryStatus, 'no_subtitle');
+  assert.equal(first.report.items[0].brief.summary, '标题速览：仅据标题与时长推测这是一段等待字幕的直播回放。');
   assert.equal(first.sync.subtitleRetry.checked, 1);
   assert.equal(first.sync.subtitleRetry.none, 1);
   const savedSubtitle = service.state.videos.BVWAIT.subtitle;
@@ -860,13 +952,15 @@ test('subtitle retry backoff resumes when due and refreshes an existing daily re
   assert.equal(savedSubtitle.attempts, 2);
   assert.equal(savedSubtitle.nextRetryAt, NOW + SUBTITLE_RETRY_DELAYS_MS[1]);
   assert.equal(metaCalls, 2);
-  assert.equal(llm.calls.length, 0);
+  assert.equal(llm.calls.length, 2, 'one title brief and one overview while the subtitle is still unavailable');
+  assert.match(llm.calls[0].messages[0].content[0].text, /暂无可用字幕/);
   assert.deepEqual((await service.getStatus()).retryQueue, { total: 1, due: 0, waiting: 1, exhausted: 0 });
 
   now += 1000;
   const early = await service.sync({ mode: 'new' });
   assert.equal(early.subtitleRetry.checked, 0, 'a retry before nextRetryAt must be skipped');
   assert.equal(metaCalls, 2);
+  assert.equal(llm.calls.length, 2);
 
   now = savedSubtitle.nextRetryAt;
   subtitlesAvailable = true;
@@ -884,7 +978,10 @@ test('subtitle retry backoff resumes when due and refreshes an existing daily re
   assert.ok(refreshed.overview.points.length > 0);
   assert.equal(service.state.videos.BVWAIT.subtitle.status, 'ready');
   assert.equal(service.state.videos.BVWAIT.subtitle.attempts, undefined);
-  assert.equal(llm.calls.length, 2, 'one video summary plus one refreshed overview');
+  assert.equal(refreshed.items[0].brief, undefined, 'the full subtitle summary replaces the title brief in the report');
+  assert.equal(llm.calls.length, 4, 'title brief + overview, then subtitle summary + refreshed overview');
+  assert.match(llm.calls[2].messages[0].content[0].text, /请为下面这条/);
+  assert.doesNotMatch(llm.calls[2].messages[0].content[0].text, /暂无可用字幕/);
   assert.equal((await service.getStatus()).retryQueue.total, 0);
 });
 
@@ -1081,6 +1178,9 @@ test('daily report export and weekly aggregate use the persisted report data', a
     items: [{
       kind: 'video', bvid: 'BVNS', title: '无字幕视频', ownerName: '测试主播', ownerMid: 42,
       summaryStatus: 'no_subtitle', message: '无字幕', pubdate: TODAY_PUB, url: 'https://www.bilibili.com/video/BVNS',
+      brief: {
+        summary: '这是仅依据标题与时长生成的简要提示。', model: selection, generatedAt: NOW - 500, basis: 'title-duration',
+      },
     }],
   };
   const service = new LiveSubscriberService(ctx, {
@@ -1101,12 +1201,14 @@ test('daily report export and weekly aggregate use the persisted report data', a
   assert.match(exported.markdown, /## UP 主动态/);
   assert.match(exported.markdown, /这是动态正文/);
   await assert.rejects(service.exportReport({ date: '2026-12-10' }), (error) => error.code === 'REPORT_NOT_FOUND');
+  const exportedBrief = await service.exportReport({ date: '2026-12-15' });
+  assert.match(exportedBrief.markdown, /\*\*标题速览（仅依据标题与时长，不代表视频实际内容）\*\*：这是仅依据标题与时长生成的简要提示。/);
 
   const aggregated = await service.aggregateReport({ period: 'week', date: '2026-12-15' });
   assert.equal(aggregated.filename, 'week-2026-12-14-2026-12-15-live-subscriber.md');
   assert.deepEqual(aggregated.aggregate.sourceDates, [YESTERDAY, '2026-12-15']);
   assert.deepEqual(aggregated.aggregate.stats, {
-    days: 2, totalDays: 2, newVideos: 2, newDynamics: 1, okVideos: 1, noSubtitle: 1, errors: 0, streamers: 1,
+    days: 2, totalDays: 2, newVideos: 2, newDynamics: 1, okVideos: 1, noSubtitle: 1, briefVideos: 1, errors: 0, streamers: 1,
   });
   assert.equal(aggregated.aggregate.model.model, selection.model);
   assert.equal(aggregated.aggregate.summary, '本周直播内容集中在测试话题。');
@@ -1114,9 +1216,11 @@ test('daily report export and weekly aggregate use the persisted report data', a
   assert.match(aggregated.markdown, /2026-12-14 至 2026-12-15/);
   assert.match(aggregated.markdown, /本周直播内容集中在测试话题。/);
   assert.match(aggregated.markdown, /主播还发布了一条动态/);
+  assert.match(aggregated.markdown, /其中标题速览 1 条/);
   assert.equal(llm.calls.length, 1);
   assert.match(llm.calls[0].messages[0].content[0].text, /测试回放/);
   assert.match(llm.calls[0].messages[0].content[0].text, /测试动态/);
+  assert.match(llm.calls[0].messages[0].content[0].text, /以下仅为依据标题与时长生成的标题速览，不是字幕内容：这是仅依据标题与时长生成的简要提示。/);
 
   await assert.rejects(service.aggregateReport({ period: 'week', date: '2026-12-08' }), (error) => error.code === 'NO_REPORTS');
   const reloaded = new LiveSubscriberService(ctx, { dataDir: dir, now: () => NOW });

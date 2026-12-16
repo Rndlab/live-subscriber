@@ -423,3 +423,60 @@ test('video summaries and dynamic cards are collapsed native disclosures by defa
   assert.ok(source.includes('.ls-disclosure[open] .ls-disclosure-state-open{display:inline;}'));
   assert.ok(source.includes('.ls-disclosure[open] .ls-disclosure-state-closed{display:none;}'));
 });
+
+test('a subtitle-less title brief is collapsed and labelled, while brief failures stay visible', () => {
+  const { buildMentionCreators, ReportView } = loadTestables();
+  const t = (key) => key;
+  const face = 'https://i0.hdslb.com/face/susu.jpg';
+  const creators = buildMentionCreators([{ name: '素素です', face }]);
+  const pubdate = Date.UTC(2026, 11, 15, 12, 0, 0) / 1000;
+  const briefed = {
+    kind: 'video', bvid: 'BV1brief', title: '【直播回放】周末杂谈', url: 'https://www.bilibili.com/video/BV1brief',
+    ownerName: '素素です', ownerMid: 899736, pubdate, durationSec: 3665, summaryStatus: 'no_subtitle',
+    message: 'B 站暂未提供可用中文字幕，稍后重试',
+    brief: {
+      summary: '标题速览：素素です的这场直播回放可能围绕周末杂谈展开。',
+      model: { provider: 'deepseek-account', model: 'deepseek-flash' },
+      generatedAt: pubdate * 1000 - 1000, basis: 'title-duration',
+    },
+  };
+  const failed = {
+    kind: 'video', bvid: 'BV1brieffail', title: '标题速览失败但仍展示', url: 'https://www.bilibili.com/video/BV1brieffail',
+    ownerName: '素素です', ownerMid: 899736, pubdate: pubdate - 60, durationSec: 60, summaryStatus: 'no_subtitle',
+    briefError: '默认模型返回的标题速览为空', retryAt: pubdate * 1000 + 1000,
+  };
+  const report = {
+    date: '2026-12-15', generatedAt: Date.UTC(2026, 11, 15, 10, 0, 0),
+    model: { provider: 'deepseek-account', model: 'deepseek-flash' },
+    overview: { newVideos: 2, newDynamics: 0, streamers: 1, points: ['标题速览只是有限提示。'] },
+    items: [briefed, failed],
+  };
+  const daily = expandTree(ReportView({ t, report, creators }));
+  const disclosures = nodesByClass(daily, 'ls-disclosure');
+  assert.equal(disclosures.length, 1, 'only the title brief with a summary should be collapsible');
+  const details = nodesByClass(daily, 'ls-summary-disclosure')[0];
+  assert.equal(details.type, 'details');
+  assert.equal(details.props.open, undefined, 'the title brief must be collapsed by default');
+
+  const toggle = details.children[0];
+  assert.equal(toggle.type, 'summary');
+  assert.equal(textOf(toggle.children[0]), 'expandBrief');
+  assert.equal(textOf(toggle.children[1]), 'collapseBrief');
+  const detailsText = textOf(details);
+  assert.ok(detailsText.includes('标题速览：素素です的这场直播回放可能围绕周末杂谈展开。'));
+  assert.ok(detailsText.includes('briefBasis'));
+  assert.ok(detailsText.includes('modelLabel'));
+  assert.ok(detailsText.includes('deepseek-account/deepseek-flash'));
+  assert.ok(!detailsText.includes(briefed.title), 'the video title must stay visible outside the collapsed brief');
+  assert.equal(nodesByClass(details, 'ls-mention-name').map(textOf)[0], '素素です');
+  assert.equal(nodesByClass(details, 'ls-mention-avatar')[0].props.src, face);
+
+  const dailyText = textOf(daily);
+  assert.ok(dailyText.includes(briefed.title));
+  assert.ok(dailyText.includes(failed.title));
+  assert.ok(dailyText.includes('briefFailed: 默认模型返回的标题速览为空'));
+  assert.equal(nodesByClass(details, 'ls-muted').length, 0);
+  const notices = findNodes(daily, (node) => node.type === 'p' && textOf(node) === 'noSubtitleHint');
+  assert.equal(notices.length, 2, 'both no-subtitle cards still show their direct retry notice');
+  assert.ok(dailyText.includes('retryNext'));
+});
