@@ -44,6 +44,12 @@ window.__ModuleLoader__.load({
         keywordsHint: 'Keywords are matched against title, description, tags and category.', collectionHint: 'Only uploads in this collection are collected; no keyword filtering.',
         autoReplayHint: '“Match keywords” and “All uploads” also check this creator’s standalone livestream-replay collections and lists, even when those replays are hidden from the upload list.',
         addButton: 'Add subscription', adding: 'Adding…', subsEmpty: 'No subscriptions yet. Add a Bilibili UID to get started.', subsLoginNeeded: 'Sign in to Bilibili before adding or syncing subscriptions.',
+        searchByUsernameTitle: 'Or subscribe by Bilibili username', searchByUsernameHint: 'Search Bilibili creators by nickname or part of a nickname, confirm the right account, then subscribe using the rules above.',
+        searchByUsernameLabel: 'Bilibili username or keyword', searchByUsernamePlaceholder: 'Enter a Bilibili username or keyword',
+        searchButton: 'Search users', searching: 'Searching…', searchUsernameRequired: 'Please enter a Bilibili username or keyword to search.',
+        searchResultsTitle: 'Search results', searchTotalLabel: 'Found', searchCountUnit: 'matching creators', searchMoreHint: 'Only the first page of candidates is shown; enter a more exact username to narrow the list.',
+        searchNoResults: 'No Bilibili creator matched this username search.', searchSubscribed: 'Subscribed', searchSubscribe: 'Subscribe',
+        searchFansLabel: 'followers', searchVideosLabel: 'posts',
         goAccount: 'Go to Account', syncNow: 'Sync new uploads', syncing: 'Syncing…', backfillBtn: 'Backfill last 3 days', editFilters: 'Edit rules', save: 'Save', cancel: 'Cancel',
         remove: 'Unsubscribe', removeConfirm: 'Unsubscribe this creator? Existing reports will be kept.', removed: 'Subscription removed.', saved: 'Saved.',
         lastSync: 'Last synced', neverSynced: 'Never', lastError: 'Last error', noKeywords: 'No keywords', subscriptionAdded: 'Subscribed.', syncFailed: 'Sync failed', syncPartial: 'Sync finished',
@@ -60,7 +66,7 @@ window.__ModuleLoader__.load({
         notificationsTitle: 'DSH notifications', notificationsLabel: 'Show subscription notifications in the bottom bar',
         notificationsHint: 'When a new upload, creator dynamic or livestream start is detected, the Live Subscriber pill at the bottom scrolls a brief notice. Click it or wait 30 seconds to stop. Notifications appear only inside DSH; no system desktop notifications are sent.',
         notificationsOn: 'Notifications enabled.', notificationsOff: 'Notifications disabled.', notificationTitle: 'Click to stop this notification',
-        badgeHint: 'Daily reports', badgeTitle: 'Open the Live Subscriber report panel', loadStatusFailed: 'Could not load status.',
+        badgeTitle: 'Open the Live Subscriber report panel', loadStatusFailed: 'Could not load status.',
       },
       zh: {
         panelTitle: 'Live Subscriber',
@@ -90,6 +96,12 @@ window.__ModuleLoader__.load({
         keywordsHint: '关键词会匹配标题、简介、标签和分区。', collectionHint: '只收录这个合集里的投稿，不再按关键词筛选。',
         autoReplayHint: '“按关键词识别”和“收录全部投稿”还会自动检查该 UP 主单独存放直播回放的合集与列表，即使回放不显示在普通投稿里。',
         addButton: '添加订阅', adding: '正在添加…', subsEmpty: '还没有订阅。添加一个 B 站 UID 吧。', subsLoginNeeded: '登录 B 站后才能添加和同步订阅。',
+        searchByUsernameTitle: '或按 B 站用户名订阅', searchByUsernameHint: '输入 UP 主昵称或昵称的一部分搜索候选，确认是正确账号后，沿用上方的收录规则点击订阅。',
+        searchByUsernameLabel: 'B 站用户名或关键词', searchByUsernamePlaceholder: '输入 UP 主昵称或关键词',
+        searchButton: '搜索用户', searching: '正在搜索…', searchUsernameRequired: '请输入要搜索的 B 站用户名或关键词。',
+        searchResultsTitle: '搜索结果', searchTotalLabel: '找到', searchCountUnit: '位匹配用户', searchMoreHint: '仅显示第一页候选；请输入更准确的用户名缩小范围。',
+        searchNoResults: '没有找到匹配的 B 站用户，请换个关键词试试。', searchSubscribed: '已订阅', searchSubscribe: '订阅',
+        searchFansLabel: '粉丝', searchVideosLabel: '投稿',
         goAccount: '去账号页登录', syncNow: '立即追新', syncing: '同步中…', backfillBtn: '回填最近 3 天', editFilters: '编辑规则', save: '保存', cancel: '取消',
         remove: '取消订阅', removeConfirm: '确定取消订阅这个 UP 主吗？已有历史日报会保留。', removed: '已取消订阅。', saved: '已保存。',
         lastSync: '上次同步', neverSynced: '还没同步', lastError: '上次错误', noKeywords: '无关键词', subscriptionAdded: '已添加订阅。', syncFailed: '同步失败', syncPartial: '同步完成',
@@ -106,7 +118,7 @@ window.__ModuleLoader__.load({
         notificationsTitle: 'DSH 内通知', notificationsLabel: '在底部栏显示订阅通知',
         notificationsHint: '发现新投稿、UP 主动态或订阅的主播开播时，底部 Live Subscriber 胶囊会滚动显示一条简短通知；点击或等待 30 秒即停止。通知只在 DSH 内显示，不发送系统桌面通知。',
         notificationsOn: '已开启通知。', notificationsOff: '已关闭通知。', notificationTitle: '点击停止通知',
-        badgeHint: '打开日报', badgeTitle: '打开 Live Subscriber 日报面板', loadStatusFailed: '无法加载状态。',
+        badgeTitle: '打开 Live Subscriber 日报面板', loadStatusFailed: '无法加载状态。',
       },
     };
 
@@ -209,6 +221,9 @@ window.__ModuleLoader__.load({
       .ls-sub-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
       .ls-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--dsw-alias-bg-layer-2);}
       .ls-sub-name{font-weight:600;font-size:14px;line-height:1.5;}
+      .ls-search-results{margin-top:14px;padding-top:4px;}
+      .ls-search-result{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--dsw-alias-border-l1);}
+      .ls-search-result-main{flex:1;min-width:0;}
       ${TICKER_CSS}
       .ls-error-text{color:var(--dsw-alias-state-danger-primary,#d33);font-size:12px;margin-top:4px;word-break:break-word;}
       .ls-edit-box{margin-top:12px;padding:12px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base);}
@@ -409,11 +424,10 @@ window.__ModuleLoader__.load({
         },
         h(SignalMark),
         h('span', { style: { color: 'var(--dsw-alias-label-primary)', fontWeight: 600 } }, 'Live Subscriber'),
-        h('span', { 'aria-hidden': true, style: { color: 'var(--dsw-alias-label-secondary)', opacity: 0.72 } }, '·'),
-        active
-          ? h('span', { className: 'ls-ticker-window', role: 'status', 'aria-live': 'polite', title: notification.text },
-            h('span', { key: notification.id, className: 'ls-ticker-track' }, notification.text))
-          : h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis' } }, t('badgeHint'))));
+        active ? h(React.Fragment, null,
+          h('span', { 'aria-hidden': true, style: { color: 'var(--dsw-alias-label-secondary)', opacity: 0.72 } }, '·'),
+          h('span', { className: 'ls-ticker-window', role: 'status', 'aria-live': 'polite', title: notification.text },
+            h('span', { key: notification.id, className: 'ls-ticker-track' }, notification.text))) : null));
     }
 
     function LiveSubscriberBadge({ t, ctx }) {
@@ -775,17 +789,26 @@ window.__ModuleLoader__.load({
       const [keywords, setKeywords] = useState(DEFAULT_KEYWORDS.join(', '));
       const [seasonId, setSeasonId] = useState('');
       const [includeDynamics, setIncludeDynamics] = useState(true);
-      const [adding, setAdding] = useState(false);
+      const [addingKey, setAddingKey] = useState(null);
       const [busyMid, setBusyMid] = useState(null);
+      const [searchName, setSearchName] = useState('');
+      const [searching, setSearching] = useState(false);
+      const [searchResult, setSearchResult] = useState(null);
+      const searchSeq = useRef(0);
+      const adding = addingKey !== null;
 
-      const onAdd = async () => {
-        const clean = String(mid).trim();
+      const subscribe = async (cleanMid, busyKey) => {
+        const clean = String(cleanMid ?? '').trim();
         if (!/^\d+$/.test(clean) || Number(clean) <= 0) { notify('error', t('invalidUid')); return; }
         if (mode === 'collection' && !/^\d+$/.test(String(seasonId).trim())) { notify('error', t('invalidSeason')); return; }
-        setAdding(true);
+        setAddingKey(busyKey);
         try {
           const sub = await rpcCall(ctx, 'subscriptions.add', { mid: Number(clean), mode, keywords: mode === 'keywords' ? keywords : undefined, seasonId: mode === 'collection' ? seasonId.trim() : undefined, includeDynamics });
           setMid('');
+          setSearchResult((previous) => previous ? {
+            ...previous,
+            items: previous.items.map((item) => Number(item.mid) === Number(sub.mid) ? { ...item, subscribed: true } : item),
+          } : previous);
           notify('ok', `${t('subscriptionAdded')} ${sub.name || `UID ${sub.mid}`}`);
           await refresh({ silent: true });
           try {
@@ -794,7 +817,25 @@ window.__ModuleLoader__.load({
           } catch (err) { notify('error', `${t('syncFailed')}: ${errorMessage(err)}`); }
           await refresh({ silent: true });
         } catch (err) { notify('error', errorMessage(err)); }
-        finally { setAdding(false); }
+        finally { setAddingKey(null); }
+      };
+
+      const onAdd = () => subscribe(mid, 'uid');
+
+      const onSearch = async () => {
+        if (!loggedIn) return;
+        const keyword = String(searchName).trim();
+        if (!keyword) { notify('error', t('searchUsernameRequired')); return; }
+        const seq = ++searchSeq.current;
+        setSearching(true);
+        try {
+          const result = await rpcCall(ctx, 'subscriptions.search', { keyword, page: 1 });
+          if (seq === searchSeq.current) setSearchResult(result);
+        } catch (err) {
+          if (seq === searchSeq.current) notify('error', errorMessage(err));
+        } finally {
+          if (seq === searchSeq.current) setSearching(false);
+        }
       };
 
       const onSync = async (sub, syncMode) => {
@@ -808,6 +849,35 @@ window.__ModuleLoader__.load({
       };
 
       const subscriptions = status.subscriptions ?? [];
+      let searchPanel = null;
+      if (searchResult) {
+        const items = Array.isArray(searchResult.items) ? searchResult.items : [];
+        if (!items.length) {
+          searchPanel = h('div', { className: 'ls-search-results' },
+            h('div', { className: 'ls-muted' }, t('searchNoResults')));
+        } else {
+          const heading = h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' } },
+            h('div', { className: 'ls-section-title' }, t('searchResultsTitle')),
+            h('div', { className: 'ls-muted' }, `${t('searchTotalLabel')} ${searchResult.total} ${t('searchCountUnit')}`));
+          const more = searchResult.total > items.length
+            ? h('div', { className: 'ls-muted', style: { marginBottom: 4 } }, t('searchMoreHint')) : null;
+          const rows = items.map((item) => h('div', { key: item.mid, className: 'ls-search-result' },
+            item.face ? h('img', { className: 'ls-avatar', src: item.face, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null,
+            h('div', { className: 'ls-search-result-main' },
+              h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
+                h('span', { className: 'ls-sub-name' }, item.uname),
+                item.officialDesc ? h('span', { className: 'ls-chip' }, item.officialDesc) : null),
+              h('div', { className: 'ls-meta' }, `UID ${item.mid} · ${item.fans} ${t('searchFansLabel')} · ${item.videos} ${t('searchVideosLabel')}`),
+              item.sign ? h('div', { className: 'ls-muted', style: { marginTop: 2, overflowWrap: 'anywhere' } }, item.sign) : null),
+            item.subscribed
+              ? h('span', { className: 'ls-chip' }, t('searchSubscribed'))
+              : h('button', {
+                id: `ls-search-add-${item.mid}`, type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || !loggedIn,
+                onClick: () => subscribe(item.mid, `candidate:${item.mid}`),
+              }, addingKey === `candidate:${item.mid}` ? t('adding') : t('searchSubscribe'))));
+          searchPanel = h('div', { className: 'ls-search-results' }, heading, more, rows);
+        }
+      }
       return h(React.Fragment, null,
         !loggedIn ? h('div', { className: 'ls-banner ls-banner-warn', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' } },
           h('span', null, t('subsLoginNeeded')),
@@ -820,6 +890,19 @@ window.__ModuleLoader__.load({
             h(FilterFieldSet, { t, idPrefix: 'ls-add', mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics })),
           h('div', { style: { marginTop: 12 } },
             h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || !loggedIn, onClick: onAdd }, adding ? t('adding') : t('addButton'))),
+          h('div', { style: { marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--dsw-alias-border-l1)' } },
+            h('h3', { className: 'ls-section-title' }, t('searchByUsernameTitle')),
+            h('p', { className: 'ls-muted', style: { margin: '0 0 8px' } }, t('searchByUsernameHint')),
+            h('label', { className: 'ls-label', htmlFor: 'ls-add-username' }, t('searchByUsernameLabel')),
+            h('div', { className: 'ls-row', style: { alignItems: 'center' } },
+              h('input', {
+                id: 'ls-add-username', className: 'ls-input', style: { maxWidth: 300 }, value: searchName,
+                placeholder: t('searchByUsernamePlaceholder'), onChange: (event) => setSearchName(event.target.value),
+                onKeyDown: (event) => { if (event.key === 'Enter') { event.preventDefault(); void onSearch(); } },
+              }),
+              h('button', { id: 'ls-search-users', type: 'button', className: 'ls-btn', disabled: searching || !loggedIn, onClick: onSearch },
+                searching ? t('searching') : t('searchButton'))),
+            searchPanel),
           h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('subsHint'))),
         h('h2', { className: 'ls-heading', style: { marginTop: 18 } }, t('subsTitle')),
         subscriptions.length ? subscriptions.map((sub) => h(SubscriptionCard, { key: sub.mid, t, ctx, sub, refresh, notify, loggedIn, busyMid, onSync }))
@@ -997,7 +1080,7 @@ window.__ModuleLoader__.load({
       // Read-only rendering helpers exposed to the Node test suite; DSH only reads inject/apply.
       __test: {
         buildMentionCreators, findCreator, MentionAvatar, CreatorMention, MentionText, AuthorLine, AggregateView,
-        ReportView, ReportItem, DynamicReportItem, LiveSubscriberTicker, LiveSubscriberBadge,
+        ReportView, ReportItem, DynamicReportItem, LiveSubscriberTicker, LiveSubscriberBadge, SubscriptionsTab,
       },
       inject: ['slots', 'locale'],
       apply(ctx) {

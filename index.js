@@ -138,12 +138,13 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_subscriptions',
-      description: '管理 Live Subscriber 的 B 站 UP 主订阅：list 查看，add 添加 UID，update 修改筛选规则（关键词 keywords / 全部 all / 合集 collection + seasonId），remove 取消。订阅默认同时收录普通投稿和 UP 主动态，includeDynamics=false 可关闭动态收录。keywords 和 all 还会自动检查该 UP 主单独存放直播回放的合集/列表，即使回放不在普通投稿列表里；collection 只检查填写的 seasonId 合集。添加或修改订阅前确认用户意图；关键词未指定时默认使用直播回放类关键词，因此普通视频仍按关键词筛选，动态不受关键词过滤；添加后只追新，不自动回填历史。',
+      description: '管理 Live Subscriber 的 B 站 UP 主订阅：list 查看，search 按 B 站用户名或昵称关键词搜索候选，add 添加 UID 或精确用户名，update 修改筛选规则（关键词 keywords / 全部 all / 合集 collection + seasonId），remove 取消。按用户名搜索会返回多个可能相似的候选（含 UID、粉丝数、认证等）时，先向用户确认要订阅的账号，再带 mid 添加；add 的 username 只有在 B 站搜索结果中存在唯一完全同名账号时才会成功，否则会提示先搜索确认，避免同名误订。订阅默认同时收录普通投稿和 UP 主动态，includeDynamics=false 可关闭动态收录。keywords 和 all 还会自动检查该 UP 主单独存放直播回放的合集/列表，即使回放不在普通投稿列表里；collection 只检查填写的 seasonId 合集。添加或修改订阅前确认用户意图；关键词未指定时默认使用直播回放类关键词，因此普通视频仍按关键词筛选，动态不受关键词过滤；添加后只追新，不自动回填历史。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {
-          action: { type: 'string', enum: ['list', 'add', 'update', 'remove'] },
+          action: { type: 'string', enum: ['list', 'search', 'add', 'update', 'remove'] },
           mid: { type: 'integer', minimum: 1, description: 'B 站 UP 主 UID' },
+          username: { type: 'string', description: 'search：要搜索的 B 站用户名或昵称关键词；add：精确同名的 B 站用户名。搜索候选后建议用 mid 添加，避免同名误订' },
           mode: { type: 'string', enum: ['keywords', 'all', 'collection'], description: 'keywords/all 同时自动检查直播回放合集与列表；collection 只检查 seasonId 指定的合集' },
           keywords: { type: 'string', description: '关键词用逗号或换行分隔；传空字符串表示使用默认关键词' },
           seasonId: { type: 'string', description: '合集订阅的合集 ID（与 mode=collection 一起用）' },
@@ -153,9 +154,20 @@ export function apply(ctx) {
       output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: String(value) }] },
       async execute(args) {
         if (args.action === 'list') return formatStatus(await service.getStatus());
+        if (args.action === 'search') {
+          const result = await service.searchUsers({ keyword: args.username });
+          if (!result.items.length) return `没有找到与“${result.keyword}”匹配的 B 站用户，请换一个关键词再搜索。`;
+          const lines = [`搜索“${result.keyword}”：共找到 ${result.total} 位 B 站用户（显示前 ${result.items.length} 位）。`];
+          for (const item of result.items) {
+            lines.push(`- ${item.uname}（UID ${item.mid}）${item.subscribed ? '［已订阅］' : ''}${item.officialDesc ? `｜认证：${item.officialDesc}` : ''}｜粉丝 ${item.fans}｜投稿 ${item.videos}${item.sign ? `\n  简介：${item.sign}` : ''}`);
+          }
+          if (result.total > result.items.length) lines.push('仅显示第一页候选；请输入更准确的用户名缩小范围。');
+          lines.push('请先向用户确认要订阅的候选账号，再用 action=add + mid 添加。');
+          return lines.join('\n');
+        }
         if (args.action === 'add') {
           const sub = await service.addSubscription({
-            mid: args.mid, mode: args.mode ?? 'keywords', keywords: args.keywords, seasonId: args.seasonId,
+            mid: args.mid, username: args.username, mode: args.mode ?? 'keywords', keywords: args.keywords, seasonId: args.seasonId,
             ...(args.includeDynamics !== undefined ? { includeDynamics: args.includeDynamics } : {}),
           });
           let syncLine = '';
@@ -221,7 +233,7 @@ export function apply(ctx) {
   const skillSource = readFileSync(fileURLToPath(new URL('./skills/live-subscriber/SKILL.md', import.meta.url)), 'utf8');
   ctx.effect(() => ctx.skills.register({
     name: 'live-subscriber',
-    description: '使用 Live Subscriber 管理 B 站 UP 主订阅，同步投稿、回放合集与 UP 主动态，用 B 站字幕和 DSH 默认模型生成、导出与聚合图文日报；无字幕视频根据标题、UP 主与时长生成自然的简要标题速览。',
+    description: '使用 Live Subscriber 管理 B 站 UP 主订阅（支持按用户名搜索后确认订阅），同步投稿、回放合集与 UP 主动态，用 B 站字幕和 DSH 默认模型生成、导出与聚合图文日报；无字幕视频根据标题、UP 主与时长生成自然的简要标题速览。',
     whenToUse: '用户提到 Live Subscriber、B 站订阅/UP 主更新、直播回放、普通投稿、UP 主动态、拉取字幕、生成/导出/聚合日报或周报月报时。',
     content: skillSource,
     source: 'runtime',

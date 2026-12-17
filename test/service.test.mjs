@@ -251,7 +251,53 @@ test('without a saved credential, status is usable and protected operations retu
   assert.equal(status.account, null);
   assert.deepEqual(status.defaultModel, { provider: 'deepseek', model: 'deepseek-chat' });
   await assert.rejects(service.addSubscription({ mid: 42, mode: 'all' }), (error) => error.code === 'AUTH_REQUIRED');
+  await assert.rejects(service.dispatch('subscriptions.search', { keyword: '露蒂丝' }), (error) => error.code === 'AUTH_REQUIRED');
   await assert.rejects(service.dispatch('does.not.exist', {}), (error) => error.code === 'UNKNOWN_ENDPOINT');
+});
+
+test('username search marks subscribed creators and addSubscription accepts only a unique exact match', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const ctx = makeCtx({ credentials });
+  const service = new LiveSubscriberService(ctx, { dataDir: await makeDir(t), now: () => NOW });
+  let candidates = [];
+  const searches = [];
+  const cards = [];
+  const candidate = (mid, uname) => ({ mid, uname, face: '', fans: 0, videos: 0, sign: '', officialDesc: '' });
+  service._newClient = () => ({
+    async searchUsers(keyword, page, pageSize) {
+      searches.push({ keyword, page, pageSize });
+      return { keyword, page, pageSize, total: candidates.length, totalPages: 1, items: candidates.map((item) => ({ ...item })) };
+    },
+    async userCard(mid) {
+      cards.push(mid);
+      return { mid, uname: `UP ${mid}`, face: `https://i0.hdslb.com/face/${mid}.jpg`, fans: 12 };
+    },
+  });
+
+  candidates = [candidate(52522, '露蒂丝'), candidate(777, '露蒂丝二号')];
+  const found = await service.dispatch('subscriptions.search', { keyword: '  露蒂丝  ', page: 2, pageSize: 50 });
+  assert.deepEqual(searches.at(-1), { keyword: '露蒂丝', page: 2, pageSize: 20 });
+  assert.deepEqual(found.items.map((item) => [item.mid, item.subscribed]), [[52522, false], [777, false]]);
+
+  const added = await service.addSubscription({ username: ' 露蒂丝 ', mode: 'all' });
+  assert.equal(added.mid, 52522);
+  assert.equal(added.name, 'UP 52522');
+  assert.deepEqual(cards, [52522]);
+  const foundAfterAdd = await service.searchUsers({ keyword: '露蒂丝' });
+  assert.deepEqual(foundAfterAdd.items.map((item) => [item.mid, item.subscribed]), [[52522, true], [777, false]]);
+
+  candidates = [candidate(888, '露蒂丝'), candidate(999, '露蒂丝')];
+  await assert.rejects(service.addSubscription({ username: '露蒂丝' }), (error) => error.code === 'USER_AMBIGUOUS');
+  candidates = [candidate(999, '露蒂丝官方'), candidate(101, 'louis')];
+  await assert.rejects(service.addSubscription({ username: '露蒂丝' }), (error) => error.code === 'USER_NOT_FOUND');
+  await assert.rejects(service.addSubscription({ mid: 0, username: '   ' }), (error) => error.code === 'BAD_UID');
+  await assert.rejects(service.searchUsers({ keyword: 'a'.repeat(51) }), (error) => error.code === 'BAD_KEYWORD');
+  assert.equal(service.state.subscriptions.length, 1);
+
+  candidates = [candidate(102, 'Ｌｕｃｋｙ')];
+  const normalized = await service.addSubscription({ username: '  lucky  ' });
+  assert.equal(normalized.mid, 102);
+  assert.equal(service.state.subscriptions.length, 2);
 });
 
 test('subscriptions normalize filters and sync only adds new matching uploads unless backfilling', async (t) => {

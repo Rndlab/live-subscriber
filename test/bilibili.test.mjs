@@ -348,3 +348,77 @@ test('liveStatuses sends uids[] without cookies and normalizes public live-room 
   const empty = new BiliClient({}, { fetchImpl: async () => { throw new Error('should not fetch'); } });
   assert.deepEqual(await empty.liveStatuses([]), {});
 });
+
+test('searchUsers signs the WBI creator search and maps cleaned candidate fields', async () => {
+  const requests = [];
+  const fakeFetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    requests.push({ url, headers: init.headers ?? {} });
+    if (url.pathname === '/x/web-interface/nav') {
+      return jsonResponse({ code: 0, data: { wbi_img: {
+        img_url: `https://i0.hdslb.com/bfs/wbi/${IMG_KEY}.png`,
+        sub_url: `https://i0.hdslb.com/bfs/wbi/${SUB_KEY}.png`,
+      } } });
+    }
+    if (url.pathname === '/x/web-interface/wbi/search/type') {
+      return jsonResponse({ code: 0, data: {
+        numResults: 49, numPages: 10,
+        result: [
+          {
+            mid: 52522, uname: '<em class="keyword">露蒂丝</em>',
+            upic: '//i0.hdslb.com/bfs/face/abc.jpg', fans: 340000, videos: 300,
+            usign: '<em>直播</em> & 聊天', official_verify: { type: 0, desc: 'bilibili 直播高能主播' },
+          },
+          { mid: 'not-a-number', uname: 'bad' },
+          { mid: 2, uname: '<em></em>', upic: '', fans: -1, videos: 'NaN' },
+        ],
+      } });
+    }
+    throw new Error(`unexpected request ${url.href}`);
+  };
+  const client = new BiliClient({ cookies: { SESSDATA: 'session-secret' } }, { fetchImpl: fakeFetch });
+  const found = await client.searchUsers('  露蒂丝  ', 2, 50);
+  assert.deepEqual(found, {
+    keyword: '露蒂丝', page: 2, pageSize: 20, total: 49, totalPages: 10,
+    items: [{
+      mid: 52522, uname: '露蒂丝', face: 'https://i0.hdslb.com/bfs/face/abc.jpg',
+      fans: 340000, videos: 300, sign: '直播 & 聊天', officialDesc: 'bilibili 直播高能主播',
+    }],
+  });
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].url.pathname, '/x/web-interface/nav');
+  const search = requests[1];
+  assert.equal(search.url.hostname, 'api.bilibili.com');
+  assert.equal(search.url.pathname, '/x/web-interface/wbi/search/type');
+  assert.equal(search.url.searchParams.get('search_type'), 'bili_user');
+  assert.equal(search.url.searchParams.get('keyword'), '露蒂丝');
+  assert.equal(search.url.searchParams.get('page'), '2');
+  assert.equal(search.url.searchParams.get('page_size'), '20');
+  assert.match(search.url.searchParams.get('w_rid') ?? '', /^[a-f0-9]{32}$/);
+  assert.match(search.url.searchParams.get('wts') ?? '', /^\d+$/);
+  assert.equal(search.headers.Cookie, 'SESSDATA=session-secret');
+
+  await assert.rejects(() => client.searchUsers('   '), (error) => error instanceof BiliError && error.code === 'BAD_KEYWORD');
+});
+
+test('searchUsers reports Bilibili rate limits as a dedicated search error', async () => {
+  let calls = 0;
+  const blocked = new BiliClient({}, {
+    fetchImpl: async (input) => {
+      calls += 1;
+      const url = new URL(String(input));
+      if (url.pathname === '/x/web-interface/nav') {
+        return jsonResponse({ code: 0, data: { wbi_img: {
+          img_url: `https://i0.hdslb.com/bfs/wbi/${IMG_KEY}.png`,
+          sub_url: `https://i0.hdslb.com/bfs/wbi/${SUB_KEY}.png`,
+        } } });
+      }
+      assert.equal(url.pathname, '/x/web-interface/wbi/search/type');
+      return jsonResponse({ code: -412, message: '请求被拦截' });
+    },
+  });
+  await assert.rejects(() => blocked.searchUsers('露蒂丝'), (error) => (
+    error instanceof BiliError && error.code === 'BILI_SEARCH_BLOCKED' && error.message.includes('暂时限流')
+  ));
+  assert.equal(calls, 2);
+});

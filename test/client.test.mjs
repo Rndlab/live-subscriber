@@ -240,8 +240,8 @@ test('client registers dictionaries, the main panel and composer shortcut withou
   assert.ok(String(badgeStyle.height).includes('--dsh-content-font-delta-secondary'));
   const texts = collectText(badge);
   assert.ok(texts.includes('Live Subscriber'));
-  assert.ok(texts.includes(dictionaries.get('en').badgeHint));
-  assert.ok(texts.includes('·'));
+  assert.deepEqual(collectText(button), ['Live Subscriber'], 'the idle shortcut shows only the plugin name');
+  assert.ok(!texts.includes('·'), 'the idle shortcut must not show a separator or report hint');
   assert.ok(!texts.some((text) => englishKeys.includes(text)), 'raw dictionary keys must not be rendered');
   assert.ok(texts.some((text) => text.includes('.ls-ticker-track')));
   button.props.onClick();
@@ -543,17 +543,18 @@ test('the bottom ticker rolls the active notification and restores its idle shor
   assert.equal(activeTrack.length, 1);
   assert.equal(textOf(activeTrack[0]), notification.text);
   assert.equal(activeTrack[0].props?.key, notification.id);
-  assert.ok(!textOf(active).includes('t:badgeHint'), 'the idle shortcut is replaced while a notification is active');
+  assert.ok(textOf(active).includes('·'), 'the separator is shown only while a notification is active');
   const css = findNodes(active, (node) => node.type === 'style')[0].children[0];
   assert.ok(css.includes('.ls-ticker-track{') && css.includes('animation:ls-ticker-scroll 15s linear infinite'));
   assert.ok(css.includes('@keyframes ls-ticker-scroll'));
 
   const idle = expandTree(LiveSubscriberTicker({ t, notification: null, onClick: () => clicks.push('idle') }));
-  findNodes(idle, (node) => node.type === 'button')[0].props.onClick();
+  const idleButton = findNodes(idle, (node) => node.type === 'button')[0];
+  idleButton.props.onClick();
   assert.deepEqual(clicks, ['active', 'idle']);
   assert.equal(nodesByClass(idle, 'ls-ticker-track').length, 0);
-  assert.ok(textOf(idle).includes('t:badgeHint'));
-  assert.equal(findNodes(idle, (node) => node.type === 'button')[0].props.title, 't:badgeTitle');
+  assert.equal(textOf(idleButton), 'Live Subscriber');
+  assert.equal(idleButton.props.title, 't:badgeTitle');
 });
 
 test('the stateful bottom button polls notifications, dismisses on click and hides at expiry', async () => {
@@ -613,7 +614,7 @@ test('the stateful bottom button polls notifications, dismisses on click and hid
   assert.equal(lastCall.payload.id, notification.id);
   const idleAfterClick = expandTree(render());
   assert.equal(nodesByClass(idleAfterClick, 'ls-ticker-track').length, 0);
-  assert.ok(textOf(idleAfterClick).includes('badgeHint'));
+  assert.equal(textOf(findNodes(idleAfterClick, (node) => node.type === 'button')[0]), 'Live Subscriber');
   harness.unmount();
 
   // A second Harness starts with no notification; its first poll delivers one, then expiry clears it locally.
@@ -633,6 +634,80 @@ test('the stateful bottom button polls notifications, dismisses on click and hid
   expiryTimer[1].fn();
   const expired = expandTree(expiryHarness.render(ExpiringBadge, { t, ctx }));
   assert.equal(nodesByClass(expired, 'ls-ticker-track').length, 0);
-  assert.ok(textOf(expired).includes('badgeHint'));
+  assert.equal(textOf(findNodes(expired, (node) => node.type === 'button')[0]), 'Live Subscriber');
   expiryHarness.unmount();
+});
+
+test('the subscription picker searches Bilibili users and subscribes from a confirmed candidate', async () => {
+  const definition = loadClientDefinition();
+  const harness = interactiveReact();
+  const client = definition.factory(() => harness.React);
+  const { SubscriptionsTab } = client.__test;
+  assert.equal(typeof SubscriptionsTab, 'function');
+  const t = (key) => `t:${key}`;
+  const rpcCalls = [];
+  const refreshed = [];
+  const notifications = [];
+  const result = {
+    keyword: '露蒂丝', page: 1, pageSize: 10, total: 49, totalPages: 10,
+    items: [
+      { mid: 52522, uname: '露蒂丝', face: 'https://i0.hdslb.com/face/lu.jpg', fans: 340000, videos: 300, sign: '直播 & 聊天', officialDesc: '直播高能主播', subscribed: false },
+      { mid: 777, uname: '露蒂丝二号', face: '', fans: 10, videos: 2, sign: '', officialDesc: '', subscribed: true },
+    ],
+  };
+  const ctx = {
+    get(name) {
+      if (name !== 'connection') return undefined;
+      return { rpc: { async call(channel, endpoint, payload) {
+        rpcCalls.push({ channel, endpoint, payload });
+        if (endpoint === 'subscriptions.search') return { ok: true, value: result };
+        if (endpoint === 'subscriptions.add') return { ok: true, value: { mid: payload.mid, name: '露蒂丝', filters: { mode: 'keywords', keywords: ['直播回放'], seasonId: null, includeDynamics: true } } };
+        if (endpoint === 'sync') return { ok: true, value: { checked: 3, dynamicsChecked: 0, added: 1, dynamicsAdded: 0, results: [{ mid: payload.mid, ok: true, added: 1, replayCollections: [] }] } };
+        throw new Error(`unexpected endpoint ${endpoint}`);
+      } } };
+    },
+  };
+  const status = { hasCredential: true, account: { mid: 1, uname: '测试账号' }, subscriptions: [] };
+  const props = { t, ctx, status, refresh: async () => { refreshed.push(true); }, notify: (type, text) => notifications.push({ type, text }), goAccount: () => {} };
+  const render = () => expandTree(harness.render(SubscriptionsTab, props));
+  let tree = render();
+  const searchInput = findNodes(tree, (node) => node.props?.id === 'ls-add-username')[0];
+  const searchButton = findNodes(tree, (node) => node.props?.id === 'ls-search-users')[0];
+  assert.ok(searchInput && searchButton);
+  await searchButton.props.onClick();
+  assert.equal(rpcCalls.length, 0, 'an empty keyword is rejected before calling the Host');
+  assert.equal(notifications.at(-1).text, 't:searchUsernameRequired');
+
+  searchInput.props.onChange({ target: { value: '露蒂丝' } });
+  tree = render();
+  await findNodes(tree, (node) => node.props?.id === 'ls-search-users')[0].props.onClick();
+  assert.deepEqual(JSON.parse(JSON.stringify(rpcCalls[0])), { channel: '/live-subscriber', endpoint: 'subscriptions.search', payload: { keyword: '露蒂丝', page: 1 } });
+  tree = render();
+  assert.equal(nodesByClass(tree, 'ls-search-result').length, 2);
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522').length, 1);
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-777').length, 0, 'an already subscribed candidate shows a label instead of an add button');
+  assert.ok(textOf(tree).includes('t:searchResultsTitle'));
+  assert.ok(textOf(tree).includes('UID 52522'));
+  assert.ok(textOf(tree).includes('340000 t:searchFansLabel'));
+  assert.ok(textOf(tree).includes('300 t:searchVideosLabel'));
+  assert.ok(textOf(tree).includes('直播高能主播'));
+  assert.ok(textOf(tree).includes('直播 & 聊天'));
+  assert.ok(textOf(tree).includes('t:searchMoreHint'));
+  const treeWithSecondCandidate = tree;
+  assert.ok(textOf(treeWithSecondCandidate).includes('t:searchSubscribed'));
+
+  const notificationsBeforeAdd = notifications.length;
+  await findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522')[0].props.onClick();
+  assert.deepEqual(rpcCalls.slice(1).map((call) => call.endpoint), ['subscriptions.add', 'sync']);
+  assert.equal(rpcCalls[1].payload.mid, 52522);
+  assert.equal(rpcCalls[1].payload.mode, 'keywords');
+  assert.equal(rpcCalls[2].payload.mid, 52522);
+  assert.equal(refreshed.length, 2);
+  assert.ok(notifications.some((item) => item.type === 'ok' && item.text.includes('t:subscriptionAdded')));
+  assert.ok(!notifications.slice(notificationsBeforeAdd).some((item) => item.type === 'error'));
+  tree = render();
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522').length, 0, 'the confirmed candidate is marked as subscribed after adding');
+  assert.ok(textOf(tree).includes('t:searchSubscribed'));
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-add-uid')[0].props.value, '');
+  harness.unmount();
 });
