@@ -18,7 +18,7 @@ description: 使用 Live Subscriber 管理 B 站 UP 主、普通投稿与动态�
 - 通知是否开启，以及当前/排队中的通知数量（`status.notifications`；通知开关由用户在「账号」页设置，不通过对话工具修改）；
 - 默认日报日期（昨天，Asia/Shanghai）和今天日期。今天也可以生成 00:00 至当前时刻的当日版本，之后可重新生成。
 
-**登录只能由用户在 DSH 的 Live Subscriber 侧栏页面扫码完成。** 不要向用户索要密码、Cookie、Token，也不要尝试在对话里代填凭据。如果状态显示未登录或登录失效，请用户打开左侧栏的 Live Subscriber 图标，在“账号”区扫码登录后重试。
+**登录只能由用户在 DSH 的 Live Subscriber 页面扫码完成。** 不要向用户索要密码、Cookie、Token，也不要尝试在对话里代填凭据。Live Subscriber 没有左侧栏入口；如果状态显示未登录或登录失效，请用户点击消息输入区下方空闲的 `Live Subscriber` 徽标打开页面（正在滚动通知时先点击停止，再点击一次打开），在“账号”区扫码登录后重试。
 
 ## 订阅管理
 

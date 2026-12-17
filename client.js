@@ -1,6 +1,6 @@
 /**
  * Client half of Live Subscriber.
- * A sidebar entry + main panel for reports/subscriptions/account, plus a composer shortcut.
+ * A main panel for reports/subscriptions/account, opened from the composer-dock shortcut.
  */
 window.__ModuleLoader__.load({
   id: 'live-subscriber',
@@ -17,7 +17,7 @@ window.__ModuleLoader__.load({
     // fall back to English through DSH's locale lookup chain.
     const dictionaries = {
       en: {
-        panelLabel: 'Live Subscriber', panelTitle: 'Live Subscriber',
+        panelTitle: 'Live Subscriber',
         panelSubtitle: 'Follow Bilibili creators, sync uploads, livestream replays and creator dynamics, then turn Bilibili subtitles and original posts into illustrated daily reports with your DSH default model.',
         tabReports: 'Daily reports', tabSubscriptions: 'Subscriptions', tabAccount: 'Account', refresh: 'Refresh', refreshing: 'Refreshing…',
         loading: 'Loading…', loadFailed: 'Failed to load Live Subscriber.', retry: 'Retry', notLoggedInChip: 'Not signed in', open: 'Open',
@@ -63,7 +63,7 @@ window.__ModuleLoader__.load({
         badgeHint: 'Daily reports', badgeTitle: 'Open the Live Subscriber report panel', loadStatusFailed: 'Could not load status.',
       },
       zh: {
-        panelLabel: 'Live Subscriber', panelTitle: 'Live Subscriber',
+        panelTitle: 'Live Subscriber',
         panelSubtitle: '订阅 B 站 UP 主，同步普通投稿、直播回放与 UP 主动态；取用 B 站自身字幕，用 DSH 默认模型生成图文日报。',
         tabReports: '日报', tabSubscriptions: '订阅', tabAccount: '账号', refresh: '刷新', refreshing: '刷新中…',
         loading: '正在加载…', loadFailed: '加载 Live Subscriber 失败。', retry: '重试', notLoggedInChip: '未登录', open: '打开',
@@ -227,19 +227,6 @@ window.__ModuleLoader__.load({
       h('circle', { cx: 12, cy: 12, r: 2.2, fill: 'var(--dsw-alias-brand-primary)' }),
       h('path', { d: 'M8.9 8.9a4.4 4.4 0 0 0 0 6.2', stroke: 'var(--dsw-alias-brand-primary)', strokeWidth: 1.7, strokeLinecap: 'round' }),
       h('path', { d: 'M15.1 8.9a4.4 4.4 0 0 1 0 6.2', stroke: 'var(--dsw-alias-brand-primary)', strokeWidth: 1.7, strokeLinecap: 'round' }));
-    }
-
-    /** Sidebar glyph uses currentColor so the shell controls its selected state. */
-    function SidebarIcon({ size = 18 }) {
-      return h('svg', {
-        viewBox: '0 0 24 24', width: size ?? 18, height: size ?? 18, fill: 'none', 'aria-hidden': true, focusable: 'false',
-        style: { display: 'block', flex: 'none' },
-      },
-      h('circle', { cx: 12, cy: 12, r: 2.1, fill: 'currentColor' }),
-      h('path', { d: 'M8.7 8.7a4.7 4.7 0 0 0 0 6.6', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' }),
-      h('path', { d: 'M15.3 8.7a4.7 4.7 0 0 1 0 6.6', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' }),
-      h('path', { d: 'M5.9 5.9a8.6 8.6 0 0 0 0 12.2', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', opacity: 0.45 }),
-      h('path', { d: 'M18.1 5.9a8.6 8.6 0 0 1 0 12.2', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', opacity: 0.45 }));
     }
 
     function errorMessage(error) { return error?.message || '操作失败，请重试。'; }
@@ -436,7 +423,7 @@ window.__ModuleLoader__.load({
         try {
           const layout = typeof ctx.get === 'function' ? ctx.get('layout') : ctx.layout;
           layout?.selectPanel?.(PANEL_ID);
-        } catch { /* the sidebar entry remains available */ }
+        } catch { /* Keep the badge silent if the host panel is unavailable. */ }
       };
 
       useEffect(() => {
@@ -1017,15 +1004,9 @@ window.__ModuleLoader__.load({
         for (const [locale, dictionary] of Object.entries(dictionaries)) {
           ctx.effect(() => ctx.locale.register(NS, locale, dictionary));
         }
-        const boundT = ctx.locale.bind(NS);
-
         ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
           name: 'conversation.composer.dock', id: NS, order: 50, locale: NS,
         }, (props) => h(LiveSubscriberBadge, { ...props, ctx })));
-
-        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-          name: 'sidebar.panellist', id: PANEL_ID, order: 20, locale: NS, label: () => boundT('panelLabel'),
-        }, SidebarIcon));
 
         ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL_ID, locale: NS }, (props) => h(LivePage, { ...props, ctx })));
       },

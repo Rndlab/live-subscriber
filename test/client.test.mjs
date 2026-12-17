@@ -133,7 +133,7 @@ function textOf(node) {
   return collectText(node).join('');
 }
 
-test('client registers dictionaries, three slots and a working composer shortcut', () => {
+test('client registers dictionaries, the main panel and composer shortcut without a sidebar entry', () => {
   const definition = loadClientDefinition();
   assert.equal(definition.id, 'live-subscriber');
   assert.equal(typeof definition.factory, 'function');
@@ -196,8 +196,8 @@ test('client registers dictionaries, three slots and a working composer shortcut
   assert.deepEqual([...dictionaries.keys()].sort(), ['en', 'zh']);
   assert.equal(effectCleanups.length, 2);
   assert.ok(effectCleanups.every((cleanup) => typeof cleanup === 'function'));
-  assert.deepEqual(injected, ['conversation.composer.dock', 'sidebar.panellist', 'main']);
-  assert.equal(registrations.length, 3);
+  assert.deepEqual(injected, ['conversation.composer.dock', 'main']);
+  assert.equal(registrations.length, 2);
   assert.ok(registrations.every(({ component }) => typeof component === 'function'));
 
   const byName = new Map(registrations.map((registration) => [registration.options.name, registration]));
@@ -208,12 +208,7 @@ test('client registers dictionaries, three slots and a working composer shortcut
     order: 50,
     locale: 'live-subscriber',
   });
-  const sidebar = byName.get('sidebar.panellist');
-  assert.equal(sidebar.options.id, 'live-subscriber');
-  assert.equal(sidebar.options.order, 20);
-  assert.equal(sidebar.options.locale, 'live-subscriber');
-  assert.equal(typeof sidebar.options.label, 'function');
-  assert.equal(sidebar.options.label(), 'Live Subscriber');
+  assert.equal(byName.has('sidebar.panellist'), false, 'the plugin must not add a left-sidebar entry');
   const main = byName.get('main');
   assert.deepEqual({ ...main.options }, { name: 'main', key: 'live-subscriber', locale: 'live-subscriber' });
 
@@ -252,8 +247,6 @@ test('client registers dictionaries, three slots and a working composer shortcut
   button.props.onClick();
   assert.deepEqual(selected, ['live-subscriber']);
 
-  const sidebarIcon = sidebar.component({ size: 18 });
-  assert.equal(sidebarIcon.type, 'svg');
   const mainElement = main.component({ t, ctx });
   assert.equal(typeof mainElement.type, 'function');
 });

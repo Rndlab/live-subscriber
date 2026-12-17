@@ -13,7 +13,7 @@ const RPC_CHANNEL = '/live-subscriber';
 function formatStatus(status) {
   const lines = [];
   if (status.account) lines.push(`B 站账号：${status.account.uname || '（未知昵称）'}（UID ${status.account.mid || '未知'}）${status.account.needsRelogin ? '，登录已失效，需要重新扫码' : ''}`);
-  else lines.push('B 站账号：未登录（需要在 Live Subscriber 侧栏页面扫码登录，工具不会索取或返回密码、Cookie）');
+  else lines.push('B 站账号：未登录（需要在 Live Subscriber 页面扫码登录，工具不会索取或返回密码、Cookie）');
   lines.push(`默认模型：${status.defaultModel ? `${status.defaultModel.provider}/${status.defaultModel.model}` : '未配置'}`);
   lines.push(`已订阅 ${status.subscriptions.length} 位 UP 主：`);
   for (const sub of status.subscriptions) {
@@ -131,7 +131,7 @@ export function apply(ctx) {
   const tools = [
     {
       name: 'live_subscriber_status',
-      description: '查看 Live Subscriber 的 B 站登录状态、订阅列表、默认模型、字幕自动重试队列和已有日报日期。登录或重新扫码只能在 DSH 的 Live Subscriber 侧栏页面完成，不要向用户索要密码或 Cookie。',
+      description: '查看 Live Subscriber 的 B 站登录状态、订阅列表、默认模型、字幕自动重试队列和已有日报日期。登录或重新扫码只能在 DSH 的 Live Subscriber 页面完成（空闲时点击消息输入区下方的 Live Subscriber 徽标打开），不要向用户索要密码或 Cookie。',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: String(value) }] },
       async execute() { return formatStatus(await service.getStatus()); },

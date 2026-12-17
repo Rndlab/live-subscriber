@@ -2,7 +2,7 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 B 站 UP 主订阅与直播日报插件。
 
-> **状态：`0.3.5-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及侧栏日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片、v2 本地数据存储和 DSH 内底部栏通知。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
+> **状态：`0.3.6-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 订阅、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及由底部栏徽标打开的日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片、v2 本地数据存储和 DSH 内底部栏通知。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
 
 需求与边界见 [`docs/requirements.md`](docs/requirements.md)。
 
@@ -24,7 +24,7 @@
 - **订阅对象头像与加粗排版**：日报、周报、月报中提到的订阅对象名字前显示该 UP 主的圆形小头像，名字加粗；UP 主常用简称也能映射到对应头像。导出到 Markdown 的内容保持纯文本。
 - **可折叠卡片**：单条视频的总结（摘要、要点、时间戳亮点与字幕/模型署名）、无字幕视频的标题速览和动态卡片的正文、配图、转发内容默认折叠，只展示标题、作者与状态徽标；点击「展开总结」「展开标题速览」或「展开动态原文」查看。使用浏览器原生 `<details>/<summary>` 实现，支持键盘操作；无字幕说明、失败与重试提示、今日速览与周报/月报摘要保持展开。
 - **DSH 内通知**：默认开启，可通过「账号」页的「DSH 内通知」开关关闭。订阅的主播开播、新投稿或有新动态时，输入区下方原有的 `Live Subscriber` 徽标会原位滚动显示简短通知，没有弹窗或提示音；点击立即停止并清空排队提醒，不点击则 30 秒后自动停止，有排队时切到下一条。首次轮询或重新开启只建立基线，不补发历史。通知只在 DSH 内显示，不发送系统桌面通知或外部消息；通知后台轮询不会抓字幕、调用模型或生成日报。
-- **侧栏页面**：左侧栏 `Live Subscriber` 入口，提供「日报 / 订阅 / 账号」三个标签页；输入区下方的 `Live Subscriber · 打开日报` 徽标可直接打开日报页。
+- **页面入口**：不在 DSH 左侧栏添加 `Live Subscriber` 入口；点击消息输入区下方的 `Live Subscriber · 打开日报` 徽标打开页面，提供「日报 / 订阅 / 账号」三个标签页。徽标正在滚动通知时点击只停止提醒，待其恢复空闲后再点击打开页面。
 - **在对话里使用**：随包注册一个 `live-subscriber` skill 和 4 个工具，可直接让当前 DSH 模型帮你查状态、管理订阅、追新、生成/读取/导出/聚合日报：
   - `live_subscriber_status`
   - `live_subscriber_subscriptions`（`includeDynamics` 可开关动态）
@@ -35,7 +35,7 @@
 
 - DeepSeek Harness `0.3.0-rc.1` 或满足 `^0.3.0-rc.1` 的兼容版本（见 `engines.dsh`）。
 - Node.js 22+，仅用于开发/测试。
-- 一个可用的 B 站账号（扫码登录）和可用的中文/双语字幕；未登录时仍可打开侧栏，但添加、同步和生成日报会被拒绝。动态同步也需要登录。
+- 一个可用的 B 站账号（扫码登录）和可用的中文/双语字幕；未登录时仍可打开页面，但添加、同步和生成日报会被拒绝。动态同步也需要登录。
 
 ## 安装
 
@@ -51,7 +51,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 
 安装后：
 
-1. 在 DSH 左侧栏找到 `Live Subscriber`，或点击消息输入区下方的日报徽标；
+1. 点击消息输入区下方的 `Live Subscriber · 打开日报` 徽标（正在滚动通知时先点击停止，再点击一次）；
 2. 进入「账号」页获取二维码并用 B 站 App 扫码确认；
 3. 进入「订阅」页添加 UID；可按需关闭「收录 UP 主动态」，或选择「收录全部投稿」/「指定合集」；
 4. 进入「日报」页查看/生成昨天的日报，也可以选择更早的日期或今天（截至生成时刻）。
@@ -152,7 +152,7 @@ live-subscriber/
 ├─ skills/
 │  └─ live-subscriber/SKILL.md  # 随包注册的对话 skill 使用手册
 ├─ test/                        # 上述 5 个 .test.mjs 文件
-├─ client.js                    # Client 半区：侧栏页、输入区徽标、双语词典、样式
+├─ client.js                    # Client 半区：主页面、输入区徽标、双语词典、样式
 ├─ cordis.patch.yml             # DSH loader patch
 ├─ icon.svg                     # 原创广播信号图标（36×36）
 ├─ index.js                     # Host 半区：私有 RPC、4 个工具、skill 注册
@@ -163,7 +163,7 @@ live-subscriber/
 ### 架构约定
 
 - **Host 半区** `index.js` 的 `apply(ctx)` 通过 `ctx.connection.rpc.handle('/live-subscriber', ...)` 注册包私有 RPC，只给本插件 Client 使用；业务逻辑在 `lib/service.js`。
-- **Client 半区** `client.js` 使用 `window.__ModuleLoader__.load({ id: 'live-subscriber', factory(require) { ... } })`，只从 `require('react')` 取 React，通过 `ctx.connection.rpc.call` 调 Host；不直接 import Harness 内部 Client 包。注册位置：`sidebar.panellist`（侧栏入口）、`main`（日报/订阅/账号主面板）、`conversation.composer.dock`（输入区徽标）。
+- **Client 半区** `client.js` 使用 `window.__ModuleLoader__.load({ id: 'live-subscriber', factory(require) { ... } })`，只从 `require('react')` 取 React，通过 `ctx.connection.rpc.call` 调 Host；不直接 import Harness 内部 Client 包。注册位置：`main`（日报/订阅/账号主面板，key=`live-subscriber`）与 `conversation.composer.dock`（输入区徽标）；不注册 `sidebar.panellist` 或其他左侧栏入口，页面只通过空闲的底部徽标打开。
 - **名称保持一致**：`package.json` 的 `name`、`cordis.patch.yml` 的 `name`、Client loader 的 `id`、RPC channel 的拥有者必须对齐。
 - **样式用主题 token**：UI 颜色取 `--dsw-alias-*` 变量，不写死明暗主题色；字号随 DSH 内容字号变量缩放。
 - **文案走 locale**：可见文字用 `ctx.locale.register` 注册的 `en` / `zh` 词典与 `t()` 读取；新增语言时保证 key 对齐。
@@ -180,7 +180,7 @@ live-subscriber/
 - [x] 关键词/全部投稿模式自动检查单独的直播回放合集/列表，目录或列表失败不拖垮普通投稿
 - [x] B 站字幕获取（无本地 ASR、无音视频下载）
 - [x] DSH 默认模型总结、日报持久化与重复生成复用
-- [x] 侧栏日报/订阅/账号界面、输入区徽标、4 个工具与随包 skill
+- [x] 由底部栏徽标打开的日报/订阅/账号界面、输入区徽标、4 个工具与随包 skill
 - [x] 核心流程自动化测试（模拟接口）
 - [x] 真实 B 站账号与真实 DSH 默认模型的端到端联调（登录、回放合集追新/回填、字幕获取与日报总结）
 - [x] v0.2 扩展：普通投稿与 UP 主动态纳入订阅日报、字幕自动重试、日报 Markdown 导出与周报/月报聚合、v2 存储分片与旧版迁移
@@ -189,12 +189,13 @@ live-subscriber/
 - [x] 视频总结与动态卡片默认折叠，标题/作者/状态保持可见
 - [x] 无可用字幕的视频按标题与时长生成独立标注、默认折叠的标题速览；字幕恢复后替换为完整字幕摘要
 - [x] DSH 内底部栏通知：开播、新投稿与 UP 主动态提醒，原位滚动，点击或 30 秒停止，账号页开关可关闭
+- [x] 移除插件在 DSH 左侧栏的入口；页面只通过空闲的底部栏 `Live Subscriber` 徽标打开
 - [ ] 版本发布流程（npm / GitHub Release）
 - [ ] GitHub Actions CI（推送 workflow 文件需要带 `workflow` scope 的 gh 授权）
 
 ## English
 
-**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating illustrated daily and weekly/monthly reports. Version `0.3.5-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); ordinary uploads and creator dynamics (on by default and independently switchable, shown as original text/images rather than individually summarized); manual sync and backfill; and video summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. Videos without usable subtitles are still reported as “no usable subtitles”, and the plugin generates a natural 20–60-character “title brief” using only the title, uploader and duration with the current default model, labelled “Title brief (based on title and duration)” in the UI and exports; the brief summarizes the title and duration conversationally without stock disclaimers or invented details, and remains distinct from a subtitle summary. These videos are retried with 30-minute, 2-hour, 6-hour, 24-hour and 48-hour backoff whenever the user triggers sync/report generation, pause after five failed automatic attempts, can be retried immediately by regenerating that day's report, and refresh the existing report with a full subtitle summary when subtitles appear. Reports accept today or any past date (never the future) by `pubdate` in Asia/Shanghai; backfill automatically creates or refreshes the report for each affected natural day. In daily and weekly/monthly reports, mentioned subscribers appear with a small circular avatar and a bold name (common short names map to the same avatar); weekly/monthly roundups render as structured cards while the Markdown remains downloadable. Individual video summaries, subtitle-less title briefs and dynamic cards are collapsed by default, with the title, author and status kept visible and keyboard-accessible expand controls; the overview and weekly/monthly digest stay expanded. Daily reports can be exported as Markdown, and existing daily reports can be aggregated into weekly (Monday–Sunday) or monthly summaries. Storage v2 keeps an index in `state.json` and one shard per report date under `reports/`, migrating `data.json` to `data.v1.json.bak` on first load. A DSH-only notification ticker in the existing composer badge scrolls brief alerts for new uploads, creator dynamics and subscribed livestreams; clicking stops the alert immediately, alerts stop after 30 seconds, and an account-page switch disables notifications. Polling runs in the background only for notifications (about 60 seconds for public live status and 3 minutes for content while signed in); the first poll is a baseline, and notification polling never fetches subtitles, calls a model or generates reports. The packet ships a sidebar page (reports, subscriptions, account), a composer badge, four tools, and a bundled skill. Cookies live in the DSH credential store, never in business data, UI responses, or tool output. `npm install` then `npm test` runs 50 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, and there is no scheduled report generation, system-level or external notification delivery, or danmaku support yet. Real-account login, replay-collection sync/backfill, subtitle retrieval, real-model summarization and dynamics sync have been exercised end to end. Full details and documented limitations are in Chinese above.
+**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating illustrated daily and weekly/monthly reports. Version `0.3.6-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); ordinary uploads and creator dynamics (on by default and independently switchable, shown as original text/images rather than individually summarized); manual sync and backfill; and video summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. Videos without usable subtitles are still reported as “no usable subtitles”, and the plugin generates a natural 20–60-character “title brief” using only the title, uploader and duration with the current default model, labelled “Title brief (based on title and duration)” in the UI and exports; the brief summarizes the title and duration conversationally without stock disclaimers or invented details, and remains distinct from a subtitle summary. These videos are retried with 30-minute, 2-hour, 6-hour, 24-hour and 48-hour backoff whenever the user triggers sync/report generation, pause after five failed automatic attempts, can be retried immediately by regenerating that day's report, and refresh the existing report with a full subtitle summary when subtitles appear. Reports accept today or any past date (never the future) by `pubdate` in Asia/Shanghai; backfill automatically creates or refreshes the report for each affected natural day. In daily and weekly/monthly reports, mentioned subscribers appear with a small circular avatar and a bold name (common short names map to the same avatar); weekly/monthly roundups render as structured cards while the Markdown remains downloadable. Individual video summaries, subtitle-less title briefs and dynamic cards are collapsed by default, with the title, author and status kept visible and keyboard-accessible expand controls; the overview and weekly/monthly digest stay expanded. Daily reports can be exported as Markdown, and existing daily reports can be aggregated into weekly (Monday–Sunday) or monthly summaries. Storage v2 keeps an index in `state.json` and one shard per report date under `reports/`, migrating `data.json` to `data.v1.json.bak` on first load. A DSH-only notification ticker in the existing composer badge scrolls brief alerts for new uploads, creator dynamics and subscribed livestreams; clicking stops the alert immediately, alerts stop after 30 seconds, and an account-page switch disables notifications. Polling runs in the background only for notifications (about 60 seconds for public live status and 3 minutes for content while signed in); the first poll is a baseline, and notification polling never fetches subtitles, calls a model or generates reports. The plugin deliberately registers no left-sidebar entry. Its page (reports, subscriptions, account) is opened from the idle composer-dock badge, alongside the badge ticker, four tools and the bundled skill; clicking the badge while it is scrolling a notification only stops that alert, so a later click on the idle badge opens the page. Cookies live in the DSH credential store, never in business data, UI responses, or tool output. `npm install` then `npm test` runs 50 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, and there is no scheduled report generation, system-level or external notification delivery, or danmaku support yet. Real-account login, replay-collection sync/backfill, subtitle retrieval, real-model summarization and dynamics sync have been exercised end to end. Full details and documented limitations are in Chinese above.
 
 ## License
 
