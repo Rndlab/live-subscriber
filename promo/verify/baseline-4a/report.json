@@ -1,0 +1,490 @@
+{
+  "generatedAt": "2026-12-18T13:09:22.910Z",
+  "label": "16x9-baseline-4a",
+  "video": "final/live-subscriber-promo-16x9-1080p.mp4",
+  "ffmpeg": "ffmpeg version N-113568-gcd31eac999-20240208 Copyright (c) 2000-2024 the FFmpeg developers",
+  "ffprobe": "ffprobe version N-113568-gcd31eac999-20240208 Copyright (c) 2007-2024 the FFmpeg developers",
+  "files": [
+    {
+      "file": "final/live-subscriber-promo-16x9-1080p.mp4",
+      "exists": true,
+      "bytes": 23858726,
+      "sha256": "E65C6D35E78A39AF3EC56E0F25183B850EA6189DB91FB128EE6DEC26DAA68CCC",
+      "sha256_lower": "e65c6d35e78a39af3ec56e0f25183b850ea6189db91fb128ee6dec26daa68ccc"
+    },
+    {
+      "file": "final/cover.png",
+      "exists": true,
+      "bytes": 1148977,
+      "sha256": "929B9FD0CDC7C215488B0AFFCED67F3DE86DA472822FA25DF9691CF555891B7F",
+      "sha256_lower": "929b9fd0cdc7c215488b0affced67f3de86da472822fa25df9691cf555891b7f",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "rgb24"
+    },
+    {
+      "file": "final/cover-9x16.png",
+      "exists": true,
+      "bytes": 942775,
+      "sha256": "03BEE117C5733813D4ED059CC589A2173A10054B3F2A021B8508E2A5D9794215",
+      "sha256_lower": "03bee117c5733813d4ed059cc589a2173a10054b3f2a021b8508e2a5d9794215",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "rgb24"
+    }
+  ],
+  "atoms": {
+    "order": [
+      "ftyp@0+32",
+      "moov@32+62715",
+      "free@62747+8",
+      "mdat@62755+23795971"
+    ],
+    "moov_before_mdat": true,
+    "moov": {
+      "type": "moov",
+      "offset": 32,
+      "size": 62715
+    },
+    "mdat": {
+      "type": "mdat",
+      "offset": 62755,
+      "size": 23795971
+    }
+  },
+  "checks": {
+    "probe": {
+      "ok": true,
+      "exit": 0,
+      "log": "ffprobe.json"
+    },
+    "faststart": {
+      "ok": true,
+      "detail": "ftyp@0+32 > moov@32+62715 > free@62747+8 > mdat@62755+23795971"
+    },
+    "decode": {
+      "ok": true,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "log": "decode-full.log"
+    },
+    "audio": {
+      "ok": true,
+      "flow_aac_duration": 59.5,
+      "flow_audio_matches_container": true,
+      "tail_not_silent_at_minus50db_before_59_0": true
+    },
+    "frames": {
+      "ok": true,
+      "requested": 55,
+      "extracted": 55,
+      "dir": "verify/baseline-4a/frames"
+    },
+    "overall_ok": true
+  },
+  "audio": {
+    "tail_window": {
+      "start": 56,
+      "end": 59.5,
+      "seconds": 3.5
+    },
+    "silence_whole": {
+      "threshold": "-50dB",
+      "min_duration": 0.15,
+      "silence_start": [
+        59.3334
+      ],
+      "silence_end": [
+        {
+          "end": 59.52,
+          "duration": 0.186604
+        }
+      ]
+    },
+    "volumedetect_tail": {
+      "mean_volume": "-16.9 dB",
+      "max_volume": "-1.2 dB",
+      "n_samples": "0",
+      "histogram_0db": null
+    },
+    "silence_tail": {
+      "threshold": "-50dB",
+      "min_duration": 0.05,
+      "window": [
+        56,
+        59.5
+      ],
+      "silence_start": [
+        59.333
+      ],
+      "silence_end": [
+        {
+          "end": 59.5,
+          "duration": 0.166604
+        }
+      ]
+    },
+    "ebur128_whole": {
+      "ok": true,
+      "integrated_lufs": -15.8,
+      "lra_lu": 3.9,
+      "true_peak_dbfs": -1
+    },
+    "ebur128_tail": {
+      "ok": true,
+      "integrated_lufs": -14.5,
+      "lra_lu": 1.7,
+      "true_peak_dbfs": -1.2
+    },
+    "astats_tail": {
+      "peak_level_db": "-1.198753",
+      "rms_level_db": "-16.934389",
+      "rms_peak_db": "-10.125242",
+      "rms_trough_db": "-61.674984",
+      "crest_factor": null,
+      "dc_offset": "0.000156",
+      "number_of_samples": "168000"
+    },
+    "images": [
+      "verify/baseline-4a/audio-tail-waveform.png",
+      "verify/baseline-4a/audio-tail-spectrum.png"
+    ]
+  },
+  "frames": [
+    {
+      "t": 0.6,
+      "file": "verify/baseline-4a/frames/f_00.60.jpg",
+      "bytes": 177282
+    },
+    {
+      "t": 1.4,
+      "file": "verify/baseline-4a/frames/f_01.40.jpg",
+      "bytes": 201310
+    },
+    {
+      "t": 2,
+      "file": "verify/baseline-4a/frames/f_02.00.jpg",
+      "bytes": 229169
+    },
+    {
+      "t": 2.8,
+      "file": "verify/baseline-4a/frames/f_02.80.jpg",
+      "bytes": 235847
+    },
+    {
+      "t": 3.45,
+      "file": "verify/baseline-4a/frames/f_03.45.jpg",
+      "bytes": 238533
+    },
+    {
+      "t": 4.1,
+      "file": "verify/baseline-4a/frames/f_04.10.jpg",
+      "bytes": 109406
+    },
+    {
+      "t": 4.9,
+      "file": "verify/baseline-4a/frames/f_04.90.jpg",
+      "bytes": 136043
+    },
+    {
+      "t": 6.2,
+      "file": "verify/baseline-4a/frames/f_06.20.jpg",
+      "bytes": 188108
+    },
+    {
+      "t": 7.9,
+      "file": "verify/baseline-4a/frames/f_07.90.jpg",
+      "bytes": 188042
+    },
+    {
+      "t": 9.2,
+      "file": "verify/baseline-4a/frames/f_09.20.jpg",
+      "bytes": 167980
+    },
+    {
+      "t": 10.4,
+      "file": "verify/baseline-4a/frames/f_10.40.jpg",
+      "bytes": 196279
+    },
+    {
+      "t": 11.9,
+      "file": "verify/baseline-4a/frames/f_11.90.jpg",
+      "bytes": 236596
+    },
+    {
+      "t": 13,
+      "file": "verify/baseline-4a/frames/f_13.00.jpg",
+      "bytes": 238075
+    },
+    {
+      "t": 14.8,
+      "file": "verify/baseline-4a/frames/f_14.80.jpg",
+      "bytes": 257973
+    },
+    {
+      "t": 15.6,
+      "file": "verify/baseline-4a/frames/f_15.60.jpg",
+      "bytes": 258145
+    },
+    {
+      "t": 17,
+      "file": "verify/baseline-4a/frames/f_17.00.jpg",
+      "bytes": 250864
+    },
+    {
+      "t": 17.8,
+      "file": "verify/baseline-4a/frames/f_17.80.jpg",
+      "bytes": 249799
+    },
+    {
+      "t": 18.9,
+      "file": "verify/baseline-4a/frames/f_18.90.jpg",
+      "bytes": 229707
+    },
+    {
+      "t": 19.9,
+      "file": "verify/baseline-4a/frames/f_19.90.jpg",
+      "bytes": 226541
+    },
+    {
+      "t": 21.6,
+      "file": "verify/baseline-4a/frames/f_21.60.jpg",
+      "bytes": 282257
+    },
+    {
+      "t": 22.4,
+      "file": "verify/baseline-4a/frames/f_22.40.jpg",
+      "bytes": 284000
+    },
+    {
+      "t": 23.9,
+      "file": "verify/baseline-4a/frames/f_23.90.jpg",
+      "bytes": 297361
+    },
+    {
+      "t": 24.8,
+      "file": "verify/baseline-4a/frames/f_24.80.jpg",
+      "bytes": 297636
+    },
+    {
+      "t": 26.4,
+      "file": "verify/baseline-4a/frames/f_26.40.jpg",
+      "bytes": 246453
+    },
+    {
+      "t": 27.6,
+      "file": "verify/baseline-4a/frames/f_27.60.jpg",
+      "bytes": 246763
+    },
+    {
+      "t": 28.3,
+      "file": "verify/baseline-4a/frames/f_28.30.jpg",
+      "bytes": 220630
+    },
+    {
+      "t": 28.9,
+      "file": "verify/baseline-4a/frames/f_28.90.jpg",
+      "bytes": 353445
+    },
+    {
+      "t": 29.5,
+      "file": "verify/baseline-4a/frames/f_29.50.jpg",
+      "bytes": 353585
+    },
+    {
+      "t": 31.2,
+      "file": "verify/baseline-4a/frames/f_31.20.jpg",
+      "bytes": 356719
+    },
+    {
+      "t": 32.6,
+      "file": "verify/baseline-4a/frames/f_32.60.jpg",
+      "bytes": 347122
+    },
+    {
+      "t": 33.4,
+      "file": "verify/baseline-4a/frames/f_33.40.jpg",
+      "bytes": 347095
+    },
+    {
+      "t": 34.6,
+      "file": "verify/baseline-4a/frames/f_34.60.jpg",
+      "bytes": 347052
+    },
+    {
+      "t": 35.8,
+      "file": "verify/baseline-4a/frames/f_35.80.jpg",
+      "bytes": 208283
+    },
+    {
+      "t": 36.9,
+      "file": "verify/baseline-4a/frames/f_36.90.jpg",
+      "bytes": 234408
+    },
+    {
+      "t": 38.4,
+      "file": "verify/baseline-4a/frames/f_38.40.jpg",
+      "bytes": 303905
+    },
+    {
+      "t": 40.8,
+      "file": "verify/baseline-4a/frames/f_40.80.jpg",
+      "bytes": 332800
+    },
+    {
+      "t": 41.4,
+      "file": "verify/baseline-4a/frames/f_41.40.jpg",
+      "bytes": 332239
+    },
+    {
+      "t": 42.6,
+      "file": "verify/baseline-4a/frames/f_42.60.jpg",
+      "bytes": 306468
+    },
+    {
+      "t": 43.3,
+      "file": "verify/baseline-4a/frames/f_43.30.jpg",
+      "bytes": 303996
+    },
+    {
+      "t": 44.6,
+      "file": "verify/baseline-4a/frames/f_44.60.jpg",
+      "bytes": 317981
+    },
+    {
+      "t": 45.8,
+      "file": "verify/baseline-4a/frames/f_45.80.jpg",
+      "bytes": 317136
+    },
+    {
+      "t": 46.8,
+      "file": "verify/baseline-4a/frames/f_46.80.jpg",
+      "bytes": 319154
+    },
+    {
+      "t": 47.9,
+      "file": "verify/baseline-4a/frames/f_47.90.jpg",
+      "bytes": 232773
+    },
+    {
+      "t": 48.7,
+      "file": "verify/baseline-4a/frames/f_48.70.jpg",
+      "bytes": 321337
+    },
+    {
+      "t": 49.5,
+      "file": "verify/baseline-4a/frames/f_49.50.jpg",
+      "bytes": 320895
+    },
+    {
+      "t": 50.8,
+      "file": "verify/baseline-4a/frames/f_50.80.jpg",
+      "bytes": 321290
+    },
+    {
+      "t": 51.8,
+      "file": "verify/baseline-4a/frames/f_51.80.jpg",
+      "bytes": 321301
+    },
+    {
+      "t": 53.2,
+      "file": "verify/baseline-4a/frames/f_53.20.jpg",
+      "bytes": 196444
+    },
+    {
+      "t": 54.2,
+      "file": "verify/baseline-4a/frames/f_54.20.jpg",
+      "bytes": 286417
+    },
+    {
+      "t": 55.2,
+      "file": "verify/baseline-4a/frames/f_55.20.jpg",
+      "bytes": 286150
+    },
+    {
+      "t": 55.8,
+      "file": "verify/baseline-4a/frames/f_55.80.jpg",
+      "bytes": 84624
+    },
+    {
+      "t": 56.6,
+      "file": "verify/baseline-4a/frames/f_56.60.jpg",
+      "bytes": 220038
+    },
+    {
+      "t": 57.4,
+      "file": "verify/baseline-4a/frames/f_57.40.jpg",
+      "bytes": 222983
+    },
+    {
+      "t": 58.5,
+      "file": "verify/baseline-4a/frames/f_58.50.jpg",
+      "bytes": 225193
+    },
+    {
+      "t": 59.35,
+      "file": "verify/baseline-4a/frames/f_59.35.jpg",
+      "bytes": 190901
+    }
+  ],
+  "finalDirListing": [
+    {
+      "name": "cover-9x16.png",
+      "bytes": 942775
+    },
+    {
+      "name": "cover.png",
+      "bytes": 1148977
+    },
+    {
+      "name": "live-subscriber-promo-16x9-1080p.mp4",
+      "bytes": 23858726
+    }
+  ],
+  "probe": {
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "major_brand": "isom",
+    "duration": 59.5,
+    "size": 23858726,
+    "bit_rate": 3207895,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "Live Subscriber 0.3.8-demo · 产品介绍（原创示意动画）",
+      "artist": "Live Subscriber promo",
+      "encoder": "Lavf58.24.101",
+      "comment": "Original schematic animation; not a screen recording; fictional demo data. MIT."
+    },
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 1785,
+      "nb_read_frames": 1785,
+      "duration": 59.5,
+      "bit_rate": 3006964,
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709",
+      "color_range": "tv",
+      "start_time": "0.000000",
+      "level": 42
+    },
+    "audio": {
+      "codec": "aac",
+      "profile": "LC",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bit_rate": 192423,
+      "duration": 59.5,
+      "start_time": "0.000000",
+      "nb_frames": 2791
+    }
+  }
+}

@@ -1,6 +1,7 @@
 // Dev helper: render stills at given times for visual QA + layout warnings.
 // usage: node scripts/shot.mjs 0.9 2.8 5.2 ...
 import puppeteer from '../.tools/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import { CHROME } from './tools.mjs';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -14,7 +15,7 @@ const times = process.argv.slice(2).map(Number).filter(n => !Number.isNaN(n));
 if (!times.length) times.push(0.9, 2.8, 5.2, 7.4, 9.5, 12.6, 15.5, 17.0, 19.8, 22.3, 24.2, 26.9, 29.4, 33.0, 36.6, 38.6, 40.6, 43.0, 44.8, 46.2, 48.6, 51.0, 54.4, 56.9);
 
 const browser = await puppeteer.launch({
-  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  executablePath: CHROME,
   headless: true,
   args: ['--hide-scrollbars', '--force-color-profile=srgb', '--font-render-hinting=none', '--disable-lcd-text', '--no-first-run', '--no-default-browser-check'],
   defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 1 },

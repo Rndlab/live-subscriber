@@ -198,7 +198,10 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.equal(skill.source, 'runtime');
   assert.match(skill.description, /Live Subscriber/);
   assert.match(skill.whenToUse, /日报或周报月报/);
-  assert.match(skill.content, /^---\nname: live-subscriber\n/);
+  // SKILL.md is read from disk verbatim. Accept LF or CRLF here so the check
+  // does not depend on how the working tree was checked out; `.gitattributes`
+  // pins repository text files (including SKILL.md) to LF when available.
+  assert.match(skill.content, /^---\r?\nname: live-subscriber\r?\n/);
   assert.match(skill.content, /live_subscriber_report/);
 
   // Every registration is disposed through its ctx.effect disposer.

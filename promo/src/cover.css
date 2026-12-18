@@ -150,3 +150,38 @@ h1{margin:24px 0 0;font-size:96px;line-height:1.16;font-weight:800;letter-spacin
 .cover-9x16 .fine{font-size:25px;text-align:center;white-space:nowrap}
 .cover-9x16 .main{padding-top:18px}
 .cover-9x16 .bottom{margin-top:26px}
+
+/* ================= 4b · 原创通用小鱼 / 非官方注记（封面轻量增补） ================= */
+/* generic-fish.svg 为原创代码绘制；暖橙/青绿、圆点眼、无人类五官/服装/蓝发/鲸尾；不指向任何具体角色。 */
+.cover-9x16 .fish-club{display:none}
+.cover-16x9 .fish-foot{display:none}
+.cover-9x16 .fine{display:none}
+.fish-sticker{position:relative;flex:none}
+.fish-sticker img{display:block;width:118px;height:auto;filter:drop-shadow(0 8px 20px rgba(255,150,70,.26))}
+.fish-tag{position:absolute;right:-6px;top:36px;background:#FFF3DC;color:#3A2A14;font-size:19px;font-weight:800;line-height:1;padding:5px 6px 5px 8px;border-radius:6px;letter-spacing:2px;transform:rotate(7deg);box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap}
+
+/* 16:9：标题/胶囊下方新增“鱼塘友好 · 只读追更 + 独立开源 · 非官方 · 非联名 + 声明”整块，不改动任何原有文案与右侧日报卡 */
+.fish-club{display:flex;align-items:center;gap:14px;margin-top:16px;width:100%;max-width:992px}
+.fish-club-text{min-width:0;display:flex;flex-direction:column;gap:7px}
+.fish-club-head{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.fish-club-title{font-size:30px;font-weight:800;color:#FFE2B8;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
+.fish-club-badge{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;background:rgba(255,196,107,.14);border:1.5px solid rgba(255,196,107,.58);color:#FFE2B8;font-size:25px;font-weight:800;line-height:1;white-space:nowrap;letter-spacing:.01em;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.fish-club-note{font-size:21px;font-weight:500;color:#A9B8D6;line-height:1.45;letter-spacing:.1px}
+
+/* 9:16：底部说明行替换为“小鱼 + 鱼塘友好 · 只读追更 + 独立开源 · 非官方 · 非联名 + 声明 + 原创示意标注”横条；上方布局仅做等量间距压缩 */
+.cover-9x16 .main{gap:14px;padding-top:8px}
+.cover-9x16 h1{margin:16px 0 0}
+.cover-9x16 .sub{margin:16px 0 0;line-height:1.46}
+.cover-9x16 .chips{margin-top:20px;gap:8px 12px}
+.cover-9x16 .chip{height:52px;padding:0 21px;font-size:28px}
+.cover-9x16 .r-item{padding:22px 24px}
+.cover-9x16 .art{padding:22px 0}
+.cover-9x16 .bottom{gap:12px;margin-top:22px}
+.fish-foot{display:flex;align-items:center;gap:14px;width:100%}
+.fish-foot .fish-sticker img{width:78px}
+.fish-foot .fish-tag{font-size:16px;top:26px;right:-8px;padding:4px 5px 4px 6px;letter-spacing:1.5px}
+.fish-foot-text{min-width:0;display:flex;flex-direction:column;gap:6px}
+.fish-foot-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.fish-foot-title{font-size:26px;font-weight:800;color:#FFE2B8;line-height:1.2;white-space:nowrap;letter-spacing:.01em}
+.fish-foot-badge{display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:999px;background:rgba(255,196,107,.14);border:1.5px solid rgba(255,196,107,.58);color:#FFE2B8;font-size:22px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.fish-foot-note{font-size:20.5px;font-weight:500;color:#A9B8D6;line-height:1.42;letter-spacing:.1px}

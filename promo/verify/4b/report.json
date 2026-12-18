@@ -1,0 +1,595 @@
+{
+  "generatedAt": "2026-12-18T13:24:07.895Z",
+  "label": "16x9-4b",
+  "video": "final/live-subscriber-promo-16x9-1080p.mp4",
+  "ffmpeg": "ffmpeg version N-113568-gcd31eac999-20240208 Copyright (c) 2000-2024 the FFmpeg developers",
+  "ffprobe": "ffprobe version N-113568-gcd31eac999-20240208 Copyright (c) 2007-2024 the FFmpeg developers",
+  "files": [
+    {
+      "file": "final/live-subscriber-promo-16x9-1080p.mp4",
+      "exists": true,
+      "bytes": 24590381,
+      "sha256": "8D6F7AAC3E3752492C6255A0EF83355BA5276894DF05277F09D05FAE0A683ED4",
+      "sha256_lower": "8d6f7aac3e3752492c6255a0ef83355ba5276894df05277f09d05fae0a683ed4"
+    },
+    {
+      "file": "final/cover.png",
+      "exists": true,
+      "bytes": 1194229,
+      "sha256": "95D9D25F3D88429BA088D691D0CE28ADB2EFA0B4CFF5B66AD8BAD658AF0D644E",
+      "sha256_lower": "95d9d25f3d88429ba088d691d0ce28adb2efa0b4cff5b66ad8bad658af0d644e",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "rgb24"
+    },
+    {
+      "file": "final/cover-9x16.png",
+      "exists": true,
+      "bytes": 988655,
+      "sha256": "D7919608DD8A1608754F8E5561C742CDDAF406DEACC0209613F2AAD9346FBA6D",
+      "sha256_lower": "d7919608dd8a1608754f8e5561c742cddaf406deacc0209613f2aad9346fba6d",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "rgb24"
+    }
+  ],
+  "atoms": {
+    "order": [
+      "ftyp@0+32",
+      "moov@32+62786",
+      "free@62818+8",
+      "mdat@62826+24527555"
+    ],
+    "moov_before_mdat": true,
+    "moov": {
+      "type": "moov",
+      "offset": 32,
+      "size": 62786
+    },
+    "mdat": {
+      "type": "mdat",
+      "offset": 62826,
+      "size": 24527555
+    }
+  },
+  "checks": {
+    "probe": {
+      "ok": true,
+      "exit": 0,
+      "log": "ffprobe.json"
+    },
+    "faststart": {
+      "ok": true,
+      "detail": "ftyp@0+32 > moov@32+62786 > free@62818+8 > mdat@62826+24527555"
+    },
+    "decode": {
+      "ok": true,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "log": "decode-full.log"
+    },
+    "audio": {
+      "ok": true,
+      "flow_aac_duration": 59.5,
+      "flow_audio_matches_container": true,
+      "tail_not_silent_at_minus50db_before_59_0": true
+    },
+    "frames": {
+      "ok": true,
+      "requested": 76,
+      "extracted": 76,
+      "dir": "verify/4b/frames"
+    },
+    "overall_ok": true
+  },
+  "audio": {
+    "tail_window": {
+      "start": 56,
+      "end": 59.5,
+      "seconds": 3.5
+    },
+    "silence_whole": {
+      "threshold": "-50dB",
+      "min_duration": 0.15,
+      "silence_start": [
+        59.3334
+      ],
+      "silence_end": [
+        {
+          "end": 59.52,
+          "duration": 0.186583
+        }
+      ]
+    },
+    "volumedetect_tail": {
+      "mean_volume": "-16.9 dB",
+      "max_volume": "-1.3 dB",
+      "n_samples": "0",
+      "histogram_0db": null
+    },
+    "silence_tail": {
+      "threshold": "-50dB",
+      "min_duration": 0.05,
+      "window": [
+        56,
+        59.5
+      ],
+      "silence_start": [
+        59.333
+      ],
+      "silence_end": [
+        {
+          "end": 59.5,
+          "duration": 0.166583
+        }
+      ]
+    },
+    "ebur128_whole": {
+      "ok": true,
+      "integrated_lufs": -15.8,
+      "lra_lu": 3.9,
+      "true_peak_dbfs": -1
+    },
+    "ebur128_tail": {
+      "ok": true,
+      "integrated_lufs": -14.5,
+      "lra_lu": 1.7,
+      "true_peak_dbfs": -1.3
+    },
+    "astats_tail": {
+      "peak_level_db": "-1.265168",
+      "rms_level_db": "-16.938841",
+      "rms_peak_db": "-10.142703",
+      "rms_trough_db": "-61.686604",
+      "crest_factor": null,
+      "dc_offset": "0.000160",
+      "number_of_samples": "168000"
+    },
+    "images": [
+      "verify/4b/audio-tail-waveform.png",
+      "verify/4b/audio-tail-spectrum.png"
+    ]
+  },
+  "frames": [
+    {
+      "t": 0.1,
+      "file": "verify/4b/frames/f_00.10.jpg",
+      "bytes": 53038
+    },
+    {
+      "t": 0.35,
+      "file": "verify/4b/frames/f_00.35.jpg",
+      "bytes": 150804
+    },
+    {
+      "t": 0.6,
+      "file": "verify/4b/frames/f_00.60.jpg",
+      "bytes": 177556
+    },
+    {
+      "t": 0.8,
+      "file": "verify/4b/frames/f_00.80.jpg",
+      "bytes": 181576
+    },
+    {
+      "t": 1.4,
+      "file": "verify/4b/frames/f_01.40.jpg",
+      "bytes": 217725
+    },
+    {
+      "t": 2,
+      "file": "verify/4b/frames/f_02.00.jpg",
+      "bytes": 246087
+    },
+    {
+      "t": 2.6,
+      "file": "verify/4b/frames/f_02.60.jpg",
+      "bytes": 238119
+    },
+    {
+      "t": 2.8,
+      "file": "verify/4b/frames/f_02.80.jpg",
+      "bytes": 254216
+    },
+    {
+      "t": 3,
+      "file": "verify/4b/frames/f_03.00.jpg",
+      "bytes": 255059
+    },
+    {
+      "t": 3.45,
+      "file": "verify/4b/frames/f_03.45.jpg",
+      "bytes": 254994
+    },
+    {
+      "t": 4.1,
+      "file": "verify/4b/frames/f_04.10.jpg",
+      "bytes": 111879
+    },
+    {
+      "t": 4.3,
+      "file": "verify/4b/frames/f_04.30.jpg",
+      "bytes": 52372
+    },
+    {
+      "t": 4.9,
+      "file": "verify/4b/frames/f_04.90.jpg",
+      "bytes": 137739
+    },
+    {
+      "t": 5,
+      "file": "verify/4b/frames/f_05.00.jpg",
+      "bytes": 140369
+    },
+    {
+      "t": 6,
+      "file": "verify/4b/frames/f_06.00.jpg",
+      "bytes": 204731
+    },
+    {
+      "t": 6.2,
+      "file": "verify/4b/frames/f_06.20.jpg",
+      "bytes": 205430
+    },
+    {
+      "t": 7,
+      "file": "verify/4b/frames/f_07.00.jpg",
+      "bytes": 205093
+    },
+    {
+      "t": 7.9,
+      "file": "verify/4b/frames/f_07.90.jpg",
+      "bytes": 205000
+    },
+    {
+      "t": 8.5,
+      "file": "verify/4b/frames/f_08.50.jpg",
+      "bytes": 172403
+    },
+    {
+      "t": 8.7,
+      "file": "verify/4b/frames/f_08.70.jpg",
+      "bytes": 122475
+    },
+    {
+      "t": 9.2,
+      "file": "verify/4b/frames/f_09.20.jpg",
+      "bytes": 167312
+    },
+    {
+      "t": 10.4,
+      "file": "verify/4b/frames/f_10.40.jpg",
+      "bytes": 196794
+    },
+    {
+      "t": 11.9,
+      "file": "verify/4b/frames/f_11.90.jpg",
+      "bytes": 237125
+    },
+    {
+      "t": 13,
+      "file": "verify/4b/frames/f_13.00.jpg",
+      "bytes": 238448
+    },
+    {
+      "t": 14.8,
+      "file": "verify/4b/frames/f_14.80.jpg",
+      "bytes": 258314
+    },
+    {
+      "t": 15.6,
+      "file": "verify/4b/frames/f_15.60.jpg",
+      "bytes": 258311
+    },
+    {
+      "t": 17,
+      "file": "verify/4b/frames/f_17.00.jpg",
+      "bytes": 250487
+    },
+    {
+      "t": 17.8,
+      "file": "verify/4b/frames/f_17.80.jpg",
+      "bytes": 249797
+    },
+    {
+      "t": 18.9,
+      "file": "verify/4b/frames/f_18.90.jpg",
+      "bytes": 229395
+    },
+    {
+      "t": 19.9,
+      "file": "verify/4b/frames/f_19.90.jpg",
+      "bytes": 226265
+    },
+    {
+      "t": 21.6,
+      "file": "verify/4b/frames/f_21.60.jpg",
+      "bytes": 282475
+    },
+    {
+      "t": 22.4,
+      "file": "verify/4b/frames/f_22.40.jpg",
+      "bytes": 284324
+    },
+    {
+      "t": 23.9,
+      "file": "verify/4b/frames/f_23.90.jpg",
+      "bytes": 297920
+    },
+    {
+      "t": 24.8,
+      "file": "verify/4b/frames/f_24.80.jpg",
+      "bytes": 297784
+    },
+    {
+      "t": 26.4,
+      "file": "verify/4b/frames/f_26.40.jpg",
+      "bytes": 258126
+    },
+    {
+      "t": 26.9,
+      "file": "verify/4b/frames/f_26.90.jpg",
+      "bytes": 272702
+    },
+    {
+      "t": 27,
+      "file": "verify/4b/frames/f_27.00.jpg",
+      "bytes": 272693
+    },
+    {
+      "t": 27.6,
+      "file": "verify/4b/frames/f_27.60.jpg",
+      "bytes": 273234
+    },
+    {
+      "t": 28.3,
+      "file": "verify/4b/frames/f_28.30.jpg",
+      "bytes": 248439
+    },
+    {
+      "t": 28.9,
+      "file": "verify/4b/frames/f_28.90.jpg",
+      "bytes": 379956
+    },
+    {
+      "t": 29.5,
+      "file": "verify/4b/frames/f_29.50.jpg",
+      "bytes": 380121
+    },
+    {
+      "t": 31.2,
+      "file": "verify/4b/frames/f_31.20.jpg",
+      "bytes": 382876
+    },
+    {
+      "t": 32.6,
+      "file": "verify/4b/frames/f_32.60.jpg",
+      "bytes": 373194
+    },
+    {
+      "t": 33.4,
+      "file": "verify/4b/frames/f_33.40.jpg",
+      "bytes": 373304
+    },
+    {
+      "t": 34.6,
+      "file": "verify/4b/frames/f_34.60.jpg",
+      "bytes": 373258
+    },
+    {
+      "t": 35,
+      "file": "verify/4b/frames/f_35.00.jpg",
+      "bytes": 125444
+    },
+    {
+      "t": 35.8,
+      "file": "verify/4b/frames/f_35.80.jpg",
+      "bytes": 208236
+    },
+    {
+      "t": 36.9,
+      "file": "verify/4b/frames/f_36.90.jpg",
+      "bytes": 234600
+    },
+    {
+      "t": 38.4,
+      "file": "verify/4b/frames/f_38.40.jpg",
+      "bytes": 303822
+    },
+    {
+      "t": 40.8,
+      "file": "verify/4b/frames/f_40.80.jpg",
+      "bytes": 332310
+    },
+    {
+      "t": 41.4,
+      "file": "verify/4b/frames/f_41.40.jpg",
+      "bytes": 331890
+    },
+    {
+      "t": 42.6,
+      "file": "verify/4b/frames/f_42.60.jpg",
+      "bytes": 306246
+    },
+    {
+      "t": 43.3,
+      "file": "verify/4b/frames/f_43.30.jpg",
+      "bytes": 303827
+    },
+    {
+      "t": 44.6,
+      "file": "verify/4b/frames/f_44.60.jpg",
+      "bytes": 317929
+    },
+    {
+      "t": 45.8,
+      "file": "verify/4b/frames/f_45.80.jpg",
+      "bytes": 317364
+    },
+    {
+      "t": 46.8,
+      "file": "verify/4b/frames/f_46.80.jpg",
+      "bytes": 319182
+    },
+    {
+      "t": 47.9,
+      "file": "verify/4b/frames/f_47.90.jpg",
+      "bytes": 233101
+    },
+    {
+      "t": 48.7,
+      "file": "verify/4b/frames/f_48.70.jpg",
+      "bytes": 321170
+    },
+    {
+      "t": 49.5,
+      "file": "verify/4b/frames/f_49.50.jpg",
+      "bytes": 320853
+    },
+    {
+      "t": 50.8,
+      "file": "verify/4b/frames/f_50.80.jpg",
+      "bytes": 321505
+    },
+    {
+      "t": 51.8,
+      "file": "verify/4b/frames/f_51.80.jpg",
+      "bytes": 321428
+    },
+    {
+      "t": 53.2,
+      "file": "verify/4b/frames/f_53.20.jpg",
+      "bytes": 196337
+    },
+    {
+      "t": 54.2,
+      "file": "verify/4b/frames/f_54.20.jpg",
+      "bytes": 286069
+    },
+    {
+      "t": 55.2,
+      "file": "verify/4b/frames/f_55.20.jpg",
+      "bytes": 285833
+    },
+    {
+      "t": 55.7,
+      "file": "verify/4b/frames/f_55.70.jpg",
+      "bytes": 77583
+    },
+    {
+      "t": 55.8,
+      "file": "verify/4b/frames/f_55.80.jpg",
+      "bytes": 85851
+    },
+    {
+      "t": 56,
+      "file": "verify/4b/frames/f_56.00.jpg",
+      "bytes": 176943
+    },
+    {
+      "t": 56.6,
+      "file": "verify/4b/frames/f_56.60.jpg",
+      "bytes": 248394
+    },
+    {
+      "t": 57,
+      "file": "verify/4b/frames/f_57.00.jpg",
+      "bytes": 251609
+    },
+    {
+      "t": 57.4,
+      "file": "verify/4b/frames/f_57.40.jpg",
+      "bytes": 251767
+    },
+    {
+      "t": 57.5,
+      "file": "verify/4b/frames/f_57.50.jpg",
+      "bytes": 251853
+    },
+    {
+      "t": 58,
+      "file": "verify/4b/frames/f_58.00.jpg",
+      "bytes": 254482
+    },
+    {
+      "t": 58.5,
+      "file": "verify/4b/frames/f_58.50.jpg",
+      "bytes": 254000
+    },
+    {
+      "t": 59,
+      "file": "verify/4b/frames/f_59.00.jpg",
+      "bytes": 253985
+    },
+    {
+      "t": 59.35,
+      "file": "verify/4b/frames/f_59.35.jpg",
+      "bytes": 220408
+    },
+    {
+      "t": 59.45,
+      "file": "verify/4b/frames/f_59.45.jpg",
+      "bytes": 220387
+    }
+  ],
+  "finalDirListing": [
+    {
+      "name": "cover-9x16.png",
+      "bytes": 988655
+    },
+    {
+      "name": "cover.png",
+      "bytes": 1194229
+    },
+    {
+      "name": "live-subscriber-promo-16x9-1080p.mp4",
+      "bytes": 24590381
+    }
+  ],
+  "probe": {
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "major_brand": "isom",
+    "duration": 59.5,
+    "size": 24590381,
+    "bit_rate": 3306269,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "Live Subscriber 0.3.8-demo · 产品介绍（原创示意动画）",
+      "artist": "Live Subscriber promo",
+      "encoder": "Lavf60.20.100",
+      "comment": "Original schematic animation; not a screen recording; fictional demo data. MIT."
+    },
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 1785,
+      "nb_read_frames": 1785,
+      "duration": 59.5,
+      "bit_rate": 3089819,
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709",
+      "color_range": "tv",
+      "start_time": "0.000000",
+      "level": 42
+    },
+    "audio": {
+      "codec": "aac",
+      "profile": "LC",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bit_rate": 207927,
+      "duration": 59.5,
+      "start_time": "0.000000",
+      "nb_frames": 2791
+    }
+  }
+}

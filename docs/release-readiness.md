@@ -1,9 +1,13 @@
 # Live Subscriber 发布就绪审计（0.3.8-demo）
 
 - 审计日期：2026-12-18
-- 审计基线：`main` 分支 `cc8c454`（工作树含本报告所述修改，尚未提交；最新核对时 `HEAD` 仍为 `cc8c454`）
+- 审计基线：`main` 分支 `cc8c454`（工作树含本报告所述修改，尚未提交；最新核对时 `HEAD` 仍为 `cc8c454`）〔历史记录；2026-12-18 18:08 的检查点已提交并推送为 `369e37a`，新一轮复验见 §9〕
 - 环境：Windows，Node v22.20.0，npm 10.9.3
 - 角色：插件开发工程师（task-1）；本报告与代码修改仅限该任务写作用域。`test/e2e/**`、`docs/qa/**`、`docs/growth/**`、`promo/**` 为其他角色并行产出，本任务未修改。
+
+> **复验提示（2026-12-18 晚，新一轮交接环境）**：§1–§8 为首次审计的历史记录（原环境 `D:\lyw\live-subscriber`、原基线 `cc8c454`）。新一轮复验在新环境 `D:\project\live-subscriber`、检查点提交 `369e37a` 上进行：CRLF 导致的单测失败已修复，`npm test` 62/62、`npm run check:package` 通过；**发布结论仍为 NO-GO**。最新环境、复跑数字、tarball 大小差异说明、CI 草案复审与遗留风险见文末新增的 **§9 交接环境复验（新一轮）**。旧条目保留原文，仅在过时指向处加注时间。
+
+> **终验归档（lead，2026-12-18 晚）**：§9 是 plugin-dev 收尾时点的复验记录；其后 lead 已把全部团队产出统一做**本地提交（未推送）**。本文 §9 中的“未提交/未推送/本轮无 commit”均指开发角色收尾时点，最终状态以 [交接索引](handoff/README.md)、[续作与再交接快照](handoff/2026-12-18-resume-checkpoint.md) 与下文 **§9.8** 为准。
 
 ## 1. 结论
 
@@ -17,8 +21,8 @@
 **发布结论：当前不可直接发布（NO-GO for publish）。** 阻塞项均为流程、授权与真实环境验证缺口，而非已知单元/端到端测试失败：
 
 1. `package.json` 仍为 `"private": true`、版本仍为 `0.3.8-demo`，README 仍将产品定位为 demo；解除 `private`、确定正式版本号与是否作为预发布（`next`/`beta` tag）需用户拍板。
-2. 本轮所有改动与并行产物都还在工作树，未提交、未推送；`test/e2e/`、`docs/`、`promo/` 等仍为未跟踪文件，需用户确认提交范围与推送授权。
-3. `.github/workflows/ci.yml` 只是本地草案：尚未推送（推送 workflow 需要带 `workflow` scope 的授权或 GitHub 网页端操作），也从未在 GitHub 上运行；Linux 首次运行结果未知（本机只在 Windows + Node 22.20 验证）。
+2. 本轮所有改动与并行产物都还在工作树，未提交、未推送；`test/e2e/`、`docs/`、`promo/` 等仍为未跟踪文件，需用户确认提交范围与推送授权。〔历史状态；2026-12-18 18:08 检查点 `369e37a` 已提交并推送至 `main` 与 `handoff/2026-12-18-team-checkpoint`；新一轮改动在开发收尾时仍未提交，随后由 lead 统一做本地提交（未推送），见 §9.8〕
+3. `.github/workflows/ci.yml` 只是本地草案：尚未推送（推送 workflow 需要带 `workflow` scope 的授权或 GitHub 网页端操作），也从未在 GitHub 上运行；Linux 首次运行结果未知（本机只在 Windows + Node 22.20 验证）。〔2026-12-18 晚复验确认：新环境仓库没有 `.github/` 目录，仅剩归档草案 `docs/handoff/assets/ci-workflow.draft.yml`；草案的 e2e job 已按停线决定注释停用，见 §9.5〕
 4. 真实环境验证缺口：本轮单测与端到端测试均使用本地模拟的 DSH Host、B 站接口与模型流；没有在真实 DSH 进程里重新加载插件，也没有用真实 B 站账号与真实默认模型复验（仓库所说的真实账号联调是此前的人工记录，CI 无法复现）。
 5. npm 发布凭证（`NPM_TOKEN`/2FA）、GitHub tag/Release、npm 公共注册表可见性等外部动作都需要用户授权或亲自执行。
 
@@ -58,13 +62,13 @@
 
 ## 4. 验证命令与结果
 
-以下均为 2026-12-18 在本机 `D:\lyw\live-subscriber` 的最终一次核对结果（改动完成后）：
+以下均为 2026-12-18 在本机 `D:\lyw\live-subscriber` 的最终一次核对结果（改动完成后）。〔历史记录：原审计环境，旧数据；新环境复验见 §9.3〕
 
 | 命令 | 结果 |
 |------|------|
 | `npm test` | **tests 62 / pass 62 / fail 0**，5 个测试文件，约 9.4 s |
 | `npm run test:e2e` | **tests 27 / pass 27 / fail 0**，约 3.6 s（独立端到端套件，本地模拟 B 站/模型；e2e-qa 仍在并行扩充，以最终入库版为准） |
-| `npm run check:package` | `package check passed: 13 files, 78 kB tarball (live-subscriber-0.3.8-demo.tgz), version 0.3.8-demo, private=true` |
+| `npm run check:package` | `package check passed: 13 files, 78 kB tarball (live-subscriber-0.3.8-demo.tgz), version 0.3.8-demo, private=true`〔原记录；新环境实测 80 kB / 81,612 bytes，差异说明见 §9.4〕 |
 | `npm pack --dry-run --json` | `entryCount=13`：`LICENSE`、`README.md`、`package.json`、`index.js`、`client.js`、`cordis.patch.yml`、`icon.svg`、`lib/bilibili.js`、`lib/service.js`、`lib/store.js`、`locale/en.json`、`locale/zh.json`、`skills/live-subscriber/SKILL.md`；无 `test/`、`docs/`、`scripts/`、`.github/`、`promo/`、`node_modules/` |
 | 修复前基线 `npm test` | tests 56 / pass 56 / fail 0（用于对照） |
 
@@ -86,8 +90,8 @@
 |------|------|-----------------|
 | 包仍为私有 | `package.json`: `"private": true` | 用户明确同意正式发布后，在单独提交中移除 `private`；本轮按要求未改 |
 | 版本仍为 demo | `version: "0.3.8-demo"`、README 定位 demo | 用户决定首发版本号与 dist-tag（预发布/稳定） |
-| 未提交/未推送 | 修改与新增文件均在本地工作树；`test/e2e/`、`docs/`、`promo/` 含未跟踪文件 | 用户/lead 确认提交范围（是否纳入 e2e、qa/growth 文档、promo 资产）并授权 commit/push |
-| CI 未上线 | `.github/workflows/ci.yml` 仅为本地草案，未运行过 | 用带 `workflow` scope 的授权推送或网页端添加；首次运行观察并修复 Linux 差异 |
+| 未提交/未推送 | 修改与新增文件均在本地工作树；`test/e2e/`、`docs/`、`promo/` 含未跟踪文件〔历史；检查点 `369e37a` 已提交并推送，当前新一轮改动仍未提交/未推送〕 | 用户/lead 确认提交范围（是否纳入 e2e、qa/growth 文档、promo 资产）并授权 commit/push |
+| CI 未上线 | `.github/workflows/ci.yml` 仅为本地草案，未运行过〔2026-12-18 晚：新环境无 `.github/workflows/`，仅 `docs/handoff/assets/` 归档草案；e2e job 已注释停用，见 §9.5〕 | 用带 `workflow` scope 的授权推送或网页端添加；首次运行观察并修复 Linux 差异 |
 | 真实环境未复验 | 仅本地 mock；未重载真实 DSH，未做真实账号/真实模型复验 | 发布前由用户在可控环境安装 `npm pack` 产物冒烟：登录、搜索订阅、追新/回填、日报/导出/聚合、通知、卸载清理 |
 | 发布凭据与平台动作 | 无 `NPM_TOKEN`/登录；未建 tag/Release | 用户提供发布权限或亲自执行；`npm publish` 永不放入本轮自动动作 |
 
@@ -146,4 +150,89 @@
 - `scripts/check-package.mjs` —— tarball 发布门禁
 - `docs/release-readiness.md` —— 本报告
 
-未修改：`index.js`、`locale/**`、`skills/**`、`cordis.patch.yml`、`package-lock.json`、`docs/requirements.md`、`test/host.test.mjs`，以及并行产物 `test/e2e/**`、`docs/qa/**`、`docs/growth/**`、`promo/**`。
+未修改：`index.js`、`locale/**`、`skills/**`、`cordis.patch.yml`、`package-lock.json`、`docs/requirements.md`、`test/host.test.mjs`，以及并行产物 `test/e2e/**`、`docs/qa/**`、`docs/growth/**`、`promo/**`。〔以上为 2026-12-18 首轮审计的历史清单；新一轮已修改 `test/host.test.mjs`、新增 `.gitattributes`、更新 CI 草案副本与本报告，见 §9.7〕
+
+## 9. 交接环境复验（新一轮，2026-12-18 晚）
+
+> 本节为 2026-12-18 晚在新环境按 `docs/handoff/2026-12-18-team-checkpoint.md` 重新组建团队后的复验记录。§1–§8 是首轮审计的历史记录，保留原文；首轮发布结论与未验证项不因本节而失效。
+
+### 9.1 环境与基线
+
+- 仓库：`D:\project\live-subscriber`（新环境；首轮 `D:\lyw\live-subscriber` 为历史路径，本环境不存在）
+- 系统：Windows；`git core.autocrlf=true`（Git for Windows 全局配置）
+- Node：`v22.20.0`（`D:\project\.tools\node-v22.20.0-win-x64`，每次运行前加入 PATH）；npm：`10.9.3`；根 `node_modules` 已由 `npm ci` 预装（本轮未重跑 `npm ci`）
+- Git 基线：`main` @ `369e37a0fbad8a263ac36433fdeebd72486acf32`（`chore: checkpoint team handoff state for 0.3.8-demo`）；本轮开始前工作树干净；本轮未 commit/push
+- 元数据：`version 0.3.8-demo`、`private: true`、`engines.node >=22` 均保持不变
+- 本轮只做开发/发布工程复验；未修改 `test/e2e/**`、`docs/qa/**`、`docs/growth/**`、`promo/**`，未改 `docs/handoff/**` 其他文件（仅审阅并修订归档的 CI 草案副本）
+
+### 9.2 CRLF 根因与修复
+
+**现象**：本轮首次 `npm test` 为 61/62，唯一失败为 `test/host.test.mjs:201`（用例 `host registers private RPC, four tools and one runtime skill, then cleans them up`）：断言 `^---\nname: live-subscriber\n` 不匹配，实际 `skill.content` 以 `---\r\nname: live-subscriber\r\n` 开头。
+
+**根因**：不是产品缺陷。仓库原先没有 `.gitattributes`，而本机 `core.autocrlf=true`，因此已跟踪文本文件在索引中为 LF、工作树被检出为 CRLF（`git ls-files --eol` 显示 `skills/live-subscriber/SKILL.md` 等全部为 `i/lf w/crlf`）。`index.js:233` 用 `readFileSync(..., 'utf8')` 原样读取 `SKILL.md` 并注册为运行时技能，`test/host.test.mjs:201` 的断言只接受 LF，故在 Windows 工作树失败；Linux/CI 或 `core.autocrlf=false` 环境不复现。产品行为无需改动，本轮未改任何运行时源码。
+
+**修复**：
+
+1. 新增 `.gitattributes`：`* text=auto eol=lf` 让文本文件在任意平台（包括 `core.autocrlf=true` 的 Windows）检出为 LF；`*.png`、`*.mp4` 等用 `binary` 明确标记为二进制（`-text -diff -merge`），不参与换行转换/合并/文本 diff。
+2. `test/host.test.mjs:201` 的断言放宽为 `/^---\r?\nname: live-subscriber\r?\n/`，对 LF 与 CRLF 都成立，并加注释说明；只改测试，不改产品。
+3. 将当前工作树中的 `skills/live-subscriber/SKILL.md` 重新检出（删除后 `git checkout --`），现为 LF；其他成员正在编辑的文本文件未批量重写，仍可能暂时是 CRLF，但 Git 归一化后与索引一致、`git status` 不会误报，后续新检出/克隆会按 `.gitattributes` 得到 LF。`test/host.test.mjs` 因含未提交改动，工作树暂保持 CRLF（测试文件自身行尾不影响断言）。
+
+**验证**（Node v22.20.0；完整命令与结果见 §9.3）：
+
+- `SKILL.md` 仍为 CRLF 时（修复后、重新检出前）：`npm test` → **tests 62 / pass 62 / fail 0**，证明测试对 CRLF 成立。
+- 将 `SKILL.md` 重新检出为 LF 后：`npm test` → **tests 62 / pass 62 / fail 0**，`npm run check:package` 通过，证明 LF 同样成立、打包不受影响。
+- 在临时 clone 中提交 `.gitattributes` 后，显式以 `core.autocrlf=true` 删除并重新检出文件：`SKILL.md` 首字节为 `2D 2D 2D 0A`（LF，`i/lf w/lf attr/text=auto eol=lf`）；5 个二进制资产（`promo/final/cover.png`、`promo/final/cover-9x16.png`、`promo/final/live-subscriber-promo-16x9-1080p.mp4`、`assets/icon-180.png`、`assets/icon-512.png`）checkout 前后 git blob hash 一致、未损坏。
+- 主工作树 `git ls-files --eol`：`assets/icon-*.png`、`promo/final/*.png`、`promo/final/*.mp4` 均为 `i/-text w/-text attr/-text`；`skills/live-subscriber/SKILL.md` 为 `i/lf w/lf attr/text=auto eol=lf`。
+
+### 9.3 复跑命令与结果
+
+环境：Windows、Node v22.20.0、npm 10.9.3、HEAD `369e37a` + 本轮改动（工作树，未提交）。命令均先执行 `$env:Path = 'D:\project\.tools\node-v22.20.0-win-x64;' + $env:Path`。
+
+| 命令 | 本轮实测结果 | 说明 |
+|---|---|---|
+| `npm test` | **tests 62 / suites 0 / pass 62 / fail 0 / cancelled 0 / skipped 0 / todo 0**（约 2.0 s） | 5 个文件：`test/bilibili.test.mjs`、`test/client.test.mjs`、`test/host.test.mjs`、`test/manifest.test.mjs`、`test/service.test.mjs`；`package.json#scripts.test` 显式列这 5 个，**不含 e2e** |
+| `npm run check:package` | `package check passed: 13 files, 80 kB tarball (live-subscriber-0.3.8-demo.tgz), version 0.3.8-demo, private=true` | 真实 `npm pack --dry-run --json` 门禁；13 个文件与首轮一致 |
+| `npm pack --dry-run --json` | **终验（README 同步后）**：`size=82272` B、`unpackedSize=282288` B、`entryCount=13`；task-6 时点（README 同步前）：`size=81612` B、`unpackedSize=280788` B、`entryCount=13` | 原始字节数；README 同步使 tarball 增 660 B、解包后增 1,500 B；两次均显示 80 kB。取整与差异说明见 §9.4 |
+| `npm run test:e2e` | **未运行（本轮按要求不执行）** | e2e 线被用户停止；不恢复、不声称端到端通过；历史 27/27 与 05 偶发仅作历史记录 |
+
+未运行项（因此不能声称已验证）：e2e 套件、`npm ci` 重装（复用预装 `node_modules`）、真实 DSH 进程安装/重载、真实 B 站账号与真实默认模型、GitHub Actions 实跑、任何发布/推送。
+
+### 9.4 tarball 大小差异说明（78 / 79 / 80 kB）
+
+- 首轮报告记 78 kB（`check:package` 输出），检查点快照记 79 kB，本轮 `check:package` 报 **80 kB**。三者都是 `Math.round(pack.size / 1024)` 的取整显示，不是文件数量或内容契约变化：本轮 `entryCount=13`、文件清单、版本 `0.3.8-demo`、`private=true` 与首轮完全一致。
+- task-6 时点（README CI 同步前）原始值：`pack.size = 81,612` bytes（81,612 / 1024 = 79.70 → 80 kB），`unpackedSize = 280,788` bytes。为区分 CRLF 的影响，当时把 13 个打包文件按 LF 复制到临时目录后运行 `npm pack --dry-run --json`：`size = 81,308` bytes（仍为 80 kB）、`unpackedSize = 276,621` bytes。即 CRLF 仅使 tarball 增大 304 bytes（解包后增大 4,167 bytes），**不足以单独解释 78→80 kB**；旧值更可能来自首轮环境的 npm/tar/gzip 版本差异或当时文件快照。
+- **终验（lead，全部文档/工具链落盘后）**：`pack.size = 82,272` bytes（82,272 / 1024 = 80.34 → 80 kB），`unpackedSize = 282,288` bytes；相较 task-6 时点增 660 bytes / 1,500 bytes，来自 `README.md` 同步 CI 现状后的体积增长（README 在 tarball 内，doc/、promo/ 不随包发布）。`entryCount=13`、文件清单、版本、`private=true` 不变，`check:package` 仍通过。旧环境 `D:\lyw` 已不在，旧值无法复现；后续文档引用请以终验值 `82,272` bytes / 80 kB（并注明取整口径与日期 2026-12-18）为准，发布记录建议写原始字节数。
+- 该差异不影响发布门禁（门禁只断言文件清单、版本、`private`，不断言字节数或显示大小）；但后续文档引用 tarball 大小时应写明取整口径与日期，避免把 78/79/80 kB 误读为内容漂移。
+
+### 9.5 CI 草案复审结论
+
+- **现状**：新环境仓库中**不存在 `.github/` 目录**（`git ls-files .github` 为空）；检查点提交未包含 workflow（首轮 token 缺 `workflow` scope）。唯一副本是归档草案 `docs/handoff/assets/ci-workflow.draft.yml`；仓库上**没有生效的 CI，且从未在 GitHub 运行**。
+- **审阅**：`unit` job（ubuntu-latest + windows-latest，Node 22.x，`npm ci` → `npm test` → package gate）与当前 `package.json` scripts、`engines.node >=22`、锁文件（`package-lock.json` 已跟踪，供 `npm ci` 与 setup-node `cache: npm` 使用）一致；`npm test` 已固定 5 个单测文件、不含 e2e；本机 Node 22.20.0 实测通过。`scripts/check-package.mjs` 已做 `\`→`/` 路径归一化且本机 Windows 实测通过，原 `if: runner.os == 'Linux'` 的限定没有必要。
+- **本轮对草案副本的修订**（仅 `docs/handoff/assets/ci-workflow.draft.yml`；**未创建** `.github/workflows/ci.yml`，未启用/推送）：
+  1. 更新头部状态与本地证据：注明未在 GitHub 运行、Linux 未验证、e2e 本轮未复跑、`npm ci` 未重跑；
+  2. `unit` job 的 package gate 改为在 ubuntu 与 windows 都运行；
+  3. **将 `e2e` job 注释停用**：用户已停止 e2e 线，套件缺 06–08 与 `docs/qa/e2e-report.md`，且 05-notifications 历史偶发；若按原草案直接启用，会把未完成/不稳定套件变成 CI 门禁。待用户明确同意、套件补齐并稳定通过后再恢复（原 job 体保留在注释中，publish 模板同步改为 `needs: [unit]`）。
+- **仍待授权/验证**：推送 workflow 需 `workflow` scope 或网页端操作并获用户授权；启用后首跑需观察 ubuntu 与 windows 的 `unit` 结果；`e2e` job 目前不是门禁的一部分。
+- 文档漂移**已由本轮同步**（task-6，2026-12-18 晚）：`README.md` 中文已知限制（第 122 行）、目录树（第 145 行起；删除不存在的 `.github/` 条目，改列 `docs/handoff/`、`docs/growth/`、`promo/`、`.gitattributes` 等真实条目）、Roadmap（原第 209 行 → 现第 212 行）与英文段落（原第 213 行 → 现第 216 行）已统一为当前事实：仓库无 `.github/workflows/ci.yml`、无生效 CI；唯一副本为归档草案 `docs/handoff/assets/ci-workflow.draft.yml`，未推送、未在 GitHub 运行；`e2e` job 已注释停用；启用需带 `workflow` scope 的授权（或网页端操作）、用户批准及 GitHub 首跑验证（含 Linux）。原漂移的两处事实（CI 文件存在、草案 e2e 启用且 package gate 仅 Linux）均已从 README 现状描述中消除。
+
+### 9.6 结论与遗留
+
+- **发布结论仍为 NO-GO（不可发布）**：`private: true`、`0.3.8-demo` 未变；本轮无 commit/push/publish；CI 未上线未验证；真实 DSH/真实账号/真实模型冒烟未做；e2e 未在本轮重跑且整条线仍处于用户停止状态；首轮 §5 的发布阻塞与 §5.2 的 8 项已知限制/设计取舍全部继续有效。
+- 本轮没有发现新的产品代码缺陷；61/62 是换行符环境问题，已用 `.gitattributes` + 测试兼容修复，未改运行时源码（`index.js`、`lib/**`、`client.js` 未动）。
+- 遗留风险/决策：CI 草案的 e2e job 何时恢复由用户决定；工作树中其他成员文件仍为 CRLF 直到下次检出（`.gitattributes` 已确保新克隆为 LF，`git status` 不误报）；tarball 显示大小随环境小幅变化，发布记录建议以原始字节数为准。README 的 CI 现状已由 task-6 同步（见 §9.5、§9.7），不再列为遗留待办。
+
+### 9.7 本轮改动文件清单（2026-12-18 晚，开发角色收尾时点均未提交）
+
+- 新增 `.gitattributes` —— 文本 LF、二进制保护
+- 修改 `test/host.test.mjs` —— `SKILL.md` frontmatter 断言兼容 CRLF/LF（不改产品行为）
+- 修改 `docs/handoff/assets/ci-workflow.draft.yml` —— CI 草案复审修订（状态/证据、Windows package gate、e2e job 注释停用）
+- 修改 `docs/release-readiness.md` —— 本 §9 与过时指向的时间标注
+- 修改 `README.md`（task-6 补尾）—— 同步中文已知限制 L122、目录树（L145 起）、Roadmap L212 与英文 L216（改动前为 L209 / L213）的 CI 现状（归档草案、无 `.github/workflows/ci.yml`、无生效 CI、未推送未运行、`e2e` job 注释停用、启用需 `workflow` scope + 用户批准 + 首跑验证）；中英文口径一致
+- 未改动内容：运行时源码（`index.js`、`client.js`、`lib/**`、`skills/**`、`locale/**`、`cordis.patch.yml`、`icon.svg`）、`package.json`、`package-lock.json`、`scripts/check-package.mjs`、`test/manifest.test.mjs`、`test/e2e/**`、`docs/qa/**`、`docs/growth/**`、`promo/**`、`docs/handoff/` 其他文件、根 `.gitignore`（`skills/live-subscriber/SKILL.md` 仅工作树重新检出为 LF，索引内容未变，`git status` 不显示改动）
+
+### 9.8 终验补注（lead，2026-12-18 晚）
+
+- **本地提交**：lead 已把全部团队产出（开发、增长、视频 4a/4b/9:16、交接文档）统一做**本地提交**，主题为 `chore: complete team handoff for 0.3.8-demo`，并创建本地分支 `handoff/2026-12-18-team-resume` 指向同一提交；实际 SHA 以 `git log -1` 与 [续作与再交接快照](handoff/2026-12-18-resume-checkpoint.md) 为准。
+- **推送边界**：本环境无可用 GitHub 凭据（`git push --dry-run` 触发设备登录，已终止并清理进程），因此**未推送**；远端 `origin/main` 仍为 `369e37a`。未执行 npm publish、GitHub Release、任何平台发布/登录/外部互动。
+- **终验实测（lead 独立复跑）**：`npm test` → 62/62 pass、0 fail；`npm run check:package` → `13 files, 80 kB tarball, version 0.3.8-demo, private=true`（终验原始 `size=82,272` B）；`promo` 下 `node scripts/verify-4b.mjs` → `ok=true checks=57 failed=0`；16:9 禁用词命中 0（required 60）、9:16 禁用词命中 0（required 36）；`promo/final/` 四件哈希与大小由 lead 用 `Get-FileHash`/`ffprobe` 独立核对。
+- **结论不变**：**发布 NO-GO**；e2e 未在最终代码上重跑（整条线仍被用户停止）；CI 仍只是归档草案（仓库无 `.github/`、无生效 CI、未在 GitHub 运行）；真实 DSH 进程/真实 B 站账号/真实默认模型冒烟未做；这些均需用户授权后另行推进。已完成的只是“按交接文档恢复并收尾团队产出 + 本地交接”。

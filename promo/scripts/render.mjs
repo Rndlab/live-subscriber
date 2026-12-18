@@ -6,6 +6,7 @@
 //   node scripts/render.mjs --workers=1     # single-process capture
 //   node scripts/render.mjs --from=0 --to=120   # partial capture (debug, no encode)
 import puppeteer from '../.tools/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import { CHROME, resolveFfmpeg } from './tools.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -21,7 +22,7 @@ mkdirSync(finalDir, { recursive: true });
 const args = process.argv.slice(2);
 const flag = name => args.includes('--' + name);
 const opt = (name, def) => { const a = args.find(x => x.startsWith('--' + name + '=')); return a ? a.split('=')[1] : def; };
-const FFMPEG = join(promo, '.tools', 'node_modules', '@ffmpeg-installer', 'win32-x64', 'ffmpeg.exe');
+const FFMPEG = resolveFfmpeg();
 const FPS = parseInt(opt('fps', '30'), 10);
 const DUR = 59.5;
 const TOTAL_FRAMES = Math.round(DUR * FPS);
@@ -37,7 +38,7 @@ const to = parseInt(opt('to', String(TOTAL_FRAMES - 1)), 10);
 
 async function capture(myFrom, myTo, label) {
   const browser = await puppeteer.launch({
-    executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    executablePath: CHROME,
     headless: true,
     args: ['--hide-scrollbars', '--force-color-profile=srgb', '--font-render-hinting=none', '--disable-lcd-text', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'],
     defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 1 },
@@ -78,6 +79,11 @@ function encode() {
   const nFrames = readdirSync(framesDir).filter(f => f.endsWith('.' + fmt)).length;
   console.log(`encoding ${nFrames} frames -> ${OUT}`);
   const hasAudio = existsSync(AUDIO);
+  if (!hasAudio && !flag('allow-no-audio')) {
+    // 4b 教训：out/ 被清理后 `--only-encode` 曾静默产出无音轨成片。成片必须有音轨；
+    // 确需无声调试版时显式传 --allow-no-audio，绝不能默认静默。
+    throw new Error(`missing audio: ${AUDIO} — run "node scripts/make-audio.mjs" first (or pass --allow-no-audio for a silent debug stub)`);
+  }
   const a = [
     '-y', '-hide_banner', '-loglevel', 'warning', '-stats',
     '-framerate', String(FPS), '-start_number', '0', '-i', pattern,

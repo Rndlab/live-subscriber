@@ -1,0 +1,409 @@
+{
+  "generatedAt": "2026-12-18T13:54:17.329Z",
+  "mode": "final-4b",
+  "pageErrors": [],
+  "samples": 1191,
+  "step": 0.05,
+  "uniqueFilmTexts": 333,
+  "forbiddenHits": [],
+  "forbiddenSummary": {},
+  "required": [
+    {
+      "group": "base",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": "film visible 55.15s from t=4.4s"
+    },
+    {
+      "group": "base",
+      "needle": "尚未发布 npm",
+      "ok": true,
+      "detail": "film visible 10.2s from t=5.3s"
+    },
+    {
+      "group": "base",
+      "needle": "按 README 手动安装",
+      "ok": true,
+      "detail": "film visible 6.45s from t=52.85s"
+    },
+    {
+      "group": "base",
+      "needle": "不做本地 ASR",
+      "ok": true,
+      "detail": "film visible 11.7s from t=25.85s"
+    },
+    {
+      "group": "base",
+      "needle": "不下载、不保存视频或音频",
+      "ok": true,
+      "detail": "film visible 9.2s from t=25.85s"
+    },
+    {
+      "group": "base",
+      "needle": "非 B 站官方",
+      "ok": true,
+      "detail": "film visible 6s from t=52.95s"
+    },
+    {
+      "group": "cover16:base",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "开源 demo · MIT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "github.com/Rndlab/live-subscriber",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "尚未发布 npm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "原创示意动画",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "开源 demo · MIT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "github.com/Rndlab/live-subscriber",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "尚未发布 npm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "原创示意动画",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "非官方",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "非联名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "不是「大肥鱼」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "无隶属、授权或联名关系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "原创通用小鱼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "非官方",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "非联名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "不是「大肥鱼」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "无隶属、授权或联名关系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "原创通用小鱼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:film",
+      "needle": "独立开源 · 非官方 · 非联名",
+      "ok": true,
+      "detail": "CTA dwell 3.3s, t=56.25–59.5s"
+    },
+    {
+      "group": "4b:film",
+      "needle": "独立开源 · 非官方 · 非联名 @ final frame 59.45",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:film:CTA",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": "CTA dwell 3.3s, t=56.25–59.5s"
+    },
+    {
+      "group": "4b:film:CTA",
+      "needle": "角色/项目无隶属、授权或联名关系",
+      "ok": true,
+      "detail": "CTA dwell 3.3s, t=56.25–59.5s"
+    },
+    {
+      "group": "4b:film:CTA",
+      "needle": "非官方 · 非联名",
+      "ok": true,
+      "detail": "CTA dwell 3.3s, t=56.25–59.5s"
+    },
+    {
+      "group": "4b:film:S2",
+      "needle": "非官方 · 非联名",
+      "ok": true,
+      "detail": "S2 dwell 3s, t=5.6–8.55s"
+    },
+    {
+      "group": "4b:film:S2",
+      "needle": "独立开源 · 非官方 · 非联名",
+      "ok": true,
+      "detail": "S2 dwell 3s"
+    },
+    {
+      "group": "4b:film:S1",
+      "needle": "原创通用小鱼 (0:00–0:04 钩子)",
+      "ok": true,
+      "detail": "fish visible 2.15s, t=1.1–3.2s"
+    },
+    {
+      "group": "4b:film:S5",
+      "needle": "鱼塘友好",
+      "ok": true,
+      "detail": "dwell 8.05s, t=27–35s"
+    },
+    {
+      "group": "4b:film:S5",
+      "needle": "不替你的鱼发言，只帮你补课。",
+      "ok": true,
+      "detail": "dwell 8.05s"
+    },
+    {
+      "group": "4b:film:S5",
+      "needle": "只读追更 · 不评论 · 不艾特 · 不点赞 · 不关注",
+      "ok": true,
+      "detail": "dwell 8.05s, t=27–35s"
+    },
+    {
+      "group": "4b:film:S5",
+      "needle": "小鱼 + 鱼塘友好 note",
+      "ok": true,
+      "detail": "fish visible 8.05s, t=27–35s"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "无字幕对比段 (38.5–41.9s) 无小鱼/无新叠层",
+      "ok": true,
+      "detail": "fish frames in window: 0"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "S6 无新文案「鱼塘友好」",
+      "ok": true,
+      "detail": "visible 0s"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "S6 无新文案「不替你的鱼发言」",
+      "ok": true,
+      "detail": "visible 0s"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "S6 无新文案「只读追更 · 不评论」",
+      "ok": true,
+      "detail": "visible 0s"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "S6 无新文案「非官方 · 非联名」",
+      "ok": true,
+      "detail": "visible 0s"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "S6 无新文案「独立开源 · 非官方 · 非联名」",
+      "ok": true,
+      "detail": "visible 0s"
+    },
+    {
+      "group": "4b:S6",
+      "needle": "S6 无新文案「未使用第三方角色美术」",
+      "ok": true,
+      "detail": "visible 0s"
+    },
+    {
+      "group": "4b:cover16",
+      "needle": "非官方 · 非联名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover16",
+      "needle": "鱼塘友好 · 只读追更",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover16",
+      "needle": "原创通用小鱼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover16",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover16",
+      "needle": "原创通用小鱼 img",
+      "ok": true,
+      "detail": "fish boxes: [[64,797,182,868]]"
+    },
+    {
+      "group": "4b:cover916",
+      "needle": "非官方 · 非联名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover916",
+      "needle": "鱼塘友好 · 只读追更",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover916",
+      "needle": "原创通用小鱼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover916",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "4b:cover916",
+      "needle": "原创通用小鱼 img",
+      "ok": true,
+      "detail": "fish boxes: [[60,1791,138,1839]]"
+    },
+    {
+      "group": "4b:DOM",
+      "needle": "原创通用小鱼 img[src*=generic-fish] ×3（S1/S5/CTA）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "requiredFailed": 0,
+  "coverFish": {
+    "16x9": [
+      [
+        64,
+        797,
+        182,
+        868
+      ]
+    ],
+    "9x16": [
+      [
+        60,
+        1791,
+        138,
+        1839
+      ]
+    ]
+  },
+  "fishTracks": [
+    {
+      "start": 1.1,
+      "end": 4.1,
+      "count": 1
+    },
+    {
+      "start": 5.6,
+      "end": 8.55,
+      "count": 1
+    },
+    {
+      "start": 26.4,
+      "end": 35,
+      "count": 1
+    }
+  ],
+  "ok": true
+}

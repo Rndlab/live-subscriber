@@ -1,0 +1,252 @@
+{
+  "schema": "live-subscriber.team-handoff.v2",
+  "generatedAt": "2026-12-18T21:55:00+08:00",
+  "generatedBy": "lead",
+  "status": "local_handoff_complete_push_pending",
+  "headline": "已按 18:08 交接文档重建团队并完成全部本地收尾与终验；lead 已做本地提交（main + handoff/2026-12-18-team-resume），尚未推送 GitHub；发布 NO-GO，e2e 保持停止。",
+  "checkpoint": {
+    "baselineCommit": "369e37a",
+    "baselineParent": "cc8c454",
+    "newCommitSubject": "chore: complete team handoff for 0.3.8-demo",
+    "newCommitSha": "提交在本文档生成后创建，不能自引用；请以 git log -1 --format=%H 为准",
+    "newCommitBranch": "main",
+    "newCommitParent": "369e37a",
+    "handoffBranch": "handoff/2026-12-18-team-resume",
+    "originMain": "369e37a",
+    "pushed": false,
+    "workingTreeAfterCommit": "clean",
+    "repoPath": "D:\\project\\live-subscriber",
+    "platform": "Windows",
+    "node": "v22.20.0 (D:\\project\\.tools\\node-v22.20.0-win-x64)",
+    "npm": "10.9.3",
+    "gitCoreAutocrlf": true,
+    "textNormalization": "新增 .gitattributes: * text=auto eol=lf + 二进制扩展名 binary。4 件成品与 generic-fish.svg（LF）哈希跨克隆稳定；dafeiyu-4b.json 中 sourceFiles/部分 outputs 的 SHA 是当前工作树时点快照，重新克隆为 LF 后可能重算，不应当作交付漂移。"
+  },
+  "constraints": [
+    { "id": "C1", "rule": "不实际发布到任何平台；不登录真实账号、不发帖/评论/私信/@/提交目录、不采集个人信息、不刷量、不诱导 Agent 互动。", "status": "active" },
+    { "id": "C2", "rule": "小红书完全排除：不发布、不排期、不写小红书文案；仅在排除渠道记录原因。", "status": "active" },
+    { "id": "C3", "rule": "不冒充大肥鱼官方或联名；不使用未授权/第三方角色美术；仅原创通用鱼意象；对外否定式注记不可省略。", "status": "active" },
+    { "id": "C4", "rule": "e2e-qa 线被用户停止；未重建、未重启、未重跑 e2e；除非用户明确要求，不要自动恢复。", "status": "active" },
+    { "id": "C5", "rule": "发布结论 NO-GO；未解除 private、未改版本、未 npm publish/GitHub Release；真实环境/发布凭证/授权缺口仍在。", "status": "active" },
+    { "id": "C6", "rule": "无 GitHub 凭据：本轮不推送；CI 启用需带 workflow scope 的授权或网页端操作 + 用户批准 + GitHub 首跑。", "status": "active" },
+    { "id": "C7", "rule": "增长方案仅是待授权建议稿：对外发布前需用户逐条确认 A1–A14 并复核平台当期规则；不得把公开目录/报道的间接证据写成确定事实。", "status": "active" },
+    { "id": "C8", "rule": "不得把模拟测试、历史人工联调或本地验证当作最终真实环境验收；BGM 未人耳听审、9:16 非逐字等价、平台转码未验证须如实说明。", "status": "active" }
+  ],
+  "members": [
+    {
+      "name": "lead",
+      "role": "root / 整合、终验与交接",
+      "status": "completed",
+      "taskIds": ["task-4"],
+      "writeScopes": ["docs/handoff", "整合性文档修正：promo/README.md、promo/storyboard.md、promo/checks/checklist-4b.md、docs/growth/dafeiyu-video-checklist.md（仅状态/大小）、docs/release-readiness.md（§9.8 等）"],
+      "deliverables": ["docs/handoff/README.md", "docs/handoff/2026-12-18-resume-checkpoint.md", "docs/handoff/2026-12-18-team-state-v2.json", "本地提交与交接分支", "最终汇报"]
+    },
+    {
+      "name": "plugin-dev",
+      "role": "开发与发布工程",
+      "status": "completed",
+      "taskIds": ["task-1", "task-6"],
+      "writeScopes": [".gitattributes", "test/host.test.mjs", "README.md", "docs/release-readiness.md", "docs/handoff/assets/ci-workflow.draft.yml"],
+      "deliverables": [".gitattributes", "test/host.test.mjs", "README.md", "docs/release-readiness.md §9", "docs/handoff/assets/ci-workflow.draft.yml"]
+    },
+    {
+      "name": "growth-ops",
+      "role": "增长与传播（完成旧 handoff task-5 大肥鱼方向）",
+      "status": "completed",
+      "taskIds": ["task-2"],
+      "writeScopes": ["docs/growth"],
+      "deliverables": ["docs/growth/dafeiyu-playbook.md", "docs/growth/dafeiyu-video-checklist.md", "docs/growth/market-research.md（增补）", "docs/growth/launch-plan.md（增补）", "docs/growth/copy-pack.md（增补）", "docs/growth/video-brief.md（增补）"]
+    },
+    {
+      "name": "video-finisher",
+      "role": "视频制作（4a 基线、4b 大肥鱼轻量增补、9:16 cutdown）",
+      "status": "completed",
+      "taskIds": ["task-3", "task-5"],
+      "writeScopes": ["promo"],
+      "deliverables": ["promo/final/live-subscriber-promo-16x9-1080p.mp4", "promo/final/live-subscriber-promo-9x16-1080x1920.mp4", "promo/final/cover.png", "promo/final/cover-9x16.png", "promo/README.md", "promo/storyboard.md", "promo/checks/**", "promo/verify/**"]
+    },
+    {
+      "name": "e2e-qa",
+      "role": "历史角色：端到端测试",
+      "status": "not_recreated_by_user_constraint",
+      "taskIds": [],
+      "note": "用户已停止 e2e 线；本轮未重建、未另派测试智能体、未重跑 e2e。历史 27/27 仅作旧记录，不代表最终代码。"
+    }
+  ],
+  "tasks": [
+    { "id": "task-1", "subject": "[交接·开发] Node 22 跨平台验收、CRLF 单测修复与发布工程复核", "owner": "plugin-dev", "status": "completed", "revision": 3, "writeScopes": [".gitattributes", "test/host.test.mjs", "test/manifest.test.mjs", "scripts/check-package.mjs", "docs/release-readiness.md", "docs/handoff/assets/ci-workflow.draft.yml"] },
+    { "id": "task-2", "subject": "[交接·增长] 完成 handoff task-5：大肥鱼用户洞察与 B 站「鱼鱼友好」传播方案", "owner": "growth-ops", "status": "completed", "revision": 3, "writeScopes": ["docs/growth"] },
+    { "id": "task-3", "subject": "[交接·视频 4a] 新 16:9 成片独立验收、promo/README、storyboard 与自检证据", "owner": "video-finisher", "status": "completed", "revision": 3, "writeScopes": ["promo"] },
+    { "id": "task-4", "subject": "[交接·整合] 复核团队产出、更新交接状态与最终签收", "owner": "lead", "status": "completed", "revision": 3, "writeScopes": ["docs/handoff"] },
+    { "id": "task-5", "subject": "[交接·视频 4b] 按增长清单做大肥鱼原创轻量增补、重渲染与 9:16 cutdown", "owner": "video-finisher", "status": "completed", "revision": 3, "blockedBy": ["task-2", "task-3"], "writeScopes": ["promo"] },
+    { "id": "task-6", "subject": "[交接·开发补尾] 同步 README 的 CI 现状与目录树，并消除 release-readiness 中的漂移提示", "owner": "plugin-dev", "status": "completed", "revision": 3, "writeScopes": ["README.md", "docs/release-readiness.md"] }
+  ],
+  "oldTaskMapping": {
+    "old-task-1_dev": "新 task-1 + task-6（旧开发成果已在 369e37a；本轮做复验与 CI 文档补尾）",
+    "old-task-2_e2e": "无对应（用户停止；未重建未重启）",
+    "old-task-3_growth_docs": "新 task-2 的一部分（既有四份增补）",
+    "old-task-4_video": "新 task-3（4a）+ task-5（4b/9:16）",
+    "old-task-5_dafeiyu": "新 task-2（已从只读调研完成落盘）",
+    "new-task-4": "lead 整合、终验、交接与本地提交"
+  },
+  "artifacts": {
+    "finalDeliverables": [
+      {
+        "path": "promo/final/live-subscriber-promo-16x9-1080p.mp4",
+        "kind": "16:9 主片",
+        "bytes": 24590381,
+        "sha256": "8d6f7aac3e3752492c6255a0ef83355ba5276894df05277f09d05fae0a683ed4",
+        "video": "h264 High yuv420p 1920x1080 30/1 fps, 1785 frames, 59.5 s",
+        "audio": "aac LC 48000 Hz 2ch, bit_rate 207927, 59.5 s",
+        "durationSeconds": 59.5,
+        "baseline4aSupersededHashes": ["e65c6d35…8ccc", "f706a2ad…cf08"]
+      },
+      {
+        "path": "promo/final/live-subscriber-promo-9x16-1080x1920.mp4",
+        "kind": "9:16 竖版 cutdown",
+        "bytes": 11158423,
+        "sha256": "826df6d1bca00f43ea3fa166ad4169c0b94c98b627ffe8b30fedd9a34b12ad38",
+        "video": "h264 High yuv420p 1080x1920 30/1 fps, 1080 frames, 36.0 s",
+        "audio": "aac LC 48000 Hz 2ch, bit_rate 204636, 36.0 s",
+        "durationSeconds": 36.0,
+        "notes": "非逐字等价、无独立 SRT/旁白；B5 未加鱼（注记优先），B8 含完整身份/只读注记"
+      },
+      {
+        "path": "promo/final/cover.png",
+        "kind": "16:9 封面",
+        "bytes": 1194229,
+        "sha256": "95d9d25f3d88429ba088d691d0ce28adb2efa0b4cff5b66ad8bad658af0d644e",
+        "dimensions": "1920x1080"
+      },
+      {
+        "path": "promo/final/cover-9x16.png",
+        "kind": "9:16 封面",
+        "bytes": 988655,
+        "sha256": "d7919608dd8a1608754f8e5561c742cddaf406deacc0209613f2aad9346fba6d",
+        "dimensions": "1080x1920"
+      }
+    ],
+    "authoredAsset": {
+      "path": "promo/src/generic-fish.svg",
+      "description": "原创通用小鱼（手写 SVG，无第三方角色美术；含注释；LF）",
+      "bytes": 4126,
+      "sha256": "a6debe19735ea6233e05458f454413d5a1bdbce33cdb4d32c33a4a46b4a8f9bf"
+    },
+    "oldHashesInvalid": ["f706a2ad…cf08", "e65c6d35…8ccc", "929b9fd0…1b7f", "03bee117…4215", "4c6672fa…d089", "efa81870…1284"],
+    "docs": [
+      "docs/handoff/README.md",
+      "docs/handoff/2026-12-18-resume-checkpoint.md",
+      "docs/handoff/2026-12-18-team-state-v2.json",
+      "promo/README.md",
+      "promo/storyboard.md",
+      "promo/checks/checklist-4b.md",
+      "promo/checks/dafeiyu-4b.json",
+      "promo/checks/factcheck.json",
+      "promo/checks/factcheck-9x16.json",
+      "promo/checks/portrait-layout.json",
+      "promo/checks/cover-layout.json",
+      "docs/growth/dafeiyu-playbook.md",
+      "docs/growth/dafeiyu-video-checklist.md",
+      "docs/growth/market-research.md",
+      "docs/growth/launch-plan.md",
+      "docs/growth/copy-pack.md",
+      "docs/growth/video-brief.md",
+      "docs/release-readiness.md",
+      "README.md",
+      "docs/handoff/assets/ci-workflow.draft.yml"
+    ],
+    "growthDocsMeasuredAt": "2026-12-18T21:50:00+08:00 (Windows 工作树)",
+    "growthDocs": {
+      "dafeiyu-playbook.md": { "status": "new", "lines": 414, "bytes": 65390 },
+      "dafeiyu-video-checklist.md": { "status": "new", "lines": 103, "bytes": 21301, "note": "含 §4 治理补注与 §5 执行回执；lead 仅把状态/大小句对齐" },
+      "market-research.md": { "status": "augmented", "bytes": 84392 },
+      "launch-plan.md": { "status": "augmented", "bytes": 74323, "note": "含 §13.9 执行回执与 A1–A14 授权清单" },
+      "copy-pack.md": { "status": "augmented", "bytes": 69508 },
+      "video-brief.md": { "status": "augmented", "bytes": 34051 }
+    },
+    "evidenceDirs": ["promo/checks", "promo/verify/4b", "promo/verify/9x16", "promo/verify/baseline-4a", "promo/out (ignored)"],
+    "notDelivered": ["无 docs/qa/e2e-report.md（e2e 线停止）", "无 .github/workflows/ci.yml（仅归档草案）", "无发布包/Release/npm 发布"]
+  },
+  "verifications": [
+    { "name": "unit tests", "command": "npm test", "ok": true, "result": "tests 62 / pass 62 / fail 0; 5 fixed unit files; ~7.0 s; no e2e" },
+    { "name": "package gate", "command": "npm run check:package", "ok": true, "result": "package check passed: 13 files, 80 kB tarball (live-subscriber-0.3.8-demo.tgz), version 0.3.8-demo, private=true" },
+    { "name": "4b machine verification", "command": "cd promo; node scripts/verify-4b.mjs", "ok": true, "result": "ok=true; checks=57; failed=0", "evidence": "promo/checks/dafeiyu-4b.json" },
+    { "name": "16:9 factcheck", "command": "cd promo; node scripts/factcheck.mjs", "ok": true, "result": "ok=true; required 60 all pass; forbiddenHits 0; pageErrors 0; samples 1191 (0.05 s step)", "evidence": "promo/checks/factcheck.json" },
+    { "name": "9:16 factcheck", "command": "cd promo; node scripts/factcheck-9x16.mjs", "ok": true, "result": "ok=true; required 36 all pass; forbiddenHits 0; pageErrors 0; samples 721 (0.05 s step)", "evidence": "promo/checks/factcheck-9x16.json" },
+    { "name": "deliverable hashes", "command": "Get-FileHash -Algorithm SHA256 promo/final/*", "ok": true, "result": "4 件与 artifacts.finalDeliverables 及 promo/README 一致" },
+    { "name": "ffprobe + full decode", "command": "promo/.tools/bin/ffprobe.exe ...; ffmpeg.exe -v error -i <mp4> -f null -", "ok": true, "result": "16:9 59.5 s/1920x1080/30fps/1785f; 9:16 36.0 s/1080x1920/30fps/1080f; audio AAC 48k stereo; full decode exit 0, stderr 0 bytes" },
+    { "name": "visual review", "command": "lead read_image（4b 抽帧/contact sheets/封面/9:16 帧）+ video 逐项检查", "ok": true, "result": "无裁切/溢出/乱码；身份注记与只读边界可见；9:16 B5 偏差已知并记录" }
+  ],
+  "unverified": [
+    "npm ci 本轮未重跑；node_modules 为预装",
+    "Linux 首次运行未验证；GitHub Actions 未启用、未推送、未运行",
+    "npm run test:e2e 未执行；e2e 保持停止且套件不完整（06–08、docs/qa/e2e-report.md 缺失；05-notifications 历史不稳定）",
+    "真实 DSH 进程安装/重载、真实 B 站账号登录/搜索/同步/字幕/动态、真实 DSH 默认模型摘要/成本未在本轮复验",
+    "音频未人耳听审；未做平台转码/上传测试",
+    "未做真实发布/Release/npm publish/外部互动"
+  ],
+  "githubUpload": {
+    "pushed": false,
+    "attempted": true,
+    "attempt": "git push --dry-run origin main（清理后未再触发）",
+    "result": "blocked_no_usable_credentials",
+    "details": "触发 Git Credential Manager / GitHub 设备登录流程；本环境无可用凭据，已终止并清理相关进程，未完成认证，未存储任何凭据。",
+    "remoteMain": "369e37a",
+    "remoteHasNewCommit": false,
+    "remoteHasHandoffBranch": false,
+    "hasActiveGithubWorkflow": false,
+    "nextSteps": [
+      "在有凭据/网页授权的环境确认 git log -1 为 chore: complete team handoff for 0.3.8-demo 且 status 干净",
+      "git push origin main handoff/2026-12-18-team-resume（不要 force push）",
+      "如需 CI：将 docs/handoff/assets/ci-workflow.draft.yml 复制为 .github/workflows/ci.yml，使用带 workflow scope 的授权或网页端操作，另提交/推送并观察首跑（含 Linux）；e2e job 保持停用除非用户明确同意恢复"
+    ]
+  },
+  "localOnly": {
+    "measuredAt": "2026-12-18T21:45:00+08:00 (approx; 工作树实测)",
+    "ignoredPaths": ["promo/.tools/ (约 415 MB, 2760 files; 含 ffmpeg/ffprobe/puppeteer-core 等本地工具)", "promo/out/ (约 1.28 GB, 2868 files; 渲染中间帧/音频等)", "node_modules/ (约 1.72 MB, 304 files)", "原始 DSH 会话日志"],
+    "note": "以上不随提交入库；新环境重跑视频需按 promo/README.md 工具链准备。promo/final、promo/checks、promo/verify 是入库交付/证据；promo/verify 约 250 文件、65.8 MB。"
+  },
+  "e2e": {
+    "status": "stopped_by_user_not_restarted",
+    "rerunThisRound": false,
+    "historicalResult": "27/27（旧记录，仅历史）",
+    "reportPresent": false,
+    "note": "未重建 e2e-qa、未派新测试智能体、未执行 npm run test:e2e"
+  },
+  "release": {
+    "decision": "NO-GO",
+    "private": true,
+    "version": "0.3.8-demo",
+    "published": false,
+    "blockers": ["推送/发布授权与凭证", "private 未解除/版本未定", "CI 未启用未首跑", "真实环境人工冒烟未做", "视频/增长对外发布需用户单独授权"]
+  },
+  "knownLimits": [
+    "9:16 是竖版 cutdown，非 16:9 逐字等价，无独立 SRT/旁白；B5 未加鱼（按注记优先）；B8 含完整主句/素材/关系声明",
+    "BGM 仅客观指标，未人耳听审；界面为示意动画非真实录屏，人物/UP/数据/摘要为虚构演示",
+    "平台转码/裁切/压缩未测试；两个 mp4 >10 MB 为上传时观察项",
+    "verify/baseline-4a/frames 多 1 张辅助帧；baseline-4a 属历史证据",
+    "增长内容为待授权建议稿；部分生态/风险结论依赖公开目录或报道（B/C 级证据已在 playbook 标注），发布前需复核平台当期规则与 A1–A14",
+    "产品遗留：超长字幕截断与 SUM-02 分段偏差；分页上限仅告警不续页；Markdown 导出未转义；损坏 state/分片无恢复（详见 docs/release-readiness.md §5/§9.6）",
+    "文本 CRLF 与 LF 规范化差异：见 checkpoint.textNormalization；交付二进制哈希不受影响"
+  ],
+  "openDecisions": [
+    { "id": "D1", "question": "是否授权把本轮本地提交推送到 origin（main 与/或 handoff/2026-12-18-team-resume）？", "owner": "user", "blocking": true },
+    { "id": "D2", "question": "是否授权启用 CI（需 workflow scope/网页端 + 首跑）？是否恢复/完善已停止的 e2e 线？", "owner": "user", "blocking": false },
+    { "id": "D3", "question": "是否在真实环境做发布前冒烟？是否解除 private/确定正式版本与 dist-tag 后发布（当前 NO-GO）？", "owner": "user", "blocking": true },
+    { "id": "D4", "question": "增长方案 A1–A14 是否逐条授权？发布渠道/时间与平台规则如何确认？（任何外部发布/互动需另获明确授权）", "owner": "user", "blocking": false },
+    { "id": "D5", "question": "视频是否进一步做人耳听审、9:16 独立字幕/旁白、平台转码测试或重录？当前 4 件可作为本轮终版。", "owner": "user", "blocking": false }
+  ],
+  "resumeOrder": [
+    "若在另一台机器/新团队：先由有凭据方按 githubUpload.nextSteps 推送；然后 git fetch origin && git checkout main && git pull --ff-only（或直接复制本机工作树）。注意：仅在本机或推送后才可拿到本轮提交。",
+    "git log -1 --format='%H %s'; git status --short; git branch -a",
+    "读 docs/handoff/README.md → 2026-12-18-resume-checkpoint.md → 本 state-v2；旧 checkpoint/state 仅历史。",
+    "向用户确认范围（推送/CI/e2e/真实环境/发布/增长授权）；不要默认恢复 e2e、不要默认发布或触发外部动作。",
+    "如需复跑：Node 22.20.0 加 PATH；npm test、npm run check:package；视频按 promo/README.md 工具链，verify-4b / factcheck / factcheck-9x16；改 promo 文本后重跑 verify-4b 以刷新 dafeiyu-4b.json 的 closure/source 快照。",
+    "任何对外发布前：逐条确认 release-readiness 与 launch-plan 的授权清单；真实环境人工冒烟；重新核对最终交付哈希。"
+  ],
+  "goal": {
+    "id": "goal-b19c6a4e-79e8-492e-b57f-a777b52bcec8",
+    "state": "completed_at_final_report",
+    "note": "本轮按 docs 交接、重建团队、完成可继续的本地未竟工作、补齐验证与交接记录并最终汇报；推送/发布/CI 属用户授权后续事项。"
+  }
+}

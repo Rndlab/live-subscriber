@@ -1,0 +1,307 @@
+{
+  "generatedAt": "2026-12-18T13:54:47.883Z",
+  "tool": "scripts/audit-9x16.mjs",
+  "page": "src/portrait.html",
+  "viewport": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "frames": 1080,
+  "duration": 36,
+  "safeArea": {
+    "left": 48,
+    "right": 1032,
+    "top": 40,
+    "bottom": 1896
+  },
+  "fishScenesExpected": {
+    "b2": 1,
+    "b8": 1
+  },
+  "sceneCount": 9,
+  "scenes": [
+    {
+      "id": "b1",
+      "start": 0,
+      "end": 4,
+      "mid": 2.48,
+      "wrapTop": 464,
+      "wrapHeight": 1125,
+      "riseCount": 8,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [],
+      "issues": []
+    },
+    {
+      "id": "b2",
+      "start": 4,
+      "end": 7.4,
+      "mid": 6.108,
+      "wrapTop": 517,
+      "wrapHeight": 1018,
+      "riseCount": 7,
+      "riseMinOpacity": 1,
+      "fishCount": 1,
+      "fish": [
+        {
+          "src": "generic-fish.svg",
+          "rect": [
+            178,
+            1350,
+            270,
+            1406
+          ]
+        }
+      ],
+      "imgs": [
+        {
+          "src": "../../icon.svg",
+          "vis": 1,
+          "rect": [
+            442,
+            517,
+            638,
+            713
+          ]
+        },
+        {
+          "src": "generic-fish.svg",
+          "vis": 1,
+          "rect": [
+            178,
+            1350,
+            270,
+            1406
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "b3",
+      "start": 7.4,
+      "end": 11.8,
+      "mid": 10.128,
+      "wrapTop": 479,
+      "wrapHeight": 1095,
+      "riseCount": 7,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [],
+      "issues": []
+    },
+    {
+      "id": "b4",
+      "start": 11.8,
+      "end": 15.8,
+      "mid": 14.28,
+      "wrapTop": 501,
+      "wrapHeight": 1050,
+      "riseCount": 7,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [],
+      "issues": []
+    },
+    {
+      "id": "b5",
+      "start": 15.8,
+      "end": 19.2,
+      "mid": 17.908,
+      "wrapTop": 397,
+      "wrapHeight": 1259,
+      "riseCount": 6,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [],
+      "issues": []
+    },
+    {
+      "id": "b5b",
+      "start": 19.2,
+      "end": 22.4,
+      "mid": 21.184,
+      "wrapTop": 500,
+      "wrapHeight": 1053,
+      "riseCount": 8,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [],
+      "issues": []
+    },
+    {
+      "id": "b6",
+      "start": 22.4,
+      "end": 27,
+      "mid": 25.252,
+      "wrapTop": 293,
+      "wrapHeight": 1466,
+      "riseCount": 9,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [
+        {
+          "src": "../../icon.svg",
+          "vis": 1,
+          "rect": [
+            124,
+            847,
+            168,
+            891
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "b7",
+      "start": 27,
+      "end": 31.6,
+      "mid": 29.852,
+      "wrapTop": 343,
+      "wrapHeight": 1367,
+      "riseCount": 10,
+      "riseMinOpacity": 1,
+      "fishCount": 0,
+      "fish": [],
+      "imgs": [],
+      "issues": []
+    },
+    {
+      "id": "b8",
+      "start": 31.6,
+      "end": 36,
+      "mid": 34.328,
+      "wrapTop": 459,
+      "wrapHeight": 1135,
+      "riseCount": 7,
+      "riseMinOpacity": 1,
+      "fishCount": 1,
+      "fish": [
+        {
+          "src": "generic-fish.svg",
+          "rect": [
+            93,
+            1261,
+            197,
+            1324
+          ]
+        }
+      ],
+      "imgs": [
+        {
+          "src": "../../icon.svg",
+          "vis": 1,
+          "rect": [
+            54,
+            465,
+            182,
+            593
+          ]
+        },
+        {
+          "src": "generic-fish.svg",
+          "vis": 1,
+          "rect": [
+            93,
+            1261,
+            197,
+            1324
+          ]
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "timeline": {
+    "frames": 1080,
+    "fps": 30,
+    "badFrames": 0,
+    "bad": [],
+    "minRiseSum": 2.551,
+    "minRiseAt": 0,
+    "minRiseCount": 6,
+    "maxRiseCount": 10,
+    "cuts": [
+      {
+        "f": 0,
+        "t": 0,
+        "active": "b1",
+        "riseSum": 2.551
+      },
+      {
+        "f": 0,
+        "t": 0,
+        "active": "b1",
+        "riseSum": 2.551
+      },
+      {
+        "f": 120,
+        "t": 4,
+        "active": "b2",
+        "riseSum": 3.047
+      },
+      {
+        "f": 222,
+        "t": 7.4,
+        "active": "b3",
+        "riseSum": 2.611
+      },
+      {
+        "f": 354,
+        "t": 11.8,
+        "active": "b4",
+        "riseSum": 2.611
+      },
+      {
+        "f": 474,
+        "t": 15.8,
+        "active": "b5",
+        "riseSum": 3.39
+      },
+      {
+        "f": 576,
+        "t": 19.2,
+        "active": "b5b",
+        "riseSum": 2.679
+      },
+      {
+        "f": 672,
+        "t": 22.4,
+        "active": "b6",
+        "riseSum": 2.611
+      },
+      {
+        "f": 810,
+        "t": 27,
+        "active": "b7",
+        "riseSum": 3.556
+      },
+      {
+        "f": 948,
+        "t": 31.6,
+        "active": "b8",
+        "riseSum": 3.16
+      }
+    ]
+  },
+  "totals": {
+    "issues": 0,
+    "sceneIssues": 0,
+    "overlaps": 0,
+    "overflow": 0,
+    "bounds": 0,
+    "fishViolations": 0,
+    "topbarCollisions": 0
+  },
+  "ok": true,
+  "issues": []
+}

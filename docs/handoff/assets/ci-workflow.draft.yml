@@ -1,19 +1,37 @@
-# Live Subscriber CI — local draft (added 2026-12-18).
+# Live Subscriber CI — local draft (written 2026-12-18; reviewed again 2026-12-18 evening).
 #
-# Status: written and reviewed locally, but NOT yet executed on GitHub. Pushing
-# a `.github/workflows/*` file needs a token with the `workflow` scope (or the
-# GitHub web UI); until a maintainer pushes and watches the first run, treat
-# this file as a proposed gate, not as evidence of a green remote build.
+# Status: DRAFT ONLY, NOT ACTIVE. The checked-out repository has no `.github/`
+# directory: the earlier local `.github/workflows/ci.yml` was never pushed (the
+# token lacked the `workflow` scope), so this archived copy under
+# docs/handoff/assets/ is the only copy in the handoff commit 369e37a. It has
+# NOT been executed on GitHub. Pushing a `.github/workflows/*` file needs a
+# token with the `workflow` scope (or the GitHub web UI) plus explicit
+# maintainer approval; until then treat this as a proposed gate, not as
+# evidence of a green remote build.
+#
+# Local evidence (2026-12-18 evening, fresh environment D:\project\live-subscriber,
+# Windows, Node 22.20.0, npm 10.9.3, after the CRLF/.gitattributes fix):
+#   npm test               # 62/62 pass, 5 fixed unit files, hermetic, no network
+#   npm run check:package  # passed: 13 files, 80 kB tarball, 0.3.8-demo, private=true
+# NOT verified: `npm run test:e2e` was not rerun in this round (the user stopped
+# the e2e line; 06-08 and docs/qa/e2e-report.md are still missing and
+# 05-notifications was historically flaky). `npm ci` was not rerun either (the
+# root node_modules was pre-installed from npm ci in this environment). Linux
+# behaviour of the unit/package jobs is unverified — only Windows was run.
+#
+# Changes made in this review:
+#   * The unit job now runs the package gate on both ubuntu-latest and
+#     windows-latest: scripts/check-package.mjs normalises path separators and
+#     passed locally on Windows, so restricting it to Linux was unnecessary.
+#   * The e2e job is commented out while the e2e line is stopped by the user.
+#     Re-enable it only after explicit user approval, completion of 06-08 and
+#     docs/qa/e2e-report.md, and a stable green local run.
+#   * Repository text files are pinned to LF by `.gitattributes`, so the
+#     windows-latest checkout is deterministic even with core.autocrlf=true.
 #
 # It never publishes anything and uses no secrets. The plugin stays
 # `private: true`; any npm publish / GitHub Release is a manual, signed-off step
 # documented in docs/release-readiness.md.
-#
-# Local equivalents (verified on Windows + Node 22.20):
-#   npm ci
-#   npm test               # 5 unit files, hermetic, no network
-#   npm run test:e2e       # end-to-end suite over the local mock Bilibili/LLM server
-#   npm run check:package  # npm pack --dry-run gate (shipped files + private guard)
 name: CI
 
 on:
@@ -48,28 +66,33 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Package gate (tarball contents + private guard)
-        if: runner.os == 'Linux'
         run: npm run check:package
 
-  e2e:
-    name: End-to-end tests (ubuntu-latest, Node 22.x)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: npm
-      - run: npm ci
-      - run: npm run test:e2e
+  # e2e job intentionally disabled in this draft: the user stopped the e2e
+  # line, the suite is incomplete (06-08 and docs/qa/e2e-report.md missing) and
+  # 05-notifications was historically flaky. Do not re-enable without explicit
+  # user approval. Original draft body kept for reference:
+  #
+  # e2e:
+  #   name: End-to-end tests (ubuntu-latest, Node 22.x)
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 20
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: 22.x
+  #         cache: npm
+  #     - run: npm ci
+  #     - run: npm run test:e2e
 
   # To be enabled only after a maintainer decides to publish. It must stay
-  # manual (`workflow_dispatch`) and depend on the gates above; it requires
-  # `private` to be removed in a dedicated, reviewed commit and an NPM_TOKEN
-  # secret with publish rights. Deliberately left out of this draft.
+  # manual (`workflow_dispatch`), require explicit sign-off and an NPM_TOKEN
+  # secret with publish rights; it also needs `private` removed in a dedicated,
+  # reviewed commit. Deliberately left out of this draft. If the e2e job is
+  # re-enabled, add it back to `needs` and the command below.
   # publish:
-  #   needs: [unit, e2e]
+  #   needs: [unit]
   #   if: github.event_name == 'workflow_dispatch'
   #   runs-on: ubuntu-latest
   #   steps:
@@ -77,6 +100,6 @@ jobs:
   #     - uses: actions/setup-node@v4
   #       with: { node-version: 22.x, registry-url: 'https://registry.npmjs.org' }
   #     - run: npm ci
-  #     - run: npm test && npm run test:e2e && npm run check:package
+  #     - run: npm test && npm run check:package
   #     - run: npm publish --provenance --access public
   #       env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }

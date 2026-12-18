@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-12-18T13:13:42.440Z",
+  "mode": "baseline-4a",
+  "pageErrors": [],
+  "samples": 1191,
+  "step": 0.05,
+  "uniqueFilmTexts": 324,
+  "forbiddenHits": [],
+  "forbiddenSummary": {},
+  "required": [
+    {
+      "group": "base",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": "film visible 55.15s from t=4.4s"
+    },
+    {
+      "group": "base",
+      "needle": "尚未发布 npm",
+      "ok": true,
+      "detail": "film visible 10.2s from t=5.3s"
+    },
+    {
+      "group": "base",
+      "needle": "按 README 手动安装",
+      "ok": true,
+      "detail": "film visible 6.45s from t=52.85s"
+    },
+    {
+      "group": "base",
+      "needle": "不做本地 ASR",
+      "ok": true,
+      "detail": "film visible 11.7s from t=25.85s"
+    },
+    {
+      "group": "base",
+      "needle": "不下载、不保存视频或音频",
+      "ok": true,
+      "detail": "film visible 9.2s from t=25.85s"
+    },
+    {
+      "group": "base",
+      "needle": "非 B 站官方",
+      "ok": true,
+      "detail": "film visible 6s from t=52.95s"
+    },
+    {
+      "group": "cover16:base",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "开源 demo · MIT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "github.com/Rndlab/live-subscriber",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "尚未发布 npm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover16:base",
+      "needle": "原创示意动画",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "开源 demo · MIT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "github.com/Rndlab/live-subscriber",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "尚未发布 npm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cover916:base",
+      "needle": "原创示意动画",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "非官方",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "非联名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "不是「大肥鱼」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "无隶属、授权或联名关系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "README.md:disclaimer",
+      "needle": "原创通用小鱼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "0.3.8-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "非官方",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "非联名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "未使用第三方角色美术",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "不是「大肥鱼」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "无隶属、授权或联名关系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "storyboard.md:disclaimer",
+      "needle": "原创通用小鱼",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "requiredFailed": 0,
+  "coverFish": {
+    "16x9": [],
+    "9x16": []
+  },
+  "fishTracks": [],
+  "ok": true
+}

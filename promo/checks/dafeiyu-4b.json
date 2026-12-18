@@ -1,0 +1,612 @@
+{
+  "generatedAt": "2026-12-18T13:53:58.314Z",
+  "ok": true,
+  "failed": 0,
+  "fishAsset": {
+    "file": "D:/project/live-subscriber/promo/src/generic-fish.svg",
+    "exists": true,
+    "bytes": 4126,
+    "sha256": "a6debe19735ea6233e05458f454413d5a1bdbce33cdb4d32c33a4a46b4a8f9bf",
+    "mtime": "2026-12-18T13:07:54.625Z"
+  },
+  "palette": [
+    "#FFE7B8",
+    "#FFBE6C",
+    "#FF8E58",
+    "#7CF2D4",
+    "#25B6A0",
+    "#FFC27A",
+    "#FFB35C",
+    "#D8FFF5",
+    "#12756A",
+    "#FFF9EA",
+    "#E06A3E",
+    "#C9532E",
+    "#F08A45",
+    "#DB6438",
+    "#182038",
+    "#FFFFFF",
+    "#FF5E6C"
+  ],
+  "checklist": {
+    "file": "D:/project/live-subscriber/docs/growth/dafeiyu-video-checklist.md",
+    "exists": true,
+    "bytes": 21301,
+    "sha256": "21c43d405713a493d7cd5049ae6b36941af27925c18d62bf328de92f7d2d75c2",
+    "mtime": "2026-12-18T13:49:13.261Z"
+  },
+  "closure": {
+    "file": "D:/project/live-subscriber/promo/checks/checklist-4b.md",
+    "exists": true,
+    "bytes": 22158,
+    "sha256": "a698325647584c427b5d5426cdf69c5c2750dd6b131e5291c935e882be46712c",
+    "mtime": "2026-12-18T13:52:12.279Z"
+  },
+  "sourceFiles": {
+    "src/generic-fish.svg": {
+      "file": "D:/project/live-subscriber/promo/src/generic-fish.svg",
+      "exists": true,
+      "bytes": 4126,
+      "sha256": "a6debe19735ea6233e05458f454413d5a1bdbce33cdb4d32c33a4a46b4a8f9bf",
+      "mtime": "2026-12-18T13:07:54.625Z"
+    },
+    "src/index.html": {
+      "file": "D:/project/live-subscriber/promo/src/index.html",
+      "exists": true,
+      "bytes": 34777,
+      "sha256": "d231738a8a2db4d2b8a0648453a86b6cf93ef4674b6c3b5a7613dc1ee5e95d8a",
+      "mtime": "2026-12-18T13:22:32.538Z"
+    },
+    "src/styles.css": {
+      "file": "D:/project/live-subscriber/promo/src/styles.css",
+      "exists": true,
+      "bytes": 44499,
+      "sha256": "aaab5fdb4632e5aa1769b299a727e2fe48851cb13bfd58870bb89f66c513be14",
+      "mtime": "2026-12-18T13:22:32.594Z"
+    },
+    "src/promo.js": {
+      "file": "D:/project/live-subscriber/promo/src/promo.js",
+      "exists": true,
+      "bytes": 22958,
+      "sha256": "e590457caaa93a5f8096d8a05dbf94fa47ee81112754eedf2e02b0dfaa98a7ac",
+      "mtime": "2026-12-18T13:16:14.200Z"
+    },
+    "src/cover.html": {
+      "file": "D:/project/live-subscriber/promo/src/cover.html",
+      "exists": true,
+      "bytes": 6342,
+      "sha256": "73316f481405ce3cd3a9fbf92cd5d186381acb4ff11e748446e1de064a30aac7",
+      "mtime": "2026-12-18T13:18:48.509Z"
+    },
+    "src/cover.css": {
+      "file": "D:/project/live-subscriber/promo/src/cover.css",
+      "exists": true,
+      "bytes": 17037,
+      "sha256": "519ee2e57d8a972dd7ce8e93f8dc822fc9bf3f047ceb37e13430f8e3f4331801",
+      "mtime": "2026-12-18T13:18:31.387Z"
+    },
+    "src/portrait.html": {
+      "file": "D:/project/live-subscriber/promo/src/portrait.html",
+      "exists": true,
+      "bytes": 19066,
+      "sha256": "a4733671a4bbce32b807408ee50be100fdf68006e0f6a1e1dedba1ec14ae0f64",
+      "mtime": "2026-12-18T13:29:32.227Z"
+    },
+    "src/portrait.css": {
+      "file": "D:/project/live-subscriber/promo/src/portrait.css",
+      "exists": true,
+      "bytes": 18129,
+      "sha256": "a08dd1fb80dc536431174a80c471160cec54d93138d12b656eb6624e32d72747",
+      "mtime": "2026-12-18T13:29:18.587Z"
+    },
+    "src/portrait.js": {
+      "file": "D:/project/live-subscriber/promo/src/portrait.js",
+      "exists": true,
+      "bytes": 3326,
+      "sha256": "9a09ef479f0e8b4cd425cb0762f90fcb8915213169983715640bace7363d5485",
+      "mtime": "2026-12-18T13:32:35.124Z"
+    },
+    "src/subtitles.json": {
+      "file": "D:/project/live-subscriber/promo/src/subtitles.json",
+      "exists": true,
+      "bytes": 2688,
+      "sha256": "a9e0239bb4730d4545927bdd12590080cd43c993652b945952fc4337ce0ce203",
+      "mtime": "2026-12-18T12:44:01.413Z"
+    },
+    "src/subtitles.js": {
+      "file": "D:/project/live-subscriber/promo/src/subtitles.js",
+      "exists": true,
+      "bytes": 3273,
+      "sha256": "5aa2f49d267b518c58d59c4f6966abdf8274929beff50fb46fad6a895366d276",
+      "mtime": "2026-12-18T12:44:01.412Z"
+    },
+    "src/subtitles.srt": {
+      "file": "D:/project/live-subscriber/promo/src/subtitles.srt",
+      "exists": true,
+      "bytes": 2173,
+      "sha256": "3fafa67fb27b3e9b18848c08f75f86f3b05ccfccd70fbcc3e63486ad703870b3",
+      "mtime": "2026-12-18T12:44:01.413Z"
+    },
+    "scripts/render.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/render.mjs",
+      "exists": true,
+      "bytes": 7452,
+      "sha256": "0d65bfe5d8d20f43d5aabfacdc116c5f537069774d754d910df003def24da86e",
+      "mtime": "2026-12-18T13:20:49.428Z"
+    },
+    "scripts/render-9x16.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/render-9x16.mjs",
+      "exists": true,
+      "bytes": 7861,
+      "sha256": "20f95bc2fe4b94ce87d0bc89e1518a3de562170c97bcdbbaa3d8f7cbd50612ab",
+      "mtime": "2026-12-18T13:30:22.130Z"
+    },
+    "scripts/cover.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/cover.mjs",
+      "exists": true,
+      "bytes": 9013,
+      "sha256": "fc1b0f094f61853c2f8c0c95f7ff4bfa5da288e3240fbcfcb5912181edb82183",
+      "mtime": "2026-12-18T13:18:36.201Z"
+    },
+    "scripts/verify.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/verify.mjs",
+      "exists": true,
+      "bytes": 19535,
+      "sha256": "5955495a57bebbeb40ce3c120f47ca59ffb4502b133aec13d022bd8fbf67f611",
+      "mtime": "2026-12-18T13:09:21.207Z"
+    },
+    "scripts/factcheck.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/factcheck.mjs",
+      "exists": true,
+      "bytes": 24286,
+      "sha256": "a5ba427ffed57d403f83479223be34f2f3c754192f5e2edc2a527617569ed496",
+      "mtime": "2026-12-18T13:19:22.581Z"
+    },
+    "scripts/factcheck-rules.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/factcheck-rules.mjs",
+      "exists": true,
+      "bytes": 7660,
+      "sha256": "968036cd2a859dfc8699aa10f17092a4b48eef097a3e0a18acaf6e4ea1ec576c",
+      "mtime": "2026-12-18T13:33:08.860Z"
+    },
+    "scripts/factcheck-9x16.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/factcheck-9x16.mjs",
+      "exists": true,
+      "bytes": 16671,
+      "sha256": "89e3d241e81e8a1d6ac3bbf810e5deafee80d1dd7ce83eef57d1fb2485563741",
+      "mtime": "2026-12-18T13:33:59.660Z"
+    },
+    "scripts/audit-9x16.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/audit-9x16.mjs",
+      "exists": true,
+      "bytes": 16692,
+      "sha256": "b892ccfa877db5b117edb89435ef72677ff3256632fbaffb76311b0930b3ae8b",
+      "mtime": "2026-12-18T13:35:11.715Z"
+    },
+    "scripts/verify-4b.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/verify-4b.mjs",
+      "exists": true,
+      "bytes": 20002,
+      "sha256": "18a205fb70be7b8eec5c8b2a205488059fe8ebcc85232da5805dd0bea87c3e78",
+      "mtime": "2026-12-18T13:42:35.494Z"
+    },
+    "scripts/contact_sheet.py": {
+      "file": "D:/project/live-subscriber/promo/scripts/contact_sheet.py",
+      "exists": true,
+      "bytes": 3840,
+      "sha256": "c01e5c4e9eec0d2a233e50389100b7b3ead878ab853a70bdb45be59e50827ebb",
+      "mtime": "2026-12-18T13:03:09.533Z"
+    },
+    "scripts/make-audio.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/make-audio.mjs",
+      "exists": true,
+      "bytes": 14230,
+      "sha256": "8203190a5b21c3863b9473799dc4539555229eca92cbc70d0287ba09d9c7dcdd",
+      "mtime": "2026-12-18T12:44:01.410Z"
+    },
+    "scripts/make-audio-9x16.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/make-audio-9x16.mjs",
+      "exists": true,
+      "bytes": 14306,
+      "sha256": "00b5794c59ec730b5fe7f072a1faf90fb90e4928945c8028d14d9aa4d0b3e290",
+      "mtime": "2026-12-18T13:30:07.992Z"
+    },
+    "scripts/build-subtitles.mjs": {
+      "file": "D:/project/live-subscriber/promo/scripts/build-subtitles.mjs",
+      "exists": true,
+      "bytes": 1180,
+      "sha256": "b8925936eeecde01a56562f5e06dbcae4dcb67300988cc685942863f5f8ed04b",
+      "mtime": "2026-12-18T12:44:01.409Z"
+    }
+  },
+  "outputs": {
+    "out/audio.wav": {
+      "file": "D:/project/live-subscriber/promo/out/audio.wav",
+      "exists": true,
+      "bytes": 11424044,
+      "sha256": "8961a351f5d495f99ab34dafd4d96b1ad4c3db9fe9f114be62cc98b7f9e14b4d",
+      "mtime": "2026-12-18T13:20:47.624Z"
+    },
+    "out/audio-9x16.wav": {
+      "file": "D:/project/live-subscriber/promo/out/audio-9x16.wav",
+      "exists": true,
+      "bytes": 6912044,
+      "sha256": "afde4f941a9db561cbacf8b9e4c559eeec4bfd1d383ca5e46ca3d06c82c5fce4",
+      "mtime": "2026-12-18T13:30:11.903Z"
+    }
+  },
+  "deliverables": {
+    "final/live-subscriber-promo-16x9-1080p.mp4": {
+      "file": "D:/project/live-subscriber/promo/final/live-subscriber-promo-16x9-1080p.mp4",
+      "exists": true,
+      "bytes": 24590381,
+      "sha256": "8d6f7aac3e3752492c6255a0ef83355ba5276894df05277f09d05fae0a683ed4",
+      "mtime": "2026-12-18T13:24:03.002Z"
+    },
+    "final/cover.png": {
+      "file": "D:/project/live-subscriber/promo/final/cover.png",
+      "exists": true,
+      "bytes": 1194229,
+      "sha256": "95d9d25f3d88429ba088d691d0ce28adb2efa0b4cff5b66ad8bad658af0d644e",
+      "mtime": "2026-12-18T13:18:57.661Z"
+    },
+    "final/cover-9x16.png": {
+      "file": "D:/project/live-subscriber/promo/final/cover-9x16.png",
+      "exists": true,
+      "bytes": 988655,
+      "sha256": "d7919608dd8a1608754f8e5561c742cddaf406deacc0209613f2aad9346fba6d",
+      "mtime": "2026-12-18T13:18:58.268Z"
+    },
+    "final/live-subscriber-promo-9x16-1080x1920.mp4": {
+      "file": "D:/project/live-subscriber/promo/final/live-subscriber-promo-9x16-1080x1920.mp4",
+      "exists": true,
+      "bytes": 11158423,
+      "sha256": "826df6d1bca00f43ea3fa166ad4169c0b94c98b627ffe8b30fedd9a34b12ad38",
+      "mtime": "2026-12-18T13:33:41.876Z"
+    }
+  },
+  "checks": [
+    {
+      "group": "asset",
+      "name": "原创通用小鱼 SVG 存在且非空",
+      "ok": true,
+      "detail": "4126 B, sha256 a6debe19735ea6233e05458f454413d5a1bdbce33cdb4d32c33a4a46b4a8f9bf"
+    },
+    {
+      "group": "asset",
+      "name": "SVG 自包含（无外链/位图/脚本/外链字体；仅 xmlns 是 w3.org 命名空间）",
+      "ok": true,
+      "detail": "除 xmlns 外无 http(s)/href/<image>/<script>/<foreignObject>/@import/xlink/<use>"
+    },
+    {
+      "group": "asset",
+      "name": "SVG 不含第三方角色特征词/项目名",
+      "ok": true,
+      "detail": "无 蓝发/女仆/鲸尾/鲸鱼/Live2D/表情包/同人/大肥鱼"
+    },
+    {
+      "group": "asset",
+      "name": "SVG viewBox 明确",
+      "ok": true,
+      "detail": "0 0 280 170"
+    },
+    {
+      "group": "asset",
+      "name": "配色为暖橙/青绿体系（避开蓝白主色）",
+      "ok": true,
+      "detail": "#FFE7B8 #FFBE6C #FF8E58 #7CF2D4 #25B6A0 #FFC27A #FFB35C #D8FFF5 #12756A #FFF9EA #E06A3E #C9532E #F08A45 #DB6438 #182038 #FFFFFF #FF5E6C"
+    },
+    {
+      "group": "asset",
+      "name": "SVG 根分组 id 为原创命名（generic-fish-*）",
+      "ok": true,
+      "detail": "no <g id>"
+    },
+    {
+      "group": "asset",
+      "name": "SVG 根节点含中文无障碍说明",
+      "ok": true,
+      "detail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 170\" role=\"img\" aria-label=\"原创通用小鱼\">"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源 3 处引用 generic-fish.svg（S1 钩子 / S2 揭示 / S5 日报段；CTA 无鱼图）",
+      "ok": true,
+      "detail": "refs=3"
+    },
+    {
+      "group": "wiring",
+      "name": "两版封面源各 1 处引用 generic-fish.svg，且用 <img> 渲染",
+      "ok": true,
+      "detail": "refs=2; 源文件不含 dafeiyu 命名: true"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「S1 身份注记」",
+      "ok": true,
+      "detail": "独立开源 · 非官方 · 非联名"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「S1 素材说明」",
+      "ok": true,
+      "detail": "原创通用小鱼 · 未使用第三方角色美术"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「S2 非官方胶囊」",
+      "ok": true,
+      "detail": "独立开源 · 非官方 · 非联名"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「S5 鱼塘友好」",
+      "ok": true,
+      "detail": "鱼塘友好 · 只读追更"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「S5 主句」",
+      "ok": true,
+      "detail": "不替你的鱼发言，只帮你补课。"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「S5 只读边界」",
+      "ok": true,
+      "detail": "只读追更 · 不评论 · 不艾特 · 不点赞 · 不关注"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「CTA 主注记」",
+      "ok": true,
+      "detail": "独立开源 · 非官方 · 非联名"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「CTA 脚注·素材」",
+      "ok": true,
+      "detail": "未使用第三方角色美术"
+    },
+    {
+      "group": "wiring",
+      "name": "成片源含文案「CTA 脚注·关系」",
+      "ok": true,
+      "detail": "与哔哩哔哩、DeepSeek 及任何「大肥鱼」角色/项目无隶属、授权或联名关系"
+    },
+    {
+      "group": "wiring",
+      "name": "封面源含文案「副标」",
+      "ok": true,
+      "detail": "鱼塘友好 · 只读追更"
+    },
+    {
+      "group": "wiring",
+      "name": "封面源含文案「主注记」",
+      "ok": true,
+      "detail": "独立开源 · 非官方 · 非联名"
+    },
+    {
+      "group": "wiring",
+      "name": "封面源含文案「素材说明」",
+      "ok": true,
+      "detail": "原创通用小鱼 · 未使用第三方角色美术"
+    },
+    {
+      "group": "wiring",
+      "name": "封面源含文案「关系声明」",
+      "ok": true,
+      "detail": "与哔哩哔哩、DeepSeek 及任何「大肥鱼」角色/项目无隶属、授权或联名关系"
+    },
+    {
+      "group": "wiring",
+      "name": "S6 源区块（无字幕对比段）不含任何 4b 增补类",
+      "ok": true,
+      "detail": "s6 block 2371 chars"
+    },
+    {
+      "group": "checks",
+      "name": "cover-layout.json：两版封面布局 warnings = 0",
+      "ok": true,
+      "detail": "warnings=0"
+    },
+    {
+      "group": "checks",
+      "name": "cover-layout.json：16:9 检测到小鱼 img 且画布 1920×1080",
+      "ok": true,
+      "detail": "{\"viewport\":[1920,1080],\"counts\":{\"textLeaves\":57,\"floats\":3,\"fishImages\":1},\"fish\":[{\"img\":[64,797,182,868],\"sticker\":[64,797,182,868],\"alt\":\"原创通用小鱼\",\"text\":\"日报 鱼塘友好 · 只读追更 独立开源 · 非官方 · 非联名 原创通用小鱼 · 未使用第三方角色美术；与哔哩哔哩、DeepSeek 及任何「大肥鱼」角色/项目无隶属、授权或联名关系\"}]}"
+    },
+    {
+      "group": "checks",
+      "name": "cover-layout.json：9:16 检测到小鱼 img 且画布 1080×1920",
+      "ok": true,
+      "detail": "{\"viewport\":[1080,1920],\"counts\":{\"textLeaves\":56,\"floats\":3,\"fishImages\":1},\"fish\":[{\"img\":[60,1791,138,1839],\"sticker\":[60,1791,138,1839],\"alt\":\"原创通用小鱼\",\"text\":\"日报 鱼塘友好 · 只读追更 独立开源 · 非官方 · 非联名 原创通用小鱼 · 未使用第三方角色美术；与哔哩哔哩、DeepSeek 及任何「大肥鱼」角色/项目无隶属、授权或联名关系 · 原创示意动画 · 非实际录屏 · 演示数据\"}]}"
+    },
+    {
+      "group": "checks",
+      "name": "factcheck.json：mode=final-4b 且 ok=true",
+      "ok": true,
+      "detail": "mode=final-4b ok=true forbidden=0 required=60 failed=0 pageErrors=0"
+    },
+    {
+      "group": "checks",
+      "name": "factcheck.json：禁用词命中 0 且页面错误 0",
+      "ok": true,
+      "detail": "0 / 0"
+    },
+    {
+      "group": "checks",
+      "name": "verify/4b/report.json：overall_ok=true",
+      "ok": true,
+      "detail": "{\"label\":\"16x9-4b\",\"frames\":76,\"decode\":true,\"faststart\":true}"
+    },
+    {
+      "group": "checks",
+      "name": "成片技术参数：1920×1080 / 30fps / h264 yuv420p / 59.5s",
+      "ok": true,
+      "detail": "h264/High/yuv420p/1920x1080/30/1/frames=1785/dur=59.5"
+    },
+    {
+      "group": "checks",
+      "name": "音轨：AAC ≥59.4s（与视频同步）且尾部 56.0–59.5s 非静音",
+      "ok": true,
+      "detail": "aac/LC/48000Hz/2ch/207927bps/dur=59.5; tail mean=-16.9 dB max=-1.3 dB"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源文件存在：src/portrait.html / portrait.css / portrait.js",
+      "ok": true,
+      "detail": "src/portrait.html:19066B, src/portrait.css:18129B, src/portrait.js:3326B"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源 2 处引用 generic-fish.svg（B2 非官方胶囊 / B8 鱼塘友好），不含 dafeiyu 命名",
+      "ok": true,
+      "detail": "refs=2; no-dafeiyu=true"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B2 主注记」",
+      "ok": true,
+      "detail": "独立开源 · 非官方 · 非联名"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B2 素材说明」",
+      "ok": true,
+      "detail": "未使用第三方角色美术"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B8 鱼塘友好」",
+      "ok": true,
+      "detail": "鱼塘友好 · 只读追更"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B8 主句」",
+      "ok": true,
+      "detail": "不替你的鱼发言，只帮你补课。"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B8 只读边界」",
+      "ok": true,
+      "detail": "只读追更 · 不评论 · 不艾特 · 不点赞 · 不关注"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B8 脚注·素材」",
+      "ok": true,
+      "detail": "未使用第三方角色美术；"
+    },
+    {
+      "group": "9x16",
+      "name": "竖版源含文案「B8 脚注·关系」",
+      "ok": true,
+      "detail": "与哔哩哔哩、DeepSeek 及任何「大肥鱼」角色/项目无隶属、授权或联名关系"
+    },
+    {
+      "group": "9x16",
+      "name": "B8 片尾注记含完整主行 + 补充行（停足 ≥3s，硬切后即现）",
+      "ok": true,
+      "detail": "B8 block 1658 chars"
+    },
+    {
+      "group": "9x16",
+      "name": "portrait-layout.json：1080×1920 / 9 场景 / 布局 issues = 0",
+      "ok": true,
+      "detail": "ok=true viewport=1080x1920 scenes=9 issues=0"
+    },
+    {
+      "group": "9x16",
+      "name": "portrait-layout.json：1080 帧逐帧恰 1 个主场景（badFrames=0，硬切无重叠）",
+      "ok": true,
+      "detail": "{\"frames\":1080,\"timelineFrames\":1080,\"badFrames\":0,\"minRiseSum\":2.551}"
+    },
+    {
+      "group": "9x16",
+      "name": "portrait-layout.json：仅 B2 / B8 出现小鱼（各 1 只），其余场景 0",
+      "ok": true,
+      "detail": "[\"b2\",\"b8\"] counts=[1,1]"
+    },
+    {
+      "group": "9x16",
+      "name": "factcheck-9x16.json：mode=9x16-cutdown-4b / ok=true / 禁用词 0 / 页面错误 0",
+      "ok": true,
+      "detail": "samples=721 required=36 failed=0 forbidden=0 pageErrors=0"
+    },
+    {
+      "group": "9x16",
+      "name": "factcheck-9x16.json：小鱼仅在 B2（4.25s 起）与 B8（31.75s 起）被采到，各 1 只",
+      "ok": true,
+      "detail": "[{\"start\":4.25,\"end\":7.4,\"count\":1},{\"start\":31.75,\"end\":36,\"count\":1}]"
+    },
+    {
+      "group": "9x16",
+      "name": "verify/9x16/report.json：overall_ok=true / 全片解码 0 错 / 快启",
+      "ok": true,
+      "detail": "{\"label\":\"9x16\",\"decodeExit\":0,\"faststart\":\"ftyp@0+32 > moov@32+38993 > free@39025+8 > mdat@39033+11119390\"}"
+    },
+    {
+      "group": "9x16",
+      "name": "9:16 技术参数：1080×1920 / 30fps / h264 yuv420p / 1080 帧 / 36.0s",
+      "ok": true,
+      "detail": "h264/High/yuv420p/1080x1920/30/1/frames=1080/dur=36"
+    },
+    {
+      "group": "9x16",
+      "name": "9:16 音轨：AAC 36.0s / 48kHz 立体声，尾部 33–36s 非静音（-19.5 dB mean / -3.4 dB max）",
+      "ok": true,
+      "detail": "aac/LC/48000Hz/2ch/dur=36; tail mean=-19.5 dB max=-3.4 dB"
+    },
+    {
+      "group": "9x16",
+      "name": "9:16 抽帧：45/45 张到 verify/9x16/frames",
+      "ok": true,
+      "detail": "{\"requested\":45,\"extracted\":45}"
+    },
+    {
+      "group": "9x16",
+      "name": "9:16 成片交付于 final/（命名统一 live-subscriber-promo-9x16-1080x1920.mp4）",
+      "ok": true,
+      "detail": "11158423 B sha256 826df6d1bca00f43ea3fa166ad4169c0b94c98b627ffe8b30fedd9a34b12ad38"
+    },
+    {
+      "group": "9x16",
+      "name": "9:16 音轨 WAV：48kHz/立体声/16-bit，36.0s（6,912,044 B）",
+      "ok": true,
+      "detail": "6912044 B sha256 afde4f941a9db561cbacf8b9e4c559eeec4bfd1d383ca5e46ca3d06c82c5fce4"
+    },
+    {
+      "group": "9x16",
+      "name": "封面 final/cover.png 尺寸严格 1920×1080",
+      "ok": true,
+      "detail": "1920x1080, 1194229 B"
+    },
+    {
+      "group": "9x16",
+      "name": "封面 final/cover-9x16.png 尺寸严格 1080×1920",
+      "ok": true,
+      "detail": "1080x1920, 988655 B"
+    },
+    {
+      "group": "4a",
+      "name": "4a 基线证据保留（report.json / 40 帧 / 4 contact sheet）",
+      "ok": true,
+      "detail": "D:/project/live-subscriber/promo/verify/baseline-4a/report.json:11188B; D:/project/live-subscriber/promo/verify/baseline-4a/fish-preview.png:94938B; D:/project/live-subscriber/promo/checks/factcheck-baseline-4a.json:4211B"
+    },
+    {
+      "group": "docs",
+      "name": "清单落实表 checks/checklist-4b.md 已落盘",
+      "ok": true,
+      "detail": "22158 B"
+    },
+    {
+      "group": "docs",
+      "name": "promo/README.md 与 promo/storyboard.md 已按 4b 最终态更新（含 9:16 新哈希）",
+      "ok": true,
+      "detail": "README & storyboard mention 9:16 sha256"
+    }
+  ]
+}

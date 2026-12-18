@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Live Subscriber · 9:16 竖版 cutdown（原创示意动画，非实际录屏，演示数据）</title>
+<link rel="stylesheet" href="portrait.css">
+</head>
+<body>
+<div id="stage">
+  <!-- ambient background (same visual language as the 16:9 master) -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- persistent top bar -->
+  <header class="topbar">
+    <div class="brand" id="brand"><img class="brand-icon" src="../../icon.svg" alt="Live Subscriber icon"><span class="brand-name">Live Subscriber</span><span class="ver-chip">0.3.8-demo</span></div>
+    <div class="ctx-pill"><i class="dot"></i><span>原创示意动画 · 演示数据</span></div>
+  </header>
+
+  <main id="scenes">
+
+    <!-- ============ B1 · 钩子 ============ -->
+    <section class="p-scene" id="b1" data-start="0" data-end="4.0">
+      <div class="wrap">
+        <div class="lead r" data-at="0.16">你关注的 UP 主，又更新了 ——</div>
+        <h1 class="hero r" data-at="0.28">关注的 UP 主，<br><span class="grad-warm">直播回放越堆越多？</span></h1>
+        <div class="sub r" data-at="0.52">两三个小时的直播回放，真的看不完。</div>
+        <div class="replay-stack">
+          <div class="replay r" data-at="0.68">
+            <div class="thumb t1"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M8 5v14l11-7z" fill="#fff"/></svg><span class="dur">01:58:40</span></div>
+            <div class="rmeta"><div class="rtitle">【直播回放】周五夜谈：聊聊最近在读的书</div><div class="rsub">星野记录簿 · 直播回放 · <b class="am">还没看</b> · 1.2 万播放 · 演示数据</div></div>
+          </div>
+          <div class="replay r" data-at="0.84">
+            <div class="thumb t2"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M8 5v14l11-7z" fill="#fff"/></svg><span class="dur">02:47:13</span></div>
+            <div class="rmeta"><div class="rtitle">【直播回放】读书会：怎么做一档自己的播客</div><div class="rsub">星野记录簿 · 直播回放 · <b class="am">还没看</b> · 收藏了 · 演示数据</div></div>
+          </div>
+          <div class="replay r" data-at="1.00">
+            <div class="thumb t3"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M8 5v14l11-7z" fill="#fff"/></svg><span class="dur">03:06:20</span></div>
+            <div class="rmeta"><div class="rtitle">【直播回放】周末杂谈：新番与日常</div><div class="rsub">星野记录簿 · 直播回放 · <b class="am">还没看</b> · 2.1 万播放 · 演示数据</div></div>
+          </div>
+        </div>
+        <div class="stat r" data-at="1.16">待补回放 · 演示数据 <b>≈ 7 小时 58 分</b></div>
+        <div class="foot r" data-at="1.30">原创示意动画 · 人物、UP 主与时长均为虚构演示数据</div>
+      </div>
+    </section>
+
+    <!-- ============ B2 · 品牌 + 非官方身份注记 ============ -->
+    <section class="p-scene" id="b2" data-start="4.0" data-end="7.4">
+      <div class="wrap b2wrap">
+        <img class="b2icon r" data-at="0.18" src="../../icon.svg" alt="Live Subscriber icon">
+        <div class="b2kicker r" data-at="0.28">DeepSeek Harness 插件 · 开源 demo</div>
+        <div class="b2name r" data-at="0.36">Live Subscriber</div>
+        <div class="b2tag r" data-at="0.46">把关注的 B 站 UP 主，<br>变成 DSH 里的每日图文日报。</div>
+        <div class="b2chips r" data-at="0.58"><span class="pill pill-solid">0.3.8-demo</span><span class="pill">开源 · MIT</span><span class="pill">尚未发布 npm</span></div>
+        <div class="claimbox r" data-at="0.72"><img class="claimfish" src="generic-fish.svg" alt="原创通用小鱼"><div class="claimtxt"><div class="claimmain">独立开源 · 非官方 · 非联名</div><div class="claimsub">原创通用小鱼 · 未使用第三方角色美术</div></div></div>
+        <div class="b2foot r" data-at="0.84">原创示意动画 · 非实际录屏 · 演示数据</div>
+      </div>
+    </section>
+
+    <!-- ============ B3 · 一个入口 ============ -->
+    <section class="p-scene" id="b3" data-start="7.4" data-end="11.8">
+      <div class="wrap">
+        <div class="kicker r" data-at="0.14"><i></i>01 · 一个入口</div>
+        <h2 class="h2 r" data-at="0.22">一个输入框，<br><span class="grad-cool">UID / 用户名都能订阅</span></h2>
+        <div class="card mock r" data-at="0.40">
+          <div class="row between">
+            <div class="searchbox"><span class="sx">星野记录簿</span><i class="caret"></i></div>
+            <div class="btn btn-primary">搜索 UP 主</div>
+          </div>
+          <div class="cand-head">搜索到 2 个候选 UP 主 · 演示数据</div>
+          <div class="cand">
+            <div class="ava a1">星</div>
+            <div class="cinfo"><div class="cname">星野记录簿</div><div class="cmeta">UID 1007 · 粉丝 3.4 万 · 演示数据</div></div>
+            <span class="candtag">候选</span>
+          </div>
+          <div class="cand sel">
+            <div class="ava a2">切</div>
+            <div class="cinfo"><div class="cname">星野记录簿 切片</div><div class="cmeta">UID 1007 · 粉丝 62.1 万 · 演示数据</div></div>
+            <div class="btn btn-primary btn-sm">订阅</div>
+          </div>
+        </div>
+        <div class="bullets">
+          <div class="bl r" data-at="0.62"><span class="tick">✓</span>输入 UID 直接订阅；输入名字，先搜候选。</div>
+          <div class="bl r" data-at="0.74"><span class="tick">✓</span>确认是这位 UP 主再点「订阅」——候选不等于订阅。</div>
+          <div class="bl bl-am r" data-at="0.86"><span class="tick tick-am">✓</span>回放、投稿、UP 主动态默认一并收录。</div>
+        </div>
+        <div class="scene-foot r" data-at="1.00">界面示意 · 非实际录屏 · 人物与数据均为虚构演示</div>
+      </div>
+    </section>
+
+    <!-- ============ B4 · 追新 ============ -->
+    <section class="p-scene" id="b4" data-start="11.8" data-end="15.8">
+      <div class="wrap">
+        <div class="kicker r" data-at="0.14"><i></i>02 · 追新</div>
+        <h2 class="h2 r" data-at="0.22">点「立即追新」，<br><span class="grad-cool">回放合集也会检查</span></h2>
+        <div class="card mock r" data-at="0.40">
+          <div class="row btns">
+            <div class="btn btn-primary btn-lg">立即追新</div>
+            <div class="btn btn-ghost btn-lg">回填最近 3 天</div>
+            <span class="mocknote">操作示意 · 演示数据</span>
+          </div>
+          <div class="syncrow"><span class="tick">✓</span><b>回放合集</b><span class="syncmeta">逐条检查合集与列表，只追新增内容</span><span class="tag">已检查</span></div>
+          <div class="syncrow"><span class="tick">✓</span><b>投稿</b><span class="syncmeta">只收录本次新增的投稿</span><span class="tag">已检查</span></div>
+          <div class="syncrow"><span class="tick">✓</span><b>UP 主动态</b><span class="syncmeta">默认与回放、投稿一并收录</span><span class="tag">已检查</span></div>
+        </div>
+        <div class="bullets">
+          <div class="bl r" data-at="0.62"><span class="tick">✓</span>「立即追新」会检查回放合集与列表，只追新增内容。</div>
+          <div class="bl r" data-at="0.74"><span class="tick">✓</span>想补最近几天？点「回填最近 3 天」。</div>
+          <div class="bl bl-am r" data-at="0.86"><span class="tick tick-am">✓</span>投稿、回放、UP 主动态，一起追新。</div>
+        </div>
+        <div class="scene-foot r" data-at="1.00">界面示意 · 非实际录屏 · 人物与数据均为虚构演示</div>
+      </div>
+    </section>
+
+    <!-- ============ B5a · 字幕摘要 + 图文日报 ============ -->
+    <section class="p-scene" id="b5" data-start="15.8" data-end="19.2">
+      <div class="wrap">
+        <div class="kicker r" data-at="0.14"><i></i>03 · 每日图文日报</div>
+        <h2 class="h2 r" data-at="0.22">只用 B 站字幕<br><span class="grad-cool">+ DSH 默认模型</span></h2>
+        <div class="chips r" data-at="0.32"><span class="pill pill-mint">✓ 不做本地 ASR</span><span class="pill pill-mint">✓ 不下载、不保存视频或音频</span></div>
+        <div class="card report r" data-at="0.42">
+          <div class="row between">
+            <div class="row"><span class="dayico">日</span><b class="rt-h">图文日报</b><span class="pill pill-amber pill-xs">演示数据</span></div>
+            <span class="pill pill-mint pill-xs">✓ 已导出 Markdown</span>
+          </div>
+          <div class="item">
+            <div class="ititle">【直播回放】周五夜谈：聊聊最近在读的书</div>
+            <div class="imeta">星野记录簿 · 01:58:40 · 直播回放 · 演示数据</div>
+            <div class="tagrow"><span class="tag tag-cy">摘要 150–300 字</span><span class="tag tag-cy">要点 3–5 条</span><span class="tag tag-cy">亮点 可选时间戳</span></div>
+            <div class="isum">本期直播从「读什么」聊到「怎么读」。主播先定下今晚的主题，再分享近期在读的三本书，以及各自的阅读场景与取舍；随后回应弹幕：碎片时间怎么安排阅读、如何做读书笔记、怎样挑下一本书。</div>
+            <div class="ipts"><span><b>1</b>从「读什么」到「怎么读」：先定主题，再选载体。</span><span><b>2</b>分享近期在读的三本书，以及各自的阅读场景。</span></div>
+          </div>
+          <div class="imodel">模型：DSH 当前默认模型 · 摘要由模型生成，可能有误，以原视频为准。</div>
+        </div>
+        <div class="bl bl-am r" data-at="0.72"><span class="tick tick-am">✓</span>每条视频：150–300 字摘要、3–5 条要点和可选时间戳亮点。</div>
+        <div class="scene-foot r" data-at="0.86">界面示意 · 非实际录屏 · 人物与数据均为虚构演示</div>
+      </div>
+    </section>
+
+    <!-- ============ B5b · 没字幕 → 标题速览 ============ -->
+    <section class="p-scene" id="b5b" data-start="19.2" data-end="22.4">
+      <div class="wrap">
+        <div class="kicker r" data-at="0.14"><i></i>03 · 每日图文日报</div>
+        <h2 class="h2 r" data-at="0.22">没字幕不硬编：<br><span class="grad-cool">只给「标题速览」</span></h2>
+        <div class="card mock r" data-at="0.38">
+          <div class="row between">
+            <div class="ititle">【直播回放】周末杂谈：新番与日常</div>
+            <span class="pill pill-amber pill-xs">标题速览 20–60 字</span>
+          </div>
+          <div class="imeta">星野记录簿 · 02:40:12 · 无中文字幕 · 演示数据</div>
+          <div class="vtxt">一场约 3 小时的周末杂谈直播，围绕新番观后感与日常闲聊展开。</div>
+          <div class="vnote">按标题、UP 主和时长，给出 20–60 字速览。</div>
+        </div>
+        <div class="bullets">
+          <div class="bl r" data-at="0.58"><span class="tick">✓</span>仅对已收录视频：只看标题、UP 主和时长。</div>
+          <div class="bl r" data-at="0.70"><span class="tick">✓</span>标题速览会明确标注：不是字幕摘要。</div>
+          <div class="bl bl-am r" data-at="0.82"><span class="tick tick-am">✓</span>没字幕不硬编：不硬凑、不编造字幕摘要。</div>
+        </div>
+        <div class="chips r" data-at="0.92"><span class="pill pill-mint">✓ 不做本地 ASR</span><span class="pill pill-mint">✓ 不下载、不保存视频或音频</span></div>
+        <div class="scene-foot r" data-at="1.00">界面示意 · 非实际录屏 · 人物与数据均为虚构演示</div>
+      </div>
+    </section>
+
+    <!-- ============ B6 · 原位提醒 + 4 个对话工具 ============ -->
+    <section class="p-scene" id="b6" data-start="22.4" data-end="27.0">
+      <div class="wrap">
+        <div class="kicker r" data-at="0.14"><i></i>04 · 留在 DSH 里</div>
+        <h2 class="h2 h2-80 r" data-at="0.22">只在 DSH 内原位提醒，<br><span class="grad-cool">还有 4 个对话工具</span></h2>
+        <div class="card mock r" data-at="0.40">
+          <div class="row between"><span class="mocklab">DSH 输入区（示意）</span><span class="pill pill-amber pill-xs">非实际录屏</span></div>
+          <div class="inputbar"><span>给 DeepSeek Harness 发消息…</span><i class="send"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+          <div class="notif"><img src="../../icon.svg" alt=""><span class="notif-name">星野记录簿</span><span class="notif-dot">•</span><b class="am">新视频 | 星野记录簿 更新了</b></div>
+          <div class="notif-cap">输入区下方 · 原位滚动提醒 · 演示数据</div>
+        </div>
+        <div class="toollist r" data-at="0.56">
+          <div class="tool"><code>live_subscriber_status</code><span>登录 · 订阅 · 通知状态</span></div>
+          <div class="tool"><code>live_subscriber_subscriptions</code><span>查看 · 搜索 · 增改 · 取消</span></div>
+          <div class="tool"><code>live_subscriber_sync</code><span>追新 · 回填最近 N 天</span></div>
+          <div class="tool"><code>live_subscriber_report</code><span>生成 · 导出 · 周月报聚合</span></div>
+        </div>
+        <div class="bullets">
+          <div class="bl r" data-at="0.72"><span class="tick">✓</span>只在 DSH 里提醒：不弹系统通知，不发微信 / 邮件 / Webhook。</div>
+          <div class="bl r" data-at="0.82"><span class="tick">✓</span>点击胶囊立即停止；不点则 30 秒后自动停止，不打断你。</div>
+          <div class="bl r" data-at="0.92"><span class="tick">✓</span>通知轮询不抓字幕、不调用模型、不生成日报；首次只建立基线。</div>
+        </div>
+        <div class="bl bl-am r" data-at="1.02"><span class="tick tick-am">✓</span>新投稿、开播、新动态，只在 DSH 里原位提醒；数据与 Cookie 留本机。</div>
+        <div class="scene-foot r" data-at="1.10">界面示意 · 非实际录屏 · 人物与数据均为虚构演示</div>
+      </div>
+    </section>
+
+    <!-- ============ B7 · 边界 ============ -->
+    <section class="p-scene" id="b7" data-start="27.0" data-end="31.6">
+      <div class="wrap">
+        <div class="kicker r" data-at="0.14"><i></i>05 · 写在使用之前</div>
+        <h2 class="h2 r" data-at="0.22">先看清边界：<br><span class="grad-warm">它还是一个 demo</span></h2>
+        <div class="bounds">
+          <div class="bound r" data-at="0.36"><span class="bnum">01</span><p><b class="cy">0.3.8-demo · 开源 MIT：</b>尚未发布 npm 或官方插件市场，请按 README 手动安装。</p></div>
+          <div class="bound r" data-at="0.42"><span class="bnum">02</span><p><b class="am">非 B 站官方：</b>第三方插件，使用 B 站非官方接口，可能受风控与接口变化影响。</p></div>
+          <div class="bound r" data-at="0.48"><span class="bnum">03</span><p>仅支持单个 B 站账号；只用 B 站已有中文字幕，<b class="cy">不做本地 ASR、不下载、不保存视频或音频</b>。</p></div>
+          <div class="bound r" data-at="0.54"><span class="bnum">04</span><p>同步、回填、生成、导出都要手动触发；自动的只有 DSH 内通知轮询，<b class="am">没有全自动抓取或总结</b>。</p></div>
+          <div class="bound r" data-at="0.60"><span class="bnum">05</span><p>总结调用 DSH 当前默认模型，会消耗你配置的模型额度；摘要由模型生成，可能有误，<b class="am">以原视频为准</b>。</p></div>
+          <div class="bound r" data-at="0.66"><span class="bnum">06</span><p>仅在 DSH 内原位提醒：不弹系统通知，不发微信 / 邮件 / Webhook；<b class="cy">不做实时字幕、直播录制</b>。</p></div>
+        </div>
+        <div class="bl bl-am r" data-at="0.80"><span class="tick tick-am">✓</span>注意：仍是 0.3.8-demo，尚未发布 npm；请按 README 手动安装。</div>
+        <div class="scene-foot r" data-at="0.88">原创示意动画 · 非实际录屏 · 演示数据</div>
+      </div>
+    </section>
+
+    <!-- ============ B8 · CTA + 注记 ============ -->
+    <section class="p-scene" id="b8" data-start="31.6" data-end="36.0" data-nofadeout="1">
+      <div class="wrap b8wrap">
+        <div class="b8head r" data-at="0.12"><img class="b8icon" src="../../icon.svg" alt="Live Subscriber icon"><span class="b8name">Live Subscriber</span></div>
+        <div class="b8tag r" data-at="0.22">把关注的 B 站 UP 主，<br>变成 DSH 里的每日图文日报。</div>
+        <div class="card repocard r" data-at="0.34">
+          <div class="repoico"><svg width="60" height="60" viewBox="0 0 24 24"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5M13.6 4.5l-3.2 15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="repomain"><div class="repourl">github.com/Rndlab/live-subscriber</div><div class="reposub">按 README 手动安装 · 欢迎 Issue 反馈 · 开源 MIT</div></div>
+          <div class="repobadge">0.3.8-demo</div>
+        </div>
+        <div class="b8chips r" data-at="0.46"><span class="pill">开源 MIT</span><span class="pill">尚未发布 npm / 官方市场</span><span class="pill">非 B 站官方插件</span><span class="pill">使用 B 站非官方接口</span></div>
+        <div class="b8claim r" data-at="0.56"><span class="pill pill-claim">独立开源 · 非官方 · 非联名</span></div>
+        <div class="fishnote r" data-at="0.64">
+          <img class="fishnote-img" src="generic-fish.svg" alt="原创通用小鱼">
+          <div class="fishnote-txt">
+            <div class="fishnote-main">鱼塘友好 · 只读追更 <span>不替你的鱼发言，只帮你补课。</span></div>
+            <div class="fishnote-sub">只读追更 · 不评论 · 不艾特 · 不点赞 · 不关注</div>
+          </div>
+        </div>
+        <div class="b8legal r" data-at="0.74">原创示意动画 · 界面为示意并非实际录屏；<br>人物、UP 主、数据与摘要均为虚构演示，配乐为原创程序化合成；<br>未使用第三方角色美术；与哔哩哔哩、DeepSeek 及任何「大肥鱼」<br>角色/项目无隶属、授权或联名关系。</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="progress"><i id="progressFill"></i></div>
+</div>
+<script src="portrait.js"></script>
+</body>
+</html>

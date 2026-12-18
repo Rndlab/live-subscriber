@@ -401,3 +401,35 @@ b{font-weight:700}
 .cta-chips{position:absolute;left:0;right:0;top:646px;display:flex;justify-content:center;gap:14px}
 .cta-chips .pill{font-size:27px;height:52px;padding:0 24px}
 .cta-foot{position:absolute;left:0;right:0;top:734px;text-align:center;font-size:24px;color:#8FA0C0;line-height:1.6;white-space:nowrap}
+
+/* ================= 4b · 原创通用小鱼 / 非官方注记（轻量增补，不改主分镜） ================= */
+/* 统一说明：generic-fish.svg 为原创代码绘制；暖橙/青绿、圆点眼、无人类五官/服装/蓝发/鲸尾；不指向任何具体角色。 */
+.fish-hook{margin-top:14px;display:flex;align-items:center;gap:16px;height:96px}
+.fish-hook-img{width:158px;height:96px;flex:none;display:block;filter:drop-shadow(0 8px 18px rgba(255,150,70,.22))}
+.fish-hook-text{display:flex;flex-direction:column;gap:6px}
+.fish-hook-claim{font-size:27px;font-weight:800;color:#FFE2B8;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+.fish-hook-note{font-size:22px;font-weight:500;color:#93A6C6;line-height:1.3;white-space:nowrap}
+
+.s2-claim{margin-top:14px;display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 22px 0 10px;border-radius:999px;background:rgba(255,196,107,.11);border:1.5px solid rgba(255,196,107,.48);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.s2-claim img{width:44px;height:44px;flex:none;display:block}
+.s2-claim-main{font-size:29px;font-weight:800;color:#FFE2B8;line-height:1;white-space:nowrap;letter-spacing:.01em}
+.s2-claim-sep{width:1.5px;height:22px;background:rgba(255,196,107,.42);flex:none}
+.s2-claim-sub{font-size:23px;font-weight:600;color:#E7D6B8;line-height:1;white-space:nowrap}
+
+.fish-pond{position:absolute;right:120px;top:100px;display:flex;align-items:center;gap:24px;z-index:5}
+.fish-sticker{position:relative;width:132px;height:96px;flex:none}
+.fish-sticker img{display:block;width:132px;height:auto;margin-top:12px;filter:drop-shadow(0 8px 18px rgba(255,150,70,.24))}
+.fish-tag{position:absolute;right:-8px;top:38px;display:inline-block;background:#FFF3DC;color:#3A2A14;font-size:20px;font-weight:800;line-height:1;padding:5px 6px 5px 8px;border-radius:6px;letter-spacing:2px;transform:rotate(7deg);box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap}
+.fish-pond-text{display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.fish-pond-title{font-size:34px;font-weight:800;color:#FFE2B8;line-height:1.22;letter-spacing:.02em;white-space:nowrap}
+.fish-pond-line{font-size:28px;font-weight:700;color:#F7F9FF;line-height:1.34;margin-top:2px;white-space:nowrap}
+.fish-pond-sub{font-size:22px;font-weight:600;color:#A6B8D6;line-height:1.35;margin-top:3px;white-space:nowrap;letter-spacing:.01em}
+
+.cta-chips .pill-claim{background:rgba(255,196,107,.14);border:1.5px solid rgba(255,196,107,.62);color:#FFE2B8;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.cta-legal{position:absolute;left:0;right:0;top:784px;text-align:center;font-size:24px;font-weight:500;color:#A9B8D6;line-height:1.5;white-space:nowrap;letter-spacing:.3px}
+.cta-legal b{color:#FFE2B8;font-weight:700}
+.cta-legal .rel{color:#FFE2B8;font-weight:700}
+
+/* 4b: 仅让 S5 标题盒贴合文字宽度，使右上角小鱼声明条的碰撞检测以真实文字边界为准（不改变字形位置） */
+#s5 .h1{width:fit-content}
+
