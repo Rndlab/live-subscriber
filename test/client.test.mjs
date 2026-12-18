@@ -638,7 +638,7 @@ test('the stateful bottom button polls notifications, dismisses on click and hid
   expiryHarness.unmount();
 });
 
-test('the subscription picker searches Bilibili users and subscribes from a confirmed candidate', async () => {
+test('the unified subscription input searches Bilibili users and subscribes from a confirmed candidate', async () => {
   const definition = loadClientDefinition();
   const harness = interactiveReact();
   const client = definition.factory(() => harness.React);
@@ -670,22 +670,33 @@ test('the subscription picker searches Bilibili users and subscribes from a conf
   const status = { hasCredential: true, account: { mid: 1, uname: '测试账号' }, subscriptions: [] };
   const props = { t, ctx, status, refresh: async () => { refreshed.push(true); }, notify: (type, text) => notifications.push({ type, text }), goAccount: () => {} };
   const render = () => expandTree(harness.render(SubscriptionsTab, props));
+  const byId = (tree, id) => findNodes(tree, (node) => node.props?.id === id)[0];
   let tree = render();
-  const searchInput = findNodes(tree, (node) => node.props?.id === 'ls-add-username')[0];
-  const searchButton = findNodes(tree, (node) => node.props?.id === 'ls-search-users')[0];
-  assert.ok(searchInput && searchButton);
-  await searchButton.props.onClick();
+  const input = byId(tree, 'ls-add-query');
+  const submit = byId(tree, 'ls-add-submit');
+  assert.ok(input && submit);
+  assert.equal(byId(tree, 'ls-add-uid'), undefined, 'the separate UID input is gone');
+  assert.equal(byId(tree, 'ls-add-username'), undefined, 'the separate username input is gone');
+  assert.equal(byId(tree, 'ls-search-users'), undefined, 'the separate search button is gone');
+  assert.equal(findNodes(tree, (node) => node.type === 'input' && String(node.props?.id ?? '').startsWith('ls-add-')).length, 1, 'only one subscription input remains');
+  assert.ok(textOf(tree).includes('t:accountInputLabel'));
+  assert.ok(textOf(tree).includes('t:accountInputHint'));
+  assert.ok(textOf(submit).includes('t:addButton'), 'an empty input shows the add label until a keyword is typed');
+  await submit.props.onClick();
   assert.equal(rpcCalls.length, 0, 'an empty keyword is rejected before calling the Host');
-  assert.equal(notifications.at(-1).text, 't:searchUsernameRequired');
+  assert.equal(notifications.at(-1).text, 't:subsInputRequired');
 
-  searchInput.props.onChange({ target: { value: '露蒂丝' } });
+  input.props.onChange({ target: { value: '露蒂丝' } });
   tree = render();
-  await findNodes(tree, (node) => node.props?.id === 'ls-search-users')[0].props.onClick();
+  const searchSubmit = byId(tree, 'ls-add-submit');
+  assert.ok(textOf(searchSubmit).includes('t:searchButton'), 'a non-numeric query shows the search label');
+  searchSubmit.props.onClick();
+  await flush();
   assert.deepEqual(JSON.parse(JSON.stringify(rpcCalls[0])), { channel: '/live-subscriber', endpoint: 'subscriptions.search', payload: { keyword: '露蒂丝', page: 1 } });
   tree = render();
   assert.equal(nodesByClass(tree, 'ls-search-result').length, 2);
-  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522').length, 1);
-  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-777').length, 0, 'an already subscribed candidate shows a label instead of an add button');
+  assert.equal(byId(tree, 'ls-search-add-52522')?.props?.id, 'ls-search-add-52522');
+  assert.equal(byId(tree, 'ls-search-add-777'), undefined, 'an already subscribed candidate shows a label instead of an add button');
   assert.ok(textOf(tree).includes('t:searchResultsTitle'));
   assert.ok(textOf(tree).includes('UID 52522'));
   assert.ok(textOf(tree).includes('340000 t:searchFansLabel'));
@@ -693,21 +704,139 @@ test('the subscription picker searches Bilibili users and subscribes from a conf
   assert.ok(textOf(tree).includes('直播高能主播'));
   assert.ok(textOf(tree).includes('直播 & 聊天'));
   assert.ok(textOf(tree).includes('t:searchMoreHint'));
-  const treeWithSecondCandidate = tree;
-  assert.ok(textOf(treeWithSecondCandidate).includes('t:searchSubscribed'));
+  assert.ok(textOf(tree).includes('t:searchSubscribed'));
+
+  // Changing the single input invalidates the previous candidates immediately.
+  byId(tree, 'ls-add-query').props.onChange({ target: { value: '露蒂' } });
+  tree = render();
+  assert.equal(nodesByClass(tree, 'ls-search-result').length, 0, 'stale search results disappear when the query changes');
+  byId(tree, 'ls-add-query').props.onChange({ target: { value: '露蒂丝' } });
+  tree = render();
+  // Pressing Enter in the same input runs the same search action.
+  byId(tree, 'ls-add-query').props.onKeyDown({ key: 'Enter', preventDefault() {} });
+  await flush();
+  tree = render();
+  assert.deepEqual(rpcCalls.map((call) => call.endpoint), ['subscriptions.search', 'subscriptions.search']);
+  assert.deepEqual(JSON.parse(JSON.stringify(rpcCalls[1].payload)), { keyword: '露蒂丝', page: 1 });
+  assert.equal(nodesByClass(tree, 'ls-search-result').length, 2);
 
   const notificationsBeforeAdd = notifications.length;
-  await findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522')[0].props.onClick();
-  assert.deepEqual(rpcCalls.slice(1).map((call) => call.endpoint), ['subscriptions.add', 'sync']);
-  assert.equal(rpcCalls[1].payload.mid, 52522);
-  assert.equal(rpcCalls[1].payload.mode, 'keywords');
+  await byId(tree, 'ls-search-add-52522').props.onClick();
+  assert.deepEqual(rpcCalls.map((call) => call.endpoint), ['subscriptions.search', 'subscriptions.search', 'subscriptions.add', 'sync']);
   assert.equal(rpcCalls[2].payload.mid, 52522);
+  assert.equal(rpcCalls[2].payload.mode, 'keywords');
+  assert.equal(rpcCalls[3].payload.mid, 52522);
   assert.equal(refreshed.length, 2);
   assert.ok(notifications.some((item) => item.type === 'ok' && item.text.includes('t:subscriptionAdded')));
   assert.ok(!notifications.slice(notificationsBeforeAdd).some((item) => item.type === 'error'));
   tree = render();
-  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522').length, 0, 'the confirmed candidate is marked as subscribed after adding');
-  assert.ok(textOf(tree).includes('t:searchSubscribed'));
-  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-add-uid')[0].props.value, '');
+  assert.equal(nodesByClass(tree, 'ls-search-result').length, 0, 'candidates are cleared after a successful subscription');
+  assert.equal(byId(tree, 'ls-add-query').props.value, '');
+  harness.unmount();
+});
+
+test('the unified subscription input subscribes directly by numeric UID', async () => {
+  const definition = loadClientDefinition();
+  const harness = interactiveReact();
+  const client = definition.factory(() => harness.React);
+  const { SubscriptionsTab } = client.__test;
+  const t = (key) => `t:${key}`;
+  const rpcCalls = [];
+  const refreshed = [];
+  const notifications = [];
+  const ctx = {
+    get(name) {
+      if (name !== 'connection') return undefined;
+      return { rpc: { async call(channel, endpoint, payload) {
+        rpcCalls.push({ channel, endpoint, payload });
+        if (endpoint === 'subscriptions.add') return { ok: true, value: { mid: payload.mid, name: '测试 UP 主', filters: { mode: 'keywords', keywords: ['直播回放'], seasonId: null, includeDynamics: true } } };
+        if (endpoint === 'sync') return { ok: true, value: { checked: 1, dynamicsChecked: 0, added: 0, dynamicsAdded: 0, results: [{ mid: payload.mid, ok: true, added: 0, replayCollections: [] }] } };
+        throw new Error(`unexpected endpoint ${endpoint}`);
+      } } };
+    },
+  };
+  const status = { hasCredential: true, account: { mid: 1, uname: '测试账号' }, subscriptions: [] };
+  const props = { t, ctx, status, refresh: async () => { refreshed.push(true); }, notify: (type, text) => notifications.push({ type, text }), goAccount: () => {} };
+  const render = () => expandTree(harness.render(SubscriptionsTab, props));
+  const byId = (tree, id) => findNodes(tree, (node) => node.props?.id === id)[0];
+  let tree = render();
+  // A zero UID is rejected inside subscribe without calling the Host.
+  byId(tree, 'ls-add-query').props.onChange({ target: { value: '0' } });
+  tree = render();
+  assert.ok(textOf(byId(tree, 'ls-add-submit')).includes('t:addButton'), 'a numeric query shows the add label');
+  await byId(tree, 'ls-add-submit').props.onClick();
+  assert.equal(rpcCalls.length, 0);
+  assert.equal(notifications.at(-1).text, 't:invalidUid');
+  const notificationsBeforeSubscribe = notifications.length;
+  // A digit input is trimmed and subscribed directly, without a candidate search.
+  byId(tree, 'ls-add-query').props.onChange({ target: { value: ' 52522 ' } });
+  tree = render();
+  byId(tree, 'ls-add-query').props.onKeyDown({ key: 'Enter', preventDefault() {} });
+  await flush();
+  await flush();
+  assert.deepEqual(rpcCalls.map((call) => call.endpoint), ['subscriptions.add', 'sync']);
+  assert.equal(rpcCalls[0].channel, '/live-subscriber');
+  assert.deepEqual(JSON.parse(JSON.stringify(rpcCalls[0].payload)), { mid: 52522, mode: 'keywords', keywords: '直播回放, 录播, 直播录像, 直播实录, 字幕版, 全程回放', includeDynamics: true });
+  assert.equal(rpcCalls[1].payload.mid, 52522);
+  assert.equal(rpcCalls[1].payload.mode, 'new');
+  assert.equal(refreshed.length, 2);
+  assert.ok(notifications.some((item) => item.type === 'ok' && item.text.includes('t:subscriptionAdded')));
+  assert.ok(!notifications.slice(notificationsBeforeSubscribe).some((item) => item.type === 'error'));
+  tree = render();
+  assert.equal(byId(tree, 'ls-add-query').props.value, '');
+  assert.equal(byId(tree, 'ls-add-submit').props.disabled, false);
+  harness.unmount();
+});
+
+test('a superseded username search response does not overwrite the current candidates', async () => {
+  const definition = loadClientDefinition();
+  const harness = interactiveReact();
+  const client = definition.factory(() => harness.React);
+  const { SubscriptionsTab } = client.__test;
+  const t = (key) => `t:${key}`;
+  const pending = [];
+  const ctx = {
+    get(name) {
+      if (name !== 'connection') return undefined;
+      return { rpc: { call(channel, endpoint, payload) {
+        assert.equal(endpoint, 'subscriptions.search');
+        return new Promise((resolve) => { pending.push({ payload, resolve }); });
+      } } };
+    },
+  };
+  const status = { hasCredential: true, account: { mid: 1, uname: '测试账号' }, subscriptions: [] };
+  const props = { t, ctx, status, refresh: async () => {}, notify: () => {}, goAccount: () => {} };
+  const render = () => expandTree(harness.render(SubscriptionsTab, props));
+  const byId = (tree, id) => findNodes(tree, (node) => node.props?.id === id)[0];
+  const candidate = (mid, uname) => ({ mid, uname, face: '', fans: 1, videos: 1, sign: '', officialDesc: '', subscribed: false });
+  let tree = render();
+  byId(tree, 'ls-add-query').props.onChange({ target: { value: '露蒂丝' } });
+  tree = render();
+  void byId(tree, 'ls-add-submit').props.onClick();
+  await flush();
+  tree = render();
+  assert.equal(pending.length, 1);
+  assert.equal(byId(tree, 'ls-add-submit').props.disabled, true);
+  assert.ok(textOf(byId(tree, 'ls-add-submit')).includes('t:searching'));
+  // Editing the query cancels the in-flight search and re-enables the button.
+  byId(tree, 'ls-add-query').props.onChange({ target: { value: '露蒂' } });
+  tree = render();
+  assert.equal(byId(tree, 'ls-add-submit').props.disabled, false);
+  assert.ok(textOf(byId(tree, 'ls-add-submit')).includes('t:searchButton'));
+  byId(tree, 'ls-add-query').props.onKeyDown({ key: 'Enter', preventDefault() {} });
+  await flush();
+  assert.equal(pending.length, 2);
+  assert.equal(pending[1].payload.keyword, '露蒂');
+  pending[1].resolve({ ok: true, value: { keyword: '露蒂', page: 1, total: 1, items: [candidate(777, '露蒂丝二号')] } });
+  await flush();
+  tree = render();
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-777').length, 1);
+  // The first (stale) response arrives late and must be ignored.
+  pending[0].resolve({ ok: true, value: { keyword: '露蒂丝', page: 1, total: 1, items: [candidate(52522, '露蒂丝')] } });
+  await flush();
+  tree = render();
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-777').length, 1);
+  assert.equal(findNodes(tree, (node) => node.props?.id === 'ls-search-add-52522').length, 0, 'the stale response does not replace the latest candidates');
+  assert.equal(byId(tree, 'ls-add-submit').props.disabled, false);
   harness.unmount();
 });

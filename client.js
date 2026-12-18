@@ -38,15 +38,13 @@ window.__ModuleLoader__.load({
         roundupWeek: 'Weekly report', roundupMonth: 'Monthly report', aggregateSummaryTitle: 'Period summary', aggregatePointsTitle: 'Period highlights', aggregateSourcesTitle: 'Source daily reports', aggregateStatDays: 'Days with reports', viewMarkdownSource: 'View Markdown source',
         reportGenerated: 'Report generated.', viewReportFailed: 'Could not read the report.',
         subsTitle: 'Subscriptions', subsHint: 'After subscribing, only new uploads, standalone livestream-replay collections/lists, and (when enabled) creator dynamics are followed. “Backfill last 3 days” also fetches recent content and automatically generates or refreshes reports for its publication dates.',
-        addTitle: 'Add a subscription', uidLabel: 'Bilibili UID', uidPlaceholder: 'Numeric UID, e.g. 2', filterModeLabel: 'Which uploads to collect',
+        addTitle: 'Add a subscription', accountInputLabel: 'Bilibili UID or username', accountInputPlaceholder: 'Numeric UID (e.g. 2), or a username / nickname keyword', accountInputHint: 'A numeric UID adds that creator directly. A username or nickname keyword searches candidates: confirm the right account, then click “Subscribe”.', filterModeLabel: 'Which uploads to collect',
         modeKeywords: 'Match keywords', modeAll: 'All uploads', modeCollection: 'One collection only', keywordsLabel: 'Keywords (comma or line break separated)', seasonLabel: 'Collection ID',
         defaultKeywordsNote: 'Default keywords: 直播回放, 录播, 直播录像, 直播实录, 字幕版, 全程回放. Matches title, description, tags and category.',
         keywordsHint: 'Keywords are matched against title, description, tags and category.', collectionHint: 'Only uploads in this collection are collected; no keyword filtering.',
         autoReplayHint: '“Match keywords” and “All uploads” also check this creator’s standalone livestream-replay collections and lists, even when those replays are hidden from the upload list.',
-        addButton: 'Add subscription', adding: 'Adding…', subsEmpty: 'No subscriptions yet. Add a Bilibili UID to get started.', subsLoginNeeded: 'Sign in to Bilibili before adding or syncing subscriptions.',
-        searchByUsernameTitle: 'Or subscribe by Bilibili username', searchByUsernameHint: 'Search Bilibili creators by nickname or part of a nickname, confirm the right account, then subscribe using the rules above.',
-        searchByUsernameLabel: 'Bilibili username or keyword', searchByUsernamePlaceholder: 'Enter a Bilibili username or keyword',
-        searchButton: 'Search users', searching: 'Searching…', searchUsernameRequired: 'Please enter a Bilibili username or keyword to search.',
+        addButton: 'Add subscription', adding: 'Adding…', subsEmpty: 'No subscriptions yet. Enter a Bilibili UID or username above to subscribe.', subsLoginNeeded: 'Sign in to Bilibili before adding or syncing subscriptions.', subsInputRequired: 'Please enter a Bilibili UID or username.',
+        searchButton: 'Search creators', searching: 'Searching…',
         searchResultsTitle: 'Search results', searchTotalLabel: 'Found', searchCountUnit: 'matching creators', searchMoreHint: 'Only the first page of candidates is shown; enter a more exact username to narrow the list.',
         searchNoResults: 'No Bilibili creator matched this username search.', searchSubscribed: 'Subscribed', searchSubscribe: 'Subscribe',
         searchFansLabel: 'followers', searchVideosLabel: 'posts',
@@ -90,15 +88,13 @@ window.__ModuleLoader__.load({
         roundupWeek: '周报', roundupMonth: '月报', aggregateSummaryTitle: '周期摘要', aggregatePointsTitle: '周期要点', aggregateSourcesTitle: '来源日报', aggregateStatDays: '已生成日报', viewMarkdownSource: '查看 Markdown 源文',
         reportGenerated: '日报已生成。', viewReportFailed: '读取日报失败。',
         subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新内容：普通投稿、单独存放直播回放的合集与列表，以及收录开关开启时的 UP 主动态。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按发布日期生成或更新对应日期的日报。',
-        addTitle: '添加订阅', uidLabel: 'UP 主 UID', uidPlaceholder: '输入数字 UID，例如 2', filterModeLabel: '收录规则',
+        addTitle: '添加订阅', accountInputLabel: 'UP 主 UID 或用户名', accountInputPlaceholder: '输入数字 UID（如 2），或用户名 / 昵称关键词', accountInputHint: '输入数字 UID 并添加会直接订阅；输入用户名或昵称关键词会搜索候选，确认是目标账号后再点「订阅」。', filterModeLabel: '收录规则',
         modeKeywords: '按关键词识别', modeAll: '收录全部投稿', modeCollection: '只跟指定合集', keywordsLabel: '关键词（逗号或换行分隔）', seasonLabel: '合集 ID',
         defaultKeywordsNote: '默认关键词：直播回放、录播、直播录像、直播实录、字幕版、全程回放。匹配标题、简介、标签和分区。',
         keywordsHint: '关键词会匹配标题、简介、标签和分区。', collectionHint: '只收录这个合集里的投稿，不再按关键词筛选。',
         autoReplayHint: '“按关键词识别”和“收录全部投稿”还会自动检查该 UP 主单独存放直播回放的合集与列表，即使回放不显示在普通投稿里。',
-        addButton: '添加订阅', adding: '正在添加…', subsEmpty: '还没有订阅。添加一个 B 站 UID 吧。', subsLoginNeeded: '登录 B 站后才能添加和同步订阅。',
-        searchByUsernameTitle: '或按 B 站用户名订阅', searchByUsernameHint: '输入 UP 主昵称或昵称的一部分搜索候选，确认是正确账号后，沿用上方的收录规则点击订阅。',
-        searchByUsernameLabel: 'B 站用户名或关键词', searchByUsernamePlaceholder: '输入 UP 主昵称或关键词',
-        searchButton: '搜索用户', searching: '正在搜索…', searchUsernameRequired: '请输入要搜索的 B 站用户名或关键词。',
+        addButton: '添加订阅', adding: '正在添加…', subsEmpty: '还没有订阅。在上方输入 UP 主 UID 或用户名吧。', subsLoginNeeded: '登录 B 站后才能添加和同步订阅。', subsInputRequired: '请输入 UP 主 UID 或用户名。',
+        searchButton: '搜索 UP 主', searching: '正在搜索…',
         searchResultsTitle: '搜索结果', searchTotalLabel: '找到', searchCountUnit: '位匹配用户', searchMoreHint: '仅显示第一页候选；请输入更准确的用户名缩小范围。',
         searchNoResults: '没有找到匹配的 B 站用户，请换个关键词试试。', searchSubscribed: '已订阅', searchSubscribe: '订阅',
         searchFansLabel: '粉丝', searchVideosLabel: '投稿',
@@ -784,31 +780,41 @@ window.__ModuleLoader__.load({
 
     function SubscriptionsTab({ t, ctx, status, refresh, notify, goAccount }) {
       const loggedIn = Boolean(status.hasCredential && status.account && !status.account.needsRelogin);
-      const [mid, setMid] = useState('');
+      const [query, setQuery] = useState('');
       const [mode, setMode] = useState('keywords');
       const [keywords, setKeywords] = useState(DEFAULT_KEYWORDS.join(', '));
       const [seasonId, setSeasonId] = useState('');
       const [includeDynamics, setIncludeDynamics] = useState(true);
       const [addingKey, setAddingKey] = useState(null);
       const [busyMid, setBusyMid] = useState(null);
-      const [searchName, setSearchName] = useState('');
       const [searching, setSearching] = useState(false);
       const [searchResult, setSearchResult] = useState(null);
       const searchSeq = useRef(0);
       const adding = addingKey !== null;
+      const trimmedQuery = String(query).trim();
+      // Pure digits are a UID; anything else is a username / nickname keyword to search.
+      const isUidQuery = /^\d+$/.test(trimmedQuery);
+
+      const invalidateSearch = () => {
+        searchSeq.current += 1;
+        setSearchResult(null);
+        setSearching(false);
+      };
+
+      const onQueryChange = (event) => {
+        setQuery(event.target.value);
+        invalidateSearch();
+      };
 
       const subscribe = async (cleanMid, busyKey) => {
         const clean = String(cleanMid ?? '').trim();
-        if (!/^\d+$/.test(clean) || Number(clean) <= 0) { notify('error', t('invalidUid')); return; }
+        if (!/^\d+$/.test(clean) || !Number.isSafeInteger(Number(clean)) || Number(clean) <= 0) { notify('error', t('invalidUid')); return; }
         if (mode === 'collection' && !/^\d+$/.test(String(seasonId).trim())) { notify('error', t('invalidSeason')); return; }
         setAddingKey(busyKey);
         try {
           const sub = await rpcCall(ctx, 'subscriptions.add', { mid: Number(clean), mode, keywords: mode === 'keywords' ? keywords : undefined, seasonId: mode === 'collection' ? seasonId.trim() : undefined, includeDynamics });
-          setMid('');
-          setSearchResult((previous) => previous ? {
-            ...previous,
-            items: previous.items.map((item) => Number(item.mid) === Number(sub.mid) ? { ...item, subscribed: true } : item),
-          } : previous);
+          setQuery('');
+          invalidateSearch();
           notify('ok', `${t('subscriptionAdded')} ${sub.name || `UID ${sub.mid}`}`);
           await refresh({ silent: true });
           try {
@@ -820,12 +826,10 @@ window.__ModuleLoader__.load({
         finally { setAddingKey(null); }
       };
 
-      const onAdd = () => subscribe(mid, 'uid');
-
       const onSearch = async () => {
         if (!loggedIn) return;
-        const keyword = String(searchName).trim();
-        if (!keyword) { notify('error', t('searchUsernameRequired')); return; }
+        const keyword = String(query).trim();
+        if (!keyword) { notify('error', t('subsInputRequired')); return; }
         const seq = ++searchSeq.current;
         setSearching(true);
         try {
@@ -836,6 +840,13 @@ window.__ModuleLoader__.load({
         } finally {
           if (seq === searchSeq.current) setSearching(false);
         }
+      };
+
+      const onSubmitQuery = () => {
+        if (!loggedIn || adding || searching) return;
+        if (!trimmedQuery) { notify('error', t('subsInputRequired')); return; }
+        if (isUidQuery) { void subscribe(trimmedQuery, 'uid'); return; }
+        void onSearch();
       };
 
       const onSync = async (sub, syncMode) => {
@@ -872,7 +883,7 @@ window.__ModuleLoader__.load({
             item.subscribed
               ? h('span', { className: 'ls-chip' }, t('searchSubscribed'))
               : h('button', {
-                id: `ls-search-add-${item.mid}`, type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || !loggedIn,
+                id: `ls-search-add-${item.mid}`, type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || searching || !loggedIn,
                 onClick: () => subscribe(item.mid, `candidate:${item.mid}`),
               }, addingKey === `candidate:${item.mid}` ? t('adding') : t('searchSubscribe'))));
           searchPanel = h('div', { className: 'ls-search-results' }, heading, more, rows);
@@ -884,25 +895,19 @@ window.__ModuleLoader__.load({
           h('button', { type: 'button', className: 'ls-btn', onClick: goAccount }, t('goAccount'))) : null,
         h('div', { className: 'ls-card' },
           h('h2', { className: 'ls-heading' }, t('addTitle')),
-          h('label', { className: 'ls-label', htmlFor: 'ls-add-uid' }, t('uidLabel')),
-          h('input', { id: 'ls-add-uid', className: 'ls-input', style: { maxWidth: 280 }, value: mid, inputMode: 'numeric', placeholder: t('uidPlaceholder'), onChange: (event) => setMid(event.target.value) }),
+          h('label', { className: 'ls-label', htmlFor: 'ls-add-query' }, t('accountInputLabel')),
+          h('div', { className: 'ls-row', style: { alignItems: 'center' } },
+            h('input', {
+              id: 'ls-add-query', className: 'ls-input', style: { maxWidth: 360 }, value: query,
+              placeholder: t('accountInputPlaceholder'), onChange: onQueryChange,
+              onKeyDown: (event) => { if (event.key === 'Enter') { event.preventDefault(); onSubmitQuery(); } },
+            }),
+            h('button', { id: 'ls-add-submit', type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || searching || !loggedIn, onClick: onSubmitQuery },
+              adding ? t('adding') : searching ? t('searching') : isUidQuery || !trimmedQuery ? t('addButton') : t('searchButton'))),
+          h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('accountInputHint')),
           h('div', { style: { marginTop: 10 } },
             h(FilterFieldSet, { t, idPrefix: 'ls-add', mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics })),
-          h('div', { style: { marginTop: 12 } },
-            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || !loggedIn, onClick: onAdd }, adding ? t('adding') : t('addButton'))),
-          h('div', { style: { marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--dsw-alias-border-l1)' } },
-            h('h3', { className: 'ls-section-title' }, t('searchByUsernameTitle')),
-            h('p', { className: 'ls-muted', style: { margin: '0 0 8px' } }, t('searchByUsernameHint')),
-            h('label', { className: 'ls-label', htmlFor: 'ls-add-username' }, t('searchByUsernameLabel')),
-            h('div', { className: 'ls-row', style: { alignItems: 'center' } },
-              h('input', {
-                id: 'ls-add-username', className: 'ls-input', style: { maxWidth: 300 }, value: searchName,
-                placeholder: t('searchByUsernamePlaceholder'), onChange: (event) => setSearchName(event.target.value),
-                onKeyDown: (event) => { if (event.key === 'Enter') { event.preventDefault(); void onSearch(); } },
-              }),
-              h('button', { id: 'ls-search-users', type: 'button', className: 'ls-btn', disabled: searching || !loggedIn, onClick: onSearch },
-                searching ? t('searching') : t('searchButton'))),
-            searchPanel),
+          searchPanel ? h('div', { style: { marginTop: 12 } }, searchPanel) : null,
           h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('subsHint'))),
         h('h2', { className: 'ls-heading', style: { marginTop: 18 } }, t('subsTitle')),
         subscriptions.length ? subscriptions.map((sub) => h(SubscriptionCard, { key: sub.mid, t, ctx, sub, refresh, notify, loggedIn, busyMid, onSync }))

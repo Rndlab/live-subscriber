@@ -2,14 +2,14 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 B 站 UP 主订阅与直播日报插件。
 
-> **状态：`0.3.7-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、UID 与 B 站用户名搜索（确认候选后订阅）、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及由底部栏徽标打开的日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片、v2 本地数据存储和 DSH 内底部栏通知。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、用户名搜索、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
+> **状态：`0.3.8-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、统一订阅输入框（数字 UID 直接订阅、用户名/昵称搜索候选确认后订阅）、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及由底部栏徽标打开的日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片、v2 本地数据存储和 DSH 内底部栏通知。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、用户名搜索、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
 
 需求与边界见 [`docs/requirements.md`](docs/requirements.md)。
 
 ## 它能做什么
 
 - **B 站扫码登录**：用 B 站手机 App 扫码确认。Cookie 只写入本机 DSH 凭据库，通过 B 站自身的 refresh 流程尽量保持登录；刷新失败会提示重新扫码。
-- **订阅 UP 主**：输入数字 UID，或输入 B 站用户名/昵称关键词搜索候选后确认订阅。搜索结果会展示头像、昵称、UID、粉丝数、投稿数、认证与简介，并标明是否已订阅；候选不是订阅，需点击确认（或选用工具 `action=search` 后再带 `mid` 添加）。按用户名直接添加仅在唯一完全同名时成功，重名时请先确认 UID。支持三种投稿规则：
+- **订阅 UP 主**：订阅页只提供一个输入框：填入数字 UID 直接订阅；填入 B 站用户名/昵称关键词则搜索候选，确认后再订阅。搜索结果会展示头像、昵称、UID、粉丝数、投稿数、认证与简介，并标明是否已订阅；候选不是订阅，需点击确认（或选用工具 `action=search` 后再带 `mid` 添加）。按用户名直接添加仅在唯一完全同名时成功，重名时请先确认 UID。支持三种投稿规则：
   - 按关键词识别（默认：`直播回放`、`录播`、`直播录像`、`直播实录`、`字幕版`、`全程回放`，匹配标题、简介、标签和分区）；同时自动检查该 UP 主的直播回放合集/列表（例如单独的“直播回放”列表），其中的回放不需要再次命中关键词；
   - 收录全部投稿（普通投稿视频也会进入日报）；同样自动检查直播回放合集/列表；
   - 只跟指定合集（seasonId）；只检查所选合集，不自动发现其他合集/列表。
@@ -53,7 +53,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 
 1. 点击消息输入区下方空闲的 `Live Subscriber` 胶囊（正在滚动通知时先点击停止，再点击一次）；
 2. 进入「账号」页获取二维码并用 B 站 App 扫码确认；
-3. 进入「订阅」页添加 UID，或搜索 B 站用户名并确认候选后添加；可按需关闭「收录 UP 主动态」，或选择「收录全部投稿」/「指定合集」；
+3. 进入「订阅」页，在同一个输入框填入 UID 直接添加，或填入 B 站用户名/昵称关键词搜索并确认候选后添加；可按需关闭「收录 UP 主动态」，或选择「收录全部投稿」/「指定合集」；
 4. 进入「日报」页查看/生成昨天的日报，也可以选择更早的日期或今天（截至生成时刻）。
 
 ## 数据、隐私与安全
@@ -87,7 +87,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 
 ### 订阅页
 
-- 先登录 B 站，再输入数字 UID，或输入 B 站用户名/昵称关键词点击「搜索用户」。候选会显示头像、昵称、UID、认证、粉丝数、投稿数、简介与已订阅状态；确认是目标后点击候选旁的「订阅」，按表单当前筛选规则添加。已订阅的候选不会重复添加。
+- 先登录 B 站，在订阅页唯一的输入框里填入数字 UID 或用户名/昵称关键词。纯数字 UID 会直接添加订阅并开始首次追新；关键词则由「搜索 UP 主」搜索候选。候选会显示头像、昵称、UID、认证、粉丝数、投稿数、简介与已订阅状态；确认是目标后点击候选旁的「订阅」，按表单当前筛选规则添加。已订阅的候选不会重复添加。
 - 用户名搜索受 B 站接口风控影响，可能暂时限流；会给出可重试的提示。直接按用户名添加（工具 `action=add` 的 `username`）仅当搜索结果中只有一个完全同名账号时成功；出现同名或没有完全匹配时会提示先搜索确认，不会自动挑选相似候选。
 - 可勾选/取消「收录 UP 主动态」（默认开启，独立于投稿规则）。
 - 关键词规则匹配标题、简介、标签与分区；添加订阅时使用默认关键词或你填写的关键词。
@@ -128,10 +128,10 @@ npm install
 npm test          # node --test
 ```
 
-当前 5 个测试文件共 54 个测试，全部通过：
+当前 5 个测试文件共 56 个测试，全部通过：
 
 - `test/manifest.test.mjs`：manifest、loader patch、双语元数据、图标、Host 导出与关键静态约束；
-- `test/client.test.mjs`：Client 模块注册、词典、槽位、界面行为、订阅对象头像/加粗提及、结构化周/月报渲染、视频总结/标题速览与动态卡片默认折叠、底部栏通知滚动/点击停止/30 秒到期、用户名搜索候选与确认订阅及防回归约束；
+- `test/client.test.mjs`：Client 模块注册、词典、槽位、界面行为、订阅对象头像/加粗提及、结构化周/月报渲染、视频总结/标题速览与动态卡片默认折叠、底部栏通知滚动/点击停止/30 秒到期、统一订阅输入框的 UID 直接订阅、用户名搜索候选与确认订阅、候选防竞态及防回归约束；
 - `test/bilibili.test.mjs`：WBI 签名、二维码登录与刷新、投稿/合集/回放目录/回放列表/UP 主动态解析、公开直播状态解析、B 站用户名搜索与限流错误、字幕选择与解析、Cookie 刷新等逻辑；
 - `test/service.test.mjs`：日期/筛选/字幕摘要与标题速览解析、登录持久化、用户名搜索标记与唯一完全同名订阅、订阅与追新/回填、自动发现回放合集/列表与容错、动态同步与开关、Cookie 刷新、日报生成（含今天）与缓存、回填自动生成日报、无字幕标题速览/失败降级与字幕退避重试、v2 数据迁移、日报导出与周报/月报聚合、通知开关/队列/基线/直播与内容轮询等；
 - `test/host.test.mjs`：Host 实际注册 RPC、4 个工具、skill、错误封装、通知后台轮询与 disposer 清理。
@@ -197,12 +197,13 @@ live-subscriber/
 - [x] DSH 内底部栏通知：开播、新投稿与 UP 主动态提醒，原位滚动，点击或 30 秒停止，账号页开关可关闭
 - [x] 移除插件在 DSH 左侧栏的入口；页面只通过空闲的底部栏 `Live Subscriber` 徽标打开
 - [x] B 站用户名搜索候选并确认订阅（同时保留 UID 订阅）；底部胶囊空闲时仅显示 `Live Subscriber`，不再附“打开日报”
+- [x] 订阅页合并为单一输入框：数字 UID 直接订阅，用户名/昵称关键词搜索候选后确认订阅
 - [ ] 版本发布流程（npm / GitHub Release）
 - [ ] GitHub Actions CI（推送 workflow 文件需要带 `workflow` scope 的 gh 授权）
 
 ## English
 
-**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating illustrated daily and weekly/monthly reports. Version `0.3.7-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; UID subscriptions, plus Bilibili username search with candidate confirmation and subscription using the chosen creator's UID, with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); ordinary uploads and creator dynamics (on by default and independently switchable, shown as original text/images rather than individually summarized); manual sync and backfill; and video summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. Videos without usable subtitles are still reported as “no usable subtitles”, and the plugin generates a natural 20–60-character “title brief” using only the title, uploader and duration with the current default model, labelled “Title brief (based on title and duration)” in the UI and exports; the brief summarizes the title and duration conversationally without stock disclaimers or invented details, and remains distinct from a subtitle summary. These videos are retried with 30-minute, 2-hour, 6-hour, 24-hour and 48-hour backoff whenever the user triggers sync/report generation, pause after five failed automatic attempts, can be retried immediately by regenerating that day's report, and refresh the existing report with a full subtitle summary when subtitles appear. Reports accept today or any past date (never the future) by `pubdate` in Asia/Shanghai; backfill automatically creates or refreshes the report for each affected natural day. In daily and weekly/monthly reports, mentioned subscribers appear with a small circular avatar and a bold name (common short names map to the same avatar); weekly/monthly roundups render as structured cards while the Markdown remains downloadable. Individual video summaries, subtitle-less title briefs and dynamic cards are collapsed by default, with the title, author and status kept visible and keyboard-accessible expand controls; the overview and weekly/monthly digest stay expanded. Daily reports can be exported as Markdown, and existing daily reports can be aggregated into weekly (Monday–Sunday) or monthly summaries. Storage v2 keeps an index in `state.json` and one shard per report date under `reports/`, migrating `data.json` to `data.v1.json.bak` on first load. A DSH-only notification ticker in the existing composer badge scrolls brief alerts for new uploads, creator dynamics and subscribed livestreams; clicking stops the alert immediately, alerts stop after 30 seconds, and an account-page switch disables notifications. Polling runs in the background only for notifications (about 60 seconds for public live status and 3 minutes for content while signed in); the first poll is a baseline, and notification polling never fetches subtitles, calls a model or generates reports. The plugin deliberately registers no left-sidebar entry. Its page (reports, subscriptions, account) is opened from the idle composer-dock badge, which reads only `Live Subscriber` (there is no "open reports" suffix), alongside the badge ticker, four tools and the bundled skill; clicking the badge while it is scrolling a notification only stops that alert, so a later click on the idle badge opens the page. Cookies live in the DSH credential store, never in business data, UI responses, or tool output. `npm install` then `npm test` runs 54 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, and there is no scheduled report generation, system-level or external notification delivery, or danmaku support yet. Real-account login, replay-collection sync/backfill, subtitle retrieval, real-model summarization and dynamics sync have been exercised end to end. Full details and documented limitations are in Chinese above.
+**Live Subscriber** is a DeepSeek Harness plugin for following Bilibili creators and generating illustrated daily and weekly/monthly reports. Version `0.3.8-demo` supports QR sign-in with a locally stored, auto-refreshed Bilibili session; one subscription input where a numeric UID subscribes directly and a Bilibili username or nickname keyword searches candidates for confirmation and subscription using the chosen creator's UID, with keyword, all-uploads, or collection filters (keyword/all modes also auto-check a creator's standalone livestream-replay collections and lists); ordinary uploads and creator dynamics (on by default and independently switchable, shown as original text/images rather than individually summarized); manual sync and backfill; and video summaries built only from Bilibili-provided Chinese subtitles (AI/ASR first, existing CC as fallback) using the current DSH default model. It never performs local ASR or downloads video/audio. Videos without usable subtitles are still reported as “no usable subtitles”, and the plugin generates a natural 20–60-character “title brief” using only the title, uploader and duration with the current default model, labelled “Title brief (based on title and duration)” in the UI and exports; the brief summarizes the title and duration conversationally without stock disclaimers or invented details, and remains distinct from a subtitle summary. These videos are retried with 30-minute, 2-hour, 6-hour, 24-hour and 48-hour backoff whenever the user triggers sync/report generation, pause after five failed automatic attempts, can be retried immediately by regenerating that day's report, and refresh the existing report with a full subtitle summary when subtitles appear. Reports accept today or any past date (never the future) by `pubdate` in Asia/Shanghai; backfill automatically creates or refreshes the report for each affected natural day. In daily and weekly/monthly reports, mentioned subscribers appear with a small circular avatar and a bold name (common short names map to the same avatar); weekly/monthly roundups render as structured cards while the Markdown remains downloadable. Individual video summaries, subtitle-less title briefs and dynamic cards are collapsed by default, with the title, author and status kept visible and keyboard-accessible expand controls; the overview and weekly/monthly digest stay expanded. Daily reports can be exported as Markdown, and existing daily reports can be aggregated into weekly (Monday–Sunday) or monthly summaries. Storage v2 keeps an index in `state.json` and one shard per report date under `reports/`, migrating `data.json` to `data.v1.json.bak` on first load. A DSH-only notification ticker in the existing composer badge scrolls brief alerts for new uploads, creator dynamics and subscribed livestreams; clicking stops the alert immediately, alerts stop after 30 seconds, and an account-page switch disables notifications. Polling runs in the background only for notifications (about 60 seconds for public live status and 3 minutes for content while signed in); the first poll is a baseline, and notification polling never fetches subtitles, calls a model or generates reports. The plugin deliberately registers no left-sidebar entry. Its page (reports, subscriptions, account) is opened from the idle composer-dock badge, which reads only `Live Subscriber` (there is no "open reports" suffix), alongside the badge ticker, four tools and the bundled skill; clicking the badge while it is scrolling a notification only stops that alert, so a later click on the idle badge opens the page. Cookies live in the DSH credential store, never in business data, UI responses, or tool output. `npm install` then `npm test` runs 56 hermetic tests. This is a demo: live Bilibili APIs and risk controls may change, and there is no scheduled report generation, system-level or external notification delivery, or danmaku support yet. Real-account login, replay-collection sync/backfill, subtitle retrieval, real-model summarization and dynamics sync have been exercised end to end. Full details and documented limitations are in Chinese above.
 
 ## License
 

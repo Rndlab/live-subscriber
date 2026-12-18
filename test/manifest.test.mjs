@@ -30,7 +30,7 @@ function publishedFiles(entry) {
 
 test('manifest describes the Live Subscriber demo bundle', () => {
   assert.equal(pkg.name, 'live-subscriber');
-  assert.equal(pkg.version, '0.3.7-demo');
+  assert.equal(pkg.version, '0.3.8-demo');
   assert.match(pkg.description, /Bilibili/i);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');
