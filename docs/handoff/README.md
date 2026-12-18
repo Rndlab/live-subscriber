@@ -1,6 +1,6 @@
 # Live Subscriber 团队交接索引（2026-12-19 最新 · 登录引导 + v3 真实录屏宣传片）
 
-> 生成时间：2026-12-19 00:42（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
+> 生成时间：2026-12-19 00:47（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
 > **当前状态：第二轮用户需求已完成并进入本地收尾——未登录引导已实现并装机联调；真实界面录屏的 v3 16:9 宣传片已交付；lead 已终验并做本地提交；尚未推 GitHub；发布仍为 NO-GO（`private: true` / `0.3.8-demo` / 未 npm publish）。**
 
 ## 0. 先读这几份（权威顺序）
@@ -36,7 +36,7 @@
   - **v3 9:16 本轮不做/不交付**；旧 4b 9:16 仅归档在 `promo/out/archive-4b/`（本地忽略），不得当 v3。旧 4b 两版 mp4 与旧封面哈希全部失效。
   - 录屏证据：`promo/recordings/` 仅本地保留（raw 含私有侧栏/未遮昵称，绝不外传）；`promo/verify/v3/`、`promo/checks/`、`promo/src/v3/`、`promo/scripts/*v3*` 随提交留证。
 - **增长文档（growth-ops）**：`docs/growth/**` 6 份补入 v3 最终回执与实录事实；新增 `video-brief-v3.md`；所有对外动作/渠道/标题/发布仍为**待用户逐项授权的建议**，本轮未执行任何外部动作（无小红书渠道/文案）。
-- **Git / 发布**：lead 已把全部改动做**本地提交** `PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`），本地分支 `feature/login-guidance-promo-v3` 指向同一提交（随后仅回填提交 SHA 的文档收尾提交为当前 HEAD，见 §5）；**未 push**（本环境无可用 GitHub 凭据；远端 `origin/main` 仍 `369e37a`）。**未 npm publish、未 GitHub Release、未任何平台发布/互动**；`private: true`、`0.3.8-demo` 未变；**发布结论 NO-GO**（详见 §4/§5 与 release-readiness §10）。
+- **Git / 发布**：lead 已把全部改动做**本地提交** `719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，`719a4e3`），本地分支 `feature/login-guidance-promo-v3` 指向同一提交；随后仅回填 C1 SHA 与最终时间戳的文档收尾提交 C2 为当前 HEAD（`git log -1` 核对），见 §5；**未 push**（本环境无可用 GitHub 凭据；远端 `origin/main` 仍 `369e37a`）。**未 npm publish、未 GitHub Release、未任何平台发布/互动**；`private: true`、`0.3.8-demo` 未变；**发布结论 NO-GO**（详见 §4/§5 与 release-readiness §10）。
 
 ## 2. 各工作线最终状态
 
@@ -77,7 +77,7 @@
 
 ## 5. Git / 推送 / 恢复
 
-- **基线**：`76804b5`（12-18 第二轮交接完成，父 `369e37a`）。**本轮提交**：`PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`），父 `76804b5`；`main` 与本地分支 `feature/login-guidance-promo-v3` 指向同一提交（随后仅回填实际提交 SHA 的文档收尾提交为当前 HEAD，以 `git log -1` 为准）；提交后工作树 clean。
+- **基线**：`76804b5`（12-18 第二轮交接完成，父 `369e37a`）。**本轮主交付提交 C1**：`719a4e36fa92b46244e38bd02f64f8740de0e626`（`719a4e3`，`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`），父 `76804b5`；`main` 与本地分支 `feature/login-guidance-promo-v3` 均指向 C1。**当前 HEAD 为 C2**：仅回填 C1 完整 SHA 与最终时间戳的文档收尾提交（`docs: record final handoff commit for 0.3.8-demo`，父 `719a4e3`），以 `git log -1` 为准；提交后工作树 clean、`promo/recordings`、`promo/out`、`promo/.tools` 仍被忽略。
 - **未推送**：本环境无可用 GitHub 凭据（`git push --dry-run` 会触发设备登录；已确认不可非交互使用），本轮未再尝试推送；`origin/main` 仍 `369e37a`。有凭据环境恢复：`git push origin main feature/login-guidance-promo-v3`（先 `git log -1` 核对提交）。
 - **忽略物（仅本机）**：`promo/recordings/`（约 130 MiB，raw+clips+stills+logs）、`promo/out/`（约 1.9 GiB 中间产物/旧 4b 归档/lead 审片帧）、`promo/.tools/`（ffmpeg/ffprobe/node 工具）、`node_modules/`。`.gitignore` 已包含这些项。提交包含 `promo/verify/v3/`、`promo/src/v3/`、`promo/scripts/*v3*`、两版封面与最终 mp4，以及 `promo/checks/`、`promo/README.md`、`promo/storyboard-v3.md` 等。
 - **账号状态**：真实登录与数据在本机 `~/.dsh/live-subscriber/`；如后续演示/他人使用，勿把该目录或 raw/未遮素材提交或外发。B 站登录 Cookie 在 DSH 凭据库，不在仓库/业务数据。

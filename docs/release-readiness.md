@@ -280,5 +280,5 @@
 ### 10.4 结论与提交
 
 - **发布结论仍为 NO-GO**：上述限制未闭合前不得 npm publish / GitHub Release / 平台发布。本轮完成的是本地产品改动、本机安装与真实联调、v3 16:9 成片与交接收尾。
-- **本地提交**：主交付提交 C1 = `PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`）；随后仅回填 C1 SHA/最终时间戳的交接文档收尾提交 C2 为当前 HEAD（`git log -1` 核对）；`main` 与本地分支 `feature/login-guidance-promo-v3` 均指向当前 HEAD；**未推送**，`origin/main` 仍 `369e37a`。详见 [2026-12-19 续作与交接快照](handoff/2026-12-19-resume-checkpoint.md) 与 `docs/handoff/2026-12-19-team-state-v3.json`。
+- **本地提交**：主交付提交 C1 = `719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`）；随后仅回填 C1 SHA/最终时间戳的交接文档收尾提交 C2 为当前 HEAD（`git log -1` 核对）；`main` 与本地分支 `feature/login-guidance-promo-v3` 均指向 C1，当前 HEAD 为仅回填 C1 SHA/最终时间戳的 C2 文档收尾提交；**未推送**，`origin/main` 仍 `369e37a`。详见 [2026-12-19 续作与交接快照](handoff/2026-12-19-resume-checkpoint.md) 与 `docs/handoff/2026-12-19-team-state-v3.json`。
 - **复现入口**：开发/测试见 README“开发与测试”；v3 成片重建/验收见 `promo/README.md`、`promo/storyboard.md`；真实录屏流程与限制见 `promo/recordings/README.md`、`AUDIT.md`（本地保留）；登录引导性能/边界见 `docs/qa/login-guidance-performance.md`。

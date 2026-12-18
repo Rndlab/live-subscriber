@@ -118,7 +118,7 @@
 ## 7. Git 与本地提交
 
 - 基线：`76804b5`（`chore: complete team handoff for 0.3.8-demo`）。
-- 本轮主交付提交 C1：`PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`）；本地分支 `feature/login-guidance-promo-v3` 与 `main` 指向 C1。随后仅回填 C1 SHA/最终时间戳的交接文档收尾提交 C2 为当前 HEAD（`git log -1` 核对；不在文件内自引用）。**仅本地 commit，未 push**；`origin/main` 仍为 `369e37a`。
+- 本轮主交付提交 C1：`719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`）；本地分支 `feature/login-guidance-promo-v3` 与 `main` 指向 C1。随后仅回填 C1 SHA/最终时间戳的交接文档收尾提交 C2 为当前 HEAD（`git log -1` 核对；不在文件内自引用）。**仅本地 commit，未 push**；`origin/main` 仍为 `369e37a`。
 - 提交范围：运行时（`client.js`、`lib/service.js`）、测试（`test/client.test.mjs`、`test/host.test.mjs`）、README、`docs/qa/`、`docs/growth/**` v3 增补、`docs/handoff/**` 本轮交接文件、`docs/release-readiness.md` §10、`.gitignore`、`promo/**` 的 v3 源文件/脚本/成片/两版封面/检查/verify 证据与 README/storyboard；**排除** `promo/recordings/**`（全部仅本地）、`promo/out/**`（本地中间产物/审片帧/旧 4b）、`promo/.tools/`、`node_modules`。
 - 未提交/未发布/未对外：无 npm publish、无 GitHub Release、无 GitHub push、无平台发布、无外部互动（点赞/评论/关注/私信均无）；e2e 未重跑。
 
