@@ -1,0 +1,502 @@
+{
+  "kind": "factcheck-v3",
+  "generatedAt": "2026-12-18T16:41:51.185Z",
+  "ok": true,
+  "failed": [],
+  "overlayCopy": {
+    "chars": 520,
+    "forbiddenHits": []
+  },
+  "required": [
+    {
+      "scope": "film",
+      "s": "非官方 · 非联名",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "大肥鱼贴图由用户提供，仅作装饰",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "不代表官方、联名或代言",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "npm 搜索",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "live-subscriber",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "安装到 DeepSeek Harness",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "开源",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "MIT",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "GitHub: Rndlab/live-subscriber",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "关注的 UP 主，又更新了。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "可你还没时间看。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "把关注的 UP 主，变成",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "每日图文日报",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "慢慢看，也不错过。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "关注的更新，都会整理好。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "打开，就是日报。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "点底部 Live Subscriber 徽标，打开面板。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "搜名字，订阅 UP 主。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "输入 UP 主名字，搜一搜。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "认准头像和 UID，点「订阅」。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "订阅成功，出现在管理列表里。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "每天一份图文日报。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "点一下「生成日报」，等它整理。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "日报已生成，更新的内容都在这里。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "展开总结，摘要和要点一眼看清。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "亮点还标了时间点，回看更方便。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "一周的日报，汇总成周报。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "把一周的日报，汇总成周报。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "周期摘要、要点、来源都在一页。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "把关注的 UP 主，",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "变成每日图文日报。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "搜名字订阅 · 每天一份图文日报",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "npm 搜索",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "live-subscriber",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "安装到 DeepSeek Harness",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "非官方 · 非联名",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "大肥鱼贴图由用户提供，仅作装饰",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "不代表官方、联名或代言",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "GitHub: Rndlab/live-subscriber",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "开源 · MIT",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "非官方 · 非联名",
+      "must": "info",
+      "ok": false
+    },
+    {
+      "scope": "docs",
+      "s": "大肥鱼贴图由用户提供，仅作装饰",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "不代表官方、联名或代言",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "npm 搜索 live-subscriber",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "真实录屏",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "R0_open_panel_main_masked.mp4",
+      "must": "info",
+      "ok": false
+    },
+    {
+      "scope": "docs",
+      "s": "R1_subscribe_infinite_main_masked.mp4",
+      "must": "info",
+      "ok": false
+    },
+    {
+      "scope": "docs",
+      "s": "R3_generate_report_main_masked.mp4",
+      "must": "info",
+      "ok": false
+    },
+    {
+      "scope": "docs",
+      "s": "R6_aggregate_weekly_main_masked.mp4",
+      "must": "info",
+      "ok": false
+    },
+    {
+      "scope": "docs",
+      "s": "用户提供",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "49.0",
+      "must": "info",
+      "ok": true
+    }
+  ],
+  "absentInOverlay": [
+    {
+      "scope": "film",
+      "s": "0.3.8",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "0.3.8",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "demo",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "demo",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "尚未发布",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "尚未发布",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "手动安装",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "手动安装",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "演示数据",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "演示数据",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "界面示意",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "界面示意",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "非实际录屏",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "非实际录屏",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "导出",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "导出",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "Markdown",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "Markdown",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "模型",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "模型",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "字幕来源",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "字幕来源",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "ASR",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "ASR",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "Cookie",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "Cookie",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "自动",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "自动",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "实时",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "实时",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "一键",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "一键",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "原创通用鱼",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "原创通用鱼",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "未使用第三方角色美术",
+      "ok": true
+    },
+    {
+      "scope": "cover",
+      "s": "未使用第三方角色美术",
+      "ok": true
+    }
+  ],
+  "coverAuditOk": true,
+  "note": "Scans authored v3 copy only (stage.html motion copy, timeline titles/subtitles, cover-v3.html, README.md, storyboard.md). Real UI pixels in recordings are not authored copy; see checks/v3-acceptance.md."
+}

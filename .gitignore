@@ -9,3 +9,7 @@ Thumbs.db
 # Promo build toolchain and render intermediates (keep final assets + sources)
 promo/.tools/
 promo/out/
+
+# Real-account screen recordings for the v3 promo: local production evidence only.
+# raw/ contains the private sidebar and unmasked account nickname; never publish it.
+promo/recordings/

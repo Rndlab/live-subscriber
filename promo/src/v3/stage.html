@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Live Subscriber v3 stage</title>
+<link rel="stylesheet" href="stage.css">
+<script src="screens.js"></script>
+<script src="timeline.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ S1 片头 · 痛点（动画） ============ -->
+  <section class="scene anim" id="s1">
+    <div class="scene-bg bg-s1"></div>
+    <span class="spark" style="left:1232px;top:132px;width:9px;height:9px"></span>
+    <span class="spark" style="left:1360px;top:206px;width:5px;height:5px;opacity:.55"></span>
+    <span class="spark" style="left:1800px;top:860px;width:7px;height:7px;opacity:.6"></span>
+    <div class="s1-copy">
+      <h1 class="s1-title">
+        <span class="line" id="s1L1">关注的 UP 主，</span>
+        <span class="line grad-warm" id="s1L2">又更新了。</span>
+      </h1>
+      <div class="s1-sub" id="s1Sub">可你还没时间看。</div>
+    </div>
+    <div class="art art-s1" id="s1Art">
+      <div class="art-glow"></div>
+      <div class="art-ring"></div>
+      <img src="dafeiyu-art.png" alt="用户提供的大肥鱼立绘贴图，仅作装饰">
+    </div>
+  </section>
+
+  <!-- ============ S2 片名 · 定位（动画） ============ -->
+  <section class="scene anim" id="s2">
+    <div class="scene-bg bg-s2"></div>
+    <span class="spark" style="left:1240px;top:180px;width:8px;height:8px"></span>
+    <span class="spark" style="left:1090px;top:840px;width:6px;height:6px;opacity:.55"></span>
+    <div class="s2-copy">
+      <div class="s2-brand" id="s2Brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 84 84"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M29.5 25 L39 14.5"/><path d="M54.5 25 L45 14.5"/>
+            <rect x="17.5" y="26.5" width="49" height="36" rx="9.5"/>
+            <path d="M42 36.2c-4.4 0-7.2 3.3-7.2 7.5 0 3.1 1.5 4.9 3.3 6.1h7.8c1.8-1.2 3.3-3 3.3-6.1 0-4.2-2.8-7.5-7.2-7.5z" fill="#fff" stroke="none"/>
+            <path d="M38.6 52.6 h6.8" stroke-width="3.8"/>
+          </g></svg>
+        </div>
+        <div class="s2-name" id="s2Name">Live Subscriber</div>
+      </div>
+      <div class="s2-bar" id="s2Bar"></div>
+      <div class="s2-tag" id="s2Tag">把关注的 UP 主，变成<span class="amber">每日图文日报</span>。</div>
+    </div>
+    <div class="art art-s2" id="s2Art">
+      <div class="art-glow"></div>
+      <img src="dafeiyu-art.png" alt="用户提供的大肥鱼立绘贴图，仅作装饰">
+    </div>
+  </section>
+
+  <!-- ============ REAL 实录屏（S3–S6 / 可选的 S7 真实提醒） ============ -->
+  <section class="scene real" id="real">
+    <div class="scene-bg bg-real"></div>
+    <div class="r-title" id="rTitle"></div>
+    <div class="r-card" id="rCard"><div class="r-card-inner"><img id="rImg" alt="Live Subscriber 在 DSH 中的真实界面录屏"></div><div id="rMasks"></div><div id="rRipple"></div></div>
+    <div class="r-sub" id="rSub"></div>
+  </section>
+
+  <!-- ============ S7 金句收束（动画；无真实 R5 时使用） ============ -->
+  <section class="scene anim" id="s7quote">
+    <div class="scene-bg bg-s7"></div>
+    <span class="spark" style="left:1232px;top:148px;width:8px;height:8px"></span>
+    <span class="spark" style="left:1790px;top:880px;width:6px;height:6px;opacity:.55"></span>
+    <div class="s7-copy">
+      <h1 class="s7-title">
+        <span class="line" id="s7L1">慢慢看，</span>
+        <span class="line grad-warm" id="s7L2">也不错过。</span>
+      </h1>
+      <div class="s7-sub" id="s7Sub">关注的更新，都会整理好。</div>
+    </div>
+    <div class="art art-s7" id="s7Art">
+      <div class="art-glow"></div>
+      <div class="art-ring"></div>
+      <img src="dafeiyu-art.png" alt="用户提供的大肥鱼立绘贴图，仅作装饰">
+    </div>
+  </section>
+
+  <!-- ============ S8 片尾 · CTA（动画） ============ -->
+  <section class="scene anim" id="s8">
+    <div class="scene-bg bg-s8"></div>
+    <span class="spark" style="left:1410px;top:132px;width:9px;height:9px"></span>
+    <span class="spark" style="left:1846px;top:904px;width:7px;height:7px;opacity:.6"></span>
+    <span class="spark" style="left:940px;top:908px;width:5px;height:5px;opacity:.5"></span>
+
+    <div class="s8-brand" id="s8Brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 84 84"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M29.5 25 L39 14.5"/><path d="M54.5 25 L45 14.5"/>
+          <rect x="17.5" y="26.5" width="49" height="36" rx="9.5"/>
+          <path d="M42 36.2c-4.4 0-7.2 3.3-7.2 7.5 0 3.1 1.5 4.9 3.3 6.1h7.8c1.8-1.2 3.3-3 3.3-6.1 0-4.2-2.8-7.5-7.2-7.5z" fill="#fff" stroke="none"/>
+          <path d="M38.6 52.6 h6.8" stroke-width="3.8"/>
+        </g></svg>
+      </div>
+      <div class="s8-name">Live Subscriber</div>
+      <div class="s8-tag">开源 · MIT</div>
+    </div>
+
+    <div class="s8-main">
+      <div class="s8-cta" id="s8Cta"><span class="dollar">$</span><span class="cmd">npm 搜索 <em>live-subscriber</em></span></div>
+      <div class="s8-install" id="s8Install"><span class="arr">→</span><span>安装到 DeepSeek Harness</span></div>
+      <div class="s8-line" id="s8Line">把关注的 UP 主，变成每日图文日报。</div>
+      <div class="s8-notes" id="s8Notes">
+        <div class="badge-lg"><i></i>非官方 · 非联名</div>
+        <div class="s8-small">大肥鱼贴图由用户提供，仅作装饰；不代表官方、联名或代言。</div>
+      </div>
+    </div>
+
+    <div class="art art-s8" id="s8Art">
+      <div class="art-glow"></div>
+      <div class="deco-arc"></div>
+      <img src="dafeiyu-art.png" alt="用户提供的大肥鱼立绘贴图，仅作装饰">
+    </div>
+
+    <div class="s8-foot" id="s8Foot"><span class="gh">GitHub: Rndlab/live-subscriber</span><span class="sep">·</span><span>开源 MIT</span></div>
+  </section>
+
+  <!-- 全片常驻角标 -->
+  <div id="badge"><i></i>非官方 · 非联名</div>
+  <!-- 首尾黑场 -->
+  <div id="fade"></div>
+</div>
+<script src="stage.js"></script>
+</body>
+</html>

@@ -236,3 +236,49 @@
 - **推送边界**：本环境无可用 GitHub 凭据（`git push --dry-run` 触发设备登录，已终止并清理进程），因此**未推送**；远端 `origin/main` 仍为 `369e37a`。未执行 npm publish、GitHub Release、任何平台发布/登录/外部互动。
 - **终验实测（lead 独立复跑）**：`npm test` → 62/62 pass、0 fail；`npm run check:package` → `13 files, 80 kB tarball, version 0.3.8-demo, private=true`（终验原始 `size=82,272` B）；`promo` 下 `node scripts/verify-4b.mjs` → `ok=true checks=57 failed=0`；16:9 禁用词命中 0（required 60）、9:16 禁用词命中 0（required 36）；`promo/final/` 四件哈希与大小由 lead 用 `Get-FileHash`/`ffprobe` 独立核对。
 - **结论不变**：**发布 NO-GO**；e2e 未在最终代码上重跑（整条线仍被用户停止）；CI 仍只是归档草案（仓库无 `.github/`、无生效 CI、未在 GitHub 运行）；真实 DSH 进程/真实 B 站账号/真实默认模型冒烟未做；这些均需用户授权后另行推进。已完成的只是“按交接文档恢复并收尾团队产出 + 本地交接”。
+
+## 10. 第二轮交付复验（2026-12-18 晚–12-19 凌晨：登录引导 + v3 真实录屏 + 环境安装）
+
+> 本节记录交接提交 `76804b5` 之后的新一轮用户需求与复验；不删除 §5–§9 的历史结论。时点：2026-12-19 00:20（Asia/Shanghai）。
+
+### 10.1 本轮完成内容
+
+- **未登录/登录失效引导（产品代码改动）**：
+  - `client.js`：`AuthGateBanner` 与各标签页门禁；未登录/失效时任意标签页首屏显示醒目登录提示卡与唯一主 CTA「去账号页登录」，账号页自动获取二维码/过期自动换新，受保护操作禁用并就地提示，底部胶囊显示 `Live Subscriber · 未登录` / `登录已失效`；中英文文案同步。
+  - `lib/service.js`：仅在既有 2 秒 `notifications.next` 轮询中附带 `auth` 布尔摘要供徽标使用；`nextNotification()` 返回形状不变，未新增轮询或 RPC。
+  - 依据：用户 22:24 的明确要求（见 `docs/handoff/2026-12-19-resume-checkpoint.md` §1）。
+- **本环境真实安装与真实账号联调**：将当前工作树 `0.3.8-demo` 以 `link:D:/project/live-subscriber` 安装到当前 DSH `desktop` profile 并重载；用户扫码登录真实 B 站账号（UID 1223185756）；新增三个真实订阅，随后 `live_subscriber_sync` 真实回填 3 天，生成三份真实日报与一份真实周报。**该实测是当前工作树代码在打包前进行**（之后打包门禁仍通过）；真实数据仅保存在本机 `~/.dsh/live-subscriber/`，仓库与 profile 不含 Cookie/账号数据。
+- **v3 宣传片（真实界面录屏 + 低密度动效）**：按用户 5 点反馈与“导出功能不用演示”，以真实 DSH/Live Subscriber 操作录屏重剪 16:9 主片，交付最终成片与两版封面；旧 4b 动画片只作历史。用户确认的演示 UP 主名单为 `infinite灵感港、乃琳Queen、瓶子君152`（不使用罗翔）；其中前两位预订阅作为背景，`infinite灵感港` 为片中实拍新订阅对象。真实提醒弹窗/滚动 R5 未复现，S7 用金句版，不伪造。
+- **增长文档收尾**：`docs/growth/**` 6 份文档补入 v3 最终回执、R0/S5 真实细节、客观残留与授权边界；所有增长方案仍为**未执行的待授权建议**。
+
+### 10.2 本轮独立复验
+
+| 项目 | 结果 |
+|---|---|
+| `npm test`（Node 22.20.0） | **76/76 pass，0 fail**（5 个单测文件；含登录引导/自动换码/门禁/徽标 14 个新增与旧回归） |
+| `npm run check:package` | **通过**：13 files、**85 kB** tarball、`0.3.8-demo`、`private=true`；`npm pack --dry-run --json` 原始 `size=87,375` B、`unpackedSize=302,354` B、`entryCount=13`；tarball 不含真实数据/录屏/QA 图。80 kB 是 12-18 交接轮时点值，本轮因 README 登录引导/使用说明增补及 `.gitattributes`/测试/文档更新而增大 |
+| `live_subscriber_status`（只读） | 已登录账号；4 个真实订阅；`videos=3`、`dynamics=5`；已有日报 2026-12-16/17/18 与周报 `week:2026-12-14`；无凭据/ Cookie 输出 |
+| 最终 16:9 成片（r2） | `promo/final/live-subscriber-promo-16x9-1080p.mp4`：**14,779,952 B**，SHA-256 `d8b90f7333b0fcd69ef1bcb69291130e2aa68b09ca698f711885237e6b77c08b`，**49.600 s** / 1920×1080 / 30fps / H.264 High yuv420p / **1488 帧** / AAC LC 48k stereo；lead 独立完整解码退出码 0、ffprobe 与哈希复核一致；证据 `promo/verify/v3/final-16x9/report.md`（85/85 帧、6 张 contact sheet）与 `promo/checks/`。旧 49.0s 版（14,100,513 B / `b22d93c6…` / 1470 帧）因 S5 字幕与画面可见性错配被取代，仅历史 |
+| 两版 v3 封面 | `cover.png` 1,403,523 B SHA-256 `1E3076EC18F3BA3A30BA38ED477119E77F2B92A0B375AF1671DA6D0EC3385A01`；`cover-9x16.png` 1,374,601 B SHA-256 `523855ED91D368C0B9BDE388A6BC77741C252E6D93EAB05892347EA631D582FC`；均与 v3 低密度口径一致 |
+| 成片抽帧/隐私/口径 | lead 对最终 r2 15.2/16.5/17.0/19.8/20.2/24.8/25.2/25.6/26.0/27.0/28.0/29.5/30.5/32.0/32.2/32.8/32.9/33.5/35.0/36.5/39.0/40.5/43.3/46.5/47.9s 抽帧目检：R1 候选整行简介+vx 与 helper 已遮、UID 保留；R3 顶/底模型行、字幕来源、原视频链接全程已清；S5 在 24.8s 前仍折叠、25.1–25.6s 滚动中，26.0s 起摘要/要点已进入视口且与字幕匹配；29.5–32.9s 摘要/5 要点/3 亮点完整且无模型/来源残留；S6 33.2–41.5s 模型行/源文/下载已清；R1 末段 4 卡含 infinite灵感港；无导出演示/按钮/文字；四卡/字幕/角标/贴图注记正常。完整证据见 `promo/verify/v3/` 与 `promo/checks/` |
+| 真实界面客观残留 | R3 摘要 264 字、5 条要点、3 个静态时间点（00:02/01:50/03:41，不可点）；R6 帮助小字「…需要调用 DSH 默认模型撰写周期摘要。」在 36.5/39.4s 仍可见（非模型行，未遮）；R3/R6 真实正文含 DeepSeek/Meta/Gemini 等新闻词；R6 聚合说明含「DSH 默认模型」。均属真实 UI/真实新闻内容，已如实写入 README/交接，不宣称“模型字样 0 处” |
+| 实录真实性 | S3 为 R0 在回填前 22:20 记录的真实 12-17（0 视频/1 动态/1 UP，千问APP）；S5 为真实回填 3 天后重生成的 12-17（1 视频/2 动态/2 UP，23:27）；周报为真实 2026-12-14–12-18 聚合（3 视频/5 动态/2 UP/3/5 日报）；均未加“演示数据”、非种子/合成 UI |
+| 录屏素材边界 | `promo/recordings/` 共 46 文件约 130 MiB，**仅本地保留、不提交 git**（`.gitignore` 已忽略；raw 含私有侧栏/未遮昵称，绝不对外）；`promo/out/` 同理仅本地；`promo/verify/v3/`、`promo/checks/`、`promo/src/v3/`、`promo/scripts/*v3*` 随提交留证 |
+
+### 10.3 已知限制 / 未做（不得声称已验证）
+
+- **未做真实 DSH 退出登录/登录失效后的首屏首拍或完整手工 UI 回归**：登录引导/失效/自动换码/门禁/徽标仅由自动化测试、组件级验证与独立 UI/UX 评审覆盖；真实扫码登录链路已由用户在本轮手动走通（旧版界面），不是新版未登录首屏的实拍证据。
+- **v3 9:16 未做/未交付**：本轮仅交付 16:9 主片 + 两版封面；旧 4b 9:16 已归档到 `promo/out/archive-4b/`，不得当作 v3。两条旧 4b 哈希/规格已失效。
+- **R5 真实提醒未复现**：S7 为金句版；不声称片中演示了真实提醒/推送。
+- **R3 时间点不可点**：只是静态文本展示「00:02 / 01:50 / 03:41」，文案用“回看更方便”，未声称可点击跳转。
+- **无平滑慢滚/无 OS 光标**：真实录屏用 PageDown 跳转，后期叠加轻量点击脉冲；素材本身 60fps 无音轨，成片配乐为原创程序化合成，无口播。以上已写入 `promo/README.md` 与录屏文档。
+- **S5 返修历史（成片版本）**：23:54 首版（13,926,753 B / `ebfd12b0…`）在 R1 候选行/模型行/导出入口有残留且 R1 成功镜头缺卡，经 lead 打回后于 00:16 出 49.0s 版（14,100,513 B / `b22d93c6…`）；该版又被 video 自检发现 S5 在 25.1–27.7s 字幕称“展开总结”时画面仍停在折叠态（摘要/要点在视口下），lead 要求修复；返修中 lead 又发现末尾 29.5–32.8s 模型行/字幕来源/原视频链接复现，要求延长遮罩覆盖静止段并修正视图切点；最终 r2 于 00:34:32 落盘（14,779,952 B / `d8b90f73…` / 49.6s / 1488 帧），经 lead 独立抽帧验收后才签收。旧 49.0s 版与首版均仅作历史、不交付。
+- **npm 未发布**：`package.json` 仍 `private: true`、`0.3.8-demo`；成片片尾 CTA 是“npm 搜索 / 安装到 DeepSeek Harness”的发布时引导，不等同于“已发布/已上架”；发布前须解除 private、确定版本/渠道/凭据并实际验证可搜可装，且发布后复核片尾与文档。
+- **未推送/未开 CI/未做外部发布**：GitHub 凭据不可用；远端未更新；无 npm publish、GitHub Release、任何平台发帖/互动；e2e 线仍按用户决定停止，未在最终代码重跑。
+- **增长授权**：`docs/growth/` 的 A1–A14 等发布授权、平台当期规则复核仍需用户逐项确认；本轮未执行任何发布/增长动作。
+
+### 10.4 结论与提交
+
+- **发布结论仍为 NO-GO**：上述限制未闭合前不得 npm publish / GitHub Release / 平台发布。本轮完成的是本地产品改动、本机安装与真实联调、v3 16:9 成片与交接收尾。
+- **本地提交**：主交付提交 C1 = `PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`）；随后仅回填 C1 SHA/最终时间戳的交接文档收尾提交 C2 为当前 HEAD（`git log -1` 核对）；`main` 与本地分支 `feature/login-guidance-promo-v3` 均指向当前 HEAD；**未推送**，`origin/main` 仍 `369e37a`。详见 [2026-12-19 续作与交接快照](handoff/2026-12-19-resume-checkpoint.md) 与 `docs/handoff/2026-12-19-team-state-v3.json`。
+- **复现入口**：开发/测试见 README“开发与测试”；v3 成片重建/验收见 `promo/README.md`、`promo/storyboard.md`；真实录屏流程与限制见 `promo/recordings/README.md`、`AUDIT.md`（本地保留）；登录引导性能/边界见 `docs/qa/login-guidance-performance.md`。

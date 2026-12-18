@@ -1,0 +1,171 @@
+{
+  "schema": "live-subscriber.team-handoff.v3",
+  "generatedAt": "2026-12-19T00:42:00+08:00",
+  "generatedBy": "lead",
+  "status": "local_delivery_complete_push_pending",
+  "headline": "第二轮用户需求已交付：未登录引导已实现并在本机 DSH 真实登录联调；真实界面录屏 v3 16:9 宣传片与两版封面定稿；本地提交完成但未推送 GitHub；npm 未发布、发布仍 NO-GO、e2e 保持停止。",
+  "requirements": [
+    { "id": "R1", "text": "修复新用户未登录引导不足：明显提示去账号模块登录", "status": "implemented_tested_but_no_real_signed-out-first-screen_capture" },
+    { "id": "R2", "text": "宣传片 v3：降低信息密度、使用实机界面录制、可放适量大肥鱼贴图装饰", "status": "done_16x9" },
+    { "id": "R3", "text": "宣传片不要说明开发状态；发布时会 npm 发布；不讲内部实现/没字幕不硬编，只讲功能场景", "status": "done_with_objective_ui_residuals_documented" },
+    { "id": "R4", "text": "导出功能不用演示", "status": "done_no_export_shot_or_click_but_R6_generate_aggregate_kept" },
+    { "id": "R5", "text": "用户提供大肥鱼立绘；仅装饰并声明非官方非联名", "status": "done_user_provided_asset_used_only_S1_S2_S7_S8_and_covers" },
+    { "id": "R6", "text": "演示用 UP 名单：infinite灵感港、乃琳Queen、瓶子君152；不用罗翔；预先订阅两位，演示新订阅 infinite灵感港", "status": "done_roxiang_not_subscribed_or_filmed" },
+    { "id": "R7", "text": "把当前版本插件安装到本环境", "status": "done_previous_turn_profile_link_installed" },
+    { "id": "R8", "text": "e2e 线保持用户停止决定，不自动恢复", "status": "followed" }
+  ],
+  "checkpoint": {
+    "baselineCommit": "76804b5",
+    "baselineParent": "369e37a",
+    "originMain": "369e37a",
+    "newCommitSubject": "chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo",
+    "newCommitFullSha": "PENDING_MAIN_COMMIT",
+    "newCommitShortSha": "PENDING_MAIN_COMMIT",
+    "newCommitBranch": "main",
+    "handoffBranch": "feature/login-guidance-promo-v3",
+    "pushed": false,
+    "pushBlockedBy": "本环境无可用 GitHub 凭据，git push --dry-run 触发设备登录；未再尝试推送。",
+    "workingTreeAfterCommit": "clean",
+    "commitNote": "newCommitFullSha 为主交付提交 C1（含全部代码/文档/v3 素材）；随后仅回填 C1 SHA 与最终时间戳的交接文档收尾提交 C2 紧随其后，为当前 HEAD（以 git log -1 为准，不在文件内自引用）。两者均仅本地、未 push。",
+    "repoPath": "D:\\project\\live-subscriber",
+    "platform": "Windows",
+    "node": "v22.20.0 (D:\\project\\.tools\\node-v22.20.0-win-x64)",
+    "npm": "10.9.3",
+    "dshRuntimeVersion": "0.3.0-rc.2",
+    "dshProfile": "desktop",
+    "pluginInstall": "plugin_manager install_bundle target D:\\project\\live-subscriber -> profile dependencies live-subscriber: link:D:/project/live-subscriber; bundles includes live-subscriber; user scanned QR and logged in real account",
+    "generatedAtLocal": "2026-12-19T00:42:00+08:00"
+  },
+  "constraints": [
+    { "id": "C1", "rule": "不实际发布到任何平台；不未经授权登录真实账号、发帖、评论、私信、@、采集个人信息、刷量、诱导 Agent 互动。本轮真实账号登录、订阅、回填、生成、录屏均经用户明确授权/要求，仅本机状态。", "status": "active" },
+    { "id": "C2", "rule": "小红书完全排除：不发布、不排期、不写小红书文案；仅历史/排除说明。", "status": "active" },
+    { "id": "C3", "rule": "仅可使用用户提供的大肥鱼立绘作装饰；不得使用其他未授权第三方角色美术；不冒充官方/联名/代言；对外保留「非官方 · 非联名」与「大肥鱼贴图由用户提供，仅作装饰；不代表官方、联名或代言。」。", "status": "active" },
+    { "id": "C4", "rule": "e2e-qa 线被用户停止；未重建、未重启、未重跑 e2e；除非用户明确要求，不要自动恢复。", "status": "active" },
+    { "id": "C5", "rule": "发布结论 NO-GO；未解除 private、未改版本、未 npm publish/GitHub Release；片尾 npm CTA 为发布时目标，不代表已发布/已上架。", "status": "active" },
+    { "id": "C6", "rule": "无 GitHub 可用凭据：本轮不推送；CI 启用需 workflow scope 或网页端 + 用户批准 + GitHub 首跑；仓库当前无 .github/ 生效 workflow。", "status": "active" },
+    { "id": "C7", "rule": "增长方案仅是待授权建议稿：对外发布前需用户逐条确认授权并复核平台当期规则；上一轮已确认的媒体口径仅作背景，不进入口播/承诺。", "status": "active" },
+    { "id": "C8", "rule": "不把自动化测试或组件验证当成真实未登录首屏实拍；不声称 v3 9:16 已交付、R5 真实提醒已复现、亮点可点击或模型字样全片 0 处；不把真实录屏 raw/账号数据纳入 git 或外传。", "status": "active" },
+    { "id": "C9", "rule": "导出不演示：成片不出现导出按钮点击/成功反馈、导出字幕或导出 CTA；R6 只演示真实聚合，不点击下载。", "status": "active" }
+  ],
+  "members": [
+    { "name": "lead", "role": "root / 整合、终验、文档与本地提交", "status": "completed", "taskIds": ["task-10"], "writeScopes": ["README.md", "docs/qa", "docs/release-readiness.md", "docs/handoff", ".gitignore"], "deliverables": ["docs/handoff/README.md", "docs/handoff/2026-12-19-resume-checkpoint.md", "docs/handoff/2026-12-19-team-state-v3.json", "README.md 登录引导/复验更新", "docs/qa/login-guidance-performance.md 审阅/修订", "docs/release-readiness.md §10", "本地提交与本地交接分支"] },
+    { "name": "plugin-dev", "role": "改版·开发（登录引导、门禁、自动换码、测试/文档）", "status": "completed", "taskIds": ["task-7"], "writeScopes": ["client.js", "lib/service.js", "test/client.test.mjs", "test/host.test.mjs", "README.md", "docs/qa/login-guidance-performance.md"], "deliverables": ["client.js (102,419 B; sha256 8ca8e86fe152818213844d448b445896a0cadfe58d9b4ecdb42841aab0b1bc80)", "lib/service.js (85,996 B; sha256 db41117dca8ab5c42ad64e545d5b703a3cd7fdea658136a79376ab7aceab93ea)", "test/client.test.mjs (90,691 B; sha256 6db1f26fd7d239380035f18791d4d71e8a49efab76b6ca252c3021f10be7b6a8)", "test/host.test.mjs (sha256 fa71352dc0dcbac0febab1aa3f462dbff68856de1a48f790193ec094d3892db8)", "docs/qa/login-guidance-performance.md (16,079 B)", "README.md 登录引导与 76/76 复验更新"] },
+    { "name": "growth-ops", "role": "改版·增长/口径（video brief v3、用户反馈闭环、最终回执）", "status": "completed", "taskIds": ["task-8", "task-12", "task-13"], "writeScopes": ["docs/growth"], "deliverables": ["docs/growth/video-brief-v3.md", "docs/growth/dafeiyu-playbook.md §14 增补与最终回执", "docs/growth/dafeiyu-video-checklist.md §6", "docs/growth/launch-plan.md §13–§16", "docs/growth/copy-pack.md §13–§14", "docs/growth/market-research.md §9–§10", "docs/growth/video-brief.md 增补", "未执行任何外部动作"] },
+    { "name": "ui-recorder", "role": "改版·录屏（真实 DSH 界面采集、遮罩、隐私审计）", "status": "completed", "taskIds": ["task-11"], "writeScopes": ["promo/recordings"], "deliverables": ["promo/recordings/README.md", "promo/recordings/shot-list.md", "promo/recordings/AUDIT.md", "raw: R0/R1/R2b/R3 (R6 在 R3 take 内) (local only, never commit)", "clips: R0/R1/R2b/R3/R6 masked 3350x2076@60 (local only)", "stills/_chk_*.jpg (local only)"] },
+    { "name": "video-finisher", "role": "改版·视频 v3（分镜、真实录屏剪辑、16:9 成片/封面、证据/文档）", "status": "completed", "taskIds": ["task-9"], "writeScopes": ["promo"], "deliverables": ["promo/final/live-subscriber-promo-16x9-1080p.mp4", "promo/final/cover.png", "promo/final/cover-9x16.png", "promo/src/v3/**", "promo/scripts/*v3*", "promo/README.md", "promo/storyboard.md", "promo/storyboard-v3.md", "promo/checks/**", "promo/verify/v3/**"] },
+    { "name": "e2e-qa", "role": "历史角色：端到端测试", "status": "not_recreated_by_user_constraint", "taskIds": [], "note": "用户已停止 e2e 线；本轮未重建、未另派测试智能体、未重跑 e2e。历史 27/27 仅作旧记录，不代表最终代码。" }
+  ],
+  "tasks": [
+    { "id": "task-1", "summary": "交接·开发：Node 22 跨平台验收、CRLF 单测修复与发布工程复核", "owner": "plugin-dev", "status": "completed", "round": "12-18 handoff" },
+    { "id": "task-2", "summary": "交接·增长：大肥鱼用户洞察与 B 站「鱼鱼友好」传播方案", "owner": "growth-ops", "status": "completed", "round": "12-18 handoff" },
+    { "id": "task-3", "summary": "交接·视频 4a：新 16:9 成片独立验收、README、storyboard 与自检证据", "owner": "video-finisher", "status": "completed", "round": "12-18 handoff" },
+    { "id": "task-4", "summary": "交接·整合：复核团队产出、更新交接状态与最终签收", "owner": "lead", "status": "completed", "round": "12-18 handoff" },
+    { "id": "task-5", "summary": "交接·视频 4b：按增长清单做大肥鱼原创轻量增补、重渲染与 9:16 cutdown（已被 v3 取代，仅历史）", "owner": "video-finisher", "status": "completed", "round": "12-18 handoff" },
+    { "id": "task-6", "summary": "交接·开发补尾：同步 README CI 现状与目录树", "owner": "plugin-dev", "status": "completed", "round": "12-18 handoff" },
+    { "id": "task-7", "summary": "改版·开发：新用户未登录/失效全局引导、自动换码、门禁、徽标提示、测试/README/性能边界文档", "owner": "plugin-dev", "status": "completed", "round": "v3" },
+    { "id": "task-8", "summary": "改版·增长：第二轮用户反馈口径（低密度、真实录屏、贴图边界、去开发状态/内部实现、导出不演示）", "owner": "growth-ops", "status": "completed", "round": "v3" },
+    { "id": "task-9", "summary": "改版·视频 v3：分镜、真实录屏剪辑、16:9 成片、两版封面、证据/文档", "owner": "video-finisher", "status": "completed", "round": "v3" },
+    { "id": "task-10", "summary": "改版·整合：本机安装/真实登录与数据、终验、文档/交接、本地提交与最终汇报", "owner": "lead", "status": "completed", "round": "v3" },
+    { "id": "task-11", "summary": "改版·录屏：真实 DSH 界面 R0/R1/R2b/R3/R6 采集、遮罩、隐私审计与清理", "owner": "ui-recorder", "status": "completed", "round": "v3" },
+    { "id": "task-12", "summary": "改版·增长：封面/视频文案终审与 docs/growth 中期同步", "owner": "growth-ops", "status": "completed", "round": "v3" },
+    { "id": "task-13", "summary": "改版·增长：docs/growth 最终回执（最终成片 hash/规格、实录事实、导出不演示、客观残留）", "owner": "growth-ops", "status": "completed", "round": "v3" }
+  ],
+  "artifacts": {
+    "finalDeliverables": [
+      { "path": "promo/final/live-subscriber-promo-16x9-1080p.mp4", "kind": "v3 16:9 主片（真实界面录屏+轻量动效）", "bytes": 14779952, "sha256": "d8b90f7333b0fcd69ef1bcb69291130e2aa68b09ca698f711885237e6b77c08b", "durationSeconds": 49.6, "frames": 1488, "video": "h264 High yuv420p 1920x1080 30/1 fps", "audio": "aac LC 48000 Hz 2ch", "fullDecode": "exit 0, stderr 0", "scenes": "S1 0.0–3.5; S2 3.5–6.4; S3 6.4–10.6; S4 10.6–20.6; S5 20.6–33.2; S6 33.2–41.5; S7 41.5–44.9; S8 44.9–49.6" },
+      { "path": "promo/final/cover.png", "kind": "v3 16:9 封面", "bytes": 1403523, "sha256": "1e3076ec18f3ba3a30ba38ed477119e77f2b92a0b375af1671da6d0ec3385a01", "dimensions": "1920x1080" },
+      { "path": "promo/final/cover-9x16.png", "kind": "v3 9:16 封面", "bytes": 1374601, "sha256": "523855ed91d368c0b9bde388a6bc77741c252e6d93eab05892347ea631d582fc", "dimensions": "1080x1920" }
+    ],
+    "notDelivered": [
+      { "item": "v3 9:16 成片", "reason": "本轮 time-box 内不做/不交付；旧 4b 9:16 已移 promo/out/archive-4b/（本地忽略），不是 v3", "status": "not_delivered" }
+    ],
+    "supersededHashes": {
+      "note": "以下均不得再作最终交付引用",
+      "v3_initial_49s": { "bytes": 13926753, "sha256": "ebfd12b053741e1fff8da2244bf51157b617023ae57b6f7ead935406f1ad4878", "reason": "S4/R3/R6 遮挡缺口，首版被打回" },
+      "v3_second_49s": { "bytes": 14100513, "sha256": "b22d93c6714bb0fdc8d62e67fbc3713dd6daf164aab19e70fd0baa15911319c0", "reason": "S5 字幕与可见性错配：00:16 版在 25.1–27.7s 字幕称「展开总结，摘要和要点一眼看清」时画面仍停在折叠态、摘要/要点在视口下；video 自检发现、lead 要求修复。返修期间 lead 又发现末尾模型/字幕来源/原视频链接复现，再修后才以 r2（D8B9…）交付，仅历史" },
+      "old4b_16x9": { "bytes": 24590381, "sha256": "8d6f7aac3e3752492c6255a0ef83355ba5276894df05277f09d05fae0a683ed4", "reason": "4b 动画示意片，已被 v3 取代" },
+      "old4b_9x16": { "bytes": 11158423, "sha256": "826df6d1bca00f43ea3fa166ad4169c0b94c98b627ffe8b30fedd9a34b12ad38", "reason": "4b 竖版 cutdown，归档仅历史" },
+      "old4b_covers": ["95d9d25f3d88429ba088d691d0ce28adb2efa0b4cff5b66ad8bad658af0d644e", "d7919608dd8a1608754f8e5561c742cddaf406deacc0209613f2aad9346fba6d"]
+    },
+    "authoredAssets": [
+      { "path": "promo/src/v3/", "note": "v3 舞台 HTML/CSS/JS、字幕、时间线；用户提供的大肥鱼立绘仅作装饰（素材名称/来源见 promo/README.md）；旧 4b 的原创通用鱼 generic-fish.svg 不在 v3 成片中使用，仅历史保留" }
+    ],
+    "docs": [
+      "README.md",
+      "docs/release-readiness.md §10",
+      "docs/qa/login-guidance-performance.md",
+      "docs/handoff/README.md",
+      "docs/handoff/2026-12-19-resume-checkpoint.md",
+      "docs/handoff/2026-12-19-team-state-v3.json",
+      "promo/README.md",
+      "promo/storyboard.md",
+      "promo/storyboard-v3.md",
+      "promo/checks/**",
+      "promo/verify/v3/**"
+    ],
+    "growthDocs": ["docs/growth/video-brief-v3.md", "docs/growth/dafeiyu-playbook.md", "docs/growth/dafeiyu-video-checklist.md", "docs/growth/launch-plan.md", "docs/growth/copy-pack.md", "docs/growth/market-research.md", "docs/growth/video-brief.md"],
+    "localOnly": {
+      "ignoredAndNeverCommit": ["promo/recordings/（raw 含私有侧栏/未遮昵称；clips/stills 仅本地）", "promo/out/（中间渲染、旧 4b 归档、lead 审片帧）", "promo/.tools/", "node_modules/"],
+      "realAccountData": "~/.dsh/live-subscriber/（state.json、reports/；仅本机；不含于仓库）",
+      "gitignoreUpdated": "lead 在 .gitignore 追加 promo/recordings/；原有 promo/.tools/ 与 promo/out/"
+    }
+  },
+  "verifications": {
+    "unitTests": { "command": "npm test", "node": "v22.20.0", "result": "76 pass / 0 fail（5 个单测文件）", "finalRecheck": "lead 于 2026-12-19 00:25 复跑 npm test：76 pass / 0 fail / cancelled 0 / skipped 0，约 21.7s，exit 0；随后仅改文档，未改源码/测试" },
+    "packageGate": { "command": "npm run check:package", "result": "passed: 13 files, 85 kB tarball, live-subscriber-0.3.8-demo.tgz, version 0.3.8-demo, private=true; npm pack --dry-run --json: size=87375 B, unpackedSize=302354 B, entryCount=13", "note": "tarball/包内容不含录屏、QA 图、真实账号数据；版本/private 未变" },
+    "finalVideo": { "bytes": 14779952, "sha256": "d8b90f7333b0fcd69ef1bcb69291130e2aa68b09ca698f711885237e6b77c08b", "durationSeconds": 49.6, "frames": 1488, "probe": "h264 High yuv420p 1920x1080 30fps; AAC LC 48k stereo; faststart", "fullDecode": "exit 0, stderr 0", "leadFrameReview": "lead 独立抽帧 26 个时点（含 S5 24.8/25.2/25.6/26.0/27.0/28.0/29.5/30.5/32.0/32.2/32.8/32.9、S4 15.2/16.5/17.0/19.8/20.2、S6 33.5/35.0/36.5/39.0/40.5、S1/S2/S7/S8）read_image 目检：S5 25.2–25.6 滚动中、26.0 起摘要/要点已进入视口且与字幕匹配，29.5–32.9 摘要/5 要点/3 亮点完整且无模型行/字幕来源/原视频链接；其余同前。验收通过" },
+    "realEnvironment": {
+      "install": "plugin_manager install_bundle succeeded (applied); profile desktop package.json has link + bundles entry; node_modules/live-subscriber junction -> repo",
+      "host": "Config.listConfigs live-subscriber status absent (no Config schema; not inactive); status tool calls succeeded",
+      "client": "Slots: main occupant live-subscriber active; conversation.composer.dock occupant live-subscriber active; desktop screenshot showed Live Subscriber badge; client HMR reload observed",
+      "realLogin": "User scanned QR; live_subscriber_status returned account 爪哇莫斯 UID 1223185756; 4 subscriptions; notifications on; default model deepseek-account/deepseek-flash",
+      "realDataSnapshot": { "subscriptions": 4, "subscribedMids": ["3546929323575369 千问APP", "672342685 乃琳Queen", "730732 瓶子君152", "3493082576193678 infinite灵感港"], "videos": 3, "dynamics": 5, "reports": ["2026-12-16", "2026-12-17", "2026-12-18"], "weekly": "week:2026-12-14 (source 12-16/17/18; 3 videos / 5 dynamics / 2 UP / 3 of 5 reports)", "reportItemCounts": { "2026-12-16": "1 video + 2 dynamics (2 UP)", "2026-12-17": "1 video + 2 dynamics (2 UP)", "2026-12-18": "1 video + 1 dynamics (1 UP)" } },
+      "verifiedInRunningDsh": ["status tool", "subscriptions list/search/add/remove", "sync backfill 3 days", "report generate/aggregate via UI recording", "real QR login"]
+    },
+    "recording": {
+      "clips": ["R0_open_panel_main_masked.mp4", "R1_subscribe_infinite_main_masked.mp4", "R2b_backfill_infinite_main_masked.mp4", "R3_generate_report_main_masked.mp4", "R6_aggregate_weekly_main_masked.mp4"],
+      "privacy": "nickname mask region pure white 255 across all sampled frames; left-edge column 255; no team/private conversations, QR/credentials; raw not committed",
+      "hashCheck": "clips SHA-256 recorded in promo/recordings/README.md (local only)",
+      "limitations": ["delegated CUA no OS cursor; window-directed real operations + post click pulse", "no smooth wheel; real PageDown", "no audio in clips", "R5 reminder not reproduced"]
+    },
+    "videoChecks": { "results": "最终 r2：verify.mjs overall_ok=true，85/85 帧，6 张 contact sheet，报告 promo/verify/v3/final-16x9/report.json + report.md + decode-full.log + 音频日志；cover-v3 两版 issues=0；factcheck-v3：exit 0，ok=true，failed=0，overlayForbidden=0，required 46/51（must 40 全过；5 项 docs/info 可选），absent-in-overlay 36/36，cover layout audit ok=true", "verifyScripts": "node scripts/verify.mjs --video=out/v3/v3-16x9-1080p.mp4 --out=verify/v3/final-16x9 --label=v3-16x9-final --covers=final/cover.png,final/cover-9x16.png --times=<85 个> --tail-start=46.0 --tail-end=49.6; node scripts/cover-v3.mjs; node scripts/factcheck-v3.mjs" },
+    "leadIndependent": ["file hashes via Get-FileHash", "ffprobe metadata", "ffmpeg full decode", "frames & crops via read_image", "npm test", "check:package", "git status/log/diff --check"]
+  },
+  "unverified": [
+    "真实 DSH 退出登录/登录失效首屏实拍与完整手工 UI 回归（仅自动化+组件级+UI/UX 评审）",
+    "v3 9:16 成片",
+    "R5 真实提醒/通知复现（S7 金句版）",
+    "R3 时间点点击跳转（仅静态文本）",
+    "全片人耳听审（配乐仅响度/峰值/波形/频谱核验）",
+    "真实 npm 发布/npm 搜索可装/npm 上架（片尾 CTA 为目标引导，未发布）",
+    "GitHub push/CI Actions/Linux 首跑",
+    "e2e 套件在最终代码上的重跑（保持用户停止）",
+    "全量手工 UI 回归与真实 credential store 长时轮询压力（见 docs/qa）"
+  ],
+  "knownResiduals": [
+    "R6 帮助小字「…需要调用 DSH 默认模型撰写周期摘要。」仍可见（未遮；非模型行）；R6 聚合说明含 DSH 默认模型",
+    "R3 摘要 264 字、5 要点、3 静态时间点（00:02、01:50、03:41）；亮点不可点；真实新闻正文含 DeepSeek/Meta/Gemini",
+    "S3 12-17 为回填前真实 0 视频/1 动态/1 UP；S5 为回填重生成后真实 1 视频/2 动态/2 UP；均非演示数据",
+    "S4 候选行 vx/简介/helper 被白块整行遮住，UID 保留；R6 导出/源文/下载被白遮，无导出演示",
+    "旧 4b 所有哈希/规格已失效；v3 首版 ebfd…（13,926,753 B）与 49.0s 版 B22D…（14,100,513 B / 1470 帧）均被 r2 取代；r2 为 14,779,952 B / D8B9… / 49.6s / 1488 帧",
+    "S5 返修：首版打回（R1 vx/整行简介、R3/R6 模型行/导出遮罩残留、R1 缺第 4 卡）→ 00:16 版 49.0s；video 自检发现 25.1–27.7s 字幕称展开总结时画面仍折叠 → 返修中 lead 发现末尾模型/字幕来源/原视频链接复现 → 延长遮罩并修正视图切点后 r2 00:34:32 落盘；S5 26.0s 起摘要/要点在视口，29.5–32.9s 摘要/5 要点/3 亮点完整"
+  ],
+  "githubUpload": { "pushed": false, "branchPushed": null, "originMain": "369e37a", "newCommit": "PENDING_MAIN_COMMIT", "localBranch": "feature/login-guidance-promo-v3", "note": "本环境无可用 GitHub 凭据；本轮未推送。恢复命令：git push origin main feature/login-guidance-promo-v3" },
+  "openDecisions": [
+    { "id": "D1", "question": "是否授权 push 本轮本地提交到 GitHub？", "owner": "user", "status": "pending" },
+    { "id": "D2", "question": "是否 npm 发布（解除 private、确定版本/凭据/日期/渠道、实测可搜可装并复核片尾 CTA）？", "owner": "user", "status": "pending" },
+    { "id": "D3", "question": "是否启用 CI（需 workflow scope 或网页端 + 批准 + 首跑验证）；是否恢复 e2e 线？", "owner": "user", "status": "pending" },
+    { "id": "D4", "question": "docs/growth 的对外文案/标题/渠道/发布是否逐项授权？", "owner": "user", "status": "pending" },
+    { "id": "D5", "question": "是否补做 v3 9:16 / 真实 R5 提醒演示？", "owner": "user", "status": "pending" },
+    { "id": "D6", "question": "是否允许任何 promo/recordings 素材对外分发（须先隐私复核，raw 永不外传）？", "owner": "user", "status": "pending" }
+  ],
+  "resumeOrder": [
+    "在本机核对 git log -1 / git status --short；读 docs/handoff/README.md → 2026-12-19-resume-checkpoint.md → 本 JSON",
+    "复验：npm test（76/76）、npm run check:package；promo/verify/v3/final-16x9/report.md；需要时读 promo/README.md 重建命令（ffmpeg/ffprobe 在 promo/.tools/bin，本机）",
+    "如继续发布：先向用户确认 D1/D2/D3；发布前解除 private、实际 npm 发布并验证可搜可装，随后更新片尾/文档（未发布不得宣称已发布）",
+    "如继续增长：读 docs/growth/** 与授权清单；任何外部动作需用户逐项授权，不恢复小红书，不刷量/不诱导 Agent 互动",
+    "如继续视频：9:16 v3 未做；R5 真实提醒需真实触发后另录；promo/recordings 仅本地且 raw 不外传",
+    "如继续开发：改 client/lib 后按 plugin_manager set_plugin include:live-subscriber 重载并跑单测；e2e 仅在用户明确同意后恢复"
+  ],
+  "goal": { "state": "completed_at_final_report", "note": "本轮工作目标在最终汇报时闭合；未完成项均为用户决策/未授权事项。" }
+}

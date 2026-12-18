@@ -1,115 +1,94 @@
-# Live Subscriber 团队交接索引（2026-12-18 续作交接）
+# Live Subscriber 团队交接索引（2026-12-19 最新 · 登录引导 + v3 真实录屏宣传片）
 
-> 生成时间：2026-12-18 21:50（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
-> **当前状态：本轮团队已按 18:08 旧交接文档重新组建并完成全部本地收尾；lead 已完成终验并统一做本地提交。提交尚未推送到 GitHub（本环境无可用 GitHub 凭据）。发布结论仍为 NO-GO。**
+> 生成时间：2026-12-19 00:42（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
+> **当前状态：第二轮用户需求已完成并进入本地收尾——未登录引导已实现并装机联调；真实界面录屏的 v3 16:9 宣传片已交付；lead 已终验并做本地提交；尚未推 GitHub；发布仍为 NO-GO（`private: true` / `0.3.8-demo` / 未 npm publish）。**
 
 ## 0. 先读这几份（权威顺序）
 
 | 顺序 | 文档 | 用途 |
 |---|---|---|
-| 1 | **本文件** `docs/handoff/README.md` | 交接入口：现状、阅读顺序、未完成项、红线、历史关系 |
-| 2 | `docs/handoff/2026-12-18-resume-checkpoint.md` | 本轮续作与再交接快照：各线完成内容、最终交付/哈希、验证矩阵、风险与恢复顺序 |
-| 3 | `docs/handoff/2026-12-18-team-state-v2.json` | 机器可读状态（schema `live-subscriber.team-handoff.v2`），与本快照一一对应 |
-| 4 | `docs/handoff/2026-12-18-team-checkpoint.md` + `2026-12-18-team-state.json` | **仅历史归档**：18:08 首轮暂停快照，其中的哈希、任务号、成员状态多数已过时；保留作历史与 task-5 起点记录 |
-| 5 | `docs/release-readiness.md`（§9 + §9.8） | 发布就绪审计：CRLF 根因与修复、复跑结果、tarball 差异、CI 草案复审、NO-GO 与遗留项 |
-| 6 | `promo/README.md`、`promo/storyboard.md`、`promo/checks/checklist-4b.md`、`promo/verify/README.md` | 视频 4a/4b/9:16 的最终交付、哈希、规格、重建命令、许可与证据 |
-| 7 | `docs/growth/` 六份文档 | 增长调研与文案（大肥鱼增补已并入；发布前仍需用户逐项授权） |
+| 1 | **本文件** `docs/handoff/README.md` | 最新交接入口：本轮变动、最终交付、验证、限制、Git/未完成项、红线 |
+| 2 | [`2026-12-19-resume-checkpoint.md`](2026-12-19-resume-checkpoint.md) | 本轮续作快照：需求、团队、开发/录屏/视频/增长/lead 全过程、最终证据与恢复顺序 |
+| 3 | [`2026-12-19-team-state-v3.json`](2026-12-19-team-state-v3.json) | 机器可读状态（schema `live-subscriber.team-handoff.v3`），与快照一一对应 |
+| 4 | [`docs/qa/login-guidance-performance.md`](../qa/login-guidance-performance.md) | 登录引导/徽标轮询的性能、边界、实测与未覆盖项 |
+| 5 | [`docs/release-readiness.md`](../release-readiness.md)（§9 历史 + **§10 本轮**） | 发布就绪审计：本轮复验、限制、NO-GO |
+| 6 | `promo/README.md`、`promo/storyboard.md`、`promo/storyboard-v3.md`、`promo/verify/v3/**`、`promo/checks/**` | v3 成片/封面规格、哈希、分镜、重建、禁用词/抽帧证据；旧 4b 只作历史 |
+| 7 | `docs/growth/**`（含 `video-brief-v3.md`）、`promo/recordings/README.md`（本地保留） | 增长口径与最终回执、录屏时间码/隐私审计（recordings 不进 git） |
+| 8 | 历史：`2026-12-18-handoff-index.md`、`2026-12-18-resume-checkpoint.md`、`2026-12-18-team-state-v2.json`、`2026-12-18-team-checkpoint.md`、`2026-12-18-team-state.json` | 12-18 首轮/交接轮归档；其中的成片哈希、任务号、成员状态均为历史，不代表当前 |
 
-> 如果只记一件事：**新环境不能从远端 `origin/main` 拉到本轮成果**——远端仍是 `369e37a`；本轮提交只在本地 `main` 与本地分支 `handoff/2026-12-18-team-resume`。需要先在有 GitHub 凭据的环境执行 `git push`（见 §5），或直接携带本机仓库/工作树。
+> 如果只记一件事：**本轮成果只在本机本地提交，远端 `origin/main` 仍是 `369e37a`；发布未获授权且未执行。** 新环境先按 §6 推送/携带工作树，再继续。`promo/recordings/`（含 raw/真实录屏）与 `promo/out/` 被 `.gitignore` 忽略，只在本机；不要外传 raw。
 
-## 1. 结论速览
+## 1. 本轮（2026-12-18 22:24–12-19 00:42）结论速览
 
-- **团队重建**：按旧 handoff 文档恢复 `lead`、`plugin-dev`、`growth-ops`、`video-finisher` 四个角色并建 task-1～task-6；`e2e-qa` **按用户既有停止决定未重建、未重启**。
-- **开发线**：修复交接环境 `npm test` 61/62 的 CRLF 根因（`.gitattributes` + 测试兼容，不改产品行为）；同步 README 的 CI 现状/目录树；更新 CI 归档草案与 `docs/release-readiness.md` §9。`npm test` **62/62**、`npm run check:package` **通过**（13 files / 80 kB / `0.3.8-demo` / `private=true`）。
-- **增长线**：完成旧 handoff 的 task-5（大肥鱼方向）：新增 `dafeiyu-playbook.md` 与 `dafeiyu-video-checklist.md`，四份既有增长文档纯增补；10 条视频清单 10/10 落地并回执；无小红书渠道/文案；未发布、未登录、未外部互动。
-- **视频线**：完成 4a 验收基线、4b 大肥鱼原创轻量增补、两版封面重渲染、**9:16 竖版 cutdown 额外交付**；最终 4 件交付物规格/哈希/全片解码/音频/抽帧/禁用词扫描/布局审计全部闭合。
-- **终验**：lead 独立重跑 `npm test` 62/62、`npm run check:package`、`node scripts/verify-4b.mjs`（`ok=true checks=57 failed=0`）、`Get-FileHash`、`ffprobe`、两版全片解码；修正视频文档中 `generic-fish.svg` 大小（实测 **4,126 B**，非旧写的约 1.4 KB）与提交状态表述；更新 growth 回执时点表述与 release-readiness §9.8。
-- **Git/上传**：全部产出已纳入 lead 的**本地提交**（主题 `chore: complete team handoff for 0.3.8-demo`，基于 `369e37a`）；本地分支 `handoff/2026-12-18-team-resume` 指向同一提交。**推送未完成**：`git push --dry-run` 触发 GitHub 设备登录（本环境无可用凭据），已终止并清理，未再次触发；`origin/main` 仍为 `369e37a`。
-- **发布结论**：仍为 **NO-GO**。没有 npm publish、GitHub Release、CI 上线/实跑、任何平台发布、真实账号登录或外部互动。
+- **产品：新用户登录引导（task-7，plugin-dev）**：
+  - 未登录/登录失效时，**任意标签页首屏**显示醒目的登录提示卡（`AuthGateBanner`）与唯一主 CTA「去账号页登录 / 重新扫码登录」；点击直达账号页并自动获取二维码；二维码过期后自动换新码并继续轮询，自动换码失败保留错误与手动重试；添加/搜索并订阅、立即追新、回填、生成日报、周报/月报聚合等受保护操作禁用并就地提示；已有日报/订阅仍可读/导出；底部徽标显示 `未登录` / `登录已失效` 而不遮挡通知滚动；中英文文案齐全。
+  - `lib/service.js` 仅在既有 2 秒 `notifications.next` 轮询附带 `auth` 布尔摘要（`hasCredential`/`needsRelogin`/`signedIn`），`nextNotification()` 返回结构不变、无新增轮询/RPC。
+  - 改动文件：`client.js`、`lib/service.js`、`test/client.test.mjs`、`test/host.test.mjs`、`README.md`；新增 `docs/qa/login-guidance-performance.md`。**最终测试 76/76、打包门通过（85 kB）**。
+- **本环境安装与真实联调（lead + ui-recorder）**：当前工作树 `0.3.8-demo` 通过 `plugin_manager install_bundle` 以 `link:D:/project/live-subscriber` 装入当前 DSH `desktop` profile（DSH `0.3.0-rc.2`），客户端 HMR 生效；用户真实扫码登录账号 UID `1223185756`；真实订阅 4 位（千问APP、乃琳Queen、瓶子君152、infinite灵感港）；真实回填 3 天、生成 3 份日报与 1 份周报（`week:2026-12-14`，3 视频/5 动态/2 UP/3/5 日报）；真实数据只在本机 `~/.dsh/live-subscriber/`，仓库/profile 无 Cookie/账号数据。**装机验证发生在最终工作树打包前**；最终代码以 `npm test`/`check:package` 复验为准。
+- **v3 宣传片（task-9 video-finisher，素材 task-11 ui-recorder，口径 task-8/12/13 growth-ops）**：
+  - 按用户 5 点反馈重制：低信息密度（8 屏/约 49.6s/无口播/轻量字幕/原创程序化配乐）、**真实 DSH + Live Subscriber 实机操作录屏**（R0 打开面板→R1 搜索订阅 infinite灵感港→R3 生成并展开日报→R6 生成真实周报）、用户提供大肥鱼立绘仅作 S1/S2/S7/S8 与封面装饰并标「非官方 · 非联名」「大肥鱼贴图由用户提供，仅作装饰；不代表官方、联名或代言。」、不说 demo/开发状态/内部实现、片尾 CTA「npm 搜索 live-subscriber → 安装到 DeepSeek Harness」。
+  - 用户追加「**导出功能不用演示**」：全片无导出镜头、无导出按钮展示/点击、无导出相关字幕或文字；S6 只保留真实周报聚合（R6），不点导出/下载/原视频。
+  - 用户指定演示 UP 名单：`infinite灵感港、乃琳Queen、瓶子君152`；**未使用罗翔**（已取消订阅、相关录制隔离删除并审计）。R5 真实提醒未复现 → S7 用金句版，不伪造。
+  - **最终交付（`promo/final/` 3 件）**：
+    - `live-subscriber-promo-16x9-1080p.mp4`：14,779,952 B；SHA-256 `d8b90f7333b0fcd69ef1bcb69291130e2aa68b09ca698f711885237e6b77c08b`；49.600 s；1488 帧；1920×1080 / 30fps / H.264 High yuv420p / AAC LC 48k stereo；完整解码 0 错。
+    - `cover.png`：1,403,523 B；SHA-256 `1E3076EC18F3BA3A30BA38ED477119E77F2B92A0B375AF1671DA6D0EC3385A01`（1920×1080）。
+    - `cover-9x16.png`：1,374,601 B；SHA-256 `523855ED91D368C0B9BDE388A6BC77741C252E6D93EAB05892347EA631D582FC`（1080×1920）。
+  - **v3 9:16 本轮不做/不交付**；旧 4b 9:16 仅归档在 `promo/out/archive-4b/`（本地忽略），不得当 v3。旧 4b 两版 mp4 与旧封面哈希全部失效。
+  - 录屏证据：`promo/recordings/` 仅本地保留（raw 含私有侧栏/未遮昵称，绝不外传）；`promo/verify/v3/`、`promo/checks/`、`promo/src/v3/`、`promo/scripts/*v3*` 随提交留证。
+- **增长文档（growth-ops）**：`docs/growth/**` 6 份补入 v3 最终回执与实录事实；新增 `video-brief-v3.md`；所有对外动作/渠道/标题/发布仍为**待用户逐项授权的建议**，本轮未执行任何外部动作（无小红书渠道/文案）。
+- **Git / 发布**：lead 已把全部改动做**本地提交** `PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`），本地分支 `feature/login-guidance-promo-v3` 指向同一提交（随后仅回填提交 SHA 的文档收尾提交为当前 HEAD，见 §5）；**未 push**（本环境无可用 GitHub 凭据；远端 `origin/main` 仍 `369e37a`）。**未 npm publish、未 GitHub Release、未任何平台发布/互动**；`private: true`、`0.3.8-demo` 未变；**发布结论 NO-GO**（详见 §4/§5 与 release-readiness §10）。
 
 ## 2. 各工作线最终状态
 
-| 工作线 | 负责人 | 最终状态 | 主要产出 / 证据 |
+| 工作线 | 负责人 | 最终状态 | 主要产出/证据 |
 |---|---|---|---|
-| 开发与发布工程 | plugin-dev | **完成** | `.gitattributes`、`test/host.test.mjs`、`README.md`、`docs/release-readiness.md`（§9/§9.8）、`docs/handoff/assets/ci-workflow.draft.yml`；`npm test` 62/62；打包门通过；CI 仍只是归档草案 |
-| 增长与传播 | growth-ops | **完成** | `docs/growth/` 6 份：`dafeiyu-playbook.md`（414 行/65,390 B）、`dafeiyu-video-checklist.md`（103 行/21,301 B）新增；`market-research.md`、`launch-plan.md`、`copy-pack.md`、`video-brief.md` 大肥鱼增补；全部为待授权方案，不是已执行动作 |
-| 视频制作 | video-finisher | **完成** | `promo/final/` 4 件（16:9 59.5 s、9:16 36.0 s、两版封面）；`promo/README.md`、`promo/storyboard.md`、`promo/checks/**`、`promo/verify/**`（含 4b/9x16/baseline-4a 证据） |
-| 整合与交接 | lead | **完成** | `docs/handoff/README.md`、`2026-12-18-resume-checkpoint.md`、`2026-12-18-team-state-v2.json`；复核差异、修正文档漂移、独立终验、本地提交；task-4 |
-| e2e-qa | —（未重建） | **保持停止（历史）** | 用户已停止 e2e 线；本轮未恢复、未另派测试智能体、未重跑 `test/e2e`；历史 27/27 仅作历史，不代表最终代码 |
+| 改版·开发（登录引导） | plugin-dev | **完成**（task-7） | `client.js`、`lib/service.js`、`test/client.test.mjs`、`test/host.test.mjs`、`docs/qa/login-guidance-performance.md`、`README.md`；76/76 测试、打包门通过 |
+| 改版·增长/口径 | growth-ops | **完成**（task-8/12/13） | `docs/growth/` 7 份（新增 `video-brief-v3.md`；6 份增补/回执）；无对外动作 |
+| 改版·录屏 | ui-recorder | **完成**（task-11） | 真实 DSH 桌面 R0/R1/R2b/R3/R6 raw + masked clips + `promo/recordings/{README,shot-list,AUDIT}.md`；仅本地，不进 git；已清理探针/罗翔隔离目录 |
+| 改版·视频 v3 | video-finisher | **完成**（task-9） | `promo/final/` 3 件；`promo/src/v3/`、`promo/scripts/*v3*`、`promo/checks/`、`promo/verify/v3/`、`promo/README.md`、`promo/storyboard*.md` |
+| 改版·整合/终验 | lead | **完成**（task-10） | 抽帧/隐私/哈希/解码复验、打回返修 S4 遮罩 + S5 证据缺口、文档/交接、本地提交 |
+| 发布/推送/CI/e2e | — | **未做/保持停止** | 无 npm publish、无 GitHub Release、无 push、无 CI（仍仅归档草案）；e2e 按用户既有决定未重启、未重跑 |
 
-## 3. 共享任务板最终状态
+## 3. 共享任务板（本轮新增，持久化镜像见 state-v3 `tasks`）
 
-任务板位于本会话的 Agent Teams 共享任务；下表为持久化镜像（详见 state-v2 `tasks`）。
+| task | 摘要 | owner | 状态 |
+|---|---|---|---|
+| task-1～task-6 | 12-18 交接轮任务（开发/增长/视频 4a/整合/视频 4b/README 同步） | plugin-dev / growth-ops / video-finisher / lead | 全部 completed（历史，见 state-v2） |
+| task-7 | 新用户未登录/失效全局引导 + 门禁 + 徽标 + 自动换码 + 测试/文档 | plugin-dev | completed |
+| task-8 | 第二轮用户反馈口径：低密度/真实录屏/贴图边界/去开发状态/导出不演示 | growth-ops | completed |
+| task-9 | v3 宣传片：分镜、真实录屏剪辑、16:9 成片、两版封面、证据/文档 | video-finisher | completed |
+| task-10 | 本轮环境验收、真实登录/数据、整合终验、交接与本地提交 | lead | completed |
+| task-11 | 真实 DSH 界面录屏 R0/R1/R2b/R3/R6 + 隐私遮罩/审计 | ui-recorder | completed |
+| task-12 | 封面/文案终审与增长文档同步（v3 中期） | growth-ops | completed |
+| task-13 | docs/growth 最终回执（新成片 hash、实录事实、导出不演示、残留） | growth-ops | completed |
 
-| 新 task | 标题 | owner | 状态 | revision |
-|---|---|---|---|---|
-| task-1 | `[交接·开发] Node 22 跨平台验收、CRLF 单测修复与发布工程复核` | plugin-dev | completed | 3 |
-| task-2 | `[交接·增长] 完成 handoff task-5：大肥鱼用户洞察与 B 站「鱼鱼友好」传播方案` | growth-ops | completed | 3 |
-| task-3 | `[交接·视频 4a] 新 16:9 成片独立验收、promo/README、storyboard 与自检证据` | video-finisher | completed | 3 |
-| task-4 | `[交接·整合] 复核团队产出、更新交接状态与最终签收` | lead | completed | 3 |
-| task-5 | `[交接·视频 4b] 按增长清单做大肥鱼原创轻量增补、重渲染与 9:16 cutdown` | video-finisher | completed | 3 |
-| task-6 | `[交接·开发补尾] 同步 README 的 CI 现状与目录树，并消除 release-readiness 中的漂移提示` | plugin-dev | completed | 3 |
+> 任务板实际操作：task-8/12 等曾多次 reopen/complete 以吸收用户后续指示；最终均 completed。旧 12-18 task 编号语义与新 task 不同，勿混用。
 
-**新旧任务号不要混用**（旧快照的编号含义不同）：
+## 4. 已知限制 / 未验证 / 客观残留（不得过度宣称）
 
-| 旧 18:08 快照 | 本轮 | 关系 |
-|---|---|---|
-| 旧 task-1 开发 | 新 task-1 + task-6 | 旧开发成果已在 `369e37a`；本轮做交接环境复验与 CI 文档补尾 |
-| 旧 task-2 测试（e2e-qa） | **无** | 用户已停止；未重建、未重启 |
-| 旧 task-3 增长四份文档 | 新 task-2 的一部分 | 本轮在其上完成旧 task-5 大肥鱼方向 |
-| 旧 task-4 视频 | 新 task-3 + task-5 | 本轮拆为 4a 验收与 4b 增补/9:16 两段闭合 |
-| 旧 task-5 大肥鱼（growth） | 新 task-2 | 已从只读调研落盘为 6 份文档 + 视频清单 |
-| — | 新 task-4 | lead 整合、终验、交接与提交 |
+- **未做真实 DSH 退出登录/登录失效首屏实拍或完整手工 UI 回归**：登录引导/失效/自动换码/门禁/徽标由自动化测试+组件级验证+独立 UI/UX 评审覆盖；真实扫码登录由用户手动走通，但不是新版未登录首屏的实拍证据。
+- **v3 9:16 未交付**；旧 4b 9:16 只作历史。R5 真实提醒未复现（S7 金句版）。R3 三个时间点为**静态文本不可点击**（文案只说「回看更方便」）。录屏用 PageDown 跳跃、无平滑滚轮；无 OS 光标（后期叠轻量点击脉冲）；无口播/人耳听审（配乐程序化合成，做响度/峰值/波形/频谱核验）。
+- **真实界面客观残留（不遮/不删）**：R3 摘要 264 字/5 要点/3 静态亮点（00:02、01:50、03:41）；R6 帮助小字「…需要调用 DSH 默认模型撰写周期摘要。」仍可见（非模型行，未遮）；R6 聚合说明含「DSH 默认模型」；R3/R6 真实正文含 DeepSeek/Meta/Gemini 等公开新闻词——均为真实 UI/真实新闻内容，不宣称「模型字样 0 处」。
+- **S5 证据修复（本轮三次返修）**：23:54 首版（13,926,753 B / `ebfd12b0…`）在 R1 候选行 vx/简介、R3/R6 模型行/导出遮罩有残留且 R1 成功镜头缺第 4 张卡，lead 打回；00:16 出 49.0s 版（14,100,513 B / `b22d93c6…` / 1470 帧），video 自检又发现 25.1–27.7s 字幕称「展开总结，摘要和要点一眼看清」时画面仍停在折叠态、摘要/要点在视口下；lead 要求修复；返修中 lead 再发现末尾 29.5–32.8s 模型行/字幕来源/原视频链接复现，要求延长遮罩覆盖静止段并修正视图切点。最终 r2（14,779,952 B / `d8b90f73…` / 49.6s / 1488 帧）于 00:34:32 落盘；lead 独立抽帧确认 25.2/25.6 滚动中、26.0 起摘要已展开并与字幕匹配、29.5–32.9 摘要/5 要点/3 亮点完整且无模型/来源残留后才签收。旧 49.0s 版作废仅历史。
+- **S3 与 S5 数字不同但均为真实**：S3 是 R0 在回填前 22:20 记录的真实 12-17 日报（0 视频/1 动态/1 UP，千问APP）；S5 是 R2b 真实回填 3 天并重生成后的 12-17（1 视频/2 动态/2 UP，23:27）。均未加「演示数据」，非种子数据。
+- **npm 未发布**：片尾 CTA「npm 搜索 live-subscriber / 安装到 DeepSeek Harness」是**发布时目标引导**，不等于已发布/已上架；发布前必须解除 `private`、定版本/凭据/渠道、实测可搜可装，并复核片尾/文档；未就绪不得带 CTA 发布。`docs/growth/` 中的对外文案/计划均待用户逐项授权。
+- **未推送/未启用 CI/未做 e2e**：e2e 线仍处用户停止状态，未在最终代码重跑；CI 仍仅 `docs/handoff/assets/ci-workflow.draft.yml` 归档草案，仓库无 `.github/`。真实 DSH 安装/重载已验证，但未跑 `npm ci` 全新装入、Linux、GitHub Actions。
+- **录屏与真实账号数据**：`promo/recordings/`、`promo/out/` 不进 git；raw 含私有侧栏/未遮昵称，绝不外传；clips 中账号昵称已白遮、左栏已裁，仅含公开 UP 信息与自有操作；如未来对外分发 clip，须再次按 `promo/recordings/AUDIT.md` 复核。
 
-## 4. 最终交付物（摘要；完整规格与证据见 `promo/README.md` §1 与 resume checkpoint §5）
+## 5. Git / 推送 / 恢复
 
-| 交付物 | 大小（字节） | SHA-256 |
-|---|---|---|
-| `promo/final/live-subscriber-promo-16x9-1080p.mp4` | 24,590,381 | `8d6f7aac3e3752492c6255a0ef83355ba5276894df05277f09d05fae0a683ed4` |
-| `promo/final/live-subscriber-promo-9x16-1080x1920.mp4` | 11,158,423 | `826df6d1bca00f43ea3fa166ad4169c0b94c98b627ffe8b30fedd9a34b12ad38` |
-| `promo/final/cover.png` | 1,194,229 | `95d9d25f3d88429ba088d691d0ce28adb2efa0b4cff5b66ad8bad658af0d644e` |
-| `promo/final/cover-9x16.png` | 988,655 | `d7919608dd8a1608754f8e5561c742cddaf406deacc0209613f2aad9346fba6d` |
+- **基线**：`76804b5`（12-18 第二轮交接完成，父 `369e37a`）。**本轮提交**：`PENDING_MAIN_COMMIT`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`），父 `76804b5`；`main` 与本地分支 `feature/login-guidance-promo-v3` 指向同一提交（随后仅回填实际提交 SHA 的文档收尾提交为当前 HEAD，以 `git log -1` 为准）；提交后工作树 clean。
+- **未推送**：本环境无可用 GitHub 凭据（`git push --dry-run` 会触发设备登录；已确认不可非交互使用），本轮未再尝试推送；`origin/main` 仍 `369e37a`。有凭据环境恢复：`git push origin main feature/login-guidance-promo-v3`（先 `git log -1` 核对提交）。
+- **忽略物（仅本机）**：`promo/recordings/`（约 130 MiB，raw+clips+stills+logs）、`promo/out/`（约 1.9 GiB 中间产物/旧 4b 归档/lead 审片帧）、`promo/.tools/`（ffmpeg/ffprobe/node 工具）、`node_modules/`。`.gitignore` 已包含这些项。提交包含 `promo/verify/v3/`、`promo/src/v3/`、`promo/scripts/*v3*`、两版封面与最终 mp4，以及 `promo/checks/`、`promo/README.md`、`promo/storyboard-v3.md` 等。
+- **账号状态**：真实登录与数据在本机 `~/.dsh/live-subscriber/`；如后续演示/他人使用，勿把该目录或 raw/未遮素材提交或外发。B 站登录 Cookie 在 DSH 凭据库，不在仓库/业务数据。
 
-旧交接/4a 的哈希（`f706a2ad…`、`e65c6d35…`、`929b9fd0…`、`03bee117…`、`4c6672fa…`、`efa81870…`）**全部失效，仅作历史**。9:16 的 B5 未加鱼偏差、9:16 非逐字等价、BGM 未做人耳听审等，见 `promo/checks/checklist-4b.md` §3 与 `promo/README.md` §8。
+## 6. 新环境最短路径
 
-## 5. Git 与上传状态（重要）
-
-- **本地提交**：`main` 上主题为 `chore: complete team handoff for 0.3.8-demo` 的提交（父提交 `369e37a`），本地分支 `handoff/2026-12-18-team-resume` 指向同一提交。精确 SHA 以 `git log -1 --format='%H'` 为准，也记录在 resume checkpoint §2 与 state-v2 `checkpoint`。
-- **未推送**：本环境没有可用 GitHub 凭据。尝试 `git push --dry-run origin main` 时弹出 Git Credential Manager / GitHub 设备登录（`GIT_TERMINAL_PROMPT=0` 仍触发），已 kill 作业并清理进程，未完成认证、未再次触发。`origin/main` 仍为 `369e37a`；远端没有新增交接提交、没有新分支、也没有 `.github/workflows/ci.yml`。
-- **如何恢复上传**（由用户在带凭据/网页授权的环境执行）：
-  1. 在本机确认 `git log -1 --format='%H %s'` 是 `chore: complete team handoff for 0.3.8-demo`、`git status --short` 干净；
-  2. `git push origin main handoff/2026-12-18-team-resume`（或只推 `main`；不要 force push）；
-  3. 若需 CI：另用带 `workflow` scope 的授权，把 `docs/handoff/assets/ci-workflow.draft.yml` 复制到 `.github/workflows/ci.yml` 并另提交/推送（见 release-readiness §9.5/§9.8），首跑并验证 Linux/Windows；这属于用户授权事项，本轮未做。
-- **未提交（本地忽略/保留）**：`promo/.tools/`（约 396 MB）、`promo/out/`（约 1.28 GB）、`node_modules/`，以及原始 DSH 会话日志；没有 `.github/`、`docs/qa/` 目录。详见 resume checkpoint §8 与 state-v2 `localOnly`。
-
-## 6. 尚未完成 / 未验证 / 需用户决定
-
-1. **推送**：本交接提交尚未到 GitHub（缺凭据）；新环境不能直接 `git pull` 到本轮成果。
-2. **发布**：仍为 **NO-GO**。`private: true`、`0.3.8-demo` 未变；解除 private、正式版本、npm publish、GitHub Release/tag 均需用户授权，且发布前需真实环境人工冒烟。
-3. **CI**：仅归档草案；未启用、未推送、未在 GitHub 运行；Linux 首次运行未验证；e2e job 注释停用。
-4. **e2e**：未在最终代码上重跑；整条线仍被用户停止；`docs/qa/e2e-report.md` 仍不存在。
-5. **真实环境**：真实 DSH 进程安装/重载、真实 B 站账号登录/搜索/同步/字幕/动态、真实 DSH 默认模型摘要/成本均未复验；不可把本地模拟测试或历史记录当作最终真实环境验收。
-6. **视频限制**：BGM 仅客观指标、未人耳听审；界面为示意非录屏；平台转码/裁切未验证；9:16 无独立 SRT/旁白、非逐字等价；`verify/baseline-4a/frames` 多 1 张辅助帧等，详见 `promo/storyboard.md` §13。
-7. **增长**：内容为待授权建议稿，部分是公开目录/报道的间接证据（已在来源表标等级），未联系任何项目/官方/用户；发布前需用户逐条确认授权清单（A1–A14）并复核平台当期规则。
-8. **已知产品遗留（未在本轮修）**：超长字幕截断与 SUM-02 分段偏差、分页上限仅告警不续页、Markdown 导出未转义、损坏 state/分片无恢复；详见 `docs/release-readiness.md` §5/§9.6。
-
-## 7. 红线（继续有效）
-
-- **小红书完全排除**：不发布、不排期、不写小红书文案；仅在 `launch-plan.md` 的排除渠道记录原因。
-- 不实际发布到任何平台；不登录真实账号、不发帖/评论/私信/@/提交目录、不采集个人信息、不刷量、不诱导 Agent 互动、不做 prompt injection。
-- 不冒充大肥鱼官方或联名；不使用未授权角色美术；只用原创通用鱼意象；对外否定式注记不可省略（`独立开源 · 非官方 · 非联名`）。
-- B 站为非官方接口，有风控与协议风险；不得宣称官方、已上架、零成本、永久免费、合规授权等未证实表述。
-- 材料不得包含真实账号、Cookie、Token、登录二维码、真实订阅隐私。
-- e2e-qa 被用户停止；除非用户明确要求，不要自动重启或另派测试智能体。
-- 推送需要可用 GitHub 凭据；CI 启用需要 `workflow` scope（或网页端）；发布需要用户逐项授权。
-
-## 8. 与新环境/新团队的最短路径
-
-1. 若在本机：直接 `git log -1`、`git status --short`，读 resume checkpoint 与 state-v2；若在另一台机器：先由有凭据方按 §5 推送，再 `git fetch origin && git checkout main && git pull --ff-only`，或直接复制整个仓库工作树。
-2. 核对环境：Node 22（本机 `D:\project\.tools\node-v22.20.0-win-x64`，v22.20.0 / npm 10.9.3）；需要重跑视频时用 `promo/.tools/bin/` 的 ffmpeg/ffprobe 或按 `promo/scripts/` 重建；Chrome 路径见 `promo/README.md`。
-3. 先向用户确认下一步范围：是否授权推送交接提交；是否启用 CI；是否恢复 e2e；是否做真实环境冒烟；是否推进发布/增长授权。**不要默认恢复 e2e，不要默认发布。**
-4. 任何继续开发/发布前，读 `docs/release-readiness.md` §5–§7、§9.6 与 `docs/growth/launch-plan.md` 的授权清单；改动后按各目录维护约定重跑验证。
+1. 本机：`cd D:\project\live-subscriber; git status --short; git log -1`；读本文件、resume checkpoint、state-v3。另一机器：有凭据方先 push，或直接携带整机仓库（含未跟踪但本机忽略的素材时另行评估）。Node 22 在 `D:\project\.tools\node-v22.20.0-win-x64`（新 shell 需前置 PATH）。
+2. 复验：`npm test`（预期 76/76）、`npm run check:package`（13 files/85 kB/0.3.8-demo/private=true；raw pack size 87,375 B）；视频重建/验收看 `promo/README.md` 与 `promo/verify/v3/final-16x9/report.md`；promo 的 ffmpeg/ffprobe 在 `promo/.tools/bin/`（本机可用；不进 git）。
+3. 当前 DSH 已加载本工作树（profile `desktop` link）；若改代码，参考 `docs/qa`/`plugin_manager set_plugin include:live-subscriber` 重载（不要重启整个 DSH）。真实账号已登录；要重演登录/录制流程见 `promo/recordings/README.md` + `AUDIT.md`（本地）。
+4. 下一步需用户逐项决定：是否授权推送本轮提交；是否 npm 发布/定版本（发布前先解除 private、实测可搜可装并更新片尾/文档）；是否启用 CI；是否恢复 e2e；是否继续 9:16 v3；是否执行任何增长/外部发布。**不要默认发布、不要默认恢复 e2e、不要外传 raw/账号数据。**
 
 ---
 
-历史关系：`docs/handoff/2026-12-18-team-checkpoint.md` 与 `2026-12-18-team-state.json` 是 18:08 首轮暂停交接，保留不改（仅原有历史标注）；本轮事实以本文件、resume checkpoint 与 state-v2 为准。
+历史关系：`2026-12-18-handoff-index.md` 是 12-18 晚交接索引原稿；`2026-12-18-resume-checkpoint.md`/`team-state-v2.json` 是上一轮快照；本轮事实以本文件、`2026-12-19-resume-checkpoint.md`、`2026-12-19-team-state-v3.json` 为准。

@@ -1,0 +1,109 @@
+/* Live Subscriber v3 covers — low density. 16:9 = 1920x1080, 9:16 = 1080x1920 */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#070c18}
+body{
+  font-family:'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;
+  color:#F6F8FF; position:relative;
+  background:
+    radial-gradient(1100px 760px at 12% 8%, rgba(24,112,160,.46), transparent 62%),
+    radial-gradient(1050px 900px at 92% 78%, rgba(118,56,170,.40), transparent 64%),
+    radial-gradient(900px 700px at 80% 12%, rgba(36,64,160,.38), transparent 66%),
+    linear-gradient(160deg,#081126 0%,#0b1530 48%,#0c1026 100%);
+}
+body::before{ /* subtle grid */
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(140,180,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.055) 1px,transparent 1px);
+  background-size:68px 68px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 82%);
+  mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 82%);
+}
+body::after{ /* bottom vignette for footer legibility */
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 62%,rgba(4,8,18,.74) 100%);
+}
+.stage{position:absolute;inset:0;z-index:2}
+
+/* ---------- brand ---------- */
+.brand{position:absolute;display:flex;align-items:center;gap:22px;z-index:5}
+.brand .mark{width:84px;height:84px;border-radius:24px;position:relative;flex:none;
+  background:linear-gradient(135deg,#39c4ff 0%,#5a8dff 46%,#b06bff 76%,#ff8fa3 100%);
+  box-shadow:0 12px 36px rgba(70,120,255,.42), inset 0 2px 0 rgba(255,255,255,.35)}
+.brand .mark svg{position:absolute;inset:0;width:100%;height:100%}
+.brand .name{font-size:46px;font-weight:800;letter-spacing:.01em;color:#F8FAFF}
+.brand .tag{font-size:27px;font-weight:600;color:#A9B8D8;border:1.5px solid rgba(160,185,230,.34);border-radius:999px;padding:7px 20px;margin-left:4px}
+
+/* ---------- text blocks ---------- */
+.copy{position:absolute;z-index:5}
+.action{position:absolute;z-index:6}
+h1.title{font-weight:800;letter-spacing:.012em;line-height:1.2;color:#F8FAFF}
+h1.title .grad{background:linear-gradient(92deg,#6FC3FF 0%,#8EA8FF 46%,#E9A0FF 78%,#FFB0BC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-weight:600;color:#C9D8F4;line-height:1.4}
+
+.cta{display:inline-flex;align-items:center;gap:18px;
+  background:linear-gradient(180deg,rgba(255,196,107,.19),rgba(255,175,90,.10));
+  border:2px solid rgba(255,201,122,.72);border-radius:999px;color:#FFE7C2;
+  box-shadow:0 16px 44px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,236,200,.28);white-space:nowrap}
+.cta .dollar{color:#FFC46B;font-weight:800;opacity:.95}
+.cta .cmd{font-family:'Cascadia Mono','Consolas','Microsoft YaHei UI',monospace;font-weight:800;letter-spacing:.01em;color:#FFF4E2}
+.cta .cmd em{font-style:normal;color:#FFD38A}
+.install{color:#D8E3F8;font-weight:600;display:flex;align-items:center;gap:14px}
+.install .arr{color:#FFC46B;font-weight:800}
+
+.notes{position:absolute;z-index:7;display:flex;flex-direction:column;gap:12px}
+.note-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.badge-off{display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:rgba(255,196,107,.12);border:1.5px solid rgba(255,201,122,.58);color:#FFDCA8;font-weight:800;white-space:nowrap}
+.badge-off i{width:9px;height:9px;border-radius:50%;background:#FFC46B;box-shadow:0 0 10px #FFC46B;display:inline-block}
+.notes .small{color:#FFDCA8;font-weight:700;line-height:1.35}
+
+.foot{position:absolute;z-index:5;color:#8FA2C4;font-weight:600;display:flex;align-items:center;gap:14px}
+.foot .gh{color:#C7D6F2}
+.foot .sep{opacity:.45}
+
+/* ---------- art ---------- */
+.art-wrap{position:absolute;z-index:4;pointer-events:none}
+.art-wrap .glow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(120,160,255,.34), rgba(150,100,255,.16) 52%, transparent 74%);filter:blur(6px)}
+.art-wrap img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5))}
+.spark{position:absolute;z-index:3;border-radius:50%;background:#BFD8FF;box-shadow:0 0 14px 3px rgba(150,190,255,.65);opacity:.8}
+
+/* ================= 16:9 ================= */
+html[data-fmt="16x9"] .brand{left:108px;top:78px}
+html[data-fmt="16x9"] .copy{left:108px;top:204px;width:1300px}
+html[data-fmt="16x9"] h1.title{font-size:132px}
+html[data-fmt="16x9"] h1.title .line{display:block;white-space:nowrap}
+html[data-fmt="16x9"] h1.title .line + .line{margin-top:8px}
+html[data-fmt="16x9"] .sub{font-size:52px;margin-top:32px}
+html[data-fmt="16x9"] .action{left:108px;top:692px}
+html[data-fmt="16x9"] .cta{font-size:50px;padding:20px 44px 22px 42px}
+html[data-fmt="16x9"] .cta .dollar{font-size:44px}
+html[data-fmt="16x9"] .install{font-size:37px;margin-top:20px;margin-left:8px}
+html[data-fmt="16x9"] .notes{left:108px;bottom:64px;width:1080px}
+html[data-fmt="16x9"] .badge-off{font-size:34px;padding:10px 28px}
+html[data-fmt="16x9"] .notes .small{font-size:29px}
+html[data-fmt="16x9"] .foot{right:108px;bottom:68px;font-size:28px}
+html[data-fmt="16x9"] .art-wrap{right:86px;top:176px;width:360px;height:640px}
+html[data-fmt="16x9"] .art-wrap .glow{width:820px;height:820px}
+html[data-fmt="16x9"] .deco-arc{position:absolute;right:52px;top:128px;width:760px;height:760px;border-radius:50%;border:1.5px solid rgba(150,180,255,.16);z-index:2}
+
+/* ================= 9:16 ================= */
+html[data-fmt="9x16"] .brand{left:72px;top:86px;gap:16px}
+html[data-fmt="9x16"] .brand .mark{width:74px;height:74px;border-radius:21px}
+html[data-fmt="9x16"] .brand .name{font-size:43px}
+html[data-fmt="9x16"] .brand .tag{font-size:24px;padding:6px 15px;margin-left:0}
+html[data-fmt="9x16"] .copy{left:72px;top:232px;width:960px}
+html[data-fmt="9x16"] h1.title{font-size:106px;line-height:1.24}
+html[data-fmt="9x16"] h1.title .line{display:block;white-space:nowrap}
+html[data-fmt="9x16"] h1.title .line + .line{margin-top:6px}
+html[data-fmt="9x16"] .sub{font-size:45px;margin-top:30px}
+html[data-fmt="9x16"] .art-wrap{right:36px;top:664px;width:405px;height:720px}
+html[data-fmt="9x16"] .art-wrap .glow{width:840px;height:840px}
+html[data-fmt="9x16"] .deco-arc{position:absolute;right:8px;top:624px;width:800px;height:800px;border-radius:50%;border:1.5px solid rgba(150,180,255,.16);z-index:2}
+html[data-fmt="9x16"] .action{left:72px;top:1472px;z-index:7}
+html[data-fmt="9x16"] .cta{font-size:48px;padding:20px 38px 22px 36px}
+html[data-fmt="9x16"] .cta .dollar{font-size:42px}
+html[data-fmt="9x16"] .install{font-size:37px;margin-top:18px;margin-left:6px}
+html[data-fmt="9x16"] .notes{left:72px;right:72px;bottom:118px;z-index:7}
+html[data-fmt="9x16"] .note-row{flex-direction:column;align-items:flex-start;gap:10px}
+html[data-fmt="9x16"] .badge-off{font-size:33px;padding:9px 24px}
+html[data-fmt="9x16"] .notes .small{font-size:28px}
+html[data-fmt="9x16"] .foot{left:72px;bottom:62px;font-size:27px}

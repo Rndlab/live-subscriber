@@ -1,0 +1,99 @@
+# factcheck-v3 PASS
+
+- generated: 2026-12-18T16:41:51.185Z
+- authored overlay copy chars: 520
+- forbidden overlay hits: 0
+- required: 46/51 ok (must 40)
+- absent-in-overlay checks: 36/36
+- cover layout audit ok: true
+
+## Required copy
+- [x] (film) 非官方 · 非联名
+- [x] (film) 大肥鱼贴图由用户提供，仅作装饰
+- [x] (film) 不代表官方、联名或代言
+- [x] (film) npm 搜索
+- [x] (film) live-subscriber
+- [x] (film) 安装到 DeepSeek Harness
+- [x] (film) 开源
+- [x] (film) MIT
+- [x] (film) GitHub: Rndlab/live-subscriber
+- [x] (film) 关注的 UP 主，又更新了。
+- [x] (film) 可你还没时间看。
+- [x] (film) 把关注的 UP 主，变成
+- [x] (film) 每日图文日报
+- [x] (film) 慢慢看，也不错过。
+- [x] (film) 关注的更新，都会整理好。
+- [x] (film) 打开，就是日报。
+- [x] (film) 点底部 Live Subscriber 徽标，打开面板。
+- [x] (film) 搜名字，订阅 UP 主。
+- [x] (film) 输入 UP 主名字，搜一搜。
+- [x] (film) 认准头像和 UID，点「订阅」。
+- [x] (film) 订阅成功，出现在管理列表里。
+- [x] (film) 每天一份图文日报。
+- [x] (film) 点一下「生成日报」，等它整理。
+- [x] (film) 日报已生成，更新的内容都在这里。
+- [x] (film) 展开总结，摘要和要点一眼看清。
+- [x] (film) 亮点还标了时间点，回看更方便。
+- [x] (film) 一周的日报，汇总成周报。
+- [x] (film) 把一周的日报，汇总成周报。
+- [x] (film) 周期摘要、要点、来源都在一页。
+- [x] (cover) 把关注的 UP 主，
+- [x] (cover) 变成每日图文日报。
+- [x] (cover) 搜名字订阅 · 每天一份图文日报
+- [x] (cover) npm 搜索
+- [x] (cover) live-subscriber
+- [x] (cover) 安装到 DeepSeek Harness
+- [x] (cover) 非官方 · 非联名
+- [x] (cover) 大肥鱼贴图由用户提供，仅作装饰
+- [x] (cover) 不代表官方、联名或代言
+- [x] (cover) GitHub: Rndlab/live-subscriber
+- [x] (cover) 开源 · MIT
+- [ ] (docs, info) 非官方 · 非联名
+- [x] (docs, info) 大肥鱼贴图由用户提供，仅作装饰
+- [x] (docs, info) 不代表官方、联名或代言
+- [x] (docs, info) npm 搜索 live-subscriber
+- [x] (docs, info) 真实录屏
+- [ ] (docs, info) R0_open_panel_main_masked.mp4
+- [ ] (docs, info) R1_subscribe_infinite_main_masked.mp4
+- [ ] (docs, info) R3_generate_report_main_masked.mp4
+- [ ] (docs, info) R6_aggregate_weekly_main_masked.mp4
+- [x] (docs, info) 用户提供
+- [x] (docs, info) 49.0
+
+## Absent from overlay copy
+- [x] (film) 不应出现：0.3.8
+- [x] (cover) 不应出现：0.3.8
+- [x] (film) 不应出现：demo
+- [x] (cover) 不应出现：demo
+- [x] (film) 不应出现：尚未发布
+- [x] (cover) 不应出现：尚未发布
+- [x] (film) 不应出现：手动安装
+- [x] (cover) 不应出现：手动安装
+- [x] (film) 不应出现：演示数据
+- [x] (cover) 不应出现：演示数据
+- [x] (film) 不应出现：界面示意
+- [x] (cover) 不应出现：界面示意
+- [x] (film) 不应出现：非实际录屏
+- [x] (cover) 不应出现：非实际录屏
+- [x] (film) 不应出现：导出
+- [x] (cover) 不应出现：导出
+- [x] (film) 不应出现：Markdown
+- [x] (cover) 不应出现：Markdown
+- [x] (film) 不应出现：模型
+- [x] (cover) 不应出现：模型
+- [x] (film) 不应出现：字幕来源
+- [x] (cover) 不应出现：字幕来源
+- [x] (film) 不应出现：ASR
+- [x] (cover) 不应出现：ASR
+- [x] (film) 不应出现：Cookie
+- [x] (cover) 不应出现：Cookie
+- [x] (film) 不应出现：自动
+- [x] (cover) 不应出现：自动
+- [x] (film) 不应出现：实时
+- [x] (cover) 不应出现：实时
+- [x] (film) 不应出现：一键
+- [x] (cover) 不应出现：一键
+- [x] (film) 不应出现：原创通用鱼
+- [x] (cover) 不应出现：原创通用鱼
+- [x] (film) 不应出现：未使用第三方角色美术
+- [x] (cover) 不应出现：未使用第三方角色美术

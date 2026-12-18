@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "_comment": "v3 real-screen frame extraction. Clips = masked recordings in promo/recordings/clips (3350x2076@60, clip x = raw x-490, y unchanged). crop=[x,y,w,h] is in clip coords; frames are cropped, scaled to 1560 wide, resampled to 30fps into out/v3/screens/<shot>/. segs=[[clipStart,dur],...] are concatenated jump-cuts inside one scene.",
+  "shots": {
+    "r0": {
+      "src": "recordings/clips/R0_open_panel_main_masked.mp4",
+      "start": 0.4,
+      "dur": 4.2,
+      "crop": [
+        30,
+        90,
+        3320,
+        1986
+      ]
+    },
+    "r1": {
+      "src": "recordings/clips/R1_subscribe_infinite_main_masked.mp4",
+      "segs": [
+        [
+          2.2,
+          2.8
+        ],
+        [
+          8.1,
+          2.6
+        ],
+        [
+          24.1,
+          4.6
+        ]
+      ],
+      "crop": [
+        30,
+        90,
+        3320,
+        1986
+      ]
+    },
+    "r3": {
+      "src": "recordings/clips/R3_generate_report_main_masked.mp4",
+      "segs": [
+        [
+          16.4,
+          1.8
+        ],
+        [
+          20.0,
+          2.6
+        ],
+        [
+          30.8,
+          3.6
+        ],
+        [
+          78.2,
+          4.6
+        ]
+      ],
+      "crop": [
+        30,
+        90,
+        3320,
+        1986
+      ]
+    },
+    "r6": {
+      "src": "recordings/clips/R6_aggregate_weekly_main_masked.mp4",
+      "segs": [
+        [
+          0.2,
+          2.9
+        ],
+        [
+          31.2,
+          5.4
+        ]
+      ],
+      "crop": [
+        30,
+        470,
+        3320,
+        1606
+      ]
+    }
+  }
+}

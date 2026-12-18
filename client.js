@@ -22,6 +22,18 @@ window.__ModuleLoader__.load({
         tabReports: 'Daily reports', tabSubscriptions: 'Subscriptions', tabAccount: 'Account', refresh: 'Refresh', refreshing: 'Refreshing…',
         loading: 'Loading…', loadFailed: 'Failed to load Live Subscriber.', retry: 'Retry', notLoggedInChip: 'Not signed in', open: 'Open',
         notLoggedInTitle: 'Not signed in to Bilibili',
+        authGateTitle: 'Sign in to Bilibili to get started',
+        authGateBody: 'Sign in to add subscriptions, sync creators and generate reports. Use the button below to open the Account page and get a login QR code automatically; existing reports and subscriptions stay readable.',
+        authGateExpiredTitle: 'Your Bilibili sign-in has expired',
+        authGateExpiredBody: 'Your Bilibili session has expired. Scan again to keep syncing subscriptions and generating reports. Use the button below to open the Account page and get a new login QR code automatically; existing reports and subscriptions stay readable.',
+        authGateCta: 'Go to Account and sign in',
+        authGateCtaRelogin: 'Scan again to sign in',
+        reportLoginNeeded: 'Sign in to Bilibili first to generate a daily report or roundup.',
+        loginExpiredChip: 'Sign-in expired',
+        badgeLoginNeeded: 'Not signed in',
+        badgeLoginExpired: 'Sign-in expired',
+        badgeLoginTitle: 'Not signed in — click to open Live Subscriber and sign in',
+        badgeExpiredTitle: 'Sign-in expired — click to open Live Subscriber and scan again',
         reportTitle: 'Daily report', reportHint: 'Pick a date to view or generate a report. The default is yesterday (Asia/Shanghai); today is also available for a partial report up to now. Videos with usable Bilibili subtitles get subtitle-based summaries; videos without subtitles get a short brief based only on title and duration. Creator dynamics enter the report and overview as original posts.',
         dateLabel: 'Report date', viewReport: 'View report', generateReport: 'Generate report', generating: 'Syncing and summarizing…', reportLoading: 'Reading report…',
         generatingHint: 'Syncing uploads, replay collections and creator dynamics first. Due subtitle retries run automatically; videos without subtitles get a short title-and-duration brief, never a fabricated content summary.', invalidDate: 'Please choose a valid date.',
@@ -54,7 +66,7 @@ window.__ModuleLoader__.load({
         reportsUpdated: 'Reports generated or updated', reportDatesFailed: 'Failed to generate reports for', backfillNoReports: 'No collected videos or creator dynamics in the backfill window belong to a report; no report was generated.',
         invalidUid: 'Please enter a numeric Bilibili UID.', invalidSeason: 'Collection mode needs a numeric collection ID.', saving: 'Saving…',
         accountTitle: 'Bilibili account', accountHint: 'Sign in by scanning a QR code with the Bilibili mobile app. Cookies are stored only in this machine’s DSH credential store and are never returned or shown in this page.',
-        notLoggedInHint: 'Click below to get a login QR code, then scan and confirm it in the Bilibili mobile app.', scanTitle: 'Sign in with Bilibili app',
+        notLoggedInHint: 'A login QR code is fetched automatically for the Account page. Scan and confirm it in the Bilibili mobile app; if it expires, get a new one below.', loginExpiredAutoHint: 'A new login QR code is fetched automatically below. Scan and confirm it in the Bilibili mobile app; existing reports and subscriptions stay readable.', scanTitle: 'Sign in with Bilibili app',
         getQr: 'Get login QR code', refreshQr: 'Get a new QR code', gettingQr: 'Generating QR code…', qrInstruction: 'Scan with the Bilibili app, then confirm on your phone.',
         qrWaiting: 'Waiting for scan…', qrScanned: 'Scanned. Confirm on your phone…', qrExpired: 'This QR code expired. Get a new one.', qrError: 'Sign-in failed. Get a new QR code.',
         qrAlt: 'Bilibili login QR code', loginSuccess: 'Signed in.', logout: 'Sign out', logoutConfirm: 'Sign out of Bilibili? Subscriptions remain, but you need to sign in again to sync or generate reports.',
@@ -72,6 +84,18 @@ window.__ModuleLoader__.load({
         tabReports: '日报', tabSubscriptions: '订阅', tabAccount: '账号', refresh: '刷新', refreshing: '刷新中…',
         loading: '正在加载…', loadFailed: '加载 Live Subscriber 失败。', retry: '重试', notLoggedInChip: '未登录', open: '打开',
         notLoggedInTitle: '尚未登录 B 站',
+        authGateTitle: '登录 B 站账号，开始使用',
+        authGateBody: '登录后才能添加订阅、同步 UP 主更新和生成日报。点击下方按钮前往账号页，自动获取登录二维码；已有日报和订阅仍可查看。',
+        authGateExpiredTitle: 'B 站登录已失效，请重新扫码',
+        authGateExpiredBody: 'B 站登录已失效，重新扫码后才能继续同步订阅和生成日报。点击下方按钮前往账号页，自动获取新的登录二维码；已有日报和订阅仍可查看。',
+        authGateCta: '去账号页登录',
+        authGateCtaRelogin: '重新扫码登录',
+        reportLoginNeeded: '请先登录 B 站账号，再生成日报或聚合报告。',
+        loginExpiredChip: '登录已失效',
+        badgeLoginNeeded: '未登录',
+        badgeLoginExpired: '登录已失效',
+        badgeLoginTitle: '未登录，点击打开 Live Subscriber 登录',
+        badgeExpiredTitle: '登录已失效，点击打开 Live Subscriber 重新扫码',
         reportTitle: '图文日报', reportHint: '选择日期生成或查看日报。默认是昨天（Asia/Shanghai）；也可以选择今天，生成截至当前时刻的当日版本。有字幕的视频按字幕逐条总结；无可用字幕的视频会根据标题与时长给出简要提示；UP 主动态按原文直接进入日报与今日速览。',
         dateLabel: '日报日期', viewReport: '查看已有日报', generateReport: '生成日报', generating: '正在追新并总结…', reportLoading: '正在读取日报…',
         generatingHint: '会先同步投稿、回放合集与动态；到期的字幕重试会自动处理，没有可用字幕的视频会根据标题与时长给出简要提示。', invalidDate: '请选择有效日期。',
@@ -104,7 +128,7 @@ window.__ModuleLoader__.load({
         reportsUpdated: '已按发布日期生成/更新日报', reportDatesFailed: '以下日期的日报生成失败', backfillNoReports: '回填窗口内没有可归入日报的已收录视频或动态，本次没有生成日报。',
         invalidUid: '请输入有效的数字 UID。', invalidSeason: '合集订阅需要填写数字合集 ID。', saving: '正在保存…',
         accountTitle: 'B 站账号', accountHint: '使用手机 B 站 App 扫码登录。Cookie 只保存在本机 DSH 凭据库，由插件在需要时向 B 站刷新，页面和工具都不会返回或显示它。',
-        notLoggedInHint: '点击下方按钮获取登录二维码，用手机 B 站 App 扫码并确认。', scanTitle: '使用 B 站 App 扫码登录',
+        notLoggedInHint: '进入账号页后会自动获取登录二维码，请用手机 B 站 App 扫码并确认；二维码过期可点击下方按钮重新获取。', loginExpiredAutoHint: '正在下方自动重新获取登录二维码，请用手机 B 站 App 扫码并确认；已有日报和订阅仍可查看。', scanTitle: '使用 B 站 App 扫码登录',
         getQr: '获取登录二维码', refreshQr: '重新获取二维码', gettingQr: '正在获取二维码…', qrInstruction: '请用 B 站 App 扫码，并在手机上确认登录。',
         qrWaiting: '等待扫码…', qrScanned: '已扫码，请在手机上确认…', qrExpired: '二维码已过期，请重新获取。', qrError: '登录失败，请重新获取二维码。',
         qrAlt: 'B 站登录二维码', loginSuccess: '登录成功。', logout: '退出登录', logoutConfirm: '确定退出 B 站账号吗？退出后订阅仍在，但需要重新登录才能同步和生成日报。',
@@ -124,6 +148,8 @@ window.__ModuleLoader__.load({
       .ls-ticker-window:hover .ls-ticker-track{animation-play-state:paused;}
       @keyframes ls-ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-100%);}}
       @media (prefers-reduced-motion:reduce){.ls-ticker-track{animation-duration:30s;}}
+      .ls-ticker-auth{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--dsw-alias-state-danger-primary,#d33);white-space:nowrap;}
+      .ls-ticker-auth-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
     `;
 
     const CSS = `
@@ -227,6 +253,21 @@ window.__ModuleLoader__.load({
       .ls-qr{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       .ls-qr-img{width:200px;height:200px;border-radius:10px;background:#fff;padding:8px;border:1px solid var(--dsw-alias-border-l1);}
       .ls-qr-status{font-weight:600;margin:8px 0 0;}
+      .ls-qr-pending{display:flex;align-items:center;justify-content:center;flex:none;width:200px;height:200px;padding:16px;border-radius:10px;border:1px dashed var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);font-size:13px;text-align:center;background:var(--dsw-alias-bg-base);}
+      .ls-auth-hero{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;margin:0 0 16px;padding:16px 18px;border:1px solid var(--dsw-alias-brand-primary);border-radius:12px;background:var(--dsw-alias-bg-layer-1);}
+      .ls-auth-hero-expired{border-color:var(--dsw-alias-state-danger-primary,#d33);}
+      .ls-auth-hero-main{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:240px;}
+      .ls-auth-hero-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font-size:19px;background:var(--dsw-alias-bg-layer-2);}
+      .ls-auth-hero-title{margin:0 0 4px;font-size:17px;line-height:1.45;font-weight:650;letter-spacing:-0.005em;}
+      .ls-auth-hero-body{margin:0;font-size:13px;line-height:1.7;color:var(--dsw-alias-label-secondary);max-width:760px;}
+      .ls-auth-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;}
+      .ls-auth-hero-cta{padding:9px 20px;font-size:14px;font-weight:600;border-radius:9px;}
+      .ls-auth-hero-account .ls-account-row{margin-top:10px;}
+      .ls-auth-inline-hint{display:inline-block;margin:8px 0 0;padding:6px 10px;border-radius:8px;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l2);}
+      .ls-chip-auth-warn{border-color:var(--dsw-alias-state-danger-primary,#d33);color:var(--dsw-alias-state-danger-primary,#d33);font-weight:600;}
+      .ls-chip-auth-signed-out{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary);font-weight:600;}
+      .ls-ticker-auth{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--dsw-alias-state-danger-primary,#d33);white-space:nowrap;}
+      .ls-ticker-auth-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
       @media (max-width:640px){.ls-page{padding:16px 14px 34px;}.ls-title{font-size:19px;}}
     `;
 
@@ -241,6 +282,21 @@ window.__ModuleLoader__.load({
     }
 
     function errorMessage(error) { return error?.message || '操作失败，请重试。'; }
+
+    /**
+     * Normalize the sign-in state from `status` (or the compact `auth` summary
+     * returned by notifications.next) so every surface agrees on what counts as
+     * signed in. A missing credential, a missing account or an account flagged
+     * `needsRelogin` are all treated as not signed in; a leftover credential
+     * without an account is treated as an expired session rather than a fresh
+     * sign-out, so the UI asks the user to scan again.
+     */
+    function authState(status) {
+      const hasCredential = Boolean(status?.hasCredential);
+      const account = status?.account ?? null;
+      const needsRelogin = Boolean(account?.needsRelogin) || Boolean(hasCredential && !account);
+      return { hasCredential, account, needsRelogin, signedIn: Boolean(hasCredential && account && !account.needsRelogin) };
+    }
 
     function formatDateTime(ms) {
       if (!ms) return '';
@@ -408,13 +464,33 @@ window.__ModuleLoader__.load({
       return lines.join(' ');
     }
 
-    function LiveSubscriberTicker({ t, notification, onClick }) {
+    function AuthGateBanner({ t, auth, onLogin }) {
+      const expired = Boolean(auth?.needsRelogin);
+      return h('section', {
+        className: `ls-auth-hero${expired ? ' ls-auth-hero-expired' : ''}`,
+        'data-auth-state': expired ? 'expired' : 'signed-out',
+        'aria-label': t(expired ? 'authGateExpiredTitle' : 'authGateTitle'),
+      },
+      h('div', { className: 'ls-auth-hero-main' },
+        h('span', { className: 'ls-auth-hero-icon', 'aria-hidden': true }, h(SignalMark)),
+        h('div', { style: { flex: 1, minWidth: 220 } },
+          h('h2', { className: 'ls-auth-hero-title' }, t(expired ? 'authGateExpiredTitle' : 'authGateTitle')),
+          h('p', { className: 'ls-auth-hero-body' }, t(expired ? 'authGateExpiredBody' : 'authGateBody')))),
+      h('button', {
+        id: 'ls-auth-hero-cta', type: 'button', className: 'ls-btn ls-btn-primary ls-auth-hero-cta',
+        onClick: onLogin,
+      }, t(expired ? 'authGateCtaRelogin' : 'authGateCta')));
+    }
+
+    function LiveSubscriberTicker({ t, notification, auth, onClick }) {
       const active = Boolean(notification?.text);
+      const authHint = !active && auth && !auth.signedIn ? t(auth.needsRelogin ? 'badgeLoginExpired' : 'badgeLoginNeeded') : '';
+      const title = active ? t('notificationTitle') : authHint ? t(auth.needsRelogin ? 'badgeExpiredTitle' : 'badgeLoginTitle') : t('badgeTitle');
       const fontDelta = 'var(--dsh-content-font-delta-secondary, 0px)';
       return h(React.Fragment, null,
         h('style', null, TICKER_CSS),
         h('button', {
-          type: 'button', title: active ? t('notificationTitle') : t('badgeTitle'), onClick,
+          type: 'button', title, onClick, 'data-auth-state': authHint ? (auth.needsRelogin ? 'expired' : 'signed-out') : undefined,
           style: {
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, boxSizing: 'border-box',
             height: `calc(22px + ${fontDelta})`, maxWidth: '100%', padding: '0 10px',
@@ -428,11 +504,16 @@ window.__ModuleLoader__.load({
         active ? h(React.Fragment, null,
           h('span', { 'aria-hidden': true, style: { color: 'var(--dsw-alias-label-secondary)', opacity: 0.72 } }, '·'),
           h('span', { className: 'ls-ticker-window', role: 'status', 'aria-live': 'polite', title: notification.text },
-            h('span', { key: notification.id, className: 'ls-ticker-track' }, notification.text))) : null));
+            h('span', { key: notification.id, className: 'ls-ticker-track' }, notification.text)))
+          : authHint ? h(React.Fragment, null,
+            h('span', { 'aria-hidden': true, style: { color: 'var(--dsw-alias-label-secondary)', opacity: 0.72 } }, '·'),
+            h('span', { className: `ls-ticker-auth${auth.needsRelogin ? ' ls-ticker-auth-expired' : ''}`, role: 'status' },
+              h('span', { className: 'ls-ticker-auth-dot', 'aria-hidden': true }), authHint)) : null));
     }
 
     function LiveSubscriberBadge({ t, ctx }) {
       const [notification, setNotification] = useState(null);
+      const [auth, setAuth] = useState(null);
       const dismissRef = useRef(null);
       const open = () => {
         try {
@@ -448,6 +529,12 @@ window.__ModuleLoader__.load({
           try {
             const result = await rpcCall(ctx, 'notifications.next');
             if (stopped) return;
+            const nextAuth = result?.auth ?? null;
+            setAuth((previous) => {
+              if (previous === nextAuth) return previous;
+              if (previous && nextAuth && previous.signedIn === nextAuth.signedIn && previous.needsRelogin === nextAuth.needsRelogin) return previous;
+              return nextAuth;
+            });
             const next = result?.enabled ? result.notification : null;
             if (!next || dismissRef.current !== next.id) {
               setNotification((previous) => {
@@ -485,7 +572,7 @@ window.__ModuleLoader__.load({
         });
       };
 
-      return h(LiveSubscriberTicker, { t, notification, onClick });
+      return h(LiveSubscriberTicker, { t, notification, auth, onClick });
     }
 
     function FilterFieldSet({ t, mode, setMode, keywords, setKeywords, seasonId, setSeasonId, includeDynamics, setIncludeDynamics, idPrefix }) {
@@ -650,6 +737,7 @@ window.__ModuleLoader__.load({
       const [period, setPeriod] = useState('week');
       const [aggregating, setAggregating] = useState(false);
       const [aggregate, setAggregate] = useState(null);
+      const signedIn = authState(status).signedIn;
 
       const loadReport = useCallback(async (target) => {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(target)) { setReport(null); return; }
@@ -662,6 +750,7 @@ window.__ModuleLoader__.load({
       useEffect(() => { loadReport(date); }, [date, loadReport]);
 
       const onGenerate = async () => {
+        if (!signedIn) { const text = t('reportLoginNeeded'); setError(text); notify('info', text); return; }
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setError(t('invalidDate')); return; }
         setGenerating(true); setError(null);
         try {
@@ -671,7 +760,10 @@ window.__ModuleLoader__.load({
           if (nextReport?.items?.length) notify('ok', t('reportGenerated'));
           else notify('info', t('emptyDay'));
           await refresh({ silent: true });
-        } catch (err) { setError(errorMessage(err)); notify('error', errorMessage(err)); }
+        } catch (err) {
+          setError(errorMessage(err)); notify('error', errorMessage(err));
+          if (err?.code === 'AUTH_REQUIRED') await refresh({ silent: true });
+        }
         finally { setGenerating(false); }
       };
       const onExport = async () => {
@@ -684,13 +776,17 @@ window.__ModuleLoader__.load({
         finally { setExporting(false); }
       };
       const onAggregate = async () => {
+        if (!signedIn) { const text = t('reportLoginNeeded'); setError(text); notify('info', text); return; }
         setAggregating(true); setError(null);
         try {
           const result = await rpcCall(ctx, 'report.aggregate', { period, date });
           setAggregate(result);
           notify('ok', t('aggregateGenerated'));
           await refresh({ silent: true });
-        } catch (err) { setError(errorMessage(err)); notify('error', errorMessage(err)); }
+        } catch (err) {
+          setError(errorMessage(err)); notify('error', errorMessage(err));
+          if (err?.code === 'AUTH_REQUIRED') await refresh({ silent: true });
+        }
         finally { setAggregating(false); }
       };
       const dates = status.reports ?? [];
@@ -699,12 +795,13 @@ window.__ModuleLoader__.load({
         h('div', { className: 'ls-card' },
           h('div', { className: 'ls-section-title' }, t('reportTitle')),
           h('p', { className: 'ls-muted', style: { margin: '0 0 4px' } }, t('reportHint')),
+          signedIn ? null : h('p', { className: 'ls-auth-inline-hint', role: 'note' }, t('reportLoginNeeded')),
           h('div', { className: 'ls-row', style: { marginTop: 12 } },
             h('div', { className: 'ls-field' },
               h('label', { className: 'ls-label', htmlFor: 'ls-report-date' }, t('dateLabel')),
               h('input', { id: 'ls-report-date', className: 'ls-input', type: 'date', value: date, max: status.today || status.yesterday, onChange: (event) => setDate(event.target.value) })),
             h('button', { type: 'button', className: 'ls-btn', disabled: loading || generating, onClick: () => loadReport(date) }, loading ? t('reportLoading') : t('viewReport')),
-            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading, onClick: onGenerate }, generating ? t('generating') : t('generateReport')),
+            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading || !signedIn, title: signedIn ? undefined : t('reportLoginNeeded'), onClick: onGenerate }, generating ? t('generating') : t('generateReport')),
             h('button', { type: 'button', className: 'ls-btn', disabled: exporting || !report, onClick: onExport }, exporting ? t('exporting') : t('exportMarkdown'))),
           status.today && date === status.today ? h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('todayHint')) : null,
           generating ? h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, t('generatingHint')) : null,
@@ -723,7 +820,7 @@ window.__ModuleLoader__.load({
               h('select', { id: 'ls-aggregate-period', className: 'ls-input', value: period, onChange: (event) => setPeriod(event.target.value) },
                 h('option', { value: 'week' }, t('periodWeek')),
                 h('option', { value: 'month' }, t('periodMonth')))),
-            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: aggregating, onClick: onAggregate }, aggregating ? t('aggregating') : t('aggregateButton'))),
+            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: aggregating || !signedIn, title: signedIn ? undefined : t('reportLoginNeeded'), onClick: onAggregate }, aggregating ? t('aggregating') : t('aggregateButton'))),
           aggregate?.aggregate ? h(AggregateView, {
             t, aggregate: aggregate.aggregate, markdown: aggregate.markdown, creators, currentDate: date,
             onDownload: () => downloadMarkdown(aggregate.markdown, aggregate.filename),
@@ -777,14 +874,14 @@ window.__ModuleLoader__.load({
             h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: saving, onClick: onSave }, saving ? t('saving') : t('save')),
             h('button', { type: 'button', className: 'ls-btn', disabled: saving, onClick: () => { resetDraft(); setEditing(false); } }, t('cancel')))) : null,
         h('div', { className: 'ls-row', style: { marginTop: 10 } },
-          h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: busy || !loggedIn, onClick: () => onSync(sub, 'new') }, busyMid === `${sub.mid}:new` ? t('syncing') : t('syncNow')),
-          h('button', { type: 'button', className: 'ls-btn', disabled: busy || !loggedIn, onClick: () => onSync(sub, 'backfill') }, busyMid === `${sub.mid}:backfill` ? t('syncing') : t('backfillBtn')),
+          h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: busy || !loggedIn, title: loggedIn ? undefined : t('subsLoginNeeded'), onClick: () => onSync(sub, 'new') }, busyMid === `${sub.mid}:new` ? t('syncing') : t('syncNow')),
+          h('button', { type: 'button', className: 'ls-btn', disabled: busy || !loggedIn, title: loggedIn ? undefined : t('subsLoginNeeded'), onClick: () => onSync(sub, 'backfill') }, busyMid === `${sub.mid}:backfill` ? t('syncing') : t('backfillBtn')),
           h('button', { type: 'button', className: 'ls-btn', disabled: saving, onClick: () => { if (editing) { resetDraft(); setEditing(false); } else setEditing(true); } }, editing ? t('cancel') : t('editFilters')),
           h('button', { type: 'button', className: 'ls-btn ls-btn-danger', disabled: saving, onClick: onRemove }, t('remove'))));
     }
 
-    function SubscriptionsTab({ t, ctx, status, refresh, notify, goAccount }) {
-      const loggedIn = Boolean(status.hasCredential && status.account && !status.account.needsRelogin);
+    function SubscriptionsTab({ t, ctx, status, refresh, notify }) {
+      const loggedIn = authState(status).signedIn;
       const [query, setQuery] = useState('');
       const [mode, setMode] = useState('keywords');
       const [keywords, setKeywords] = useState(DEFAULT_KEYWORDS.join(', '));
@@ -812,6 +909,7 @@ window.__ModuleLoader__.load({
       };
 
       const subscribe = async (cleanMid, busyKey) => {
+        if (!loggedIn) { notify('info', t('subsLoginNeeded')); return; }
         const clean = String(cleanMid ?? '').trim();
         if (!/^\d+$/.test(clean) || !Number.isSafeInteger(Number(clean)) || Number(clean) <= 0) { notify('error', t('invalidUid')); return; }
         if (mode === 'collection' && !/^\d+$/.test(String(seasonId).trim())) { notify('error', t('invalidSeason')); return; }
@@ -827,12 +925,15 @@ window.__ModuleLoader__.load({
             notify('ok', `${t('subscriptionAdded')} ${syncSummary(sync, t)}`);
           } catch (err) { notify('error', `${t('syncFailed')}: ${errorMessage(err)}`); }
           await refresh({ silent: true });
-        } catch (err) { notify('error', errorMessage(err)); }
+        } catch (err) {
+          notify('error', errorMessage(err));
+          if (err?.code === 'AUTH_REQUIRED') await refresh({ silent: true });
+        }
         finally { setAddingKey(null); }
       };
 
       const onSearch = async () => {
-        if (!loggedIn) return;
+        if (!loggedIn) { notify('info', t('subsLoginNeeded')); return; }
         const keyword = String(query).trim();
         if (!keyword) { notify('error', t('subsInputRequired')); return; }
         const seq = ++searchSeq.current;
@@ -842,25 +943,31 @@ window.__ModuleLoader__.load({
           if (seq === searchSeq.current) setSearchResult(result);
         } catch (err) {
           if (seq === searchSeq.current) notify('error', errorMessage(err));
+          if (err?.code === 'AUTH_REQUIRED') await refresh({ silent: true });
         } finally {
           if (seq === searchSeq.current) setSearching(false);
         }
       };
 
       const onSubmitQuery = () => {
-        if (!loggedIn || adding || searching) return;
+        if (!loggedIn) { notify('info', t('subsLoginNeeded')); return; }
+        if (adding || searching) return;
         if (!trimmedQuery) { notify('error', t('subsInputRequired')); return; }
         if (isUidQuery) { void subscribe(trimmedQuery, 'uid'); return; }
         void onSearch();
       };
 
       const onSync = async (sub, syncMode) => {
+        if (!loggedIn) { notify('info', t('subsLoginNeeded')); return; }
         setBusyMid(`${sub.mid}:${syncMode}`);
         try {
           const result = await rpcCall(ctx, 'sync', syncMode === 'backfill' ? { mid: sub.mid, mode: 'backfill', days: 3 } : { mid: sub.mid, mode: 'new' });
           notify('ok', `${syncMode === 'backfill' ? `${t('backfillBtn')}: ` : ''}${syncSummary(result, t)}`);
           await refresh({ silent: true });
-        } catch (err) { notify('error', `${t('syncFailed')}: ${errorMessage(err)}`); }
+        } catch (err) {
+          notify('error', `${t('syncFailed')}: ${errorMessage(err)}`);
+          if (err?.code === 'AUTH_REQUIRED') await refresh({ silent: true });
+        }
         finally { setBusyMid(null); }
       };
 
@@ -889,25 +996,24 @@ window.__ModuleLoader__.load({
               ? h('span', { className: 'ls-chip' }, t('searchSubscribed'))
               : h('button', {
                 id: `ls-search-add-${item.mid}`, type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || searching || !loggedIn,
+                title: loggedIn ? undefined : t('subsLoginNeeded'),
                 onClick: () => subscribe(item.mid, `candidate:${item.mid}`),
               }, addingKey === `candidate:${item.mid}` ? t('adding') : t('searchSubscribe'))));
           searchPanel = h('div', { className: 'ls-search-results' }, heading, more, rows);
         }
       }
       return h(React.Fragment, null,
-        !loggedIn ? h('div', { className: 'ls-banner ls-banner-warn', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' } },
-          h('span', null, t('subsLoginNeeded')),
-          h('button', { type: 'button', className: 'ls-btn', onClick: goAccount }, t('goAccount'))) : null,
         h('div', { className: 'ls-card' },
           h('h2', { className: 'ls-heading' }, t('addTitle')),
+          loggedIn ? null : h('p', { className: 'ls-auth-inline-hint', role: 'note' }, t('subsLoginNeeded')),
           h('label', { className: 'ls-label', htmlFor: 'ls-add-query' }, t('accountInputLabel')),
           h('div', { className: 'ls-row', style: { alignItems: 'center' } },
             h('input', {
               id: 'ls-add-query', className: 'ls-input', style: { maxWidth: 360 }, value: query,
-              placeholder: t('accountInputPlaceholder'), onChange: onQueryChange,
+              placeholder: t('accountInputPlaceholder'), onChange: onQueryChange, disabled: !loggedIn, title: loggedIn ? undefined : t('subsLoginNeeded'),
               onKeyDown: (event) => { if (event.key === 'Enter') { event.preventDefault(); onSubmitQuery(); } },
             }),
-            h('button', { id: 'ls-add-submit', type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || searching || !loggedIn, onClick: onSubmitQuery },
+            h('button', { id: 'ls-add-submit', type: 'button', className: 'ls-btn ls-btn-primary', disabled: adding || searching || !loggedIn, title: loggedIn ? undefined : t('subsLoginNeeded'), onClick: onSubmitQuery },
               adding ? t('adding') : searching ? t('searching') : isUidQuery || !trimmedQuery ? t('addButton') : t('searchButton'))),
           h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('accountInputHint')),
           h('div', { style: { marginTop: 10 } },
@@ -926,7 +1032,9 @@ window.__ModuleLoader__.load({
       const [notifBusy, setNotifBusy] = useState(false);
       const [message, setMessage] = useState('');
       const account = status.account;
-      const needsLogin = !status.hasCredential || !account || account.needsRelogin;
+      const auth = authState(status);
+      const needsLogin = !auth.signedIn;
+      const expired = auth.needsRelogin;
       const notificationsEnabled = status.notifications?.enabled !== false;
 
       const startLogin = async () => {
@@ -937,6 +1045,22 @@ window.__ModuleLoader__.load({
         } catch (err) { setMessage(errorMessage(err)); notify('error', errorMessage(err)); }
         finally { setQrLoading(false); }
       };
+
+      // Entering the Account tab while signed out (or expired) starts the QR flow
+      // automatically, so the primary CTA on every other tab only has to switch
+      // tabs. The ref prevents extra QR sessions from re-renders and StrictMode's
+      // double effects; it resets once signed in so a later sign-out or expiry
+      // starts a fresh code again.
+      const autoStarted = useRef(false);
+      useEffect(() => {
+        if (!needsLogin) { autoStarted.current = false; return; }
+        if (autoStarted.current) return;
+        autoStarted.current = true;
+        void startLogin();
+        // startLogin closes over ctx, notify and state setters; restarting it when
+        // those identities change is not intended.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [needsLogin, ctx]);
 
       const loginKey = login?.qrcodeKey;
       const loginStatus = login?.status;
@@ -958,7 +1082,15 @@ window.__ModuleLoader__.load({
               return;
             }
             setLogin((previous) => previous ? { ...previous, status: result.status, message: result.message || '' } : previous);
-            if (result.status === 'expired' || result.status === 'error') { stopped = true; return; }
+            if (result.status === 'expired') {
+              stopped = true;
+              // An expired code must never dead-end the sign-in flow: immediately
+              // request a fresh QR. If that request fails, the error is shown and
+              // the refresh button stays available for a manual retry.
+              void startLogin();
+              return;
+            }
+            if (result.status === 'error') { stopped = true; return; }
           } catch (err) {
             if (stopped) return;
             stopped = true;
@@ -997,30 +1129,57 @@ window.__ModuleLoader__.load({
       };
 
       const qrStatusText = login?.status === 'waiting' ? t('qrWaiting') : login?.status === 'scanned' ? t('qrScanned') : login?.status === 'expired' ? t('qrExpired') : login?.status === 'error' ? (login.message || t('qrError')) : '';
+      const qrButtonLabel = qrLoading ? t('gettingQr') : (login ? t('refreshQr') : t('getQr'));
+      const defaultModelText = `${t('accountDefaultModel')}: ${status.defaultModel ? `${status.defaultModel.provider}/${status.defaultModel.model}` : t('noModel')}`;
+      const accountRow = (invalid) => h('div', { className: 'ls-account-row' },
+        account.face ? h('img', { className: 'ls-avatar', src: account.face, alt: '' }) : null,
+        h('div', null,
+          h('div', { className: 'ls-sub-name' }, account.uname || `UID ${account.mid}`),
+          h('div', { className: 'ls-meta' }, `UID ${account.mid} · ${invalid ? t('loginInvalid') : t('loggedIn')}`)));
       return h(React.Fragment, null,
-        h('div', { className: 'ls-card' },
-          h('h2', { className: 'ls-heading' }, t('accountTitle')),
-          h('p', { className: 'ls-muted', style: { margin: '0 0 4px' } }, t('accountHint')),
-          account ? h('div', { className: 'ls-account-row' },
-            account.face ? h('img', { className: 'ls-avatar', src: account.face, alt: '' }) : null,
-            h('div', null,
-              h('div', { className: 'ls-sub-name' }, account.uname || `UID ${account.mid}`),
-              h('div', { className: 'ls-meta' }, `UID ${account.mid} · ${needsLogin ? t('loginInvalid') : t('loggedIn')}`))) : h('div', { className: 'ls-sub-name', style: { marginTop: 12 } }, t('notLoggedInTitle')),
-          needsLogin && !account ? h('p', { className: 'ls-muted' }, t('notLoggedInHint')) : null,
-          h('p', { className: 'ls-muted' }, `${t('accountDefaultModel')}: ${status.defaultModel ? `${status.defaultModel.provider}/${status.defaultModel.model}` : t('noModel')}`),
-          h('p', { className: 'ls-muted' }, t('refreshLoginNote')),
-          h('div', { className: 'ls-row', style: { marginTop: 12 } },
-            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: qrLoading, onClick: startLogin }, qrLoading ? t('gettingQr') : (login ? t('refreshQr') : t('getQr'))),
-            account ? h('button', { type: 'button', className: 'ls-btn ls-btn-danger', disabled: busy, onClick: logout }, busy ? t('signingOut') : t('logout')) : null)),
-        login && login.status !== 'confirmed' ? h('div', { className: 'ls-card' },
-          h('h3', { className: 'ls-heading' }, t('scanTitle')),
-          h('div', { className: 'ls-qr' },
-            login.image ? h('img', { className: 'ls-qr-img', src: login.image, alt: t('qrAlt') }) : null,
-            h('div', { style: { flex: 1, minWidth: 180 } },
-              h('p', { style: { margin: 0 } }, t('qrInstruction')),
-              h('p', { className: 'ls-qr-status', role: 'status' }, qrStatusText)))) : null,
+        needsLogin
+          ? h('section', {
+              className: `ls-auth-hero ls-auth-hero-account${expired ? ' ls-auth-hero-expired' : ''}`,
+              'data-auth-state': expired ? 'expired' : 'signed-out',
+              'aria-label': t('accountTitle'),
+            },
+              h('div', { className: 'ls-auth-hero-main' },
+                h('span', { className: 'ls-auth-hero-icon', 'aria-hidden': true }, h(SignalMark)),
+                h('div', { style: { flex: 1, minWidth: 220 } },
+                  h('h2', { className: 'ls-auth-hero-title' }, t(expired ? 'authGateExpiredTitle' : 'authGateTitle')),
+                  h('p', { className: 'ls-auth-hero-body' }, t(expired ? 'loginExpiredAutoHint' : 'notLoggedInHint')),
+                  expired && account ? accountRow(true) : null,
+                  h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, defaultModelText))),
+              h('div', { className: 'ls-auth-hero-actions' },
+                h('button', { id: 'ls-account-qr-button', type: 'button', className: 'ls-btn ls-btn-primary ls-auth-hero-cta', disabled: qrLoading, onClick: startLogin }, qrButtonLabel),
+                account ? h('button', { type: 'button', className: 'ls-btn ls-btn-danger', disabled: busy, onClick: logout }, busy ? t('signingOut') : t('logout')) : null))
+          : h('div', { className: 'ls-card' },
+              h('h2', { className: 'ls-heading' }, t('accountTitle')),
+              h('p', { className: 'ls-muted', style: { margin: '0 0 4px' } }, t('accountHint')),
+              account ? accountRow(false) : null,
+              h('p', { className: 'ls-muted' }, defaultModelText),
+              h('p', { className: 'ls-muted' }, t('refreshLoginNote')),
+              h('div', { className: 'ls-row', style: { marginTop: 12 } },
+                h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: qrLoading, onClick: startLogin }, qrButtonLabel),
+                account ? h('button', { type: 'button', className: 'ls-btn ls-btn-danger', disabled: busy, onClick: logout }, busy ? t('signingOut') : t('logout')) : null)),
         login?.status === 'confirmed' ? h('div', { className: 'ls-banner ls-banner-ok' }, t('loginSuccess')) : null,
-        message ? h('div', { className: 'ls-muted', role: 'status' }, message) : null,
+        needsLogin ? h('div', { className: 'ls-card' },
+          h('h3', { className: 'ls-heading' }, t('scanTitle')),
+          qrLoading
+            ? h('div', { className: 'ls-qr' },
+                h('div', { className: 'ls-qr-pending', role: 'status', 'aria-live': 'polite' }, t('gettingQr')),
+                h('div', { style: { flex: 1, minWidth: 180 } }, h('p', { style: { margin: 0 } }, t('qrInstruction'))))
+            : login && login.status !== 'confirmed'
+              ? h('div', { className: 'ls-qr' },
+                  login.image ? h('img', { className: 'ls-qr-img', src: login.image, alt: t('qrAlt') }) : null,
+                  h('div', { style: { flex: 1, minWidth: 180 } },
+                    h('p', { style: { margin: 0 } }, t('qrInstruction')),
+                    h('p', { className: 'ls-qr-status', role: 'status' }, qrStatusText)))
+              : !login && message
+                ? h('div', { className: 'ls-banner ls-banner-error', role: 'alert', style: { margin: '0 0 8px' } }, message)
+                : null,
+          h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, t('accountHint'))) : null,
+        message && !(needsLogin && !login) ? h('div', { className: 'ls-muted', role: 'status' }, message) : null,
         h('div', { className: 'ls-card', style: { marginTop: 14 } },
           h('h2', { className: 'ls-heading' }, t('notificationsTitle')),
           h('label', { style: { display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' } },
@@ -1066,6 +1225,9 @@ window.__ModuleLoader__.load({
         h('div', { className: 'ls-banner ls-banner-error', role: 'alert' }, loadError || t('loadFailed')),
         h('button', { type: 'button', className: 'ls-btn', disabled: loading, onClick: () => refresh() }, t('retry')));
 
+      const auth = authState(status);
+      const goAccount = () => { setTab('account'); setFeedback(null); };
+      const chipLabel = auth.signedIn ? (status.account.uname || `UID ${status.account.mid}`) : (auth.needsRelogin ? t('loginExpiredChip') : t('notLoggedInChip'));
       const tabs = [{ id: 'reports', key: 'tabReports' }, { id: 'subscriptions', key: 'tabSubscriptions' }, { id: 'account', key: 'tabAccount' }];
       return h('div', { className: 'ls-page' }, h('style', null, CSS),
         h('div', { className: 'ls-top' },
@@ -1073,16 +1235,17 @@ window.__ModuleLoader__.load({
             h('h1', { className: 'ls-title' }, t('panelTitle')),
             h('p', { className: 'ls-subtitle' }, t('panelSubtitle'))),
           h('div', { className: 'ls-top-actions' },
-            h('span', { className: 'ls-chip' }, status.account ? (status.account.uname || `UID ${status.account.mid}`) : t('notLoggedInChip')),
+            h('span', { className: `ls-chip${auth.signedIn ? '' : auth.needsRelogin ? ' ls-chip-auth-warn' : ' ls-chip-auth-signed-out'}` }, chipLabel),
             h('button', { type: 'button', className: 'ls-btn', disabled: loading, onClick: () => { setFeedback(null); refresh(); } }, loading ? t('refreshing') : t('refresh')))),
         h('div', { className: 'ls-tabs', role: 'tablist' }, tabs.map((item) => h('button', {
           key: item.id, type: 'button', role: 'tab', 'aria-selected': tab === item.id, className: 'ls-tab',
           onClick: () => { setTab(item.id); setFeedback(null); },
         }, t(item.key)))),
+        !auth.signedIn && tab !== 'account' ? h(AuthGateBanner, { t, auth, onLogin: goAccount }) : null,
         feedback ? h('div', { className: `ls-banner ${feedback.type === 'error' ? 'ls-banner-error' : feedback.type === 'info' ? 'ls-banner-warn' : 'ls-banner-ok'}`, role: 'status' }, feedback.text) : null,
         loadError ? h('div', { className: 'ls-banner ls-banner-error', role: 'alert' }, loadError) : null,
         tab === 'reports' ? h(ReportsTab, { t, ctx, status, refresh, notify }) : null,
-        tab === 'subscriptions' ? h(SubscriptionsTab, { t, ctx, status, refresh, notify, goAccount: () => setTab('account') }) : null,
+        tab === 'subscriptions' ? h(SubscriptionsTab, { t, ctx, status, refresh, notify, goAccount }) : null,
         tab === 'account' ? h(AccountTab, { t, ctx, status, refresh, notify }) : null);
     }
 
@@ -1091,6 +1254,7 @@ window.__ModuleLoader__.load({
       __test: {
         buildMentionCreators, findCreator, MentionAvatar, CreatorMention, MentionText, AuthorLine, AggregateView,
         ReportView, ReportItem, DynamicReportItem, LiveSubscriberTicker, LiveSubscriberBadge, SubscriptionsTab,
+        AccountTab, ReportsTab, LivePage, authState,
       },
       inject: ['slots', 'locale'],
       apply(ctx) {

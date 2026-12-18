@@ -1,0 +1,22 @@
+[
+  {
+    "type": "ftyp",
+    "offset": 0,
+    "size": 32
+  },
+  {
+    "type": "moov",
+    "offset": 32,
+    "size": 52486
+  },
+  {
+    "type": "free",
+    "offset": 52518,
+    "size": 8
+  },
+  {
+    "type": "mdat",
+    "offset": 52526,
+    "size": 14727426
+  }
+]

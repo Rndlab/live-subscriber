@@ -1,0 +1,640 @@
+{
+  "generatedAt": "2026-12-18T16:34:44.353Z",
+  "label": "v3-16x9-final",
+  "video": "out/v3/v3-16x9-1080p.mp4",
+  "ffmpeg": "ffmpeg version N-113568-gcd31eac999-20240208 Copyright (c) 2000-2024 the FFmpeg developers",
+  "ffprobe": "ffprobe version N-113568-gcd31eac999-20240208 Copyright (c) 2007-2024 the FFmpeg developers",
+  "files": [
+    {
+      "file": "out/v3/v3-16x9-1080p.mp4",
+      "exists": true,
+      "bytes": 14779952,
+      "sha256": "D8B90F7333B0FCD69EF1BCB69291130E2AA68B09CA698F711885237E6B77C08B",
+      "sha256_lower": "d8b90f7333b0fcd69ef1bcb69291130e2aa68b09ca698f711885237e6b77c08b"
+    },
+    {
+      "file": "final/cover.png",
+      "exists": true,
+      "bytes": 1403523,
+      "sha256": "1E3076EC18F3BA3A30BA38ED477119E77F2B92A0B375AF1671DA6D0EC3385A01",
+      "sha256_lower": "1e3076ec18f3ba3a30ba38ed477119e77f2b92a0b375af1671da6d0ec3385a01",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "rgb24"
+    },
+    {
+      "file": "final/cover-9x16.png",
+      "exists": true,
+      "bytes": 1374601,
+      "sha256": "523855ED91D368C0B9BDE388A6BC77741C252E6D93EAB05892347EA631D582FC",
+      "sha256_lower": "523855ed91d368c0b9bde388a6bc77741c252e6d93eab05892347ea631d582fc",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "rgb24"
+    }
+  ],
+  "atoms": {
+    "order": [
+      "ftyp@0+32",
+      "moov@32+52486",
+      "free@52518+8",
+      "mdat@52526+14727426"
+    ],
+    "moov_before_mdat": true,
+    "moov": {
+      "type": "moov",
+      "offset": 32,
+      "size": 52486
+    },
+    "mdat": {
+      "type": "mdat",
+      "offset": 52526,
+      "size": 14727426
+    }
+  },
+  "checks": {
+    "probe": {
+      "ok": true,
+      "exit": 0,
+      "log": "ffprobe.json"
+    },
+    "faststart": {
+      "ok": true,
+      "detail": "ftyp@0+32 > moov@32+52486 > free@52518+8 > mdat@52526+14727426"
+    },
+    "decode": {
+      "ok": true,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "log": "decode-full.log"
+    },
+    "audio": {
+      "ok": true,
+      "flow_aac_duration": 49.6,
+      "flow_audio_matches_container": true,
+      "tail_not_silent_at_minus50db_before_59_0": false
+    },
+    "frames": {
+      "ok": true,
+      "requested": 85,
+      "extracted": 85,
+      "dir": "verify/v3/final-16x9/frames"
+    },
+    "overall_ok": true
+  },
+  "audio": {
+    "tail_window": {
+      "start": 46,
+      "end": 49.6,
+      "seconds": 3.6
+    },
+    "silence_whole": {
+      "threshold": "-50dB",
+      "min_duration": 0.15,
+      "silence_start": [
+        49.3019
+      ],
+      "silence_end": [
+        {
+          "end": 49.6,
+          "duration": 0.298125
+        }
+      ]
+    },
+    "volumedetect_tail": {
+      "mean_volume": "-19.5 dB",
+      "max_volume": "-5.5 dB",
+      "n_samples": "0",
+      "histogram_0db": null
+    },
+    "silence_tail": {
+      "threshold": "-50dB",
+      "min_duration": 0.05,
+      "window": [
+        46,
+        49.6
+      ],
+      "silence_start": [
+        49.302
+      ],
+      "silence_end": [
+        {
+          "end": 49.6,
+          "duration": 0.298125
+        }
+      ]
+    },
+    "ebur128_whole": {
+      "ok": true,
+      "integrated_lufs": -16.4,
+      "lra_lu": 2.6,
+      "true_peak_dbfs": -1.1
+    },
+    "ebur128_tail": {
+      "ok": true,
+      "integrated_lufs": -16.8,
+      "lra_lu": 0.9,
+      "true_peak_dbfs": -5.5
+    },
+    "astats_tail": {
+      "peak_level_db": "-5.500553",
+      "rms_level_db": "-19.491753",
+      "rms_peak_db": "-13.602866",
+      "rms_trough_db": "-73.106070",
+      "crest_factor": null,
+      "dc_offset": "-0.000141",
+      "number_of_samples": "172800"
+    },
+    "images": [
+      "verify/v3/final-16x9/audio-tail-waveform.png",
+      "verify/v3/final-16x9/audio-tail-spectrum.png"
+    ]
+  },
+  "frames": [
+    {
+      "t": 0.6,
+      "file": "verify/v3/final-16x9/frames/f_00.60.jpg",
+      "bytes": 141404
+    },
+    {
+      "t": 1.4,
+      "file": "verify/v3/final-16x9/frames/f_01.40.jpg",
+      "bytes": 166418
+    },
+    {
+      "t": 2,
+      "file": "verify/v3/final-16x9/frames/f_02.00.jpg",
+      "bytes": 169085
+    },
+    {
+      "t": 2.8,
+      "file": "verify/v3/final-16x9/frames/f_02.80.jpg",
+      "bytes": 169418
+    },
+    {
+      "t": 3.2,
+      "file": "verify/v3/final-16x9/frames/f_03.20.jpg",
+      "bytes": 173293
+    },
+    {
+      "t": 3.9,
+      "file": "verify/v3/final-16x9/frames/f_03.90.jpg",
+      "bytes": 124062
+    },
+    {
+      "t": 4.6,
+      "file": "verify/v3/final-16x9/frames/f_04.60.jpg",
+      "bytes": 154241
+    },
+    {
+      "t": 5.3,
+      "file": "verify/v3/final-16x9/frames/f_05.30.jpg",
+      "bytes": 156367
+    },
+    {
+      "t": 5.9,
+      "file": "verify/v3/final-16x9/frames/f_05.90.jpg",
+      "bytes": 157300
+    },
+    {
+      "t": 6.8,
+      "file": "verify/v3/final-16x9/frames/f_06.80.jpg",
+      "bytes": 85214
+    },
+    {
+      "t": 7.4,
+      "file": "verify/v3/final-16x9/frames/f_07.40.jpg",
+      "bytes": 123018
+    },
+    {
+      "t": 8,
+      "file": "verify/v3/final-16x9/frames/f_08.00.jpg",
+      "bytes": 124807
+    },
+    {
+      "t": 8.4,
+      "file": "verify/v3/final-16x9/frames/f_08.40.jpg",
+      "bytes": 126853
+    },
+    {
+      "t": 8.7,
+      "file": "verify/v3/final-16x9/frames/f_08.70.jpg",
+      "bytes": 126866
+    },
+    {
+      "t": 9.4,
+      "file": "verify/v3/final-16x9/frames/f_09.40.jpg",
+      "bytes": 126941
+    },
+    {
+      "t": 10.2,
+      "file": "verify/v3/final-16x9/frames/f_10.20.jpg",
+      "bytes": 108834
+    },
+    {
+      "t": 10.8,
+      "file": "verify/v3/final-16x9/frames/f_10.80.jpg",
+      "bytes": 127456
+    },
+    {
+      "t": 11.4,
+      "file": "verify/v3/final-16x9/frames/f_11.40.jpg",
+      "bytes": 139192
+    },
+    {
+      "t": 12,
+      "file": "verify/v3/final-16x9/frames/f_12.00.jpg",
+      "bytes": 139944
+    },
+    {
+      "t": 12.6,
+      "file": "verify/v3/final-16x9/frames/f_12.60.jpg",
+      "bytes": 140008
+    },
+    {
+      "t": 13.2,
+      "file": "verify/v3/final-16x9/frames/f_13.20.jpg",
+      "bytes": 135820
+    },
+    {
+      "t": 13.8,
+      "file": "verify/v3/final-16x9/frames/f_13.80.jpg",
+      "bytes": 129309
+    },
+    {
+      "t": 14.4,
+      "file": "verify/v3/final-16x9/frames/f_14.40.jpg",
+      "bytes": 130176
+    },
+    {
+      "t": 15,
+      "file": "verify/v3/final-16x9/frames/f_15.00.jpg",
+      "bytes": 130192
+    },
+    {
+      "t": 15.6,
+      "file": "verify/v3/final-16x9/frames/f_15.60.jpg",
+      "bytes": 129782
+    },
+    {
+      "t": 16.2,
+      "file": "verify/v3/final-16x9/frames/f_16.20.jpg",
+      "bytes": 116849
+    },
+    {
+      "t": 16.5,
+      "file": "verify/v3/final-16x9/frames/f_16.50.jpg",
+      "bytes": 117239
+    },
+    {
+      "t": 16.8,
+      "file": "verify/v3/final-16x9/frames/f_16.80.jpg",
+      "bytes": 143710
+    },
+    {
+      "t": 17.4,
+      "file": "verify/v3/final-16x9/frames/f_17.40.jpg",
+      "bytes": 145453
+    },
+    {
+      "t": 18,
+      "file": "verify/v3/final-16x9/frames/f_18.00.jpg",
+      "bytes": 145590
+    },
+    {
+      "t": 18.6,
+      "file": "verify/v3/final-16x9/frames/f_18.60.jpg",
+      "bytes": 144519
+    },
+    {
+      "t": 19.2,
+      "file": "verify/v3/final-16x9/frames/f_19.20.jpg",
+      "bytes": 145424
+    },
+    {
+      "t": 19.8,
+      "file": "verify/v3/final-16x9/frames/f_19.80.jpg",
+      "bytes": 147218
+    },
+    {
+      "t": 20.4,
+      "file": "verify/v3/final-16x9/frames/f_20.40.jpg",
+      "bytes": 131641
+    },
+    {
+      "t": 20.9,
+      "file": "verify/v3/final-16x9/frames/f_20.90.jpg",
+      "bytes": 174273
+    },
+    {
+      "t": 21.3,
+      "file": "verify/v3/final-16x9/frames/f_21.30.jpg",
+      "bytes": 181590
+    },
+    {
+      "t": 21.9,
+      "file": "verify/v3/final-16x9/frames/f_21.90.jpg",
+      "bytes": 181281
+    },
+    {
+      "t": 22.5,
+      "file": "verify/v3/final-16x9/frames/f_22.50.jpg",
+      "bytes": 175572
+    },
+    {
+      "t": 22.8,
+      "file": "verify/v3/final-16x9/frames/f_22.80.jpg",
+      "bytes": 188042
+    },
+    {
+      "t": 23.3,
+      "file": "verify/v3/final-16x9/frames/f_23.30.jpg",
+      "bytes": 191416
+    },
+    {
+      "t": 24,
+      "file": "verify/v3/final-16x9/frames/f_24.00.jpg",
+      "bytes": 191413
+    },
+    {
+      "t": 24.6,
+      "file": "verify/v3/final-16x9/frames/f_24.60.jpg",
+      "bytes": 191551
+    },
+    {
+      "t": 25.1,
+      "file": "verify/v3/final-16x9/frames/f_25.10.jpg",
+      "bytes": 164169
+    },
+    {
+      "t": 25.3,
+      "file": "verify/v3/final-16x9/frames/f_25.30.jpg",
+      "bytes": 179631
+    },
+    {
+      "t": 25.6,
+      "file": "verify/v3/final-16x9/frames/f_25.60.jpg",
+      "bytes": 172104
+    },
+    {
+      "t": 26,
+      "file": "verify/v3/final-16x9/frames/f_26.00.jpg",
+      "bytes": 241535
+    },
+    {
+      "t": 26.5,
+      "file": "verify/v3/final-16x9/frames/f_26.50.jpg",
+      "bytes": 251032
+    },
+    {
+      "t": 27,
+      "file": "verify/v3/final-16x9/frames/f_27.00.jpg",
+      "bytes": 253625
+    },
+    {
+      "t": 27.4,
+      "file": "verify/v3/final-16x9/frames/f_27.40.jpg",
+      "bytes": 253643
+    },
+    {
+      "t": 27.6,
+      "file": "verify/v3/final-16x9/frames/f_27.60.jpg",
+      "bytes": 253633
+    },
+    {
+      "t": 27.9,
+      "file": "verify/v3/final-16x9/frames/f_27.90.jpg",
+      "bytes": 237820
+    },
+    {
+      "t": 28.2,
+      "file": "verify/v3/final-16x9/frames/f_28.20.jpg",
+      "bytes": 252932
+    },
+    {
+      "t": 28.7,
+      "file": "verify/v3/final-16x9/frames/f_28.70.jpg",
+      "bytes": 247309
+    },
+    {
+      "t": 29,
+      "file": "verify/v3/final-16x9/frames/f_29.00.jpg",
+      "bytes": 247467
+    },
+    {
+      "t": 29.5,
+      "file": "verify/v3/final-16x9/frames/f_29.50.jpg",
+      "bytes": 247488
+    },
+    {
+      "t": 30.2,
+      "file": "verify/v3/final-16x9/frames/f_30.20.jpg",
+      "bytes": 247309
+    },
+    {
+      "t": 30.6,
+      "file": "verify/v3/final-16x9/frames/f_30.60.jpg",
+      "bytes": 248703
+    },
+    {
+      "t": 31.2,
+      "file": "verify/v3/final-16x9/frames/f_31.20.jpg",
+      "bytes": 248757
+    },
+    {
+      "t": 31.8,
+      "file": "verify/v3/final-16x9/frames/f_31.80.jpg",
+      "bytes": 248747
+    },
+    {
+      "t": 32.4,
+      "file": "verify/v3/final-16x9/frames/f_32.40.jpg",
+      "bytes": 242594
+    },
+    {
+      "t": 33,
+      "file": "verify/v3/final-16x9/frames/f_33.00.jpg",
+      "bytes": 232353
+    },
+    {
+      "t": 33.5,
+      "file": "verify/v3/final-16x9/frames/f_33.50.jpg",
+      "bytes": 208368
+    },
+    {
+      "t": 34,
+      "file": "verify/v3/final-16x9/frames/f_34.00.jpg",
+      "bytes": 213512
+    },
+    {
+      "t": 34.6,
+      "file": "verify/v3/final-16x9/frames/f_34.60.jpg",
+      "bytes": 213142
+    },
+    {
+      "t": 35.2,
+      "file": "verify/v3/final-16x9/frames/f_35.20.jpg",
+      "bytes": 214735
+    },
+    {
+      "t": 35.8,
+      "file": "verify/v3/final-16x9/frames/f_35.80.jpg",
+      "bytes": 211692
+    },
+    {
+      "t": 36.4,
+      "file": "verify/v3/final-16x9/frames/f_36.40.jpg",
+      "bytes": 192061
+    },
+    {
+      "t": 37,
+      "file": "verify/v3/final-16x9/frames/f_37.00.jpg",
+      "bytes": 192725
+    },
+    {
+      "t": 38.4,
+      "file": "verify/v3/final-16x9/frames/f_38.40.jpg",
+      "bytes": 193182
+    },
+    {
+      "t": 39,
+      "file": "verify/v3/final-16x9/frames/f_39.00.jpg",
+      "bytes": 193675
+    },
+    {
+      "t": 39.6,
+      "file": "verify/v3/final-16x9/frames/f_39.60.jpg",
+      "bytes": 195236
+    },
+    {
+      "t": 40.2,
+      "file": "verify/v3/final-16x9/frames/f_40.20.jpg",
+      "bytes": 193897
+    },
+    {
+      "t": 40.8,
+      "file": "verify/v3/final-16x9/frames/f_40.80.jpg",
+      "bytes": 193889
+    },
+    {
+      "t": 41.6,
+      "file": "verify/v3/final-16x9/frames/f_41.60.jpg",
+      "bytes": 92995
+    },
+    {
+      "t": 42,
+      "file": "verify/v3/final-16x9/frames/f_42.00.jpg",
+      "bytes": 137995
+    },
+    {
+      "t": 42.6,
+      "file": "verify/v3/final-16x9/frames/f_42.60.jpg",
+      "bytes": 169077
+    },
+    {
+      "t": 43.4,
+      "file": "verify/v3/final-16x9/frames/f_43.40.jpg",
+      "bytes": 166021
+    },
+    {
+      "t": 44.2,
+      "file": "verify/v3/final-16x9/frames/f_44.20.jpg",
+      "bytes": 163363
+    },
+    {
+      "t": 45.2,
+      "file": "verify/v3/final-16x9/frames/f_45.20.jpg",
+      "bytes": 136721
+    },
+    {
+      "t": 46,
+      "file": "verify/v3/final-16x9/frames/f_46.00.jpg",
+      "bytes": 237548
+    },
+    {
+      "t": 46.8,
+      "file": "verify/v3/final-16x9/frames/f_46.80.jpg",
+      "bytes": 244411
+    },
+    {
+      "t": 47.6,
+      "file": "verify/v3/final-16x9/frames/f_47.60.jpg",
+      "bytes": 251666
+    },
+    {
+      "t": 48.4,
+      "file": "verify/v3/final-16x9/frames/f_48.40.jpg",
+      "bytes": 242811
+    },
+    {
+      "t": 49.2,
+      "file": "verify/v3/final-16x9/frames/f_49.20.jpg",
+      "bytes": 190190
+    },
+    {
+      "t": 49.4,
+      "file": "verify/v3/final-16x9/frames/f_49.40.jpg",
+      "bytes": 128331
+    }
+  ],
+  "finalDirListing": [
+    {
+      "name": "cover-9x16.png",
+      "bytes": 1374601
+    },
+    {
+      "name": "cover.png",
+      "bytes": 1403523
+    },
+    {
+      "name": "live-subscriber-promo-16x9-1080p.mp4",
+      "bytes": 14100513
+    }
+  ],
+  "probe": {
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "major_brand": "isom",
+    "duration": 49.6,
+    "size": 14779952,
+    "bit_rate": 2383863,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "Live Subscriber — daily digest for the UP creators you follow",
+      "artist": "Live Subscriber promo (v3)",
+      "encoder": "Lavf60.20.100",
+      "comment": "Real screen recordings of the Live Subscriber plugin inside DeepSeek Harness; original procedural soundtrack; user-supplied illustration used as decoration only; unofficial, not affiliated."
+    },
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 1488,
+      "nb_read_frames": 1488,
+      "duration": 49.6,
+      "bit_rate": 2169175,
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709",
+      "color_range": "tv",
+      "start_time": "0.000000",
+      "level": 42
+    },
+    "audio": {
+      "codec": "aac",
+      "profile": "LC",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bit_rate": 206126,
+      "duration": 49.6,
+      "start_time": "0.000000",
+      "nb_frames": 2326
+    }
+  }
+}

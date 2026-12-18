@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { apply, inject, name } from '../index.js';
-import { todayShanghai, yesterdayShanghai } from '../lib/service.js';
+import { LiveSubscriberService, todayShanghai, yesterdayShanghai } from '../lib/service.js';
 
 async function invokeTool(tool, args = {}, signal = new AbortController().signal) {
   const value = await tool.execute(args, { signal });
@@ -106,7 +106,10 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.deepEqual(status.value.subscriptions, []);
   assert.deepEqual(status.value.notifications, { enabled: true, pending: 0 });
   const nextNotification = await rpcHandler('notifications.next', {}, new AbortController().signal);
-  assert.deepEqual(nextNotification.value, { enabled: true, notification: null });
+  assert.deepEqual(nextNotification.value, {
+    enabled: true, notification: null,
+    auth: { hasCredential: false, needsRelogin: false, signedIn: false },
+  });
   const disabled = await rpcHandler('notifications.config', { enabled: false }, new AbortController().signal);
   assert.deepEqual(disabled.value, { enabled: false, changed: true });
   assert.equal((await rpcHandler('status', {}, new AbortController().signal)).value.notifications.enabled, false);
@@ -116,7 +119,19 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   const enabled = await rpcHandler('notifications.config', { enabled: true }, new AbortController().signal);
   assert.deepEqual(enabled.value, { enabled: true, changed: true });
   const idleNotification = await rpcHandler('notifications.next', {}, new AbortController().signal);
-  assert.deepEqual(idleNotification.value, { enabled: true, notification: null });
+  assert.deepEqual(idleNotification.value, {
+    enabled: true, notification: null,
+    auth: { hasCredential: false, needsRelogin: false, signedIn: false },
+  });
+  // A saved credential without an account is an expired sign-in, so the dock
+  // badge can prompt a re-scan without waiting for a protected action to fail.
+  records.set('live-subscriber/bilibili', { kind: 'grant', payload: { cookies: { SESSDATA: 'test' } } });
+  const staleNotification = await rpcHandler('notifications.next', {}, new AbortController().signal);
+  assert.deepEqual(staleNotification.value, {
+    enabled: true, notification: null,
+    auth: { hasCredential: true, needsRelogin: true, signedIn: false },
+  });
+  records.delete('live-subscriber/bilibili');
   const unknown = await rpcHandler('not.an.endpoint', {}, new AbortController().signal);
   assert.equal(unknown.ok, false);
   assert.equal(unknown.error.code, 'UNKNOWN_ENDPOINT');
@@ -210,4 +225,37 @@ test('host registers private RPC, four tools and one runtime skill, then cleans 
   assert.equal(removedSkill, true);
   assert.deepEqual([...removedTools].sort(), [...tools.keys()].sort());
   assert.ok(timers.every((timer) => timer.cleared), 'background notification timers must be disposed');
+});
+
+test('badge poll auth summary mirrors signed-in, expired and signed-out states', async (t) => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'live-subscriber-auth-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const credential = { kind: 'grant', payload: { cookies: { SESSDATA: 'test' } } };
+  const makeCtx = (record) => ({
+    credentials: {
+      async readRecord(key) { return key === 'live-subscriber/bilibili' ? record : undefined; },
+    },
+  });
+  const serviceWith = (record, account) => new LiveSubscriberService(makeCtx(record), {
+    dataDir: dir,
+    initialState: account ? { account } : {},
+  });
+
+  const signedIn = serviceWith(credential, { mid: 7, uname: 'tester', needsRelogin: false });
+  assert.deepEqual(await signedIn.getAuthSummary(), { hasCredential: true, needsRelogin: false, signedIn: true });
+  assert.deepEqual(await signedIn.dispatch('notifications.next', {}), {
+    enabled: true, notification: null,
+    auth: { hasCredential: true, needsRelogin: false, signedIn: true },
+  });
+
+  const expired = serviceWith(credential, { mid: 7, uname: 'tester', needsRelogin: true });
+  assert.deepEqual(await expired.getAuthSummary(), { hasCredential: true, needsRelogin: true, signedIn: false });
+
+  // Stored credential without an account row: require a scan rather than
+  // letting the user assume protected actions will work.
+  const noAccount = serviceWith(credential, null);
+  assert.deepEqual(await noAccount.getAuthSummary(), { hasCredential: true, needsRelogin: true, signedIn: false });
+
+  const signedOut = serviceWith(undefined, { mid: 7, uname: 'tester', needsRelogin: false });
+  assert.deepEqual(await signedOut.getAuthSummary(), { hasCredential: false, needsRelogin: false, signedIn: false });
 });

@@ -1,0 +1,245 @@
+{
+  "generatedAt": "2026-12-18T14:43:43.565Z",
+  "chrome": "Chrome/159.0.8154.59",
+  "covers": [
+    {
+      "format": "16x9",
+      "out": "final\\cover.png",
+      "bytes": 1403523,
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "boxes": {
+        "brand": {
+          "x": 108,
+          "y": 78,
+          "w": 667,
+          "h": 84,
+          "right": 775,
+          "bottom": 162
+        },
+        "title": {
+          "x": 108,
+          "y": 204,
+          "w": 1300,
+          "h": 325,
+          "right": 1408,
+          "bottom": 529
+        },
+        "sub": {
+          "x": 108,
+          "y": 561,
+          "w": 1300,
+          "h": 73,
+          "right": 1408,
+          "bottom": 634
+        },
+        "cta": {
+          "x": 108,
+          "y": 692,
+          "w": 832,
+          "h": 110,
+          "right": 940,
+          "bottom": 802
+        },
+        "install": {
+          "x": 116,
+          "y": 822,
+          "w": 824,
+          "h": 47,
+          "right": 940,
+          "bottom": 869
+        },
+        "art": {
+          "x": 1474,
+          "y": 176,
+          "w": 360,
+          "h": 640,
+          "right": 1834,
+          "bottom": 816
+        },
+        "artImg": {
+          "x": 1474,
+          "y": 176,
+          "w": 360,
+          "h": 640,
+          "right": 1834,
+          "bottom": 816
+        },
+        "notes": {
+          "x": 108,
+          "y": 893,
+          "w": 1080,
+          "h": 123,
+          "right": 1188,
+          "bottom": 1016
+        },
+        "badge": {
+          "x": 108,
+          "y": 893,
+          "w": 316,
+          "h": 66,
+          "right": 424,
+          "bottom": 959
+        },
+        "small": {
+          "x": 108,
+          "y": 977,
+          "w": 812,
+          "h": 39,
+          "right": 920,
+          "bottom": 1016
+        },
+        "foot": {
+          "x": 1215,
+          "y": 977,
+          "w": 597,
+          "h": 35,
+          "right": 1812,
+          "bottom": 1012
+        }
+      },
+      "fonts": {
+        "title": "132px",
+        "sub": "52px",
+        "cta": "50px",
+        "install": "37px",
+        "badge": "34px",
+        "small": "29px",
+        "foot": "28px"
+      },
+      "art": {
+        "hRatio": 59.26,
+        "areaRatio": 11.11,
+        "imgNatural": [
+          1052,
+          1869
+        ]
+      },
+      "text": "Live Subscriber 开源 · MIT 把关注的 UP 主， 变成每日图文日报。 搜名字订阅 · 每天一份图文日报 $ npm 搜索 live-subscriber → 安装到 DeepSeek Harness 非官方 · 非联名 大肥鱼贴图由用户提供，仅作装饰；不代表官方、联名或代言。 GitHub: Rndlab/live-subscriber · 开源 MIT",
+      "issues": [],
+      "imgOk": true
+    },
+    {
+      "format": "9x16",
+      "out": "final\\cover-9x16.png",
+      "bytes": 1374601,
+      "viewport": {
+        "w": 1080,
+        "h": 1920
+      },
+      "boxes": {
+        "brand": {
+          "x": 72,
+          "y": 86,
+          "w": 592,
+          "h": 74,
+          "right": 664,
+          "bottom": 160
+        },
+        "title": {
+          "x": 72,
+          "y": 232,
+          "w": 960,
+          "h": 269,
+          "right": 1032,
+          "bottom": 501
+        },
+        "sub": {
+          "x": 72,
+          "y": 531,
+          "w": 960,
+          "h": 63,
+          "right": 1032,
+          "bottom": 594
+        },
+        "cta": {
+          "x": 72,
+          "y": 1472,
+          "w": 791,
+          "h": 107,
+          "right": 863,
+          "bottom": 1579
+        },
+        "install": {
+          "x": 78,
+          "y": 1597,
+          "w": 785,
+          "h": 47,
+          "right": 863,
+          "bottom": 1644
+        },
+        "art": {
+          "x": 639,
+          "y": 664,
+          "w": 405,
+          "h": 720,
+          "right": 1044,
+          "bottom": 1384
+        },
+        "artImg": {
+          "x": 639,
+          "y": 664,
+          "w": 405,
+          "h": 720,
+          "right": 1044,
+          "bottom": 1384
+        },
+        "notes": {
+          "x": 72,
+          "y": 1692,
+          "w": 936,
+          "h": 110,
+          "right": 1008,
+          "bottom": 1802
+        },
+        "badge": {
+          "x": 72,
+          "y": 1692,
+          "w": 301,
+          "h": 62,
+          "right": 373,
+          "bottom": 1754
+        },
+        "small": {
+          "x": 72,
+          "y": 1764,
+          "w": 784,
+          "h": 38,
+          "right": 856,
+          "bottom": 1802
+        },
+        "foot": {
+          "x": 72,
+          "y": 1824,
+          "w": 577,
+          "h": 34,
+          "right": 649,
+          "bottom": 1858
+        }
+      },
+      "fonts": {
+        "title": "106px",
+        "sub": "45px",
+        "cta": "48px",
+        "install": "37px",
+        "badge": "33px",
+        "small": "28px",
+        "foot": "27px"
+      },
+      "art": {
+        "hRatio": 37.5,
+        "areaRatio": 14.06,
+        "imgNatural": [
+          1052,
+          1869
+        ]
+      },
+      "text": "Live Subscriber 开源 · MIT 把关注的 UP 主， 变成每日图文日报。 搜名字订阅 · 每天一份图文日报 $ npm 搜索 live-subscriber → 安装到 DeepSeek Harness 非官方 · 非联名 大肥鱼贴图由用户提供，仅作装饰；不代表官方、联名或代言。 GitHub: Rndlab/live-subscriber · 开源 MIT",
+      "issues": [],
+      "imgOk": true
+    }
+  ],
+  "ok": true
+}
