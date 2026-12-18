@@ -25,7 +25,9 @@
     "icon.svg"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/bilibili.test.mjs test/client.test.mjs test/host.test.mjs test/manifest.test.mjs test/service.test.mjs",
+    "test:e2e": "node --test \"test/e2e/*.test.mjs\"",
+    "check:package": "node scripts/check-package.mjs"
   },
   "repository": {
     "type": "git",

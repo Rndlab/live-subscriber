@@ -1,0 +1,419 @@
+{
+  "schema": "live-subscriber.team-handoff.v1",
+  "checkpoint": {
+    "createdAt": "2026-12-18T18:08:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "state": "paused",
+    "reason": "用户要求先暂停所有工作，把所有成员工作状态保存并上传到 GitHub，之后在另一个完善的运行环境下同步状态继续工作。",
+    "repository": "https://github.com/Rndlab/live-subscriber",
+    "visibility": "public",
+    "defaultBranch": "main",
+    "baseCommit": "cc8c45471351cae7d58bff6b9c40b8546e40c80b",
+    "checkpointBranch": "handoff/2026-12-18-team-checkpoint",
+    "githubCheckpointCommit": "see git log -1 --format='%H %s' on main / handoff/2026-12-18-team-checkpoint",
+    "goal": {
+      "id": "goal-4f4abbeb-b674-413a-9189-25713a75f7a7",
+      "state": "paused",
+      "revision": 3,
+      "note": "目标包含 live-subscriber 开发完善、推广与大肥鱼受众方向；暂停期间未恢复执行。"
+    },
+    "scheduledReminder": {
+      "id": "schedule-86eef218-7470-487d-99f5-804e0f1d24b9",
+      "rule": "DTSTART;TZID=Asia/Shanghai:20261218T180100; RRULE:FREQ=DAILY;COUNT=1",
+      "delivered": true,
+      "note": "18:01 已触发并恢复过团队工作；18:05 左右用户再次要求全部暂停并交接。"
+    },
+    "runningAgentsAtHandoff": 0,
+    "backgroundProcesses": 0,
+    "externalActionsTaken": "none (no external posting, login, npm publish, GitHub Release or real-account operation)"
+  },
+  "constraints": [
+    "小红书完全排除：不发布、不排期、不写小红书文案；仅在 launch-plan.md 的排除渠道记录原因。",
+    "不实际发布到任何平台；不登录真实账号、不发帖/评论/私信/@/提交目录、不采集个人信息、不刷量。",
+    "不冒充大肥鱼官方或联名；不使用未授权角色美术；不诱导 Agent 刷评论/@/点赞/关注；不做 prompt injection。",
+    "B 站为非官方接口，有风控与协议风险；不得宣称官方、已上架、零成本、永久免费、合规授权等未证实表述。",
+    "测试与推广材料不得包含真实账号、Cookie、Token、登录二维码、真实订阅隐私。",
+    "发布结论仍为 NO-GO；private:true、0.3.8-demo、未发布 npm/GitHub Release 保持不变。",
+    "e2e-qa 被用户停止；除非用户明确要求，不要自动重启或另派测试智能体。"
+  ],
+  "members": [
+    {
+      "name": "lead",
+      "role": "编排主代理：规划、派发、创建子智能体、汇报进度",
+      "state": "paused_after_handoff",
+      "tasks": [],
+      "completed": [
+        "项目基线与安全边界审计，读取 README/docs requirements，确认仓库与运行环境",
+        "创建 plugin-dev、e2e-qa、growth-ops、video-producer 四个角色；失败后创建 video-finisher",
+        "派发 task-1～task-4；用户提出大肥鱼方向后新增 task-5 并更新目标",
+        "复核开发成果：亲跑 npm test 62/62、npm run check:package 通过，审阅 release-readiness 报告与 diff",
+        "识别旧成片音轨 56.874s 截断风险，推动改派与修复",
+        "17:23 暂停全员并设置 18:01 一次性恢复提醒；18:01 后恢复 task-5 与视频收尾",
+        "记录 e2e-qa 被用户停止；18:05 执行用户最新暂停与 GitHub 交接指令"
+      ],
+      "artifacts": [
+        "docs/handoff/2026-12-18-team-checkpoint.md",
+        "docs/handoff/2026-12-18-team-state.json",
+        "docs/handoff/assets/ci-workflow.draft.yml",
+        ".gitignore (added promo/.tools/ and promo/out/)"
+      ],
+      "backgroundProcesses": []
+    },
+    {
+      "name": "plugin-dev",
+      "role": "插件开发工程师：发布就绪审计、缺陷修复与回归测试",
+      "state": "inactive_completed",
+      "taskId": "task-1",
+      "taskStatus": "completed",
+      "taskRevision": 3,
+      "summary": "完成 6 项修复并补回归，单测 62/62、打包门通过；产出发布就绪报告与 CI 草案；未执行发布动作。",
+      "fixes": [
+        "F1 高：冷启动首个调用绕过持久化状态（_withAuth 开头 await _ensureState()）",
+        "F2 中：B 站用户搜索重复 UID 去重",
+        "F3 中：全缓存日报模型署名错误（记录实际生成模型）",
+        "F4 高：分页到上限静默漏收（四路 warnings，页面同步通知展示）",
+        "F5 中：并发保存竞争与临时文件冲突（_saveTail 串行、唯一临时名、失败清理）",
+        "F6 低：manifest/README 测试事实漂移"
+      ],
+      "modifiedFiles": [
+        "README.md",
+        "client.js",
+        "lib/bilibili.js",
+        "lib/service.js",
+        "lib/store.js",
+        "package.json",
+        "test/bilibili.test.mjs",
+        "test/client.test.mjs",
+        "test/manifest.test.mjs",
+        "test/service.test.mjs"
+      ],
+      "newFiles": [
+        "scripts/check-package.mjs",
+        ".github/workflows/ci.yml (local draft only; not pushed)",
+        "docs/release-readiness.md"
+      ],
+      "verification": {
+        "npm test": "62 tests / 62 pass / 0 fail",
+        "npm run check:package": "passed: 13 files, 79 kB tarball, version 0.3.8-demo, private=true",
+        "e2eAtDevTime": "27/27 twice; 05-notifications flaky twice; not rerun at final checkpoint"
+      },
+      "remaining": [
+        "发布决策与动作：private、版本号、npm publish、GitHub tag/Release、CI 上线、真实环境冒烟",
+        "产品取舍：超长字幕截断 vs SUM-02 分段、分页上限自动续页、Markdown 转义、损坏状态恢复"
+      ],
+      "backgroundProcesses": []
+    },
+    {
+      "name": "e2e-qa",
+      "role": "端到端测试工程师：独立验收与缺陷清单",
+      "state": "stopped_by_user",
+      "taskId": "task-2",
+      "taskStatus": "in_progress",
+      "taskRevision": 2,
+      "stoppedAt": "2026-12-18T18:03:26+08:00",
+      "summary": "已落盘 test/e2e 01–05 与两个 helper；06–08、最终报告和最新代码复跑未完成。",
+      "artifacts": [
+        "test/e2e/01-install-manifest.test.mjs",
+        "test/e2e/02-login-subscriptions.test.mjs",
+        "test/e2e/03-sync-report.test.mjs",
+        "test/e2e/04-retry-recovery.test.mjs",
+        "test/e2e/05-notifications.test.mjs",
+        "test/e2e/helpers/harness.mjs",
+        "test/e2e/helpers/mock-bilibili.mjs"
+      ],
+      "historicalPassCounts": {
+        "01": 7,
+        "02": 17,
+        "03": 5,
+        "04": 4,
+        "05": 4,
+        "total": 27
+      },
+      "lastFileWrite": "2026-12-18T17:05:04+08:00",
+      "missing": [
+        "docs/qa/e2e-report.md and screenshot/log evidence (docs/qa only has local _tmp03.log, ignored by *.log)",
+        "06 tools & skill contract",
+        "07 privacy/credentials/migration",
+        "08 UI end-to-end",
+        "read-only UI smoke",
+        "rerun on latest source after plugin-dev changes"
+      ],
+      "knownIssue": "test/e2e/05-notifications.test.mjs failed twice in full runs 17:14–17:22 (missing video/dynamic enqueue after only live); isolated 4/4 and full rerun passed; suspected fixture timing/parallel load, unresolved.",
+      "backgroundProcesses": []
+    },
+    {
+      "name": "growth-ops",
+      "role": "市场调研与网络运营：首发推广包 + 大肥鱼方向传播增补",
+      "state": "paused",
+      "taskId": "task-5",
+      "taskStatus": "in_progress",
+      "taskRevision": 2,
+      "completedTasks": [
+        {
+          "taskId": "task-3",
+          "status": "completed",
+          "revision": 4,
+          "artifacts": [
+            "docs/growth/market-research.md",
+            "docs/growth/launch-plan.md",
+            "docs/growth/copy-pack.md",
+            "docs/growth/video-brief.md"
+          ]
+        }
+      ],
+      "summary": "task-3 完整交付；task-5 恢复后仅做只读调研，未写任何文件，也未发调整清单。",
+      "task5": {
+        "goal": "大肥鱼用户洞察与 B 站『鱼鱼友好』联合传播方案",
+        "filesModified": [],
+        "deliverablesMissing": [
+          "docs/growth/dafeiyu-playbook.md (not created)",
+          "updates to copy-pack.md / video-brief.md / launch-plan.md / market-research.md",
+          "<=10 item low-cost video/cover/metadata checklist sent to video-finisher and lead"
+        ],
+        "unpersistedResearch": {
+          "note": "以下来自 growth-ops 暂停时回报，仅存在于会话上下文，未落盘；恢复后需重新核实来源 URL/许可细节再写入 playbook。",
+          "projects": [
+            {
+              "name": "minedalang/dsh-dafeiyu-life",
+              "finding": "MIT，独立社区插件，明确非 DSH/B 站官方；允许自主浏览 B 站并在授权下评论/@；npm 近月下载约 8,447（此前调研数字，需复核）"
+            },
+            {
+              "name": "XiaoZheBrother/dsh-bilibili-dafeiyu",
+              "finding": "MIT，B站/抖音工作台，自动任务默认关闭"
+            },
+            {
+              "name": "whiteguo233/OpenBiliClaw (蓝鱼实验室)",
+              "finding": "MIT，独立小号『蓝色大肥鱼』，默认关闭/默认只预览不发布，评论/@ 有配额与代码级闸门"
+            }
+          ],
+          "licensingFinding": "生态内角色美术与名称许可表述不一致，存在 MIT 与 CC BY-NC-SA 4.0 的冲突；建议不采用任何第三方角色美术，只用原创通用鱼意象并标注『非官方 · 非联名』。",
+          "platformSignals": "B 站已有『鱼灾』『安全养鱼』『Token 成本』等高热度内容信号，但未发现『养鱼用户定点追更日报』的同题内容；属于待验证的传播切入点。",
+          "recommendation": "以原创鱼/鱼缸/摸鱼意象 + 准确事实卡（对养鱼用户及其 Agent 友好）做轻量适配；不冒充官方、不联名、不诱导 Agent 互动。"
+        }
+      },
+      "backgroundProcesses": []
+    },
+    {
+      "name": "video-producer",
+      "role": "原视频制作工程师（已失败退出）",
+      "state": "failed_superseded",
+      "taskId": "task-4 (originally assigned; later reassigned to video-finisher)",
+      "failure": "17:23 左右 platform error code SERVER / HTTP 503; no closing delivery",
+      "completedBeforeFailure": [
+        "promo/storyboard.md",
+        "promo/src/ HTML/CSS/JS timeline, subtitles, BGM source/scripts",
+        "promo/scripts/render.mjs, shot.mjs, make-audio.mjs, build-subtitles.mjs, bench.mjs",
+        "first 16:9 render 59.5s video but truncated 56.874s audio (backed up locally by video-finisher)"
+      ],
+      "backgroundProcesses": []
+    },
+    {
+      "name": "video-finisher",
+      "role": "视频制作收尾与大肥鱼增补（task-4 接手人）",
+      "state": "paused",
+      "taskId": "task-4",
+      "taskStatus": "in_progress",
+      "taskRevision": 3,
+      "summary": "已替换为音轨修复版 16:9 成片并产出两版封面；README、完整自检、final 肉眼复核、storyboard 更新、大肥鱼增补、9:16 cutdown 尚未完成。",
+      "completed": {
+        "finalMp4": {
+          "path": "promo/final/live-subscriber-promo-16x9-1080p.mp4",
+          "bytes": 23858726,
+          "sha256": "E65C6D35E78A39AF3EC56E0F25183B850EA6189DB91FB128EE6DEC26DAA68CCC",
+          "mtime": "2026-12-18T18:03:53+08:00",
+          "probeReport": "video h264 High/yuv420p/1920x1080/30fps/1785 frames/59.500s; audio AAC LC/48000Hz/stereo/59.500s; container 59.500s",
+          "audioReport": "56.0–59.5s mean_volume -17.0 dB, max_volume -1.2 dB; silencedetect only trailing fade 59.1914s→59.52s; old 56.874s truncation fixed",
+          "audioDecodedMd5": "eaa6b5b4c8cbe5d1485d7c99617542ca",
+          "videoBitstreamMd5": "272755ac56ad73c37b40858adef58752"
+        },
+        "covers": [
+          {
+            "path": "promo/final/cover.png",
+            "bytes": 1149746,
+            "sha256": "EFA81870AB4B67A62C959EFD94C2324C6F282E89596F32A96FED7C29F3861284",
+            "dimensions": "1920x1080"
+          },
+          {
+            "path": "promo/final/cover-9x16.png",
+            "bytes": 944021,
+            "sha256": "4C6672FAF6C68642B8904B6E02467A6E00D14F1EECE00B89A75A89573547D089",
+            "dimensions": "1080x1920"
+          }
+        ],
+        "scriptsAndSources": [
+          "promo/src/cover.css (new; previously referenced but missing)",
+          "promo/scripts/cover.mjs (new; render + layout audit)",
+          "promo/scripts/render.mjs (modified: removed -frames:v, kept -t 59.5; root cause of AAC truncation)"
+        ],
+        "checks": [
+          "promo/checks/cover-layout.json: final rerender 0 warnings for both covers; note absolute local paths in file field"
+        ],
+        "rootCause": "This ffmpeg build's -frames:v truncates AAC early; removed -frames:v and kept -t 59.5; re-encoded from existing 1785 frames + out/audio.wav (exit 0), not a copy."
+      },
+      "missing": [
+        "promo/README.md (not created: toolchain, rebuild, licenses, limitations, self-check summary)",
+        "promo/.gitignore (lead added root .gitignore entries for promo/.tools/ and promo/out/ in checkpoint)",
+        "promo/storyboard.md update for audio fix/delivery status/dafeiyu additions",
+        "full decode ffmpeg -v error -i final -f null - on new final",
+        "formal ffprobe/audio report files and full contact sheet/key-frame final review",
+        "final visual re-check of the two last PNG covers (layout audit only; first render was visually reviewed and fixed)",
+        "dafeiyu lightweight additions (none started; no checklist received)",
+        "9:16 video cutdown",
+        "task-4 completion and final report"
+      ],
+      "backgroundProcesses": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "subject": "[开发] live-subscriber 发布就绪审计、缺陷修复与回归测试",
+      "owner": "plugin-dev",
+      "status": "completed",
+      "revision": 3
+    },
+    {
+      "id": "task-2",
+      "subject": "[测试] live-subscriber 独立端到端验收与缺陷清单",
+      "owner": "e2e-qa",
+      "status": "in_progress_paused",
+      "revision": 2,
+      "note": "stopped by user; do not auto-restart"
+    },
+    {
+      "id": "task-3",
+      "subject": "[市场] live-subscriber 市场调研与首发推广作战包",
+      "owner": "growth-ops",
+      "status": "completed",
+      "revision": 4
+    },
+    {
+      "id": "task-4",
+      "subject": "[视频] live-subscriber 产品演示短片与封面素材",
+      "owner": "video-finisher",
+      "status": "in_progress_paused",
+      "revision": 3,
+      "note": "originally assigned to video-producer; reassigned after failure"
+    },
+    {
+      "id": "task-5",
+      "subject": "[增长·追加] 大肥鱼用户洞察与 B 站『鱼鱼友好』联合传播方案",
+      "owner": "growth-ops",
+      "status": "in_progress_paused",
+      "revision": 2,
+      "note": "research only; no files modified"
+    }
+  ],
+  "artifacts": {
+    "development": [
+      "README.md",
+      "client.js",
+      "lib/bilibili.js",
+      "lib/service.js",
+      "lib/store.js",
+      "package.json",
+      "test/bilibili.test.mjs",
+      "test/client.test.mjs",
+      "test/manifest.test.mjs",
+      "test/service.test.mjs",
+      "scripts/check-package.mjs",
+      "docs/release-readiness.md"
+    ],
+    "qa": [
+      "test/e2e/01-install-manifest.test.mjs",
+      "test/e2e/02-login-subscriptions.test.mjs",
+      "test/e2e/03-sync-report.test.mjs",
+      "test/e2e/04-retry-recovery.test.mjs",
+      "test/e2e/05-notifications.test.mjs",
+      "test/e2e/helpers/harness.mjs",
+      "test/e2e/helpers/mock-bilibili.mjs"
+    ],
+    "growth": [
+      "docs/growth/market-research.md",
+      "docs/growth/launch-plan.md",
+      "docs/growth/copy-pack.md",
+      "docs/growth/video-brief.md"
+    ],
+    "promo": [
+      "promo/final/live-subscriber-promo-16x9-1080p.mp4",
+      "promo/final/cover.png",
+      "promo/final/cover-9x16.png",
+      "promo/src/index.html",
+      "promo/src/styles.css",
+      "promo/src/promo.js",
+      "promo/src/subtitles.js",
+      "promo/src/subtitles.json",
+      "promo/src/subtitles.srt",
+      "promo/src/cover.html",
+      "promo/src/cover.css",
+      "promo/scripts/render.mjs",
+      "promo/scripts/shot.mjs",
+      "promo/scripts/make-audio.mjs",
+      "promo/scripts/build-subtitles.mjs",
+      "promo/scripts/bench.mjs",
+      "promo/scripts/cover.mjs",
+      "promo/checks/cover-layout.json",
+      "promo/storyboard.md"
+    ],
+    "handoff": [
+      "docs/handoff/2026-12-18-team-checkpoint.md",
+      "docs/handoff/2026-12-18-team-state.json",
+      "docs/handoff/assets/ci-workflow.draft.yml"
+    ]
+  },
+  "githubUpload": {
+    "uploaded": true,
+    "targets": [
+      "main",
+      "handoff/2026-12-18-team-checkpoint"
+    ],
+    "workflowFile": {
+      "path": ".github/workflows/ci.yml",
+      "uploaded": false,
+      "reason": "GitHub token lacks workflow scope (scopes: gist, read:org, repo)",
+      "archivedAt": "docs/handoff/assets/ci-workflow.draft.yml",
+      "restore": "mkdir -p .github/workflows && cp docs/handoff/assets/ci-workflow.draft.yml .github/workflows/ci.yml; commit/push with workflow-scope auth"
+    }
+  },
+  "localOnly": [
+    "promo/.tools/ (~165 MB, 2524 files; ffmpeg-static/ffprobe-static/puppeteer-core etc.; ignored)",
+    "promo/out/ (~920 MB, 1828 files; 1785 frames, audio.wav, test/backup mp4s, logs; ignored)",
+    "promo/out/backup/v1-16x9-audio-truncated-56.874s.mp4 (old truncated final backup)",
+    "promo/out/backup/v2-16x9-final-audio-fixed-59.5s.mp4",
+    "docs/qa/_tmp03.log (ignored by *.log)",
+    ".github/workflows/ci.yml (untracked local; draft archived in docs/handoff/assets/)",
+    "raw DSH session logs under %USERPROFILE%/.dsh/sessions/--D-lyw--/ (not uploaded; contains full conversation/tool traces)"
+  ],
+  "verification": {
+    "unitTests": "62/62 pass, 0 fail (lead ran ~18:00)",
+    "packageCheck": "13 files, 79 kB tarball, version 0.3.8-demo, private=true (lead ran)",
+    "e2e": "historical 27/27 on 01–05; not rerun on final checkpoint; known 05-notifications flake",
+    "video": "final mp4 hash & size verified by lead; full decode and final cover visual review pending",
+    "notVerified": [
+      "real DSH process reload/install",
+      "real Bilibili account login/search/sync/subtitles/dynamics",
+      "real DSH default model summarization/cost",
+      "GitHub Actions run (workflow not pushed)",
+      "npm publish / GitHub Release",
+      "promo final full-decode/contact-sheet/final cover visual review"
+    ]
+  },
+  "resumeOrder": [
+    "Fetch/pull main (or handoff branch), read docs/handoff markdown + JSON + docs/release-readiness.md",
+    "Confirm new runtime tools (Node 22/npm; ffmpeg/ffprobe/Chrome as needed) and user's resumption scope",
+    "Confirm whether to resume e2e line (was stopped by user) and whether to continue growth task-5",
+    "Finish growth-ops task-5: dafeiyu-playbook.md + updates + <=10 item checklist to video",
+    "Finish video-finisher task-4: full decode/audio check, promo/README.md, storyboard update, self-check, final cover visual review, dafeiyu lightweight additions; optional 9:16 cutdown",
+    "If user approves e2e: rerun 01–05 on latest code, diagnose 05 flake, add 06–08 and docs/qa/e2e-report.md",
+    "Enable CI with workflow-scope auth from docs/handoff/assets/ci-workflow.draft.yml; watch first Linux/Windows run",
+    "Publish decisions after real-environment smoke test: private/version/npm/Release; external posting only with per-item user authorization"
+  ],
+  "openDecisions": [
+    "是否恢复 e2e 线（用户已停止 e2e-qa）",
+    "是否继续大肥鱼方向 task-5",
+    "是否提交/发布以及版本号、private、npm/GitHub Release",
+    "是否授权真实 B 站账号与真实模型人工冒烟",
+    "是否投入超长字幕分段、分页自动续页等后续改造",
+    "对外推广渠道、文案与授权清单 A1–A13"
+  ]
+}

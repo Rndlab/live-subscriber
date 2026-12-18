@@ -422,3 +422,33 @@ test('searchUsers reports Bilibili rate limits as a dedicated search error', asy
   ));
   assert.equal(calls, 2);
 });
+
+test('searchUsers lists each creator UID at most once when Bilibili repeats a row', async () => {
+  const fakeFetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname === '/x/web-interface/nav') {
+      return jsonResponse({ code: 0, data: { wbi_img: {
+        img_url: `https://i0.hdslb.com/bfs/wbi/${IMG_KEY}.png`,
+        sub_url: `https://i0.hdslb.com/bfs/wbi/${SUB_KEY}.png`,
+      } } });
+    }
+    assert.equal(url.pathname, '/x/web-interface/wbi/search/type');
+    return jsonResponse({ code: 0, data: {
+      numResults: 3, numPages: 1,
+      result: [
+        { mid: 52522, uname: '露蒂丝', fans: 1, videos: 1 },
+        { mid: '52522', uname: '露蒂丝（重复行）', fans: 9, videos: 9 },
+        { mid: 777, uname: '露蒂丝二号', fans: 2, videos: 2 },
+        { mid: 0, uname: '无 UID' },
+      ],
+    } });
+  };
+  const client = new BiliClient({}, { fetchImpl: fakeFetch });
+  const found = await client.searchUsers('露蒂丝');
+  assert.deepEqual(found.items.map((item) => [item.mid, item.uname, item.fans]), [
+    [52522, '露蒂丝', 1],
+    [777, '露蒂丝二号', 2],
+  ]);
+  assert.equal(found.total, 3);
+  assert.equal(found.pageSize, 10);
+});

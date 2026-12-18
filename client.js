@@ -387,6 +387,11 @@ window.__ModuleLoader__.load({
       for (const item of result.results ?? []) {
         if (!item.ok) continue;
         if (item.added || item.dynamics?.added) lines.push(`UID ${item.mid}：新增 ${item.added ?? 0} 条视频、${item.dynamics?.added ?? 0} 条动态`);
+        // Sync may finish with warnings (e.g. a feed hit the page cap before
+        // reaching the baseline). They are part of the result the Host returns
+        // and must be visible where the user triggered the sync, not only in
+        // the tool output.
+        for (const warning of item.warnings ?? []) if (warning) lines.push(`⚠ ${warning}`);
       }
       if (result.subtitleRetry?.checked) lines.push(`字幕自动重试：检查 ${result.subtitleRetry.checked} 条，恢复 ${result.subtitleRetry.ready ?? 0} 条。`);
       for (const item of result.retryReports ?? []) {

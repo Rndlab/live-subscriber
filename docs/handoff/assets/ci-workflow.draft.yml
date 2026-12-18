@@ -1,0 +1,82 @@
+# Live Subscriber CI — local draft (added 2026-12-18).
+#
+# Status: written and reviewed locally, but NOT yet executed on GitHub. Pushing
+# a `.github/workflows/*` file needs a token with the `workflow` scope (or the
+# GitHub web UI); until a maintainer pushes and watches the first run, treat
+# this file as a proposed gate, not as evidence of a green remote build.
+#
+# It never publishes anything and uses no secrets. The plugin stays
+# `private: true`; any npm publish / GitHub Release is a manual, signed-off step
+# documented in docs/release-readiness.md.
+#
+# Local equivalents (verified on Windows + Node 22.20):
+#   npm ci
+#   npm test               # 5 unit files, hermetic, no network
+#   npm run test:e2e       # end-to-end suite over the local mock Bilibili/LLM server
+#   npm run check:package  # npm pack --dry-run gate (shipped files + private guard)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Package gate (tarball contents + private guard)
+        if: runner.os == 'Linux'
+        run: npm run check:package
+
+  e2e:
+    name: End-to-end tests (ubuntu-latest, Node 22.x)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run test:e2e
+
+  # To be enabled only after a maintainer decides to publish. It must stay
+  # manual (`workflow_dispatch`) and depend on the gates above; it requires
+  # `private` to be removed in a dedicated, reviewed commit and an NPM_TOKEN
+  # secret with publish rights. Deliberately left out of this draft.
+  # publish:
+  #   needs: [unit, e2e]
+  #   if: github.event_name == 'workflow_dispatch'
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with: { node-version: 22.x, registry-url: 'https://registry.npmjs.org' }
+  #     - run: npm ci
+  #     - run: npm test && npm run test:e2e && npm run check:package
+  #     - run: npm publish --provenance --access public
+  #       env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }

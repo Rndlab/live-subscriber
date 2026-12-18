@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Live Subscriber · 原创动态图形宣传片（0.3.8-demo）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <!-- ambient background -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- persistent top bar -->
+  <header class="topbar">
+    <div class="brand" id="brand">
+      <img class="brand-icon" src="../../icon.svg" alt="Live Subscriber icon">
+      <span class="brand-name">Live Subscriber</span>
+      <span class="ver-chip">0.3.8-demo</span>
+    </div>
+    <div class="ctx-pill" id="ctxPill"><i class="dot"></i><span id="ctxText">原创示意动画 · 时长为演示数据</span></div>
+  </header>
+
+  <main id="scenes">
+    <!-- ============ S1 · 钩子 ============ -->
+    <section class="scene" id="s1">
+      <div class="s1-left">
+        <div class="s1-lead" id="s1Lead">你关注的 UP 主，又更新了——</div>
+        <h1 class="s1-title" id="s1Title">关注的 UP 主，<br><span class="grad-warm">直播回放越堆越多？</span></h1>
+        <div class="s1-sub" id="s1Sub">两三个小时的回放，真的看不完。</div>
+        <div class="s1-stat" id="s1Stat">
+          <span class="stat-label">待补回放 · 演示数据</span>
+          <span class="stat-num">≈ 7 小时 58 分</span>
+        </div>
+        <div class="s1-foot" id="s1Foot">原创示意动画 · 人物、UP 主与时长为虚构演示数据</div>
+      </div>
+      <div class="s1-cards">
+        <div class="replay-card card1" id="s1Card1">
+          <div class="thumb th1"><span class="thumb-glyph">▶</span><span class="dur">01:58:40</span></div>
+          <div class="rc-main">
+            <div class="rc-title">【直播回放】周五夜谈：<br>聊聊最近在读的书</div>
+            <div class="rc-meta">直播回放 · 星野记录簿</div>
+            <div class="rc-tags"><span class="tag-amber">还没看</span><span class="tag-ghost">1.2 万播放 · 演示</span></div>
+          </div>
+        </div>
+        <div class="replay-card card2" id="s1Card2">
+          <div class="thumb th2"><span class="thumb-glyph">▶</span><span class="dur">02:47:13</span></div>
+          <div class="rc-main">
+            <div class="rc-title">【直播回放】读书会：<br>怎么做一档自己的播客</div>
+            <div class="rc-meta">直播回放 · 星野记录簿</div>
+            <div class="rc-tags"><span class="tag-amber">还没看</span><span class="tag-ghost">收藏了 · 演示</span></div>
+          </div>
+        </div>
+        <div class="replay-card card3" id="s1Card3">
+          <div class="thumb th3"><span class="thumb-glyph">▶</span><span class="dur">03:12:05</span></div>
+          <div class="rc-main">
+            <div class="rc-title">【直播回放】周末杂谈：<br>新番与日常</div>
+            <div class="rc-meta">直播回放 · 星野记录簿</div>
+            <div class="rc-tags"><span class="tag-amber">还没看</span><span class="tag-ghost">新投稿 · 演示</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S2 · 揭示 ============ -->
+    <section class="scene" id="s2">
+      <div class="s2-orbit o1" id="s2Orbit1"></div>
+      <div class="s2-orbit o2" id="s2Orbit2"></div>
+      <div class="s2-lockup">
+        <div class="s2-icon" id="s2Icon"><img src="../../icon.svg" alt="Live Subscriber icon"></div>
+        <div class="s2-text">
+          <div class="s2-kicker" id="s2Kicker">DeepSeek Harness 插件 · 开源 demo</div>
+          <div class="s2-wordmark" id="s2Wordmark">Live Subscriber</div>
+          <div class="s2-tagline" id="s2Tagline">把关注的 B 站 UP 主，变成 DSH 里的每日图文日报。</div>
+          <div class="s2-pills" id="s2Pills">
+            <span class="pill pill-grad">0.3.8-demo</span>
+            <span class="pill">开源 · MIT</span>
+            <span class="pill">DeepSeek Harness 插件</span>
+            <span class="pill">尚未发布 npm</span>
+          </div>
+        </div>
+      </div>
+      <div class="s2-chip chip1" id="s2Chip1"><i class="ci ci-blue"></i>直播回放</div>
+      <div class="s2-chip chip2" id="s2Chip2"><i class="ci ci-violet"></i>普通投稿</div>
+      <div class="s2-chip chip3" id="s2Chip3"><i class="ci ci-pink"></i>UP 主动态</div>
+    </section>
+
+    <!-- ============ S3 · 一个输入框 ============ -->
+    <section class="scene" id="s3">
+      <div class="header">
+        <div class="kicker" id="s3Kicker">01 · 一个入口</div>
+        <h1 class="h1" id="s3Title">一个输入框，<span class="grad">UID / 用户名</span>都能订阅</h1>
+      </div>
+      <div class="panel s3-panel glass" id="s3Panel">
+        <div class="panel-top">
+          <div class="panel-title">添加订阅</div>
+          <div class="mini-hint">订阅页只提供一个输入框 <span class="demo-tag">界面示意 · 演示数据</span></div>
+        </div>
+        <div class="input-row">
+          <div class="input-box" id="s3Input">
+            <div class="input-label">UP 主 UID 或用户名</div>
+            <div class="input-line">
+              <span id="typeText"></span><span class="placeholder" id="typePh">输入数字 UID（如 2），或用户名 / 昵称关键词</span><span class="caret" id="typeCaret"></span>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="searchBtn"><span class="spinner" id="searchSpin"></span><span id="searchBtnText">搜索 UP 主</span></button>
+        </div>
+        <div class="input-hint" id="s3Hint">输入纯数字 UID 直接订阅；输入用户名 / 昵称关键词，先搜索候选，确认后再订阅。</div>
+
+        <div class="s3-stage">
+          <div class="s3-idle" id="s3Idle">
+            <div class="idle-mark">⌕</div>
+            <div class="idle-title">搜索后，在这里查看候选 UP 主</div>
+            <div class="idle-sub">核对头像、UID、粉丝数与简介，确认是你要找的人，再点「订阅」。</div>
+          </div>
+          <div class="s3-results" id="s3Results">
+            <div class="results-head">搜索结果 · 找到 <b>2</b> 位匹配用户 <span class="demo-tag">演示数据</span></div>
+            <div class="cand cand1">
+              <div class="avatar av-a">星</div>
+              <div class="cand-main">
+                <div class="cand-name">星野记录簿 <span class="cand-badge">已认证 · 演示</span></div>
+                <div class="cand-meta">UID 1000**** · 粉丝 12.8 万 · 投稿 86 · 简介：读书、播客与生活记录</div>
+              </div>
+              <div class="cand-state">
+                <button class="btn btn-sub" id="subBtn">订阅</button>
+                <span class="subdone" id="subDone"><i>✓</i> 已订阅</span>
+              </div>
+            </div>
+            <div class="cand cand2">
+              <div class="avatar av-b">切</div>
+              <div class="cand-main">
+                <div class="cand-name">星野记录簿_切片</div>
+                <div class="cand-meta">UID 1001**** · 粉丝 2.4 万 · 投稿 31 · 简介：直播切片与二创（演示数据）</div>
+              </div>
+              <div class="cand-state"><button class="btn btn-sub btn-ghost">订阅</button></div>
+            </div>
+            <div class="results-foot">同名、相似昵称可能并存：请核对头像、UID 与简介后，再点「订阅」确认。</div>
+          </div>
+
+          <div class="s3-rules" id="s3Rules">
+            <div class="rules-head"><span>为「星野记录簿」选择收录规则</span><span class="demo-tag">按 0.3.8-demo 真实选项示意</span></div>
+            <div class="rule-row" id="ruleRow">
+              <div class="rule-opt on" id="rule1"><i>✓</i> 按关键词识别<span class="rule-sub">默认</span></div>
+              <div class="rule-opt">收录全部投稿</div>
+              <div class="rule-opt">只跟指定合集</div>
+            </div>
+            <div class="kw-row">
+              <span class="kw-label">默认关键词</span>
+              <span class="kw">直播回放</span><span class="kw">录播</span><span class="kw">直播录像</span><span class="kw">直播实录</span><span class="kw">字幕版</span><span class="kw">全程回放</span>
+            </div>
+            <div class="dyn-row" id="dynRow">
+              <div class="dyn-left"><span class="dyn-title">收录 UP 主动态</span><span class="switch on"><i></i></span><span class="dyn-default">默认开启</span></div>
+              <div class="dyn-hint">动态原文直接进入日报与今日速览，不逐条调用模型总结；可随时关闭。</div>
+            </div>
+            <div class="rule-note">按关键词 / 全部投稿时，还会自动检查名称匹配的直播回放合集与列表；回放不在普通投稿列表里也能收录。</div>
+          </div>
+        </div>
+      </div>
+      <div class="click-ring" id="ring1"></div>
+      <div class="click-ring" id="ring2"></div>
+    </section>
+
+    <!-- ============ S4 · 追新与回填 ============ -->
+    <section class="scene" id="s4">
+      <div class="header">
+        <div class="kicker">02 · 追新与回填</div>
+        <h1 class="h1">点一下「立即追新」<span class="grad">回放合集</span>也会检查</h1>
+      </div>
+      <div class="s4-subcard glass" id="s4Sub">
+        <div class="sub-head">
+          <div class="avatar av-a">星</div>
+          <div class="sub-id">
+            <div class="sub-name">星野记录簿</div>
+            <div class="sub-meta">UID 1000**** · 按关键词识别 · 含 UP 主动态</div>
+          </div>
+        </div>
+        <div class="sub-btns">
+          <div class="bf-wrap">
+            <div class="bf-glow" id="bfGlow"></div>
+            <button class="btn btn-primary btn-sync" id="syncBtn"><span class="spinner" id="syncSpin"></span><span id="syncBtnText">立即追新</span></button>
+          </div>
+          <button class="btn btn-secondary btn-backfill" id="backfillBtn">回填最近 3 天</button>
+        </div>
+        <div class="sync-status" id="syncStatus">
+          <div class="sync-bar"><i id="syncFill"></i></div>
+          <div class="sync-text"><span id="syncText">准备同步…</span><span class="demo-tag">演示数据</span></div>
+        </div>
+        <div class="sub-notes">
+          <div class="note"><i class="nk nk-ok">✓</i><span>普通投稿与<b>名称匹配的回放合集 / 列表</b>一起检查，回放不在主列表也能追到。</span></div>
+          <div class="note"><i class="nk nk-ok">✓</i><span><b>只追新增</b>：加入订阅后先建立基线，之后只追新内容，不回填历史。</span></div>
+          <div class="note"><i class="nk nk-ok">✓</i><span>想补最近几天？<b>手动「回填最近 3 天」</b>（工具支持 1–30 天）；同步与回填都由你点击触发。</span></div>
+        </div>
+      </div>
+      <div class="s4-feed">
+        <div class="feed-head"><span class="feed-title">本次同步结果</span><span class="feed-sub">只追新增 · 演示数据</span></div>
+        <div class="feed-empty" id="s4Empty"><span class="fe-dot"></span><span>点一下「立即追新」，本次新增的投稿、回放与动态会列在这里</span></div>
+        <div class="feed-card fc1" id="s4Feed1">
+          <div class="fc-tag tag-blue">直播回放</div>
+          <div class="fc-main"><div class="fc-title">【直播回放】周五夜谈：聊聊最近在读的书</div><div class="fc-meta">星野记录簿 · 01:58:40 · 来自回放合集</div></div>
+          <div class="fc-state"><i>✓</i> 已收录 · 待总结</div>
+        </div>
+        <div class="feed-card fc2" id="s4Feed2">
+          <div class="fc-tag tag-violet">普通投稿</div>
+          <div class="fc-main"><div class="fc-title">一周读书清单｜十二月第 2 周</div><div class="fc-meta">星野记录簿 · 08:24 · 普通投稿</div></div>
+          <div class="fc-state"><i>✓</i> 已收录 · 待总结</div>
+        </div>
+        <div class="feed-card fc3" id="s4Feed3">
+          <div class="fc-tag tag-pink">UP 主动态</div>
+          <div class="fc-main"><div class="fc-title">周五夜谈今晚八点开播，来聊聊最近在读的书。</div><div class="fc-meta">星野记录簿 · 图文动态 · 原文收录，不调用模型</div></div>
+          <div class="fc-state"><i>✓</i> 已收录</div>
+        </div>
+        <div class="feed-extra" id="s4Extra">
+          <div class="ex-item"><b>关闭动态</b>？订阅设置里可随时关掉，只追视频。</div>
+          <div class="ex-item"><b>没有字幕</b>？先收进日报，稍后给出标题速览，字幕可用时再重试。</div>
+        </div>
+      </div>
+      <div class="click-ring" id="ring3"></div>
+    </section>
+
+    <!-- ============ S5 · 字幕摘要 ============ -->
+    <section class="scene" id="s5">
+      <div class="header">
+        <div class="kicker">03 · 字幕摘要</div>
+        <h1 class="h1">只用 <span class="grad">B 站字幕</span> + DSH 默认模型</h1>
+      </div>
+      <div class="s5-chips" id="s5Chips">
+        <span class="fact-chip"><i>✓</i> 只用 B 站中文字幕：中文 AI/ASR 优先，其次中文 CC</span>
+        <span class="fact-chip"><i>✓</i> 不做本地 ASR</span>
+        <span class="fact-chip"><i>✓</i> 不下载、不保存视频或音频</span>
+        <span class="fact-chip"><i>✓</i> 字幕缺失时，仅在你主动同步 / 生成时重试</span>
+      </div>
+      <div class="report-panel glass" id="s5Panel">
+        <div class="rp-top">
+          <div class="rp-title">图文日报 <span class="rp-date">日报日期：昨天 · 演示数据</span></div>
+          <div class="rp-actions">
+            <span class="demo-tag">界面示意 · 非实际录屏</span>
+            <button class="btn btn-primary btn-sm2">生成日报</button>
+            <button class="btn btn-secondary btn-sm2">导出当天</button>
+          </div>
+        </div>
+        <div class="overview">
+          <div class="ov-label">今日速览</div>
+          <div class="ov-stat"><b>3</b> 新增已收录视频</div>
+          <div class="ov-stat"><b>2</b> 新增 UP 主动态</div>
+          <div class="ov-stat"><b>1</b> 涉及 UP 主</div>
+          <div class="ov-model">模型：DSH 当前默认模型</div>
+        </div>
+        <div class="vcard">
+          <div class="vc-head">
+            <div class="vc-title">【直播回放】周五夜谈：聊聊最近在读的书</div>
+            <div class="vc-badges"><span class="badge badge-green" id="vcDone"><i>✓</i> 已总结</span><span class="badge badge-blue" id="vcSrc">字幕来源：B 站中文字幕（中文 AI/ASR）</span></div>
+          </div>
+          <div class="vc-byline"><span class="avatar sm av-a">星</span><span class="b-name">星野记录簿</span><span class="b-dot">·</span><span>01:58:40</span><span class="b-dot">·</span><span>直播回放</span><span class="b-dot">·</span><span>演示数据</span></div>
+          <div class="vc-summary" id="vcSummary">
+            <div class="vc-loading" id="vcLoading">
+              <span class="spinner big" id="vcSpin"></span>
+              <div><b>正在总结字幕…</b><span>使用 DSH 当前默认模型；仅在生成日报时调用，动态原文不逐条总结。</span></div>
+            </div>
+            <div class="vc-body" id="vcBody">
+              <div class="sum-label">摘要 <span class="sum-range">150–300 字</span></div>
+              <div class="sum-text">本期直播从「读什么」聊到「怎么读」。主播先定下今晚的主题，再分享近期在读的三本书，以及各自的阅读场景与取舍；随后回应弹幕：碎片时间怎么安排阅读、如何做读书笔记、怎样挑下一本书。后半场聊到播客制作，从选题、录音到剪辑逐项拆解，并预告下周将完整走一遍一档播客的诞生流程。</div>
+              <div class="sum-label">要点 <span class="sum-range">3–5 条</span></div>
+              <div class="points">
+                <div class="pt"><i>1</i>从「读什么」到「怎么读」：先定主题，再选载体。</div>
+                <div class="pt"><i>2</i>分享近期在读的三本书，以及各自的阅读场景。</div>
+                <div class="pt"><i>3</i>回应弹幕：碎片时间如何安排阅读与记录。</div>
+                <div class="pt"><i>4</i>预告下周：从头做一档自己的播客。</div>
+              </div>
+              <div class="ts-row"><span class="ts-label">时间戳亮点</span><span class="ts">00:12:40 为什么重读经典</span><span class="ts">01:36:05 碎片时间的读书法</span><span class="ts-note">可选 · 仅取可靠标注</span></div>
+            </div>
+          </div>
+          <div class="vc-foot"><span>模型：DSH 当前默认模型 · 摘要由模型生成，可能有误，以原视频为准。</span><span class="demo-tag">演示数据</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S6 · 无字幕 ============ -->
+    <section class="scene" id="s6">
+      <div class="header">
+        <div class="kicker">04 · 没有字幕怎么办</div>
+        <h1 class="h1">没字幕不硬编：只给<span class="grad">「标题速览」</span></h1>
+      </div>
+      <div class="s6-colheads">
+        <div class="colhead" id="s6HeadL"><span class="ch-dot ok"></span>有 B 站中文字幕 <span class="ch-arrow">→</span> <b>字幕摘要</b></div>
+        <div class="colhead" id="s6HeadR"><span class="ch-dot warn"></span>无可用中文字幕 <span class="ch-arrow">→</span> <b class="grad">标题速览</b> <span class="ch-warn">不是字幕摘要</span></div>
+      </div>
+      <div class="s6-left glass" id="s6Left">
+        <div class="s6l-head"><span class="badge badge-green"><i>✓</i> 已总结</span><span class="badge badge-blue">字幕来源：B 站中文字幕</span></div>
+        <div class="s6l-title">【直播回放】<br>周五夜谈：<br>聊聊最近在读的书</div>
+        <div class="s6l-meta">星野记录簿 · 01:58:40 · 明晚八点直播</div>
+        <div class="s6l-lines">
+          <div><b>摘要</b> 150–300 字</div>
+          <div><b>要点</b> 3–5 条</div>
+          <div><b>亮点</b> 可选时间戳</div>
+        </div>
+        <div class="s6l-foot">逐条视频调用模型，生成完整摘要</div>
+      </div>
+      <div class="s6-right glass" id="s6Right">
+        <div class="s6r-head">
+          <div class="s6r-title">【直播回放】周末杂谈：新番与日常</div>
+          <span class="badge badge-gray">无可用字幕</span>
+        </div>
+        <div class="s6r-meta"><span class="avatar sm av-a">星</span><span class="b-name">星野记录簿</span><span class="b-dot">·</span><span>03:12:05</span><span class="b-dot">·</span><span>直播回放</span><span class="b-dot">·</span><span>演示数据</span></div>
+        <div class="s6r-hint"><span class="hint-ico">!</span>B 站暂未提供可用中文字幕。字幕可用后，会在你之后主动同步或生成时重试并更新总结。</div>
+        <div class="brief-box" id="s6Brief">
+          <div class="brief-head"><span class="brief-title">标题速览</span><span class="brief-sub">根据标题、UP 主与时长整理 · 20–60 字</span><span class="brief-not">不是字幕摘要</span></div>
+          <div class="brief-text">一场约 3 小时的周末杂谈直播，围绕新番观后感与日常闲聊展开。</div>
+          <div class="brief-foot">仅依据标题与时长整理；不编造标题之外的内容，不假装看过视频。</div>
+        </div>
+        <div class="s6r-compare"><span class="cmp-no">✕ 不生成字幕摘要</span><span class="cmp-no">✕ 不伪造时间戳与要点</span><span class="cmp-ok">✓ 字幕可用后自动重试（最多 5 次）</span></div>
+        <div class="s6r-last">无字幕视频仍会收录进日报与今日速览，并如实标注「无可用字幕」。</div>
+      </div>
+    </section>
+
+    <!-- ============ S7 · 导出与聚合 ============ -->
+    <section class="scene" id="s7">
+      <div class="header">
+        <div class="kicker">05 · 可带走的日报资产</div>
+        <h1 class="h1">日报可导出 Markdown，<span class="grad">周报 / 月报</span>可聚合</h1>
+      </div>
+      <div class="s7-left glass" id="s7Export">
+        <div class="s7-head"><span class="s7-title">导出当天</span><span class="pill pill-sm">Markdown</span><span class="demo-tag">演示数据</span></div>
+        <div class="file-card" id="fileCard">
+          <div class="file-top"><i></i><i></i><i></i><span>2026-12-17.md（示意文件名）</span></div>
+          <div class="file-body">
+            <div class="fl"><span class="h1l">#</span> Live Subscriber 日报 · 2026-12-17</div>
+            <div class="fl"><span class="h2l">##</span> 今日速览</div>
+            <div class="fl dim">新增已收录视频 3 · 新增 UP 主动态 2 · 涉及 UP 主 1</div>
+            <div class="fl"><span class="h2l">##</span> 【直播回放】周五夜谈：聊聊最近在读的书</div>
+            <div class="fl dim">摘要 · 要点 · 时间戳亮点（由 DSH 当前默认模型生成）</div>
+            <div class="fl"><span class="h2l">##</span> UP 主动态（原文）</div>
+            <div class="fl dim">「周五夜谈今晚八点开播，来聊聊最近在读的书。」</div>
+          </div>
+        </div>
+        <div class="export-row">
+          <button class="btn btn-primary btn-export" id="exportBtn"><span class="dl-ico">↓</span><span id="exportBtnText">导出当天 Markdown</span></button>
+          <span class="export-hint">导出你正在看的这一天，下载为 .md 文件</span>
+        </div>
+        <div class="export-note">日报、周报、月报均可导出 Markdown；周报 / 月报聚合已有日报，只统计到所选周期内的当天，不会额外补跑模型。</div>
+      </div>
+      <div class="s7-right glass" id="s7Agg">
+        <div class="s7-head"><span class="s7-title">周报 / 月报聚合</span><span class="demo-tag">演示数据</span></div>
+        <div class="tabs">
+          <div class="tab on" id="tabWeek">周报 · 12-14 至 12-20</div>
+          <div class="tab" id="tabMonth">月报 · 2026-12</div>
+        </div>
+        <div class="agg-body" id="aggWeek">
+          <div class="agg-stats">
+            <div class="as"><b>5</b><span>已生成日报（天）</span></div>
+            <div class="as"><b>12</b><span>新增已收录视频</span></div>
+            <div class="as"><b>3</b><span>涉及 UP 主</span></div>
+          </div>
+          <div class="agg-label">周期摘要 <span class="sum-range">由 DSH 默认模型聚合</span></div>
+          <div class="agg-sum">本周两位 UP 主共更新 3 期直播回放与 2 条投稿，读书与播客制作是反复出现的主题；UP 主动态以原文收录，未逐条总结。</div>
+          <div class="agg-label">周期要点</div>
+          <div class="agg-points"><div>· 周五夜谈连更两期，从阅读方法聊到播客制作。</div><div>· 动态原文 5 条，未调用模型逐条总结。</div></div>
+          <div class="agg-src"><span class="src-label">来源日报</span><span class="src-chip">12-14</span><span class="src-chip">12-15</span><span class="src-chip">12-16</span><span class="src-chip">12-17</span><span class="src-chip">12-18</span></div>
+        </div>
+        <div class="agg-body" id="aggMonth">
+          <div class="agg-stats">
+            <div class="as"><b>14</b><span>已生成日报（天）</span></div>
+            <div class="as"><b>31</b><span>新增已收录视频</span></div>
+            <div class="as"><b>5</b><span>涉及 UP 主</span></div>
+          </div>
+          <div class="agg-label">周期摘要 <span class="sum-range">由 DSH 默认模型聚合</span></div>
+          <div class="agg-sum">十二月截至今天共汇总 5 位 UP 主的 31 条投稿、回放与动态，读书、播客与年末复盘是本月高频主题；只统计已有日报覆盖到的日期。</div>
+          <div class="agg-label">周期要点</div>
+          <div class="agg-points"><div>· 共 9 篇字幕摘要、4 条无字幕标题速览。</div><div>· 缺失日期不补跑模型，来源日报逐日可查。</div></div>
+          <div class="agg-src"><span class="src-label">来源日报</span><span class="src-chip">12-01</span><span class="src-chip">12-02</span><span class="src-chip">12-05</span><span class="src-chip">…</span><span class="src-chip">12-18</span><span class="src-more">共 14 天</span></div>
+        </div>
+        <div class="agg-foot" id="aggFoot"><span>按自然周（周一起）/ 自然月聚合 · 周期内任意一天生成 · 只聚合已有日报</span><span class="demo-tag">演示数据</span></div>
+      </div>
+      <div class="cursor" id="cursor7"><svg width="34" height="38" viewBox="0 0 34 38"><path d="M4 3 L4 29 L11.5 22.5 L16.6 34 L22 31.6 L17 20.6 L27 20.2 Z" fill="#ffffff" stroke="#0A1226" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+      <div class="click-ring" id="ring4"></div>
+      <div class="toast" id="toast7"><i>✓</i> 已导出 Markdown（界面示意）</div>
+    </section>
+
+    <!-- ============ S8 · 通知 / 工具 / 存储 ============ -->
+    <section class="scene" id="s8">
+      <div class="header">
+        <div class="kicker">06 · 留在 DSH 里</div>
+        <h1 class="h1">只在 <span class="grad">DSH 内</span>原位提醒，还有 4 个对话工具</h1>
+      </div>
+      <div class="s8-left">
+        <div class="dsh-mock glass" id="dshMock">
+          <div class="mock-cap"><span>DSH 输入区（示意）</span><span class="demo-tag">非实际录屏</span></div>
+          <div class="composer">
+            <div class="composer-ph">给 DeepSeek Harness 发消息…</div>
+            <div class="composer-send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="dock-wrap">
+            <div class="dock-pill" id="dockPill">
+              <img src="../../icon.svg" alt="Live Subscriber icon">
+              <div class="ticker-window"><div class="ticker-track" id="tickerTrack"></div></div>
+            </div>
+            <div class="dock-arrow"><span>输入区下方 · 原位滚动提醒</span></div>
+          </div>
+        </div>
+        <div class="s8-notes" id="s8Notes">
+          <div class="nrow"><i class="nk nk-ok">✓</i><span>只在 DSH 里提醒：<b>不弹系统通知，不发微信 / 邮件 / Webhook</b></span></div>
+          <div class="nrow"><i class="nk nk-ok">✓</i><span>点击胶囊立即停止；不点则 30 秒后自动停止，不打断你</span></div>
+          <div class="nrow"><i class="nk nk-ok">✓</i><span>开播约每 60 秒查询一次；新投稿 / 新动态约每 3 分钟轮询</span></div>
+          <div class="nrow"><i class="nk nk-ok">✓</i><span>通知轮询<b>不抓字幕、不调用模型、不生成日报</b>；首次只建立基线</span></div>
+          <div class="nrow nrow-warn"><i class="nk nk-warn">!</i><span>只是提醒，不是实时字幕或直播录制</span></div>
+        </div>
+      </div>
+      <div class="s8-right">
+        <div class="tools-card glass" id="toolsCard">
+          <div class="s8-card-head"><span>4 个对话工具</span><span class="s8-card-sub">在对话里直接调用</span></div>
+          <div class="tool-row"><span class="ti">01</span><code>live_subscriber_status</code><span class="td">登录 · 订阅 · 通知状态</span></div>
+          <div class="tool-row"><span class="ti">02</span><code>live_subscriber_subscriptions</code><span class="td">查看 · 搜索 · 增改 · 取消</span></div>
+          <div class="tool-row"><span class="ti">03</span><code>live_subscriber_sync</code><span class="td">追新 · 回填最近 N 天</span></div>
+          <div class="tool-row"><span class="ti">04</span><code>live_subscriber_report</code><span class="td">生成 · 导出 · 周月报聚合</span></div>
+        </div>
+        <div class="storage-card glass" id="storageCard">
+          <div class="s8-card-head"><span>本地存储与凭据</span><span class="s8-card-sub">数据留在本机</span></div>
+          <div class="st-row"><span class="st-k">业务数据</span><span class="st-v"><code>~/.dsh/live-subscriber/</code>（state.json、reports/ 按日 JSON）</span></div>
+          <div class="st-row"><span class="st-k">B 站 Cookie</span><span class="st-v">只写入本机 DSH 凭据库；不进页面、工具返回值、日志或业务数据文件</span></div>
+          <div class="st-row"><span class="st-k">登录方式</span><span class="st-v">在「账号」页用 B 站 App 扫码；仅支持单个 B 站账号</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S9 · 边界 + CTA ============ -->
+    <section class="scene" id="s9">
+      <div class="s9a-phase" id="s9a">
+        <div class="header">
+          <div class="kicker">07 · 写在使用之前</div>
+          <h1 class="h1">先看清边界：它还是<span class="grad">一个 demo</span></h1>
+        </div>
+        <div class="bounds">
+          <div class="bcard" id="bcard1"><p><span class="bnum">01</span><b class="hl-cyan">0.3.8-demo · 开源 MIT</b>：尚未发布 npm 或官方插件市场，请按 README 手动安装；是第三方插件，<b class="hl-warm">非 B 站官方</b>。</p></div>
+          <div class="bcard" id="bcard2"><p><span class="bnum">02</span>使用 <b class="hl-warm">B 站非官方接口</b>：可能受风控与接口变化影响，不保证在所有账号 / 网络环境下可用。</p></div>
+          <div class="bcard" id="bcard3"><p><span class="bnum">03</span>仅支持<b class="hl-cyan">单个 B 站账号</b>；只用 B 站已有中文字幕，<b class="hl-cyan">不做本地 ASR、不下载音视频</b>。</p></div>
+          <div class="bcard" id="bcard4"><p><span class="bnum">04</span><b class="hl-cyan">同步、回填、生成、导出都要手动触发</b>；自动的只有 DSH 内通知轮询，没有全自动抓取或总结。</p></div>
+          <div class="bcard" id="bcard5"><p><span class="bnum">05</span>总结调用 <b class="hl-cyan">DSH 当前默认模型</b>，会消耗你配置的<b class="hl-warm">模型额度</b>；摘要由模型生成，可能有误，<b class="hl-warm">以原视频为准</b>。</p></div>
+          <div class="bcard" id="bcard6"><p><span class="bnum">06</span><b class="hl-cyan">仅在 DSH 内原位提醒</b>：不弹系统通知，不发微信 / 邮件 / Webhook；不做实时字幕、直播录制。</p></div>
+        </div>
+      </div>
+      <div class="s9b-phase" id="s9b">
+        <div class="cta-top">
+          <img src="../../icon.svg" alt="Live Subscriber icon">
+          <div class="cta-name">Live Subscriber</div>
+        </div>
+        <div class="cta-tag">把关注的 B 站 UP 主，变成 DSH 里的每日图文日报。</div>
+        <div class="repo-card glass" id="repoCard">
+          <div class="repo-ico"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5M13.6 4.5l-3.2 15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="repo-main">
+            <div class="repo-url">github.com/Rndlab/live-subscriber</div>
+            <div class="repo-sub">按 README 手动安装 · 欢迎 Issue 反馈 · 开源 MIT</div>
+          </div>
+          <div class="repo-badge">0.3.8-demo</div>
+        </div>
+        <div class="cta-chips">
+          <span class="pill">开源 MIT</span><span class="pill">尚未发布 npm / 官方市场</span><span class="pill">非 B 站官方插件</span><span class="pill">使用 B 站非官方接口</span>
+        </div>
+        <div class="cta-foot">原创示意动画 · 界面为示意并非实际录屏 · 人物、UP 主、数据与摘要均为虚构演示；配乐为原创程序化合成</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="subtitle"><span id="subText"></span></div>
+  <div id="progress"><i id="progressFill"></i></div>
+</div>
+<script src="subtitles.js"></script>
+<script src="promo.js"></script>
+</body>
+</html>

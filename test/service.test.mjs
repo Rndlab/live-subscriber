@@ -9,6 +9,7 @@ import {
   normalizeFilters, normalizeReportDate, parseAggregateOutput, parseBriefOutput, parseSummaryOutput, reportPeriodRange, shanghaiDate,
   todayShanghai, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
+import { JsonStore, emptyState } from '../lib/store.js';
 
 const DAY = 86400;
 const NOW = Date.UTC(2026, 11, 15, 4, 0, 0); // 2026-12-15 12:00 in Asia/Shanghai
@@ -1547,4 +1548,219 @@ test('background content polling queues new uploads once, without subtitles or r
   assert.deepEqual(off, { enabled: false, authenticated: false, added: 0, dynamicsAdded: 0, queued: 0 });
   assert.equal(service.state.videos.BVOFF, undefined);
   assert.equal(service.state.notifications.pending.length, 0);
+});
+
+test('a fresh service loads persisted state before search or auth recovery touches it', async (t) => {
+  const dir = await makeDir(t);
+  const statePath = path.join(dir, 'data.json');
+  const persisted = {
+    ...emptyState(),
+    account: { mid: 1000, uname: '测试账号', face: '' },
+    subscriptions: [subscription({ mid: 52522, name: '露蒂丝' })],
+  };
+  await new JsonStore(statePath).save(persisted);
+
+  // First call on a cold instance is a search: "already subscribed" must reflect the persisted subscription list.
+  const searching = new LiveSubscriberService(makeCtx({ credentials: makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } }) }), { dataDir: dir, now: () => NOW });
+  searching._newClient = () => ({
+    async searchUsers() {
+      return {
+        keyword: '露蒂丝', page: 1, pageSize: 10, total: 2, totalPages: 1,
+        items: [
+          { mid: 52522, uname: '露蒂丝', face: '', fans: 1, videos: 1, sign: '', officialDesc: '' },
+          { mid: 777, uname: '露蒂丝二号', face: '', fans: 1, videos: 1, sign: '', officialDesc: '' },
+        ],
+      };
+    },
+  });
+  const found = await searching.searchUsers({ keyword: '露蒂丝' });
+  assert.deepEqual(found.items.map((item) => [item.mid, item.subscribed]), [[52522, true], [777, false]]);
+
+  // First call on another cold instance fails auth: the persisted account (not an empty memory state) must be marked.
+  const failing = new LiveSubscriberService(makeCtx({ credentials: makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'expired' } } } }) }), { dataDir: dir, now: () => NOW });
+  failing._newClient = () => ({
+    async searchUsers() { throw new BiliError('账号未登录', 'AUTH_REQUIRED'); },
+    async refreshCookie() { throw new BiliError('刷新失败', 'AUTH_REQUIRED'); },
+  });
+  await assert.rejects(() => failing.searchUsers({ keyword: '露蒂丝' }), (error) => error.code === 'AUTH_REQUIRED');
+
+  const reloaded = await new JsonStore(statePath).load();
+  assert.equal(reloaded.account.needsRelogin, true, 'the persisted account should record that login is needed');
+  assert.equal(reloaded.account.mid, 1000);
+  assert.deepEqual(reloaded.subscriptions.map((sub) => sub.mid), [52522], 'auth recovery must not wipe subscriptions');
+  assert.equal((await failing.getStatus()).hasCredential, true);
+});
+
+test('a fully cached report keeps its original model attribution when the default model changes', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  let selection = { provider: 'deepseek', model: 'deepseek-chat' };
+  const llm = fakeLlm((options) => {
+    const prompt = String(options?.messages?.[0]?.content?.[0]?.text ?? '');
+    if (prompt.includes('暂无可用字幕')) return JSON.stringify({ summary: '标题速览：这可能是一段周末杂谈直播回放。' });
+    if (prompt.includes('请为下面这条')) return JSON.stringify({ summary: '这是一段测试直播回放的中文摘要。', points: ['测试要点一'], highlights: [] });
+    return JSON.stringify({ points: ['今天有一条回放和一条无字幕视频'] });
+  });
+  const ctx = makeCtx({ credentials, llm, selection });
+  ctx.agentDefaultModel.currentSelection = () => selection;
+  const service = new LiveSubscriberService(ctx, {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: {
+      version: 1, account: null, subscriptions: [subscription()],
+      videos: {
+        BVSUB: video('BVSUB'),
+        BVNOSUB: video('BVNOSUB', { cid: 999, title: '【直播回放】周末杂谈', durationSec: 3665, summary: null, subtitle: { status: 'pending' } }),
+      },
+      reports: {},
+    },
+  });
+  service._syncInternal = async () => ({ mode: 'new', days: 3, added: 0, checked: 0, results: [] });
+  service._newClient = () => ({ async subtitleMeta() { return []; } });
+
+  const first = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 3, 'one subtitle summary, one title brief and one overview');
+  assert.deepEqual(first.report.model, selection);
+  assert.deepEqual(first.report.items.find((item) => item.bvid === 'BVSUB').model, selection);
+  assert.deepEqual(first.report.items.find((item) => item.bvid === 'BVNOSUB').brief.model, selection);
+
+  const original = { ...selection };
+  selection = { provider: 'deepseek', model: 'deepseek-reasoner' };
+  const cached = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 3, 'every part of the report should come from cache');
+  assert.deepEqual(cached.report.model, original, 'a switched default model must not be credited for cached work');
+  assert.deepEqual(cached.report.items.find((item) => item.bvid === 'BVSUB').model, original);
+  assert.deepEqual(cached.report.items.find((item) => item.bvid === 'BVNOSUB').brief.model, original);
+  assert.deepEqual(service.state.reports[YESTERDAY].model, original);
+
+  // Once the overview really is rewritten by the new default model, the report carries the new signature.
+  delete service.state.reports[YESTERDAY];
+  const rewritten = await service.generateReport({ date: YESTERDAY });
+  assert.equal(llm.calls.length, 4, 'only the overview is regenerated');
+  assert.deepEqual(rewritten.report.model, selection);
+  assert.deepEqual(rewritten.report.items.find((item) => item.bvid === 'BVSUB').model, original);
+  assert.deepEqual(rewritten.report.items.find((item) => item.bvid === 'BVNOSUB').brief.model, original);
+});
+
+test('a feed that reaches the page cap before its baseline warns instead of silently dropping older items', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const baseline = NOW_SEC - 30 * DAY;
+  const pageSize = 30;
+  const makeUploads = () => (page) => Array.from({ length: pageSize }, (_, index) => {
+    const n = (page - 1) * pageSize + index;
+    return { bvid: `BVFEED${n}`, title: `直播回放 第 ${n} 期`, description: '', tname: '直播', pubdate: NOW_SEC - 60 - n * 60, durationSec: 120, cover: '' };
+  });
+  const uploadPage = makeUploads();
+
+  const service = new LiveSubscriberService(makeCtx({ credentials }), {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: null, subscriptions: [subscription({ baselineAt: baseline })], videos: {}, reports: {} },
+  });
+  let uploadCalls = 0;
+  let dynamicCalls = 0;
+  service._newClient = () => ({
+    async uploadsPage(mid, page, size) {
+      uploadCalls++;
+      assert.equal(size, pageSize);
+      return uploadPage(page);
+    },
+    async collectionDirectory() { return { items: [], page: { num: 1, size: 20, total: 0 } }; },
+    async subtitleMeta() { return []; },
+    async dynamicsPage() {
+      dynamicCalls++;
+      return { offset: `next-${dynamicCalls}`, hasMore: true, items: [dynamic(`dyn-feed-${dynamicCalls}`, { pubdate: NOW_SEC - 30 * dynamicCalls })] };
+    },
+  });
+
+  const synced = await service.sync({ mid: 42 });
+  assert.equal(uploadCalls, 5, 'new-mode sync checks at most 5 upload pages');
+  assert.equal(dynamicCalls, 3, 'new-mode sync checks at most 3 dynamic pages');
+  assert.equal(synced.results[0].pages, 5);
+  assert.equal(synced.results[0].dynamics.pages, 3);
+  assert.ok(synced.results[0].warnings.includes('投稿列表超过 5 页仍未到达基线，本次只检查了前 5 页（约 150 条），更早的新内容可能未收录'), synced.results[0].warnings.join(' | '));
+  assert.ok(synced.results[0].warnings.includes('动态列表超过 3 页仍未到达基线，本次只检查了前 3 页，更早的动态可能未收录'), synced.results[0].warnings.join(' | '));
+  assert.equal(typeof service.state.subscriptions[0].lastSyncAt, 'number');
+  assert.ok(service.state.subscriptions[0].lastSyncAt > 0);
+});
+
+test('a collection or replay collection that hits the page cap reports which list may be incomplete', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const pageSize = 30;
+  let serial = 0;
+  const pageOf = () => Array.from({ length: pageSize }, () => {
+    serial++;
+    return { bvid: `BVCOLL${serial}`, title: `合集回放 第 ${serial} 期`, description: '', tname: '直播', pubdate: NOW_SEC - 60 - serial * 60, durationSec: 120, cover: '', cid: 100000 + serial };
+  });
+
+  // A manually configured collection subscription.
+  const collectionService = new LiveSubscriberService(makeCtx({ credentials }), {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: {
+      version: 1, account: null,
+      subscriptions: [subscription({ baselineAt: NOW_SEC - 30 * DAY, filters: { mode: 'collection', keywords: [], seasonId: '501', includeDynamics: false } })],
+      videos: {}, reports: {},
+    },
+  });
+  let collectionCalls = 0;
+  collectionService._newClient = () => ({
+    async uploadsPage() { throw new Error('collection mode must not scan uploads'); },
+    async collectionPage(mid, seasonId, page, size) { collectionCalls++; assert.equal(seasonId, '501'); assert.equal(size, pageSize); return pageOf(); },
+    async subtitleMeta() { return []; },
+  });
+  const collected = await collectionService.sync({ mid: 42 });
+  assert.equal(collectionCalls, 5);
+  assert.equal(collected.results[0].pages, 5);
+  assert.ok(collected.results[0].warnings.includes('合集 501 超过 5 页仍未到达基线，本次只检查了前 5 页（约 150 条），更早的新内容可能未收录'), collected.results[0].warnings.join(' | '));
+
+  // A replay collection discovered from the uploader's collection directory.
+  const replayService = new LiveSubscriberService(makeCtx({ credentials }), {
+    dataDir: await makeDir(t), now: () => NOW,
+    initialState: { version: 1, account: null, subscriptions: [subscription({ baselineAt: NOW_SEC - 30 * DAY, filters: { mode: 'all', keywords: [], seasonId: null, includeDynamics: false } })], videos: {}, reports: {} },
+  });
+  let replayCalls = 0;
+  replayService._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory(mid, page) {
+      if (page > 1) return { items: [], page: { num: page, size: 20, total: 1 } };
+      return { items: [{ kind: 'season', id: '777', title: '直播回放合集', description: '直播回放', total: 3 }], page: { num: 1, size: 20, total: 1 } };
+    },
+    async collectionPage(mid, seasonId, page, size) { replayCalls++; assert.equal(seasonId, '777'); return pageOf(); },
+    async subtitleMeta() { return []; },
+  });
+  const replayed = await replayService.sync({ mid: 42 });
+  assert.equal(replayCalls, 5);
+  assert.equal(replayed.results[0].replayCollections[0].pages, 5);
+  assert.ok(replayed.results[0].warnings.includes('回放合集「直播回放合集」超过 5 页仍未到达基线，本次只检查了前 5 页（约 150 条），更早的内容可能未收录'), replayed.results[0].warnings.join(' | '));
+});
+
+test('overlapping saves on one store are serialized, and a failed save does not poison the queue', async (t) => {
+  const dir = await makeDir(t);
+  const store = new JsonStore(path.join(dir, 'data.json'));
+  // Observe concurrency around the real writer: the first save is held open
+  // while two more saves are requested, so any lost serialization is visible.
+  const original = store._saveNow.bind(store);
+  const events = [];
+  let releaseFirst;
+  const firstGate = new Promise((resolve) => { releaseFirst = resolve; });
+  let calls = 0;
+  store._saveNow = async (state) => {
+    calls += 1;
+    const n = calls;
+    events.push(`start${n}`);
+    if (n === 1) await firstGate;
+    if (n === 2) throw new Error('simulated disk failure');
+    await original(state);
+    events.push(`end${n}`);
+  };
+
+  const first = store.save({ ...emptyState(), settings: { notifications: false } });
+  const second = store.save({ ...emptyState(), settings: { notifications: true } });
+  const third = store.save({ ...emptyState(), settings: { notifications: false } });
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.deepEqual(events, ['start1'], 'later saves must wait for the in-flight save instead of overlapping it');
+  releaseFirst();
+  await first;
+  await assert.rejects(second, /simulated disk failure/);
+  await third;
+  assert.deepEqual(events, ['start1', 'end1', 'start2', 'start3', 'end3'], 'a rejected save must not block the saves queued after it');
+  const persisted = JSON.parse(await readFile(path.join(dir, 'state.json'), 'utf8'));
+  assert.equal(persisted.settings.notifications, false);
 });

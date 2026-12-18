@@ -750,7 +750,7 @@ test('the unified subscription input subscribes directly by numeric UID', async 
       return { rpc: { async call(channel, endpoint, payload) {
         rpcCalls.push({ channel, endpoint, payload });
         if (endpoint === 'subscriptions.add') return { ok: true, value: { mid: payload.mid, name: '测试 UP 主', filters: { mode: 'keywords', keywords: ['直播回放'], seasonId: null, includeDynamics: true } } };
-        if (endpoint === 'sync') return { ok: true, value: { checked: 1, dynamicsChecked: 0, added: 0, dynamicsAdded: 0, results: [{ mid: payload.mid, ok: true, added: 0, replayCollections: [] }] } };
+        if (endpoint === 'sync') return { ok: true, value: { checked: 1, dynamicsChecked: 0, added: 0, dynamicsAdded: 0, results: [{ mid: payload.mid, ok: true, added: 0, replayCollections: [], warnings: ['投稿列表超过 5 页仍未到达基线，本次只检查了前 5 页（约 150 条），更早的新内容可能未收录'] }] } };
         throw new Error(`unexpected endpoint ${endpoint}`);
       } } };
     },
@@ -781,6 +781,7 @@ test('the unified subscription input subscribes directly by numeric UID', async 
   assert.equal(rpcCalls[1].payload.mode, 'new');
   assert.equal(refreshed.length, 2);
   assert.ok(notifications.some((item) => item.type === 'ok' && item.text.includes('t:subscriptionAdded')));
+  assert.ok(notifications.some((item) => item.type === 'ok' && item.text.includes('投稿列表超过 5 页仍未到达基线')), 'sync warnings are shown in the UI notification, not only in tool output');
   assert.ok(!notifications.slice(notificationsBeforeSubscribe).some((item) => item.type === 'error'));
   tree = render();
   assert.equal(byId(tree, 'ls-add-query').props.value, '');

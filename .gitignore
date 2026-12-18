@@ -5,3 +5,7 @@ coverage/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Promo build toolchain and render intermediates (keep final assets + sources)
+promo/.tools/
+promo/out/

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Live Subscriber · 封面</title>
+<link rel="stylesheet" href="cover.css">
+</head>
+<body>
+<div id="cover" class="cover cover-16x9">
+  <div class="bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="grid"></div><div class="vignette"></div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-icon"><img src="../../icon.svg" alt=""></span>
+      <span class="brand-name">Live Subscriber</span>
+      <span class="badge badge-ver">0.3.8-demo</span>
+      <span class="badge badge-soft">开源 demo · MIT</span>
+    </div>
+    <div class="top-right"><span class="dot"></span>DeepSeek Harness 插件 · B 站 UP 主追更与图文日报</div>
+  </header>
+
+  <main class="main">
+    <section class="copy">
+      <div class="kicker"><i></i>B 站 UP 主追更 × DeepSeek Harness</div>
+      <h1>把关注的 B 站 UP 主，<br>变成<span class="grad">每日图文日报</span>。</h1>
+      <p class="sub">一个输入框开始订阅；回放、投稿、动态都写进日报。</p>
+      <div class="chips">
+        <span class="chip"><b class="cy">UID / 用户名</b> 搜索订阅</span>
+        <span class="chip">回放 · 投稿 · <b class="pk">UP 主动态</b></span>
+        <span class="chip">无字幕 → <b class="mint">标题速览</b></span>
+        <span class="chip">只用 <b class="cy">B 站字幕</b> + DSH 默认模型</span>
+        <span class="chip">日报 / 周报 / 月报 <b class="am">可导出</b></span>
+        <span class="chip">仅 <b class="cy">DSH 内原位提醒</b> · 4 个对话工具</span>
+        <span class="chip">数据与 Cookie <b class="mint">留本机</b></span>
+      </div>
+    </section>
+
+    <section class="art" aria-label="图文日报界面示意">
+      <div class="glow"></div>
+      <div class="report">
+        <div class="r-head">
+          <div class="r-title"><span class="r-mark">日</span>图文日报</div>
+          <div class="r-meta">12-17 · 演示数据</div>
+        </div>
+        <div class="r-brief">
+          <span class="r-brief-k">今日速览</span>
+          <span class="r-stat"><b>3</b> 新增视频</span>
+          <span class="r-stat"><b>2</b> 新增动态</span>
+          <span class="r-stat"><b>1</b> 涉及 UP 主</span>
+        </div>
+        <div class="r-item">
+          <div class="r-item-top">
+            <span class="r-tag tag-video">直播回放</span>
+            <span class="r-item-title">【直播回放】周五夜谈：聊聊最近在读的书</span>
+          </div>
+          <div class="r-item-sub">星野记录簿 · 01:58:40 · 已总结</div>
+          <div class="r-summary">
+            本期从「读什么」聊到「怎么读」：先定主题，再分享近期在读的三本书与各自的阅读场景；下半场拆解一档播客从选题到剪辑的完整流程。
+          </div>
+          <div class="r-facts">
+            <span><b>摘要</b> 150–300 字</span><span><b>要点</b> 3–5 条</span><span><b>亮点</b> 可选时间戳</span>
+          </div>
+        </div>
+        <div class="r-foot">
+          <span>字幕来源：B 站中文字幕（中文 AI/ASR）</span>
+          <span class="r-model">模型：DSH 当前默认模型</span>
+        </div>
+        <div class="r-note">界面示意 · 非实际录屏 · 人物与数据均为虚构演示</div>
+      </div>
+
+      <div class="float f-export"><span class="f-ic">✓</span>已导出 Markdown</div>
+      <div class="float f-notify"><span class="f-dot"></span>新视频｜星野记录簿 更新了</div>
+      <div class="float f-asr"><span class="f-x">✕</span>不做本地 ASR · 不下载音视频</div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="repo">
+      <span class="repo-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+      <span class="repo-url">github.com/Rndlab/live-subscriber</span>
+      <span class="repo-sep"></span>
+      <span class="repo-meta">按 README 手动安装 · 开源 MIT · 尚未发布 npm</span>
+    </div>
+    <div class="fine">原创示意动画 · 非实际录屏 · 演示数据</div>
+  </footer>
+</div>
+<script>
+  // allow ?vertical=1 to switch layout for screenshots
+  if (new URLSearchParams(location.search).get('vertical') === '1') {
+    document.getElementById('cover').classList.replace('cover-16x9', 'cover-9x16');
+    document.querySelector('meta[name=viewport]').content = 'width=1080, initial-scale=1';
+  }
+</script>
+</body>
+</html>

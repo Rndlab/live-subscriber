@@ -42,7 +42,14 @@ test('manifest describes the Live Subscriber demo bundle', () => {
   assert.equal(pkg.exports?.['./client'], './client.js');
   assert.equal(pkg.exports?.['./icon'], './icon.svg');
   assert.equal(pkg.exports?.['./locale/*.json'], './locale/*.json');
-  assert.equal(pkg.scripts?.test, 'node --test');
+  // `npm test` runs only the five deterministic unit files; the end-to-end
+  // suite lives behind `npm run test:e2e` so its fixtures never distort the
+  // unit-test count and the two suites can run in separate CI jobs.
+  for (const file of ['test/bilibili.test.mjs', 'test/client.test.mjs', 'test/host.test.mjs', 'test/manifest.test.mjs', 'test/service.test.mjs']) {
+    assert.ok(pkg.scripts?.test?.includes(file), `test script is missing ${file}`);
+  }
+  assert.doesNotMatch(pkg.scripts?.test ?? '', /e2e/);
+  assert.equal(pkg.scripts?.['test:e2e'], 'node --test "test/e2e/*.test.mjs"');
   assert.match(pkg.dependencies?.qrcode ?? '', /^\^1\.5/);
   for (const requiredFile of ['index.js', 'client.js', 'lib', 'skills', 'skills/live-subscriber/SKILL.md', 'cordis.patch.yml', 'locale/*.json', 'icon.svg']) {
     if (requiredFile === 'skills/live-subscriber/SKILL.md') assert.ok(pkg.files.includes('skills'));
