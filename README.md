@@ -144,6 +144,10 @@ npm test          # node --test
 live-subscriber/
 ├─ docs/
 │  └─ requirements.md           # MVP 需求与验收基线 + v0.2 扩展
+├─ assets/
+│  ├─ icon-180.png              # 市场卡片图标（180×180，B 站小电视 + 订阅铃铛）
+│  ├─ icon-512.png              # 图标母版（512×512）
+│  └─ make_icon.py              # 图标生成脚本
 ├─ lib/
 │  ├─ bilibili.js               # B 站接口：WBI、扫码登录/刷新、用户名搜索、投稿、合集、回放目录/列表、动态、字幕
 │  ├─ service.js                # 业务服务：订阅规则、同步、字幕重试、日报、导出/聚合、模型总结、RPC dispatch
@@ -156,7 +160,7 @@ live-subscriber/
 ├─ test/                        # 上述 5 个 .test.mjs 文件
 ├─ client.js                    # Client 半区：主页面、输入区徽标、双语词典、样式
 ├─ cordis.patch.yml             # DSH loader patch
-├─ icon.svg                     # 原创广播信号图标（36×36）
+├─ icon.svg                     # 小电视 + 订阅铃铛图标（36×36，512 坐标系）
 ├─ index.js                     # Host 半区：私有 RPC、4 个工具、skill 注册
 ├─ LICENSE
 └─ package.json

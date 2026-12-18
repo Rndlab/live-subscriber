@@ -109,16 +109,24 @@ test('bundled skill explains login, subscriptions, subtitles and report rules', 
   assert.match(skill, /本地 ASR/);
 });
 
-test('icon is an original, safe, compact 36px SVG', () => {
+test('icon is an original, safe, compact 36px SVG with matching storefront raster assets', () => {
   const svg = read('icon.svg');
   assert.match(svg, /<svg\b[^>]*\bwidth="36"/);
   assert.match(svg, /<svg\b[^>]*\bheight="36"/);
-  assert.match(svg, /<svg\b[^>]*\bviewBox="0 0 36 36"/);
+  assert.match(svg, /<svg\b[^>]*\bviewBox="0 0 512 512"/);
   for (const tag of ['script', 'text', 'image', 'foreignObject', 'style']) {
     assert.doesNotMatch(svg, new RegExp(`<${tag}\\b`, 'i'), `icon must not contain <${tag}>`);
   }
   assert.ok(Buffer.byteLength(svg) <= 256 * 1024);
   assert.match(svg, /<path\b/);
+  assert.match(svg, /<linearGradient\b/);
+  assert.match(svg, /<circle\b/);
+  for (const [relativePath, size] of [['assets/icon-180.png', 180], ['assets/icon-512.png', 512]]) {
+    const png = readFileSync(path.join(root, relativePath));
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${relativePath} is not a PNG`);
+    assert.equal(png.readUInt32BE(16), size, `${relativePath} width`);
+    assert.equal(png.readUInt32BE(20), size, `${relativePath} height`);
+  }
 });
 
 test('host entry exports the bundle identity and a callable apply()', async () => {
