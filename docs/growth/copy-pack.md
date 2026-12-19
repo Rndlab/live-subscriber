@@ -915,7 +915,7 @@ Live Subscriber 是一个 DeepSeek Harness（DSH）插件：把你关注的 B �
 - 动态：`关注越来越多，时间线越刷越长，想看的直播回放总被淹没？Live Subscriber 现在能把昨晚的直播回放整理成图文日报了：摘要、要点、亮点时间点都有；普通投稿也能总结。安装：DSH 插件 → 添加插件 → 输入 live-subscriber → 安装并启用。`
 
 ### 15.5 封面 / 片尾公开文案（无旧声明、无来源小字）
-- 封面（主推）：痛点 kicker `关注越来越多，想看的别被时间线淹没。`；主标题 `直播回放，／也能总结成图文日报。`（或 `昨晚的直播，／今天补上图文总结。`）；副文案 `昨晚的直播，今天看总结；普通投稿也能读。`；安装条 `DSH 添加插件：live-subscriber`；小字 `插件 → 添加插件 → 输入包名 → 安装并启用`；品牌 `Live Subscriber`；可留 `开源 MIT` 小标；立绘装饰。备选痛点优先版见 `video-brief-v4.md` §7.1。
+- 封面（v4.2 精简版，2026-12-19 17:00 重渲染，当前）：品牌 `Live Subscriber` + `开源 MIT` pill；主标题两行 `关注 UP 主的更新，／读成图文日报。`；副文案 `直播回放、投稿、动态都能读。`；安装条 `DSH 添加插件：live-subscriber`；立绘完整装饰。已删去 kicker、四步安装说明、页脚；对外统一用当前精简版（旧痛点版仅历史）。
 - 片尾：大字 `直播回放，也能读图文总结。` 或 `把昨晚的直播，变成今天的图文日报。`；CTA `在 DSH 里安装：插件 → 添加插件 → 输入 live-subscriber → 安装 → 立即启用`；品牌 `Live Subscriber`；`开源 MIT · GitHub：Rndlab/live-subscriber`；立绘装饰。
 - **不得出现**：旧注记/来源小字/任何关系声明、npm、版本号、demo、导出、自动/免费/官方等；立绘不裁关键部位、不改画、不挡字。
 
@@ -983,7 +983,7 @@ Live Subscriber 是一个 DeepSeek Harness（DSH）插件：把你关注的 B �
   >
   > 关注越多，别让真正关心的内容被时间线淹没。
 
-**C. 封面/片尾**：两版封面未改（`cover.png` 689,257 B `43B1E028…9AFA`；`cover-9x16.png` 784,141 B `F56C1846…E585`），不要求加身份标；若后续版本要在封面补一句，只可用 `DeepSeek Harness 插件 · live-subscriber` 或 `一个运行在 DeepSeek Harness 里的开源插件`，不得加 `官方/推荐/合作/认证/联名`。片尾现有 CTA/`开源 MIT · GitHub: Rndlab/live-subscriber` 不变。
+**C. 封面/片尾**：两版封面已精简为 v4.2（2026-12-19 17:00 重渲染）：`cover.png` 636,864 B `9343F7CC…408B`（1920×1080）；`cover-9x16.png` 728,155 B `11BAC3EB…E236`（1080×1920）；文案为品牌 + 主标「关注 UP 主的更新，／读成图文日报。」+ 副文案「直播回放、投稿、动态都能读。」+ CTA「DSH 添加插件：live-subscriber」+ 立绘；不含 kicker/四步/页脚。不得加 `官方/推荐/合作/认证/联名`。片尾现有 CTA/`开源 MIT · GitHub: Rndlab/live-subscriber` 不变。旧封面 `43B1E028…9AFA`（689,257 B）/`F56C1846…E585`（784,141 B）仅历史。
 
 **D. 标题/置顶/动态/FAQ**：继续用 §15 原文；无需为 v4.1 改写。若要在置顶回应“这是什么插件”，只用 16.2 B 的句子，不展开内部实现（模型/字幕来源/ASR/只读/标题速览/无字幕等仍不写）。
 
@@ -1007,6 +1007,7 @@ Live Subscriber 是一个 DeepSeek Harness（DSH）插件：把你关注的 B �
 - 素材/授权 A1–A13、A15 由 lead/用户确认；README/简介合入前以 `video-brief-v4.md` §11、`promo/README.md` 为准。
 
 ### 16.6 回执、来源与变更
-- **回执（2026-12-19 15:20）**：v4.1 终稿已落盘 `promo/final/live-subscriber-promo-16x9-1080p.mp4` = **17,131,511 B / SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300s / 1329 帧**；verify 全绿（解码 exit0/0B、faststart PASS、103/103 帧、I −16.8 LUFS/LRA 6.2/TP −1.0 dBFS、尾 mean −19.0/max −2.8 dB）；封面两版未改（`43B1E028…9AFA` / `F56C1846…E585`）；9:16 成片本轮不交付。旧 v4.0 `A331BEA9…`/16,215,154 B/41.900s/1257 帧仅被取代历史；`EA54318E…` 作废、`8FE63FD4…` 草稿历史。
+- **回执（2026-12-19 15:20）**：v4.1 终稿已落盘 `promo/final/live-subscriber-promo-16x9-1080p.mp4` = **17,131,511 B / SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300s / 1329 帧**；verify 全绿（解码 exit0/0B、faststart PASS、103/103 帧、I −16.8 LUFS/LRA 6.2/TP −1.0 dBFS、尾 mean −19.0/max −2.8 dB）；封面当时未改（旧封面 `43B1E028…9AFA` / `F56C1846…E585`；后于 17:00 精简为 v4.2，当前值见 §16.4 与文件回执）；9:16 成片本轮不交付。旧 v4.0 `A331BEA9…`/16,215,154 B/41.900s/1257 帧仅被取代历史；`EA54318E…` 作废、`8FE63FD4…` 草稿历史。
+- **Lead 回填 · v4.2 封面精简（2026-12-19 17:00）**：用户 m05433 反馈封面文字太多 → 两版封面 7 组/8 行压至 4 组/5 行（删 kicker/四步/页脚；主标「关注 UP 主的更新，／读成图文日报。」；副文案「直播回放、投稿、动态都能读。」；CTA `DSH 添加插件：live-subscriber`）；`promo/final/cover.png` **636,864 B `9343F7CC…408B`**、`cover-9x16.png` **728,155 B `11BAC3EB…E236`**；`cover-v4-layout.json` ok=true / issues 0，`factcheck-v4` 116/116、absent 74/74、coverAuditOk=true；两版 Lead read_image 目检通过；成片未重渲染（仍 v4.1 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧）。旧封面 `43B1E028…9AFA` / `F56C1846…E585` 仅历史。未对外发布、未改产品代码、未 commit。
 - **依据**：lead 15:14 预审/15:16 裁定方案 A/15:18 目检放行；video-finisher 15:17 预览与 15:20 终值回执；`promo/src/v4/timeline.json`（S1/S2 新文案与字幕）、`promo/src/v4/stage.html`（badge/说明句）、`promo/checks/factcheck-v4.*`、`promo/verify/v4/final-16x9/report.md`；`video-brief-v4.md` §11、`dafeiyu-playbook.md` §16。
 - **变更**：2026-12-19 15:20 新增 §16（v4.1 公开补充句/边界/隔离扫描/回执；旧 A331 标历史）；旧 §0–§15 保留历史；§15 公开文案继续有效。

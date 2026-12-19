@@ -1,12 +1,12 @@
 {
   "kind": "factcheck-v4",
-  "generatedAt": "2026-12-19T07:22:36.206Z",
+  "generatedAt": "2026-12-19T09:00:26.673Z",
   "mode": "v4 S7 = real install recording",
   "ok": true,
   "failed": [],
   "overlayCopy": {
     "filmChars": 1217,
-    "coverChars": 195,
+    "coverChars": 108,
     "forbiddenHits": [],
     "docForbiddenHits": []
   },
@@ -457,25 +457,19 @@
     },
     {
       "scope": "cover",
-      "s": "关注越来越多，想看的别被时间线淹没。",
+      "s": "关注 UP 主的更新，",
       "must": "must",
       "ok": true
     },
     {
       "scope": "cover",
-      "s": "直播回放，",
+      "s": "读成图文日报。",
       "must": "must",
       "ok": true
     },
     {
       "scope": "cover",
-      "s": "也能总结成图文日报。",
-      "must": "must",
-      "ok": true
-    },
-    {
-      "scope": "cover",
-      "s": "昨晚的直播，今天看总结；普通投稿也能读。",
+      "s": "直播回放、投稿、动态都能读。",
       "must": "must",
       "ok": true
     },
@@ -494,24 +488,6 @@
     {
       "scope": "cover",
       "s": "添加插件",
-      "must": "must",
-      "ok": true
-    },
-    {
-      "scope": "cover",
-      "s": "输入包名",
-      "must": "must",
-      "ok": true
-    },
-    {
-      "scope": "cover",
-      "s": "安装并启用",
-      "must": "must",
-      "ok": true
-    },
-    {
-      "scope": "cover",
-      "s": "GitHub: Rndlab/live-subscriber",
       "must": "must",
       "ok": true
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:19:19.977Z",
+  "generatedAt": "2026-12-19T09:01:19.999Z",
   "label": "v4.1-16x9-final",
   "video": "final/live-subscriber-promo-16x9-1080p.mp4",
   "ffmpeg": "ffmpeg version N-113568-gcd31eac999-20240208 Copyright (c) 2000-2024 the FFmpeg developers",
@@ -15,9 +15,9 @@
     {
       "file": "final/cover.png",
       "exists": true,
-      "bytes": 689257,
-      "sha256": "43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA",
-      "sha256_lower": "43b1e028c74cb45e0682bb9cc83302dd11c0686348c7163ee0ca96aa9de29afa",
+      "bytes": 636864,
+      "sha256": "9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B",
+      "sha256_lower": "9343f7ccf208564b9851c7793b4864ed3a5225724bf787d9005970ae65d1408b",
       "width": 1920,
       "height": 1080,
       "pix_fmt": "rgb24"
@@ -25,9 +25,9 @@
     {
       "file": "final/cover-9x16.png",
       "exists": true,
-      "bytes": 784141,
-      "sha256": "F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585",
-      "sha256_lower": "f56c1846f1ac021a2fb238f895c235c8715075cb7791a7dec3d9e3a4e9dbe585",
+      "bytes": 728155,
+      "sha256": "11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236",
+      "sha256_lower": "11bac3ebe3aa8626b2ea2d1781a327cf2116eb24a566f4ffa6eeec415d3be236",
       "width": 1080,
       "height": 1920,
       "pix_fmt": "rgb24"
@@ -670,11 +670,11 @@
   "finalDirListing": [
     {
       "name": "cover-9x16.png",
-      "bytes": 784141
+      "bytes": 728155
     },
     {
       "name": "cover.png",
-      "bytes": 689257
+      "bytes": 636864
     },
     {
       "name": "live-subscriber-promo-16x9-1080p.mp4",

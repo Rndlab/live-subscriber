@@ -1,11 +1,11 @@
 # factcheck-v4 PASS
 
-- generated: 2026-12-19T07:22:36.206Z
+- generated: 2026-12-19T09:00:26.673Z
 - mode: v4 S7 = real install recording
-- authored overlay copy chars: film 1217 / cover 195
+- authored overlay copy chars: film 1217 / cover 108
 - forbidden overlay hits: 0
 - forbidden doc hits (relation words / old CTA / 免费): 0
-- required: 120/120 ok (must 81)
+- required: 116/116 ok (must 77)
 - absent-in-overlay checks: 74/74
 - cover layout audit ok: true
 
@@ -81,16 +81,12 @@
 - [x] (film) S7 真实弹窗三态均带自遮罩（警告框/英文简介+版本行）
 - [x] (cover) Live Subscriber
 - [x] (cover) 开源 MIT
-- [x] (cover) 关注越来越多，想看的别被时间线淹没。
-- [x] (cover) 直播回放，
-- [x] (cover) 也能总结成图文日报。
-- [x] (cover) 昨晚的直播，今天看总结；普通投稿也能读。
+- [x] (cover) 关注 UP 主的更新，
+- [x] (cover) 读成图文日报。
+- [x] (cover) 直播回放、投稿、动态都能读。
 - [x] (cover) DSH 添加插件：
 - [x] (cover) live-subscriber
 - [x] (cover) 添加插件
-- [x] (cover) 输入包名
-- [x] (cover) 安装并启用
-- [x] (cover) GitHub: Rndlab/live-subscriber
 - [x] (docs, info) 16:9
 - [x] (docs, info) 直播回放
 - [x] (docs, info) 乃琳Queen

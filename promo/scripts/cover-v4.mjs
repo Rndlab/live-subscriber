@@ -31,9 +31,9 @@ for (const tg of targets) {
     const $ = s => document.querySelector(s);
     const rect = el => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) }; };
     const cs = el => el ? getComputedStyle(el) : null;
-    const sel = { brand: '.brand', kicker: '.kicker', title: 'h1.title', sub: '.sub', cta: '.cta', steps: '.steps', art: '.art-wrap', artImg: '.art-wrap img', foot: '.foot' };
+    const sel = { brand: '.brand', title: 'h1.title', sub: '.sub', cta: '.cta', art: '.art-wrap', artImg: '.art-wrap img' };
     const boxes = {}; for (const [k, s] of Object.entries(sel)) boxes[k] = rect($(s));
-    const fonts = { name: cs($('.brand .name'))?.fontSize, kicker: cs($('.kicker'))?.fontSize, title: cs($('h1.title'))?.fontSize, sub: cs($('.sub'))?.fontSize, cta: cs($('.cta'))?.fontSize, steps: cs($('.steps'))?.fontSize, foot: cs($('.foot'))?.fontSize };
+    const fonts = { name: cs($('.brand .name'))?.fontSize, title: cs($('h1.title'))?.fontSize, sub: cs($('.sub'))?.fontSize, cta: cs($('.cta'))?.fontSize };
     const issues = [];
     const W = tg.w, H = tg.h, safeX = 36, safeTop = 40, safeBottom = 60;
     for (const [k, b] of Object.entries(boxes)) {
@@ -41,8 +41,8 @@ for (const tg of targets) {
       if (b.x < safeX || b.y < safeTop || b.right > W - safeX || b.bottom > H - safeBottom) issues.push(`${k} outside safe area (x>=${safeX}, bottom<=${H - safeBottom}): ${JSON.stringify(b)}`);
     }
     const ov = (a, b) => { if (!a || !b) return false; const ix = Math.min(a.right, b.right) - Math.max(a.x, b.x), iy = Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y); return ix > 2 && iy > 2; };
-    for (const k of ['brand', 'kicker', 'title', 'sub', 'cta', 'steps', 'foot']) if (ov(boxes.art, boxes[k])) issues.push('art overlaps ' + k);
-    const textKeys = ['brand', 'kicker', 'title', 'sub', 'cta', 'steps', 'foot'];
+    for (const k of ['brand', 'title', 'sub', 'cta']) if (ov(boxes.art, boxes[k])) issues.push('art overlaps ' + k);
+    const textKeys = ['brand', 'title', 'sub', 'cta'];
     for (let i = 0; i < textKeys.length; i++) for (let j = i + 1; j < textKeys.length; j++) if (ov(boxes[textKeys[i]], boxes[textKeys[j]])) issues.push(`${textKeys[i]} overlaps ${textKeys[j]}`);
     const a = boxes.artImg || boxes.art;
     const artH = a.h, artW = a.w, artArea = artW * artH;
@@ -51,11 +51,8 @@ for (const tg of targets) {
     if (aRatio > tg.artMaxA + 0.002) issues.push(`art area ratio ${(aRatio * 100).toFixed(1)}% > ${(tg.artMaxA * 100)}%`);
     const px = v => parseFloat(v || '0');
     if (px(fonts.title) < 80) issues.push('title font < 80: ' + fonts.title);
-    if (px(fonts.kicker) < 30) issues.push('kicker font < 30: ' + fonts.kicker);
     if (px(fonts.sub) < 36) issues.push('sub font < 36: ' + fonts.sub);
     if (px(fonts.cta) < 42) issues.push('cta font < 42: ' + fonts.cta);
-    if (px(fonts.steps) < 30) issues.push('steps font < 30: ' + fonts.steps);
-    if (px(fonts.foot) < 24) issues.push('foot font < 24: ' + fonts.foot);
     // line counts: title lines must be exactly 2 visually (two .line spans); check overflow of each .line
     for (const ln of document.querySelectorAll('h1.title .line')) { const r = ln.getBoundingClientRect(); const c = ln.closest('.copy').getBoundingClientRect(); if (r.right > c.right + 1) issues.push('title line overflows copy: ' + ln.textContent); if (ln.scrollWidth > ln.clientWidth + 2) issues.push('title line clipped: ' + ln.textContent); }
     const text = document.body.innerText.replace(/\s+/g, ' ');
@@ -69,7 +66,7 @@ for (const tg of targets) {
       '小红书', '刷量', '买赞', '控评', '抽奖', '集赞', '诱导', '评论区', '大肥鱼', '原神', '界面示意', '非实际录屏', '演示数据', '原创通用鱼', '未使用第三方角色美术', '用户提供', '仅作装饰'];
     const hitBanned = banned.filter(w => text.toLowerCase().includes(w.toLowerCase()));
     if (hitBanned.length) issues.push('banned words: ' + hitBanned.join(','));
-    const required = ['Live Subscriber', '关注越来越多，想看的别被时间线淹没。', '直播回放，', '也能总结成图文日报。', '昨晚的直播，今天看总结；普通投稿也能读。', 'DSH 添加插件：', 'live-subscriber', '插件', '添加插件', '输入包名', '安装并启用', 'GitHub: Rndlab/live-subscriber', '开源 MIT'];
+    const required = ['Live Subscriber', '关注 UP 主的更新，', '读成图文日报。', '直播回放、投稿、动态都能读。', 'DSH 添加插件：', 'live-subscriber', '开源 MIT'];
     const missReq = required.filter(w => !text.includes(w));
     if (missReq.length) issues.push('missing required: ' + missReq.join(' | '));
     const imgOk = (() => { const im = $('.art-wrap img'); return im ? (im.complete && im.naturalWidth > 0) : false; })();

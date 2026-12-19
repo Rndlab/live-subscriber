@@ -1,6 +1,6 @@
 # Live Subscriber 发布与增长计划（Launch Plan）
 
-> **🔁 v4.1 资产增补（2026-12-19 15:20 终稿，Asia/Shanghai；task-19；supersedes 本文 v4.0 成片/首两屏/时间线数值，其余 v4 计划不变）**：最终宣传片改为 **v4.1（44.3s）**——S1/S2 新增 `DeepSeek Harness 插件 · live-subscriber` 身份标与说明句（S1 2.45s 起；S2 新句置 tagline 下；S2 字幕 1 句），S3–S8 整体顺延 2.4s、内容/真实素材/CTA 不变。**终稿 `promo/final/live-subscriber-promo-16x9-1080p.mp4`：17,131,511 B / SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300s / 1329 帧 / 1920×1080@30 H.264 High L4.2 + AAC-LC 48k stereo**；verify 全绿（见 §18.3）。**旧 v4.0 `A331BEA9…` / 16,215,154 B / 41.900s / 1257 帧仅作被取代历史；`EA54318E…`/`8FE63FD4…` 仍作废/草稿历史。** 封面两版未改（`43B1E028…` / `F56C1846…`）。**渠道、日历、授权门禁、npm 门禁、停损与“不发布/不登录/不外部互动”全部不变**；详见 **§18**（并同步 `dafeiyu-playbook.md` §16、`copy-pack.md` §16、`video-brief-v4.md` §11）。
+> **🔁 v4.1 资产增补（2026-12-19 15:20 终稿，Asia/Shanghai；task-19；supersedes 本文 v4.0 成片/首两屏/时间线数值，其余 v4 计划不变）**：最终宣传片改为 **v4.1（44.3s）**——S1/S2 新增 `DeepSeek Harness 插件 · live-subscriber` 身份标与说明句（S1 2.45s 起；S2 新句置 tagline 下；S2 字幕 1 句），S3–S8 整体顺延 2.4s、内容/真实素材/CTA 不变。**终稿 `promo/final/live-subscriber-promo-16x9-1080p.mp4`：17,131,511 B / SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300s / 1329 帧 / 1920×1080@30 H.264 High L4.2 + AAC-LC 48k stereo**；verify 全绿（见 §18.3）。**旧 v4.0 `A331BEA9…` / 16,215,154 B / 41.900s / 1257 帧仅作被取代历史；`EA54318E…`/`8FE63FD4…` 仍作废/草稿历史。** 封面两版于 17:00 精简为 v4.2（`9343F7CC…408B` 636,864 B / `11BAC3EB…E236` 728,155 B；旧 `43B1E028…`/`F56C1846…` 仅历史）。**渠道、日历、授权门禁、npm 门禁、停损与“不发布/不登录/不外部互动”全部不变**；详见 **§18**（并同步 `dafeiyu-playbook.md` §16、`copy-pack.md` §16、`video-brief-v4.md` §11）。
 
 > **⚠️ 2026-12-19 13:35 起 v4 改版（task-14，supersedes 本文与 v3 冲突项；旧 §0–§16 保留为历史）**：新片/新封面/新文案按用户 5 点反馈与 lead 13:44 口径执行：S1 真实痛点、直播回放优先（真实 12-19 日报）、**导出不演示**、CTA =「在 DSH 里安装：插件→添加插件→输入 live-subscriber→安装→立即启用」、低密度大字（正文目标 ≥28–30px、硬下限 24px；不达标局部放大/拆镜，宁 40–42s）；**公开物料按用户第④点不再出现旧免责/关系声明（任何变体 0 次），不主动提官方关系；素材来源仅留 README/内部记录**。新口径见 `video-brief-v4.md` 与 `copy-pack.md` §15，**本文 §17** 记录发布素材/旧 npm 口径的替代规则。旧「尚未发布 npm/按 README 手动安装」「导出演示」「v3 成片/旧 hash」等仅历史；**本轮仍不发布、不登录、不外部互动**，npm 实际发布与视频发布由 lead/用户把关（未确认前不宣称已发布/已上架）。
 
@@ -717,13 +717,13 @@
 - B 站发布以 v4.1 成片 + 两版未改封面 + `copy-pack.md` §15/§16 审核后文案为准；视频描述/置顶/动态/专栏按 `copy-pack.md` §16 的新增句与内部禁词表二次核对；不在他人评论区/弹幕/私信引流，不刷量/不买量/不买 Star/不刷评，不诱导 Agent 互动。
 - **排除渠道**：小红书（不发布、不排期、不写文案、其他渠道不暗示同步，沿 §9/§17）；贴吧/QQ群/微信群/私信/弹幕/他人评论区；付费投放/买量；多账号矩阵；抓取名单/冷邮件冷私信；冒充官方/合作方/媒体背书；联系媒体/大V/UP 主代发；官网/落地页/SEO/投放；官方市场上架宣传——均不做。
 
-### 18.3 资产清单（v4.1 终稿，2026-12-19 15:20）
+### 18.3 资产清单（v4.1 成片 + v4.2 精简封面，2026-12-19 17:00 更新）
 | 资产 | 当前状态 | 证据 |
 |---|---|---|
 | `promo/final/live-subscriber-promo-16x9-1080p.mp4` | **17,131,511 B；SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`；44.300s / 1329 帧 / 1920×1080@30 / H.264 High L4.2 yuv420p + AAC-LC 48k stereo（2078 音频帧）**；mtime 15:19:06 | growth-ops 实算 hash/大小/ffprobe 与 `promo/verify/v4/final-16x9/report.md`（label `v4.1-16x9-final`，2026-12-19T07:19:19.977Z，overall_ok=true） |
 | verify 通过项 | 全片解码 PASS（exit 0/stderr 0B）；faststart PASS（moov@32→mdat@47122）；103/103 关键帧；整片 EBU R128 −16.8 LUFS / LRA 6.2 LU / TP −1.0 dBFS；尾部 41.3–44.3s mean −19.0 dB / max −2.8 dB；静音仅 44.001→44.3093s 尾收；AAC 流=容器 44.3s | `report.md`/`report.json`/各 audio 日志；`recheck-v41-0-10s.jpg`、`contact-sheet-1..7`、`out/v4/preview-v41-sheet.jpg` |
-| `promo/final/cover.png` | **未改**：689,257 B；SHA-256 `43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA`；1920×1080 | `report.md`；`cover-v4-layout.json`（13:47） |
-| `promo/final/cover-9x16.png` | **未改**：784,141 B；SHA-256 `F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585`；1080×1920 | 同上 |
+| `promo/final/cover.png` | **v4.2 精简版（17:00 重渲染）**：636,864 B；SHA-256 `9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B`；1920×1080 | `report.md`；`cover-v4-layout.json`（17:00，ok） |
+| `promo/final/cover-9x16.png` | **v4.2 精简版（17:00 重渲染）**：728,155 B；SHA-256 `11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236`；1080×1920 | 同上 |
 | `promo/checks/factcheck-v4.*` | v4.1 重跑 PASS（0 禁词；以 video-finisher 回执与磁盘文件为准） | `promo/checks/factcheck-v4.md`/`.json` |
 | `promo/checks/v4-acceptance.md`、`promo/README.md`、`promo/storyboard-v4.md`/`storyboard.md`、`promo/verify/v4/README.md` | video-finisher 15:20 起同步更新为 v4.1（以磁盘文件为准） | `promo/**` |
 | `docs/growth/**` v4.1 文档 | `video-brief-v4.md` §11、`dafeiyu-playbook.md` §16、`copy-pack.md` §16、`launch-plan.md` §18、`market-research.md` §12、`video-brief-v3.md` §10、`dafeiyu-video-checklist.md` §7 | 本文件等 |

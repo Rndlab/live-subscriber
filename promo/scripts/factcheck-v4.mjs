@@ -116,7 +116,7 @@ req.push({ scope: 'film', s: 'S7 为真实安装流程录屏（kind=real，4 段
 // real S7 screens must carry masks (they hide disclaimer-warning / version / description in real UI)
 req.push({ scope: 'film', s: 'S7 真实弹窗三态均带自遮罩（警告框/英文简介+版本行）', must: true, ok: ['add_input', 'add_inst', 'add_done'].every((x) => s7.masks && s7.masks[x] && s7.masks[x].length > 0) });
 // cover
-['Live Subscriber', '开源 MIT', '关注越来越多，想看的别被时间线淹没。', '直播回放，', '也能总结成图文日报。', '昨晚的直播，今天看总结；普通投稿也能读。', 'DSH 添加插件：', 'live-subscriber', '添加插件', '输入包名', '安装并启用', 'GitHub: Rndlab/live-subscriber'].forEach((s) => need('cover', coverCopy, s));
+['Live Subscriber', '开源 MIT', '关注 UP 主的更新，', '读成图文日报。', '直播回放、投稿、动态都能读。', 'DSH 添加插件：', 'live-subscriber', '添加插件'].forEach((s) => need('cover', coverCopy, s));
 // docs (info-level; filled by README/storyboard)
 ['16:9', '直播回放', '乃琳Queen', '灰泽满Hazel', '274', '216', '221', '00:44', '01:08', '01:49', '09:48', '1:47:28', '1:58:29', '08:49', '1:46:53', '1:53:10',
   '自遮罩', '遮', '脉冲', 'drawMouse', '没有系统光标', 'v3', '4b', '历史', 'B 站关注越来越多',

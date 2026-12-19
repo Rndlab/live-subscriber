@@ -1,8 +1,10 @@
-# v4 宣传片与 DSH 添加插件流程补记（2026-12-19 13:35–15:23；含 v4.1 首两屏修订）
+# v4 宣传片与 DSH 添加插件流程补记（2026-12-19 13:35–15:23；含 v4.1 首两屏修订与 v4.2 精简封面）
 
 > 本文是 `2026-12-19` 凌晨交付/发布快照的**追加记录**：记录用户对 v3 成片的 5 点反馈、v4 重制、DSH 添加插件流程的真实安装验证，以及 README 安装说明的更新。`2026-12-19-resume-checkpoint.md`、`2026-12-19-team-state-v3.json`、`2026-12-19-publication-addendum.md` 中关于 v3 成片、`link:` 安装、85 kB 打包数字的时点结论保留为历史；**当前成片/封面与安装事实以本文和 `docs/release-readiness.md` §12 为准**。
 >
 > **v4.1 追加（2026-12-19 15:19 生效，当前成片）**：按用户 15:12 补充要求（m04543），S1/S2 首两屏加入「DeepSeek Harness 插件 · live-subscriber」身份标识与「这是插件要解决的问题」说明句；S1 0–6.0 s、S2 6.0–10.2 s，S3–S8 整体后移 2.4 s，总长 **44.300 s / 1329 帧 / 17,131,511 B / `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`**。旧 v4 41.9 s `A331BEA9…` 被取代，仅作历史；详见 §8。
+>
+> **v4.2 封面精简（2026-12-19 17:00，当前封面）**：用户 m05433「封面文字信息太多了 精简一下」→ 两版封面压缩为 4 组/5 行并重渲染（详见 §9）；成片仍为 v4.1 44.3 s 未改。§2 表格封面行已切 v4.2；旧封面 `43B1E028…9AFA` / `F56C1846…E585` 仅历史。
 
 ## 1. 用户反馈（原文，2026-12-19 13:35–13:37）
 
@@ -17,11 +19,11 @@
 | 文件（`promo/final/`） | 规格 | 大小 / SHA-256 |
 |---|---|---|
 | `live-subscriber-promo-16x9-1080p.mp4`（v4.1） | 44.300 s · 1329 帧 · 1920×1080@30 · H.264 High L4.2 yuv420p bt709/tv + AAC-LC 48k stereo | **17,131,511 B** · `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` |
-| `cover.png` | 1920×1080 | 689,257 B · `43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA` |
-| `cover-9x16.png` | 1080×1920 | 784,141 B · `F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585` |
+| `cover.png`（v4.2 精简版） | 1920×1080 | 636,864 B · `9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B` |
+| `cover-9x16.png`（v4.2 精简版） | 1080×1920 | 728,155 B · `11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236` |
 
-- v4.1 成片自 2026-12-19 15:19:06（Asia/Shanghai）起生效；`promo/out/v4/v4-16x9-1080p.mp4` 与 final 同字节。封面未改动（自 14:10 起生效）；旧 v4 成片（41.900 s / 1257 帧 / 16,215,154 B / `A331BEA9…`）被取代，仅作历史。
-- `9:16` 成片本轮未制作/未交付（竖版封面已交付）；`promo/final/` 仍仅 3 件。
+- v4.1 成片自 2026-12-19 15:19:06（Asia/Shanghai）起生效；`promo/out/v4/v4-16x9-1080p.mp4` 与 final 同字节。成片未改动；封面自 14:10 起的旧版已于 17:00 精简为 v4.2（见 §9）；旧 v4 成片（41.900 s / 1257 帧 / 16,215,154 B / `A331BEA9…`）被取代，仅作历史。
+- `9:16` 成片本轮未制作/未交付（竖版封面已交付，v4.2 精简版 728,155 B / `11BAC3EB…E236`）；`promo/final/` 仍仅 3 件。
 - 权威自检：`promo/README.md`、`promo/storyboard-v4.md`（与 `storyboard.md` 同内容）、`promo/checks/v4-acceptance.md`、`promo/checks/factcheck-v4.{json,md}`、`promo/checks/cover-v4-layout.json`、`promo/verify/v4/README.md`、`promo/verify/v4/final-16x9/**`。旧 v3/4b 归档在 `promo/archive/v3/`；失效草稿在 `promo/archive/v4-draft/`。
 
 ## 3. 五点反馈的事件级落点
@@ -46,7 +48,7 @@
 
 - **Lead 独立验证（对 v4.1 final mp4 本身）**：`ffprobe` **44.300 s / 1329 帧** / 1920×1080 / 30 fps / H.264 High L4.2 / yuv420p bt709 tv / 视频 2,877,745 bps + AAC LC 48 kHz stereo 207,370 bps（2078 帧）/ 容器 3,093,726 bps；全片解码 exit 0、stderr 0 B；EBU R128 整片 **I −16.8 LUFS / LRA 6.2 LU / TP −1.0 dBFS**；尾部 41.3–44.3 s mean −19.0 dB / max −2.8 dB（非静音）；静音仅 44.001→44.309 s；SHA/大小见上表。
 - **Lead 独立抽帧**（`promo/out/lead-review-v4/final3/`，gitignored，51 帧）：0.3/0.8 S1 身份标+拍 A→2.8 crossfade→3.6/5.6 拍 B+说明句（副句已退）→6.4/7.6/9.6 S2 身份标+说明句+tagline+字幕（说明框↔立绘间隙已拉开）→10.1 过渡→10.4/10.8 S3 折叠→11.2/13.5 摘要→15.5/17.0/19.0 S4 要点+亮点时间点→20.5 S5 灰泽满折叠→21.5/23.0 摘要→25.0 要点+亮点→26.5/28.0/28.5/29.1 S6 投稿摘要/要点+亮点→30.3/32.0/33.8/35.2/36.0/37.0/38.8 S7 真机（弹窗输入→安装中→已安装→立即启用→底部徽标，遮罩无回归）→39.7/41.3/43.0/44.0/44.2 S8 片尾收黑；**S1–S8 顺序/新说明句/字幕/紧裁/无旧声明均通过**。
-- **video-finisher 自检（v4.1）**：`verify/v4/final-16x9/report.json` → `overall_ok=true`（probe/faststart/decode/audio/frames 全 ok；faststart `ftyp@0 → moov@32+47,082 → free@47,114 → mdat@47,122`；103 帧 + contact-sheet-1..7 + `recheck-v41-0-10s.jpg` 逐张目检）；`checks/factcheck-v4.json` → `ok=true, failed=0, overlayForbidden=0, docForbidden=0, required 120/120, absentInOverlay 74/74, coverAuditOk=true`。两版封面 `cover-v4-layout.json` 未变（ok），Lead/growth 目检：痛点 kicker、直播回放主标、DSH 添加流程 CTA、立绘完整、无旧声明/npm/免费/版本。
+- **video-finisher 自检（v4.1）**：`verify/v4/final-16x9/report.json` → `overall_ok=true`（probe/faststart/decode/audio/frames 全 ok；faststart `ftyp@0 → moov@32+47,082 → free@47,114 → mdat@47,122`；103 帧 + contact-sheet-1..7 + `recheck-v41-0-10s.jpg` 逐张目检）；`checks/factcheck-v4.json` → `ok=true, failed=0, overlayForbidden=0, docForbidden=0, required 120/120, absentInOverlay 74/74, coverAuditOk=true`。两版封面已在 17:00 精简后重跑 `cover-v4-layout.json`（ok，issues 0），Lead read_image 目检通过：主标「关注 UP 主的更新，／读成图文日报。」、副文案「直播回放、投稿、动态都能读。」、CTA、立绘完整，kicker/steps/footer 已删，无旧声明/npm/免费/版本（详见 §9）。
 - **Growth 独立复核（v4.1）**：完成首两屏预览预审（S1 说明出现时副句退场、S2 明确先行词，均通过）；终稿对 S1/S2 文案、时长、禁词与 7 份 growth 文档另行回执（见 `docs/growth/video-brief-v4.md` 与 task-19 终稿）。旧声明/官方/联名/授权/代言/npm/免费/demo/0.3.8-demo/导出/只读/模型/ASR/Cookie/小红书 0 命中。
 - **返工记录（如实）**：
   - 初版 draft-2 39.0 s `8FE63FD4…`（16,789,396 B）为纯排版 S7 字卡，不满足“介绍官方添加流程”，未交付；已移至 `promo/archive/v4-draft/`。
@@ -76,6 +78,15 @@
 - **用户追加要求**：视频第一屏和第二屏都要加上说明——这些是 DeepSeek Harness 插件【live-subscriber】要解决的问题；要让观众立马明白这是插件的宣传视频。
 - **S1（0.0–6.0 s）**：顶部身份标「DeepSeek Harness 插件 · live-subscriber」（0.04 s 淡入，插件 mark+金边深色胶囊）；拍 A「B 站关注越来越多，／时间线越刷越长。」+ 副句（0.84–2.86 s）；拍 B「真正关心的，／反而被淹没了。」；说明句 2.45 s 淡入、2.91 s 全亮停留至 6.0：**「这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。」**（两行大字、金框强调；副句随拍 A 淡出，稳定态不拥挤）。
 - **S2（6.0–10.2 s）**：同位置身份标；Logo+「Live Subscriber」+主标「直播回放，／也能总结成图文日报。」+ tagline「昨晚的直播，今天看总结。」；说明句**「没刷到的直播回放，／就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。」**（Lead 15:16 裁定采用 growth 方案 A：有明确先行词，避免「这些」就近指代 tagline；与 tagline 间距约 26 px、与立绘约 63 px、与字幕约 44 px；底部字幕压为单句「把昨晚的直播，整理成图文总结。」）。
-- **顺延**：S3–S8 整体 +2.4 s（S3 10.2–15.0、S4 15.0–19.8、S5 19.8–25.8、S6 25.8–30.0、S7 30.0–39.5、S8 39.5–44.3）；直播 15.6 s / 投稿 4.2 s / 真实安装 9.5 s 与全部画面/遮罩/字幕内容不变。两版封面未改、未重渲染。
+- **顺延**：S3–S8 整体 +2.4 s（S3 10.2–15.0、S4 15.0–19.8、S5 19.8–25.8、S6 25.8–30.0、S7 30.0–39.5、S8 39.5–44.3）；直播 15.6 s / 投稿 4.2 s / 真实安装 9.5 s 与全部画面/遮罩/字幕内容不变。两版封面当时未改、未重渲染（后于 17:00 精简为 v4.2，见 §9）。
 - **最终产物**：`promo/final/live-subscriber-promo-16x9-1080p.mp4` = **17,131,511 B / SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300 s / 1329 帧**（15:19:06）；`promo/out/v4/v4-16x9-1080p.mp4` 同字节。`promo/final/` 仍仅 3 件；9:16 成片未交付。
 - **验收证据**：Lead 独立 ffprobe/全片解码/EBU R128/静音检测 + 51 帧 final3 抽帧目检；video-finisher `verify/v4/final-16x9`（overall_ok=true、103 帧、contact-sheet-1..7、recheck-v41-0-10s）与 `checks/factcheck-v4`（120/120、absent 74/74、failed 0）；growth-ops 预览预审 + task-19 终稿回执。文档：`promo/README.md`、`promo/storyboard-v4.md`（与 `storyboard.md` 同内容）、`promo/checks/v4-acceptance.md`、`promo/verify/v4/README.md`、`docs/growth/**` 均已切 v4.1；旧 `A331BEA9…`/41.900 s/1257 帧仅作被取代历史。
+
+## 9. 封面精简（v4.2，2026-12-19 17:00；用户 m05433）
+
+- **反馈**：「封面文字信息太多了 精简一下」。
+- **精简前后**：原 7 组/8 行（品牌、kicker、主标两行、副文案、CTA、四步安装、页脚）→ **4 组/5 行**：品牌 `Live Subscriber` + `开源 MIT` pill；主标题「关注 UP 主的更新，／读成图文日报。」；副文案「直播回放、投稿、动态都能读。」；CTA「DSH 添加插件：live-subscriber」；立绘完整置右。删去 kicker、steps、页脚；主标题改为概括功能，不再以“直播回放”为唯一中心。
+- **修改**：`promo/src/v4/cover-v4.html`、`promo/src/v4/cover.css`、`promo/scripts/cover-v4.mjs`、`promo/scripts/factcheck-v4.mjs`；重渲染 `cd promo; node scripts/cover-v4.mjs` → exit 0。
+- **当前值**：`promo/final/cover.png` **1920×1080，636,864 B，`9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B`**（17:00:16）；`promo/final/cover-9x16.png` **1080×1920，728,155 B，`11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236`**（17:00:17）。旧 `43B1E028…9AFA`（689,257 B）/ `F56C1846…E585`（784,141 B）仅历史。
+- **审计**：`checks/cover-v4-layout.json` ok=true（16:9 art 高 59.26%/面积 11.11%，字号 54/122/46/60；9:16 art 高 41.82%/面积 17.50%，字号 50/92/44/52；banned 0，无重叠/溢出/截断）；Lead read_image 目检两版通过；`factcheck-v4` 重跑 `ok=true failed=0 overlayForbidden=0 docForbidden=0 req=116/116 absent=74/74 coverAuditOk=true`；`verify/v4/final-16x9/report.json` 重跑 `overall_ok=true`、103/103 帧（封面值已更新），成片仍 **17,131,511 B / `75D6E6B1…8643` / 44.300 s / 1329 帧**，未重渲染。
+- **说明**：早期 v4.1 文档中“封面未改/未重渲染”是 15:20 时点事实；自 17:00 起当前封面以 §9 为准。B 站投稿/封面替换仍待用户确认，未执行。
