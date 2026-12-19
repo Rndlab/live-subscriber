@@ -57,6 +57,7 @@
 - 干净安装验证：在仓库外空目录 `D:\project\.tools\npm-install-check` 执行 `npm install live-subscriber@0.3.8-demo` → `added 30 packages in 9s`，`node_modules/live-subscriber/package.json` 为 `name=live-subscriber, version=0.3.8-demo, private` 未设置。
 - 截至 11:48 检查，`npm search live-subscriber` 的搜索索引尚未出现该包（新包索引有延迟；不影响 registry 可安装与包页面）；未据此宣称搜索已命中。
 - 发布前本地复验：`npm test` **76/76 pass**；`npm run check:package` → 13 files / 85 kB / `0.3.8-demo` / `publishable (private not set)`。
+- 邮箱独立确认（QQ 邮箱 `dave113@qq.com`，2026-12-19 12:00 左右复查）：收到 npm 邮件 **`Successfully published live-subscriber@0.3.8-demo`**（11:46；发布时间 `2026-12-19T03:46:15.818Z`、shasum `d07af06bd781e562d2c4f9c59411bec2dc9ce980`），与 registry 一致。另收到 `[npm] Granular access token created`、`[npm] Granular access tokens expiring in 7 days`（自动提醒；该 token 已删除，可忽略）、`[npm] Two-factor authentication enabled`（11:40）、`[npm] A security key was added to your account`（11:39）、`[npm] Granular access token deleted`（11:47，token name `live-subscriber publish 2026-12-19`）。未发现需要进一步处理的 npm 邮件。
 
 ### 3.4 关于 `0.0.0-stage`
 
