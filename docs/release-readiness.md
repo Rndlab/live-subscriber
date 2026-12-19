@@ -11,6 +11,8 @@
 
 > **发布后状态（lead，2026-12-19 11:50）**：本文 §1–§10 的「NO-GO / private: true / 未 npm publish / 未 push」均为发布前的历史结论。2026-12-19 用户授权后，GitHub 已推送（`origin/main` 快进到 `9b3182c`），**`live-subscriber@0.3.8-demo` 已发布到 npm 公共 registry 且 `latest` 指向它**，npm 账号已启用 passkey 2FA、一次性发布 token 已撤销；详见文末新增的 **§11 发布记录** 与 [发布补记](handoff/2026-12-19-publication-addendum.md)。仍未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑；这些仍是开放项。
 
+> **v4 追加状态（lead，2026-12-19 14:15）**：按用户 13:35 的 5 点反馈重制的 **v4 成片/两版封面已交付**（`promo/final/live-subscriber-promo-16x9-1080p.mp4`，16,215,154 B，SHA-256 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B`，41.900 s，1257 帧），并已通过 **DSH 真实「插件 → 添加插件」流程**安装 `live-subscriber@0.3.8-demo`（当前 desktop profile 为 registry 包，不再是工作树 link）；根 `README.md` 安装段已改为 DSH 添加插件流程。**npm registry 上的 `0.3.8-demo` 未重新发布**（包内 README 仍为发布前版本；本次只更新 GitHub 仓库）。详见文末新增的 **§12 v4 交付与官方添加流程验证** 与 [v4 补记](handoff/2026-12-19-v4-promo-addendum.md)；§11 中 v3 成片/link 安装/85 kB 等为 11:50 时点记录。
+
 ## 1. 结论
 
 **质量结论：代码达到「发布候选（release candidate）」质量，本轮未发现尚未关闭的高置信代码缺陷。**
@@ -327,3 +329,45 @@
 - v3 9:16 未做、真实 R5 提醒未录；视频其余限制见 `promo/README.md`。
 - 增长文档 A1–A14 的对外发布/渠道/标题等仍未逐项授权；本次 npm 发布与 GitHub push 不等于授权内容平台发布或互动。
 - 开放决策：D1（push）与 D2（npm 发布）已由用户授权并完成；D3（CI/e2e）、D4（增长对外发布）、D5（9:16/R5）、D6（素材外发）仍待用户决定。
+
+## 12. v4 宣传片与 DSH 添加流程验证（2026-12-19 13:35–14:15）
+
+> 本节由 lead 在用户对 v3 的 5 点反馈后追加；覆盖 §11 中 v3 成片、`link:` 安装与 85 kB 打包数字的时点结论。完整原文/落点/返工史见 [v4 补记](handoff/2026-12-19-v4-promo-addendum.md)。
+
+### 12.1 用户反馈与执行
+
+- 用户 13:35–13:37 五点：① 强调痛点「B 站关注越来越多，时间线淹没了真正关心的内容」；② 首要场景是总结昨天的直播内容（直播回放），其次才是投稿总结；③ 录制界面太宽/太长；④ 去掉“非官方非联名”说明；⑤ 安装方式应介绍 DSH 的官方添加插件流程。
+- 团队：growth-ops（task-14，`docs/growth/**`）、ui-recorder（task-15，`promo/recordings/v4/` 本地实录）、video-finisher（task-16，`promo/**` 成片/封面/自检）、lead（task-17，README/交接/终审/提交推送）。全程未登录外部账号、未对外发布、未改产品代码。
+- 文档已更新：`README.md` 安装段（DSH 添加插件流程）、`docs/growth/**` 6 份增补 + 新增 `video-brief-v4.md`（含最终回执）、`promo/README.md`/`storyboard-v4.md`/`checks/**`/`verify/v4/**`、`docs/handoff/2026-12-19-v4-promo-addendum.md` 与 `docs/handoff/README.md`；旧 v3/4b 证据归档 `promo/archive/v3/`，失效草稿 `promo/archive/v4-draft/`。
+
+### 12.2 成效物（`promo/final/`，权威）
+
+| 文件 | 规格 | 大小 / SHA-256 |
+|---|---|---|
+| `live-subscriber-promo-16x9-1080p.mp4` | 41.900 s · 1257 帧 · 1920×1080@30 · H.264 High L4.2 yuv420p bt709/tv + AAC-LC 48k stereo | **16,215,154 B** · `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B` |
+| `cover.png` | 1920×1080 | 689,257 B · `43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA` |
+| `cover-9x16.png` | 1080×1920 | 784,141 B · `F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585` |
+
+- 结构：S1 0.0–4.6 痛点两拍 → S2 4.6–7.8 片名承诺「直播回放，／也能总结成图文日报。」→ S3 7.8–12.6 乃琳Queen 直播回放点开+274 字摘要 → S4 12.6–17.4 其 5 要点+亮点 09:48/1:47:28/1:58:29 → S5 17.4–23.4 灰泽满Hazel 直播回放 216 字摘要+5 要点+亮点 08:49/1:46:53/1:53:10 → S6 23.4–27.6 普通投稿 221 字摘要/要点/亮点（4.2 s）→ **S7 27.6–37.1（9.5 s）真实 DSH 添加插件录屏** → S8 37.1–41.9 片尾 CTA/开源 MIT/GitHub/立绘。真实数据为 `~/.dsh/live-subscriber/reports/2026-12-19.json`（generatedAt 13:14:08，4 视频/2 动态/3 UP）；瓶子君152 无字幕回放未入镜，不宣称“每场/所有直播都有摘要”。
+- 5 点落点：① S1 原话痛点「B 站关注越来越多，／时间线越刷越长。」→「真正关心的，／反而被淹没了。」；② 直播回放占 S3–S5 共 15.6 s，投稿只在 S6 用 4.2 s，片名/片尾均以“直播回放/昨晚的直播”为主；③ 12-19 素材用 1160×1460 窄窗原生布局采集，成片只取单卡/摘要/要点亮点紧裁特写（不再宽面板横铺/长页扫动），正文约 28–30 px；④ 成片/封面/公开文案旧免责与“非官方/联名”等关系词 0 命中；⑤ S7 为真实 DSH 界面：页头「添加插件」→弹窗输入 `live-subscriber`→「安装」→「插件安装中...」→「已安装」→「立即启用」→底部 `Live Subscriber` 徽标，片尾 CTA 同流程；无 npm 安装指引、无旧字卡。
+- 隐私/口径遮罩：S7 安装弹窗橙框警告（含旧关系/“官方插件”字样）整块白遮；安装中/已安装内层卡（英文简介、`版本 0.3.8-demo`）白遮紧裁；其它第三方插件不展示，仅取徽标特写。成片抽帧确认无警告文字/版本/demo/英文简介/其它插件名。
+
+### 12.3 DSH 添加插件流程真实安装验证
+
+- 起点为 `link:D:/project/live-subscriber`。Lead 以 `plugin_manager remove_bundle target=live-subscriber` 卸载（`application: applied, changed: true`，pnpm exit 0），清理残留 junction（仅删链接）；仓库与 `~/.dsh/live-subscriber/` 数据未动。
+- ui-recorder 在 DSH 3.0-rc.2、干净会话「问候确认测试」中以真实界面操作走完：插件页 → 添加插件 → 输入 `live-subscriber` → 安装 → 插件安装中 → 已安装 → 立即启用 → 已安装列表 Live Subscriber 开关开启 → 回会话底部出现 Live Subscriber 徽标（`R7_add_plugin.mp4` 48.10 s，内部 raw）。
+- Lead 实测安装结果：`C:\Users\Administrator\.dsh\profiles\desktop\package.json` 的 dependencies 为 **`"live-subscriber": "0.3.8-demo"`**（非 link），bundles 含 `live-subscriber`；`node_modules/live-subscriber` 非 junction、version `0.3.8-demo`、无 `promo/`（来自 npm tarball）。`live_subscriber_status` 正常：账号爪哇莫斯（UID 1223185756）、默认 deepseek-account/deepseek-flash、5 订阅（千问APP、乃琳Queen、瓶子君152、infinite灵感港、灰泽满Hazel）、通知开、4 份日报（12-19/18/17/16），数据未丢。**官方添加流程在当前 DSH 实际可用，且当前装机为 registry 包；若后续改本地源码需重新以本地源码目录安装/链接。**
+
+### 12.4 验收、返工与偏差
+
+- **Lead 独立验收**：对 final mp4 `ffprobe` 41.900 s / 1257 帧 / 1920×1080 / 30 fps / H.264 High / yuv420p / AAC LC 48 kHz stereo；全片解码 exit 0、stderr 0 B；EBU R128 I −16.2 LUFS / LRA 3.9 LU / TP −1.3 dBFS；尾部 38.9–41.9 s RMS −18.63 dB、peak −2.29 dB。Lead 从 final 抽 30 帧（`promo/out/lead-review-v4/final2/`，gitignored）逐段目检 S1–S8 顺序、字幕、紧裁、遮罩、片尾均通过；`promo/final` 3 件哈希/大小复核一致。
+- **工具自检**：`promo/verify/v4/final-16x9/report.json` → `overall_ok=true`（faststart `ftyp@0 → moov@32+44,662 → mdat@44,702`；65 帧 + contact-sheet 1–5 目检）；`promo/checks/factcheck-v4.json` → `ok=true, failed=0, overlayForbidden=0, docForbidden=0, required 109/109, absentInOverlay 74/74, coverAuditOk=true`；`checks/cover-v4-layout.json` ok。growth-ops 从新 final 独立抽 39 帧复核全片通过，公开候选 51 段/3,144 字禁词 0 命中。
+- **返工史（如实）**：draft-2 39.0 s `8FE63FD4…`（16,789,396 B）S7 为纯排版四步字卡，不合“官方添加流程”，未交付，移入 `promo/archive/v4-draft/`；首版 41.9 s `EA54318E…`（13,908,383 B）因旧 S7 DOM 残留覆盖 0–~27 s（S1/S2 丢失、前面出现旧字卡），被 Lead 独立抽帧发现后判定作废；video-finisher 删除旧 `#s7`/`animS7` 后全量重渲染为当前 `A331BEA9…`，Lead 重新抽帧终审通过。`EA54318E…` 仅历史，不交付。
+- **接受但不重渲染的 brief 偏差**（Lead 裁定、已写入 `promo/checks/v4-acceptance.md` 与 growth 回执）：S8 片尾 4.8 s（brief 建议 ≥6 s，CTA 完整可读）；演示占比 15.6/29.3=53.2%（S3–S6 核心功能占 78.8%；S7 真实安装计入分母；直播绝对时长 15.6 s 满足 ≥12 s）；真实界面镜头 13 个（建议 ≤8；S7 拆短切紧裁）；9:16 v4 成片本轮未交付（竖版封面已交）。
+
+### 12.5 本地复验、发布与开放项
+
+- 本地（Node v22.20.0 / npm 10.9.3，v4 README 更新后）：`npm test` **76 pass / 0 fail / 0 skipped**；`npm run check:package` 通过：**13 files, 86 kB tarball (`npm pack --dry-run --json`: 87,818 B / unpacked 303,630 B / 13 entries), `live-subscriber-0.3.8-demo.tgz`, `0.3.8-demo`, publishable (private not set)**；`git diff --check` 干净。
+- **npm 未重发**：registry 上的 `0.3.8-demo` 仍为 11:46 发布物（87.5 kB、shasum `d07af06b…`、`gitHead 9b3182c`、13 files），其包内 README 仍是发布前安装说明；本次 README 更新只进入 GitHub。若要让 npm 包页同步，需要下一次版本发布（同版本不可覆盖）；未改 dist-tag。
+- 本轮提交仅包含 README/docs/promo 与证据归档，**未改产品代码**（`client.js`、`lib/**`、`index.js`、`package.json`、`scripts/check-package.mjs` 与上一提交一致）。
+- 仍未做/开放项：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 v4 成片、增长文档 A1–A14 的对外发布/渠道授权、素材外发（`promo/recordings/v4/` 本地保留，raw 含私有侧栏/真实信息，不提交不外发）；D3、D4、D5（含 9:16）、D6 仍待用户决定。

@@ -1,0 +1,18 @@
+{
+  "fps": 30,
+  "shots": {
+    "nl_head": { "src": "recordings/v4/clips/V4_replay_nalin_head_click.mp4", "segs": [[1.30, 1.65]], "crop": [0, 0, 1080, 320], "outW": 1080 },
+    "nl_sum": { "src": "recordings/v4/clips/V4_replay_nalin_summary_highlights.mp4", "segs": [[0.25, 2.60]], "crop": [25, 8, 1030, 322], "outW": 1080 },
+    "nl_pts": { "src": "recordings/v4/clips/V4_replay_nalin_summary_highlights.mp4", "segs": [[0.20, 3.70]], "crop": [25, 332, 1030, 566], "outW": 1080 },
+    "hz_head": { "src": "recordings/v4/clips/V4_replay_huize_head_click.mp4", "segs": [[0.10, 1.65]], "crop": [0, 0, 1080, 288], "outW": 1080 },
+    "hz_sum": { "src": "recordings/v4/clips/V4_replay_huize_summary_highlights.mp4", "segs": [[0.25, 1.95]], "crop": [25, 8, 1030, 285], "outW": 1080 },
+    "hz_pts": { "src": "recordings/v4/clips/V4_replay_huize_summary_highlights.mp4", "segs": [[0.25, 2.00]], "crop": [25, 292, 1030, 564], "outW": 1080 },
+    "post_s1": { "src": "recordings/v4/clips/V4_post_nalin_s1_summary.mp4", "segs": [[0.80, 2.20]], "crop": [0, 0, 1080, 520], "outW": 1080 },
+    "post_s2": { "src": "recordings/v4/clips/V4_post_nalin_s2_points_highlights.mp4", "segs": [[0.80, 2.20]], "crop": [0, 0, 1080, 468], "outW": 1080 },
+    "add_btn": { "src": "recordings/v4/clips/V4_add_plugin_full_wide_masked.mp4", "segs": [[4.95, 1.30]], "crop": [1500, 100, 460, 100], "outW": 950 },
+    "add_input": { "src": "recordings/v4/clips/V4_add_plugin_full_wide_masked.mp4", "segs": [[8.72, 3.70]], "crop": [361, 403, 976, 674], "outW": 1140 },
+    "add_inst": { "src": "recordings/v4/clips/V4_add_plugin_full_wide_masked.mp4", "segs": [[15.40, 1.60]], "crop": [361, 387, 976, 704], "outW": 1140 },
+    "add_done": { "src": "recordings/v4/clips/V4_add_plugin_full_wide_masked.mp4", "segs": [[26.35, 1.75]], "crop": [361, 350, 976, 778], "outW": 1140 },
+    "add_badge": { "src": "recordings/v4/clips/V4_add_plugin_badge_wide_masked.mp4", "segs": [[5.30, 1.10]], "crop": [988, 1412, 250, 64], "outW": 700 }
+  }
+}

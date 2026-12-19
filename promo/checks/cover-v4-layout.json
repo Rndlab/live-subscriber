@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-12-19T05:47:33.416Z",
+  "chrome": "Chrome/159.0.8154.108",
+  "covers": [
+    {
+      "format": "16x9",
+      "out": "final\\cover.png",
+      "bytes": 689257,
+      "sha256": "43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA",
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "boxes": {
+        "brand": {
+          "x": 108,
+          "y": 70,
+          "w": 695,
+          "h": 78,
+          "right": 803,
+          "bottom": 148
+        },
+        "kicker": {
+          "x": 108,
+          "y": 176,
+          "w": 1300,
+          "h": 48,
+          "right": 1408,
+          "bottom": 224
+        },
+        "title": {
+          "x": 108,
+          "y": 246,
+          "w": 1300,
+          "h": 298,
+          "right": 1408,
+          "bottom": 544
+        },
+        "sub": {
+          "x": 108,
+          "y": 576,
+          "w": 1300,
+          "h": 60,
+          "right": 1408,
+          "bottom": 635
+        },
+        "cta": {
+          "x": 108,
+          "y": 684,
+          "w": 937,
+          "h": 100,
+          "right": 1045,
+          "bottom": 784
+        },
+        "steps": {
+          "x": 108,
+          "y": 806,
+          "w": 937,
+          "h": 49,
+          "right": 1045,
+          "bottom": 855
+        },
+        "art": {
+          "x": 1506,
+          "y": 170,
+          "w": 354,
+          "h": 629,
+          "right": 1860,
+          "bottom": 799
+        },
+        "artImg": {
+          "x": 1506,
+          "y": 170,
+          "w": 354,
+          "h": 629,
+          "right": 1860,
+          "bottom": 799
+        },
+        "foot": {
+          "x": 108,
+          "y": 982,
+          "w": 640,
+          "h": 38,
+          "right": 748,
+          "bottom": 1020
+        }
+      },
+      "fonts": {
+        "name": "54px",
+        "kicker": "36px",
+        "title": "122px",
+        "sub": "46px",
+        "cta": "58px",
+        "steps": "38px",
+        "foot": "30px"
+      },
+      "art": {
+        "hRatio": 58.24,
+        "areaRatio": 10.74,
+        "imgNatural": [
+          1052,
+          1869
+        ]
+      },
+      "text": "Live Subscriber 开源 MIT 关注越来越多，想看的别被时间线淹没。 直播回放， 也能总结成图文日报。 昨晚的直播，今天看总结；普通投稿也能读。 DSH 添加插件： live-subscriber 插件 → 添加插件 → 输入包名 → 安装并启用 GitHub: Rndlab/live-subscriber · 开源 MIT",
+      "issues": [],
+      "imgOk": true
+    },
+    {
+      "format": "9x16",
+      "out": "final\\cover-9x16.png",
+      "bytes": 784141,
+      "sha256": "F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585",
+      "viewport": {
+        "w": 1080,
+        "h": 1920
+      },
+      "boxes": {
+        "brand": {
+          "x": 72,
+          "y": 70,
+          "w": 642,
+          "h": 74,
+          "right": 714,
+          "bottom": 144
+        },
+        "kicker": {
+          "x": 72,
+          "y": 196,
+          "w": 950,
+          "h": 46,
+          "right": 1022,
+          "bottom": 242
+        },
+        "title": {
+          "x": 72,
+          "y": 266,
+          "w": 950,
+          "h": 224,
+          "right": 1022,
+          "bottom": 490
+        },
+        "sub": {
+          "x": 72,
+          "y": 524,
+          "w": 950,
+          "h": 57,
+          "right": 1022,
+          "bottom": 582
+        },
+        "cta": {
+          "x": 72,
+          "y": 1450,
+          "w": 801,
+          "h": 94,
+          "right": 873,
+          "bottom": 1544
+        },
+        "steps": {
+          "x": 72,
+          "y": 1566,
+          "w": 801,
+          "h": 44,
+          "right": 873,
+          "bottom": 1610
+        },
+        "art": {
+          "x": 592,
+          "y": 604,
+          "w": 452,
+          "h": 803,
+          "right": 1044,
+          "bottom": 1407
+        },
+        "artImg": {
+          "x": 592,
+          "y": 604,
+          "w": 452,
+          "h": 803,
+          "right": 1044,
+          "bottom": 1407
+        },
+        "foot": {
+          "x": 72,
+          "y": 1823,
+          "w": 597,
+          "h": 35,
+          "right": 669,
+          "bottom": 1858
+        }
+      },
+      "fonts": {
+        "name": "50px",
+        "kicker": "35px",
+        "title": "92px",
+        "sub": "44px",
+        "cta": "50px",
+        "steps": "34px",
+        "foot": "28px"
+      },
+      "art": {
+        "hRatio": 41.82,
+        "areaRatio": 17.5,
+        "imgNatural": [
+          1052,
+          1869
+        ]
+      },
+      "text": "Live Subscriber 开源 MIT 关注越来越多，想看的别被时间线淹没。 直播回放， 也能总结成图文日报。 昨晚的直播，今天看总结；普通投稿也能读。 DSH 添加插件： live-subscriber 插件 → 添加插件 → 输入包名 → 安装并启用 GitHub: Rndlab/live-subscriber · 开源 MIT",
+      "issues": [],
+      "imgOk": true
+    }
+  ],
+  "ok": true
+}

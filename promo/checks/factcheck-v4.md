@@ -1,0 +1,199 @@
+# factcheck-v4 PASS
+
+- generated: 2026-12-19T06:12:36.193Z
+- mode: v4 S7 = real install recording
+- authored overlay copy chars: film 1047 / cover 195
+- forbidden overlay hits: 0
+- forbidden doc hits (relation words / old CTA / 免费): 0
+- required: 109/109 ok (must 75)
+- absent-in-overlay checks: 74/74
+- cover layout audit ok: true
+
+## Required copy
+- [x] (film) B 站关注越来越多，
+- [x] (film) 时间线越刷越长。
+- [x] (film) 真正关心的，
+- [x] (film) 反而被淹没了。
+- [x] (film) 刷了半天，想看的直播回放却没刷到。
+- [x] (film) B 站关注越来越多，时间线越刷越长。
+- [x] (film) 真正关心的，反而被淹没了。
+- [x] (film) Live Subscriber
+- [x] (film) 直播回放，
+- [x] (film) 也能总结成图文日报。
+- [x] (film) 昨晚的直播，今天看总结。
+- [x] (film) 把昨晚的直播，整理成图文总结。
+- [x] (film) 01 · 直播回放
+- [x] (film) 昨晚的直播回放，
+- [x] (film) 今天读图文总结。
+- [x] (film) 乃琳Queen · 直播回放
+- [x] (film) 274 字摘要 · 5 个要点 · 3 个时间点
+- [x] (film) 直播回放 · 点开总结
+- [x] (film) 直播回放，也有摘要和要点。
+- [x] (film) 274 字摘要，先看昨晚播了什么。
+- [x] (film) 02 · 直播回放
+- [x] (film) 要点和亮点，
+- [x] (film) 一眼找到重点。
+- [x] (film) 5 个要点 · 3 个亮点，都带时间点
+- [x] (film) 要点 + 亮点时间点
+- [x] (film) 直播回放的要点，一条条列好了。
+- [x] (film) 亮点标了时间点，回去直接看。
+- [x] (film) 03 · 另一场直播回放
+- [x] (film) 另一场直播回放，
+- [x] (film) 也有摘要和亮点。
+- [x] (film) 灰泽满Hazel · 直播回放
+- [x] (film) 216 字摘要 · 5 个要点 · 3 个时间点
+- [x] (film) 灰泽满的直播回放，也整理好了。
+- [x] (film) 216 字摘要，一场直播讲了什么。
+- [x] (film) 要点、亮点时间点，都列好了。
+- [x] (film) 04 · 普通投稿
+- [x] (film) 普通投稿，
+- [x] (film) 也能读图文总结。
+- [x] (film) 乃琳Queen · 普通投稿
+- [x] (film) 221 字摘要 · 5 个要点 · 3 个时间点
+- [x] (film) 投稿 · 摘要
+- [x] (film) 投稿 · 要点 + 亮点时间点
+- [x] (film) 普通投稿，也能总结成图文日报。
+- [x] (film) 摘要、要点，一眼看清。
+- [x] (film) 昨晚的直播，
+- [x] (film) 帮你总结好了。
+- [x] (film) 开源 · MIT
+- [x] (film) GitHub: Rndlab/live-subscriber
+- [x] (film) 把昨晚的直播，装进你的日报。
+- [x] (film) 打开 DSH，在「插件」里添加 live-subscriber。
+- [x] (film) 05 · 装进 DeepSeek Harness
+- [x] (film) 在 DSH 里，
+- [x] (film) 添加
+- [x] (film) 这个插件。
+- [x] (film) live-subscriber
+- [x] (film) 左侧「插件」→ 页头「添加插件」
+- [x] (film) 在「插件」页，点「添加插件」。
+- [x] (film) 输入 live-subscriber，点「安装」。
+- [x] (film) 正在安装，稍等一下。
+- [x] (film) 装好了，点「立即启用」。
+- [x] (film) 装好了，底部出现 Live Subscriber。
+- [x] (film) S7 为真实安装流程录屏（kind=real，4 段真机剪辑：add_btn/add_input/add_inst/add_done + add_badge）
+- [x] (film) S7 真实弹窗三态均带自遮罩（警告框/英文简介+版本行）
+- [x] (cover) Live Subscriber
+- [x] (cover) 开源 MIT
+- [x] (cover) 关注越来越多，想看的别被时间线淹没。
+- [x] (cover) 直播回放，
+- [x] (cover) 也能总结成图文日报。
+- [x] (cover) 昨晚的直播，今天看总结；普通投稿也能读。
+- [x] (cover) DSH 添加插件：
+- [x] (cover) live-subscriber
+- [x] (cover) 添加插件
+- [x] (cover) 输入包名
+- [x] (cover) 安装并启用
+- [x] (cover) GitHub: Rndlab/live-subscriber
+- [x] (docs, info) 16:9
+- [x] (docs, info) 直播回放
+- [x] (docs, info) 乃琳Queen
+- [x] (docs, info) 灰泽满Hazel
+- [x] (docs, info) 274
+- [x] (docs, info) 216
+- [x] (docs, info) 221
+- [x] (docs, info) 00:44
+- [x] (docs, info) 01:08
+- [x] (docs, info) 01:49
+- [x] (docs, info) 09:48
+- [x] (docs, info) 1:47:28
+- [x] (docs, info) 1:58:29
+- [x] (docs, info) 08:49
+- [x] (docs, info) 1:46:53
+- [x] (docs, info) 1:53:10
+- [x] (docs, info) 自遮罩
+- [x] (docs, info) 遮
+- [x] (docs, info) 脉冲
+- [x] (docs, info) drawMouse
+- [x] (docs, info) 没有系统光标
+- [x] (docs, info) v3
+- [x] (docs, info) 4b
+- [x] (docs, info) 历史
+- [x] (docs, info) B 站关注越来越多
+- [x] (docs, info) 41.9
+- [x] (docs, info) 1257
+- [x] (docs, info) 添加插件
+- [x] (docs, info) 立即启用
+- [x] (docs, info) 已安装
+- [x] (docs, info) 警告框
+- [x] (docs, info) 英文简介
+- [x] (docs, info) 版本行
+- [x] (docs, info) 真实录屏
+
+## Absent from overlay copy
+- [x] (film) 不应出现：0.3.8
+- [x] (cover) 不应出现：0.3.8
+- [x] (film) 不应出现：demo
+- [x] (cover) 不应出现：demo
+- [x] (film) 不应出现：尚未发布
+- [x] (cover) 不应出现：尚未发布
+- [x] (film) 不应出现：手动安装
+- [x] (cover) 不应出现：手动安装
+- [x] (film) 不应出现：把 Live Subscriber，
+- [x] (cover) 不应出现：把 Live Subscriber，
+- [x] (film) 不应出现：装进你的 DeepSeek Harness。
+- [x] (cover) 不应出现：装进你的 DeepSeek Harness。
+- [x] (film) 不应出现：完成页点
+- [x] (cover) 不应出现：完成页点
+- [x] (film) 不应出现：原视频
+- [x] (cover) 不应出现：原视频
+- [x] (film) 不应出现：模型
+- [x] (cover) 不应出现：模型
+- [x] (film) 不应出现：字幕来源
+- [x] (cover) 不应出现：字幕来源
+- [x] (film) 不应出现：ASR
+- [x] (cover) 不应出现：ASR
+- [x] (film) 不应出现：Cookie
+- [x] (cover) 不应出现：Cookie
+- [x] (film) 不应出现：自动
+- [x] (cover) 不应出现：自动
+- [x] (film) 不应出现：实时
+- [x] (cover) 不应出现：实时
+- [x] (film) 不应出现：一键
+- [x] (cover) 不应出现：一键
+- [x] (film) 不应出现：npm
+- [x] (cover) 不应出现：npm
+- [x] (film) 不应出现：免费
+- [x] (cover) 不应出现：免费
+- [x] (film) 不应出现：官方
+- [x] (cover) 不应出现：官方
+- [x] (film) 不应出现：联名
+- [x] (cover) 不应出现：联名
+- [x] (film) 不应出现：代言
+- [x] (cover) 不应出现：代言
+- [x] (film) 不应出现：授权
+- [x] (cover) 不应出现：授权
+- [x] (film) 不应出现：非官方
+- [x] (cover) 不应出现：非官方
+- [x] (film) 不应出现：非联名
+- [x] (cover) 不应出现：非联名
+- [x] (film) 不应出现：导出
+- [x] (cover) 不应出现：导出
+- [x] (film) 不应出现：Markdown
+- [x] (cover) 不应出现：Markdown
+- [x] (film) 不应出现：下载
+- [x] (cover) 不应出现：下载
+- [x] (film) 不应出现：演示数据
+- [x] (cover) 不应出现：演示数据
+- [x] (film) 不应出现：界面示意
+- [x] (cover) 不应出现：界面示意
+- [x] (film) 不应出现：非实际录屏
+- [x] (cover) 不应出现：非实际录屏
+- [x] (film) 不应出现：每场直播
+- [x] (cover) 不应出现：每场直播
+- [x] (film) 不应出现：所有直播
+- [x] (cover) 不应出现：所有直播
+- [x] (film) 不应出现：逐字稿
+- [x] (cover) 不应出现：逐字稿
+- [x] (film) 不应出现：逐字摘要
+- [x] (cover) 不应出现：逐字摘要
+- [x] (film) 不应出现：提醒
+- [x] (cover) 不应出现：提醒
+- [x] (film) 不应出现：用户提供
+- [x] (cover) 不应出现：用户提供
+- [x] (film) 不应出现：仅作装饰
+- [x] (cover) 不应出现：仅作装饰
+- [x] (film) 不应出现：原创通用鱼
+- [x] (cover) 不应出现：原创通用鱼
+
+> 说明：v4 起旧声明/关系词/旧 npm CTA/「免费」全部改为禁用词（0 命中、无否定白名单）；旧 v3 必现词不再要求。真实录屏像素不在此扫描范围，遮盖与残留见 README §5 与 checks/v4-acceptance.md。

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-fmt="16x9">
+<head>
+<meta charset="utf-8">
+<title>Live Subscriber v4 cover</title>
+<link rel="stylesheet" href="cover.css">
+<script>
+  (function () {
+    var m = /[?&]fmt=(9x16|16x9)/.exec(location.search);
+    if (m) document.documentElement.setAttribute('data-fmt', m[1]);
+  })();
+</script>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="deco-arc"></div>
+  <span class="spark" style="left:1290px;top:150px;width:8px;height:8px"></span>
+  <span class="spark" style="left:1396px;top:864px;width:6px;height:6px;opacity:.6"></span>
+  <span class="spark" style="left:688px;top:924px;width:5px;height:5px;opacity:.5"></span>
+
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 84 84"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M29.5 25 L39 14.5"/><path d="M54.5 25 L45 14.5"/>
+        <rect x="17.5" y="26.5" width="49" height="36" rx="9.5"/>
+        <path d="M42 36.2c-4.4 0-7.2 3.3-7.2 7.5 0 3.1 1.5 4.9 3.3 6.1h7.8c1.8-1.2 3.3-3 3.3-6.1 0-4.2-2.8-7.5-7.2-7.5z" fill="#fff" stroke="none"/>
+        <path d="M38.6 52.6 h6.8" stroke-width="3.8"/>
+      </g></svg>
+    </div>
+    <div class="name">Live Subscriber</div>
+    <div class="tag">开源 MIT</div>
+  </div>
+
+  <div class="copy">
+    <div class="kicker"><i></i>关注越来越多，想看的别被时间线淹没。</div>
+    <h1 class="title">
+      <span class="line">直播回放，</span>
+      <span class="line"><span class="grad">也能总结成图文日报。</span></span>
+    </h1>
+    <div class="sub">昨晚的直播，今天看总结；普通投稿也能读。</div>
+  </div>
+
+  <div class="art-wrap">
+    <div class="glow-art"></div>
+    <img src="dafeiyu-art.png" alt="装饰立绘">
+  </div>
+
+  <div class="action">
+    <div class="cta"><span class="lead">DSH 添加插件：</span><em>live-subscriber</em></div>
+    <div class="steps">插件 <span class="arr">→</span> 添加插件 <span class="arr">→</span> 输入包名 <span class="arr">→</span> 安装并启用</div>
+  </div>
+
+  <div class="foot"><span class="gh">GitHub: Rndlab/live-subscriber</span><span class="sep">·</span><span>开源 MIT</span></div>
+</div>
+</body>
+</html>

@@ -39,21 +39,22 @@
 
 ## 安装
 
-已发布到 npm 公共注册表：`live-subscriber@0.3.8-demo`（MIT）。可直接从 npm 安装：
+已发布到 npm 公共注册表：`live-subscriber@0.3.8-demo`（MIT）。推荐直接在 DeepSeek Harness 中通过官方「添加插件」流程安装：
 
-```powershell
-npm install live-subscriber
-```
+1. 打开 DeepSeek Harness，在左侧栏选择「插件」。
+2. 点击页头的「添加插件」按钮（也可以从按钮旁的箭头菜单选择「安装第三方插件」）。
+3. 在安装对话框输入包名 `live-subscriber`（也可以写 `live-subscriber@0.3.8-demo`），按 Enter 或点击「安装」。
+4. 等待 Host 解析并安装完成；完成页会显示实际安装的版本，点击「立即启用」。
 
-也可以获取本仓库源码后安装运行期依赖（只安装 `qrcode`，用于生成登录二维码）：
+插件会从 DSH 配置的 npm 安装源获取（npm 官方源或中国大陆镜像源）；如果所在网络无法访问默认源，可在对话框的「安装源」处切换。安装并启用后，插件会出现在「插件」页，消息输入区下方会出现 `Live Subscriber` 胶囊。
+
+开发时也可以从本地源码目录安装：先在本仓库安装运行期依赖（只安装 `qrcode`，用于生成登录二维码）：
 
 ```powershell
 npm install --omit=dev
 ```
 
-然后在 DeepSeek Harness 的插件管理器中安装/启用 `live-subscriber`（可使用 npm 包名，或从本地源码目录安装——DSH 会将该目录链接进当前 profile）。若修改代码后插件没有生效，在插件管理器里重新启用一次；Web Client 开发时支持热更新。
-
-当前开发机的源码路径是 `D:\project\live-subscriber`，其他机器请使用自己的路径。
+然后在「插件」→「添加插件」中输入本仓库的绝对路径（当前开发机为 `D:\project\live-subscriber`，其他机器请使用自己的路径），安装后点击「立即启用」；DSH 会将该目录链接进当前 profile。若修改代码后插件没有生效，在插件管理器里重新启用一次；Web Client 开发时支持热更新。
 
 安装后：
 
