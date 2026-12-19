@@ -402,6 +402,7 @@
 - 修改 `promo/src/v4/cover-v4.html`、`cover.css`、`scripts/cover-v4.mjs`、`scripts/factcheck-v4.mjs` 并重渲染（`cd promo; node scripts/cover-v4.mjs` → exit 0）。当前值：`cover.png` **636,864 B · `9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B`**（17:00:16）；`cover-9x16.png` **728,155 B · `11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236`**（17:00:17）。旧 `43B1E028…9AFA`（689,257 B）/ `F56C1846…E585`（784,141 B）仅历史。
 - 验证：`cover-v4-layout.json` ok=true（16:9 art 59.26%/11.11%，fonts 54/122/46/60；9:16 41.82%/17.5%，fonts 50/92/44/52；issues 0）；Lead read_image 目检两版通过；`factcheck-v4` 重跑 ok=true / req 116/116 / absent 74/74 / failed 0 / coverAuditOk=true；`verify/v4/final-16x9/report.*` 重跑 overall_ok=true / 103 帧。成片未重渲染，仍为 v4.1 `17,131,511 B / 75D6E6B1…8643 / 44.300 s / 1329 帧`。
 - 范围：仅 `promo/**` 封面相关源码/脚本/成品/审计与文档；未改产品代码、未重发 npm、未动 GitHub Release；B 站投稿/封面替换待用户确认，未执行。
+- 提交：`12884a4a96f72eb08eac2d409e193d724b531b82`（`chore: simplify promo covers and sync acceptance docs`，25 files，已推送 `origin/main`）；SHA 回填见随后的纯文档提交。
 
 ## 13. 1.0.0 正式版发布记录（2026-12-19 15:38–16:00）
 

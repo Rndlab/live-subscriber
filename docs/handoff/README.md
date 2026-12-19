@@ -123,7 +123,7 @@
 - 用户 m05433「封面文字信息太多了 精简一下」→ 两版封面压缩为 4 组/5 行，删去 kicker、四步安装说明、页脚；新文案：品牌 `Live Subscriber` + `开源 MIT`；主标题两行「关注 UP 主的更新，／读成图文日报。」；副文案「直播回放、投稿、动态都能读。」；CTA「DSH 添加插件：live-subscriber」；立绘完整置右。详见 [`2026-12-19-v4-promo-addendum.md`](2026-12-19-v4-promo-addendum.md) §9。
 - 新文件/哈希：`promo/final/cover.png` **636,864 B · `9343F7CC…408B`**（1920×1080，17:00:16）；`promo/final/cover-9x16.png` **728,155 B · `11BAC3EB…E236`**（1080×1920，17:00:17）；旧 `43B1E028…9AFA`（689,257 B）/ `F56C1846…E585`（784,141 B）仅历史。
 - 审计：`checks/cover-v4-layout.json` ok=true / issues 0（16:9 art 59.26%/11.11%；9:16 41.82%/17.5%）；Lead read_image 目检通过；`factcheck-v4` req 116/116、absent 74/74、failed 0、overlay/doc forbidden 0、coverAuditOk=true；`verify` 103/103、overall_ok=true。成片未重渲染，仍为 v4.1 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧。
-- 提交与状态：见 `git log -1` / `git ls-remote origin refs/heads/main`（封面精简随本轮文档提交推送；未重发 npm、未改 1.0.0 包；B 站投稿/封面替换待用户确认，未执行）。
+- 提交与状态：`12884a4a96f72eb08eac2d409e193d724b531b82`（`chore: simplify promo covers and sync acceptance docs`，25 files；已推送 `origin/main`；本行 SHA 回填以随后纯文档提交记录）；未重发 npm、未改 1.0.0 包；B 站投稿/封面替换待用户确认，未执行。
 
 ---
 

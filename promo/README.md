@@ -174,6 +174,7 @@
 - 当前文件：`final/cover.png` 1920×1080，**636,864 B**，`9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B`（17:00:16）；`final/cover-9x16.png` 1080×1920，**728,155 B**，`11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236`（17:00:17）。
 - 成片未受封面改动影响：仍为 v4.1 `17,131,511 B / 75D6E6B1…8643 / 44.300 s / 1329 帧`；`verify/v4/final-16x9/report.*` 已按新封面重跑（103/103，overall_ok=true）。
 - 历史：v4/v4.1 旧封面 `43B1E028…9AFA`（689,257 B `cover.png`）/ `F56C1846…E585`（784,141 B `cover-9x16.png`）已被取代，仅历史。
+- 提交：交付提交 `12884a4a96f72eb08eac2d409e193d724b531b82`（`chore: simplify promo covers and sync acceptance docs`，已推送 `origin/main`）。
 
 ## 8. 重建（工具链）
 环境：Node `D:\project\.tools\node-v22.20.0-win-x64`；ffmpeg/ffprobe 在 `promo/.tools/bin/`；Chrome `C:/Program Files/Google/Chrome/Application/chrome.exe`；puppeteer-core 在 `promo/.tools/node_modules/`；Python（Pillow/NumPy）用 DSH runtime。
