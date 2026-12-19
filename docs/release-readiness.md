@@ -1,4 +1,4 @@
-# Live Subscriber 发布就绪审计（0.3.8-demo）
+# Live Subscriber 发布就绪审计（0.3.8-demo → 1.0.0 正式版）
 
 - 审计日期：2026-12-18
 - 审计基线：`main` 分支 `cc8c454`（工作树含本报告所述修改，尚未提交；最新核对时 `HEAD` 仍为 `cc8c454`）〔历史记录；2026-12-18 18:08 的检查点已提交并推送为 `369e37a`，新一轮复验见 §9〕
@@ -12,6 +12,8 @@
 > **发布后状态（lead，2026-12-19 11:50）**：本文 §1–§10 的「NO-GO / private: true / 未 npm publish / 未 push」均为发布前的历史结论。2026-12-19 用户授权后，GitHub 已推送（`origin/main` 快进到 `9b3182c`），**`live-subscriber@0.3.8-demo` 已发布到 npm 公共 registry 且 `latest` 指向它**，npm 账号已启用 passkey 2FA、一次性发布 token 已撤销；详见文末新增的 **§11 发布记录** 与 [发布补记](handoff/2026-12-19-publication-addendum.md)。仍未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑；这些仍是开放项。
 
 > **v4 追加状态（lead，2026-12-19 14:15）**：按用户 13:35 的 5 点反馈重制的 **v4 成片/两版封面已交付**（`promo/final/live-subscriber-promo-16x9-1080p.mp4`，16,215,154 B，SHA-256 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B`，41.900 s，1257 帧），并已通过 **DSH 真实「插件 → 添加插件」流程**安装 `live-subscriber@0.3.8-demo`（当前 desktop profile 为 registry 包，不再是工作树 link）；根 `README.md` 安装段已改为 DSH 添加插件流程。**npm registry 上的 `0.3.8-demo` 未重新发布**（包内 README 仍为发布前版本；本次只更新 GitHub 仓库）。详见文末新增的 **§12 v4 交付与官方添加流程验证** 与 [v4 补记](handoff/2026-12-19-v4-promo-addendum.md)；§11 中 v3 成片/link 安装/85 kB 等为 11:50 时点记录。
+
+> **1.0.0 正式版状态（lead，2026-12-19 16:00）**：用户 m04901 要求的 npm/GitHub 更新已完成。`live-subscriber@1.0.0` 已发布到 npm（`latest`，`2026-12-19T07:46:36.707Z`，13 files / 88,022 B / shasum `2c57271b…`），`main` 已推送 **`e565e69`**（`chore: release live-subscriber 1.0.0`），annotated tag **`v1.0.0`** 与 GitHub Release [`live-subscriber 1.0.0`](https://github.com/Rndlab/live-subscriber/releases/tag/v1.0.0)（Latest）已创建；临时发布 token 已撤销。Node 22.23.5 下 `npm test` 76/76、`check:package` 通过；干净安装与 DSH 内「更新到 1.0.0」均通过，5 订阅/12 视频/23 动态/4 日报数据完好。**仍为 NO-GO 的事项仅限未做的 CI/e2e/9:16 等，不涉及本次 1.0.0 版本发布**；详见 **§13** 与 [1.0.0 发布补记](handoff/2026-12-19-v1.0.0-release-addendum.md)。§11–§12 中 npm 仍为 0.3.8-demo、无 tag/Release、DSH 安装 0.3.8-demo 等均为当时记录。
 
 ## 1. 结论
 
@@ -393,3 +395,16 @@
 - **工具自检与增长复核**：`promo/verify/v4/final-16x9/report.json` → `overall_ok=true`（103 帧 + contact-sheet-1..7 + `recheck-v41-0-10s.jpg` 目检）；`promo/checks/factcheck-v4.json` → `ok=true, failed=0, overlayForbidden=0, docForbidden=0, required 120/120, absentInOverlay 74/74, coverAuditOk=true`；`checks/cover-v4-layout.json` 未变（ok）。growth-ops 首两屏预览预审通过并完成 7 份 `docs/growth/**`（含 `video-brief-v4.md`）终稿回执；公开候选/成片旧声明、官方/联名/npm/免费/demo/0.3.8-demo/导出等禁词 0 命中。
 - **返工历史（仅历史，不交付）**：draft-2 39.0 s `8FE63FD4…`（纯排版 S7 字卡）→ `promo/archive/v4-draft/`；41.9 s 首渲染 `EA54318E…`（旧 S7 DOM 残留）作废；修正为 v4 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B`（16,215,154 B / 41.900 s / 1257 帧）并交付至 15:19，随后被 v4.1 取代；v4.1 在 S1/S2 加说明并整体顺延 2.4 s，重渲染为 `75D6E6B1…`。
 - **提交与状态**：v4.1 交付提交 **`ad0e64f1c36578d26609cb5a8a32266c0cf41ed7`**（`chore: ship v4.1 promo with plugin intro in first two scenes`，父 `1714722`，211 files changed, +1217/−512）于 2026-12-19 15:26 提交、15:27 推送 `origin/main`（`1714722..ad0e64f`）；本文件/README/release 的 SHA 回填为随后的纯文档提交，`origin/main` 以 `git ls-remote` 为准。仅改 `docs/**`、`promo/**`，未改产品代码。Lead 复验（15:25–15:26）：`npm test` 76/76 pass（~16.1 s）、`npm run check:package` 通过（13 files, 86 kB tarball, `live-subscriber-0.3.8-demo.tgz`, 0.3.8-demo, publishable/private not set）、`git diff --check` exit 0。npm 未重发、仍为 11:46 的 `0.3.8-demo`。仍未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 成片、增长对外发布/渠道授权、素材外发（`promo/recordings/v4/` 本地保留）。D3、D4、D5（含 9:16）、D6 待用户决定。
+
+## 13. 1.0.0 正式版发布记录（2026-12-19 15:38–16:00）
+
+> 详细事实、验证输出与凭据处置见 [1.0.0 发布补记](handoff/2026-12-19-v1.0.0-release-addendum.md)；本节只记对发布就绪审计的更新。
+
+- **发布提交 C1**：`e565e69df67a01634f0790b9a66421ce6bc1381b` `chore: release live-subscriber 1.0.0`（父 `a26035d`，5 files +17/−16）：`package.json`/`package-lock.json` 版本 `1.0.0`；`README.md` 发布状态/安装 1.0.0/已知限制/Release 已完成；`test/manifest.test.mjs` 与 `test/e2e/01-install-manifest.test.mjs` 更新版本与 `private` 非 true 断言。产品代码（`client.js`、`index.js`、`lib/**`、`scripts/check-package.mjs`）未改。
+- **本地验证（Node 22.23.5 / npm 10.9.9，发布前）**：`npm test` **76 pass / 0 fail / 0 skipped**（5 文件，~2.1 s，exit 0）；`npm run check:package` 通过：**13 files, 86 kB tarball (`live-subscriber-1.0.0.tgz`), version 1.0.0, publishable (private not set)**；`npm pack --dry-run --json`：size **88,022 B**、unpackedSize **304,077 B**、13 entries；`git diff --check` exit 0。注：系统 `node` 为 v20.10.0，不满足 engines；最终验证使用本机 Node v22.23.5。
+- **npm**：`live-subscriber@1.0.0` 已发布（public，MIT，`latest`；`2026-12-19T07:46:36.707Z`；tarball `https://registry.npmjs.org/live-subscriber/-/live-subscriber-1.0.0.tgz`；shasum `2c57271b87f1df4ab591c2b267e97b7a134b191a`；integrity `sha512-Uy3ZWNWehOSyFbp3Ny2DeL5EaQz6bdixpNqd3IDIvOjBprWxMiwiTPZN08no3u8chzoHSWHd+dhzxxoLjP0uwg==`；gitHead `e565e69…`；13 files）。0.3.8-demo 保留为历史版本；0.0.0-stage 为首次发布占位。发布用一次性 granular token（all packages、read+write、bypass 2FA、7 天）在 Edge 中创建，发布后立即删除（页面 `deleted 1 token`），仓库外临时文件已删；账号 2FA 保持开启。
+- **GitHub**：`origin/main` = `e565e69`；tag `v1.0.0`（annotated tag 对象 `252740f3…`）已推送；Release `live-subscriber 1.0.0` 标记 Latest、published `2026-12-19T07:47:37Z`、正文含功能/安装/环境/说明，仅 GitHub 自动源码归档 2 个，无自定义二进制附件。
+- **干净安装**：仓库外新目录执行 `npm install live-subscriber@1.0.0 --no-audit --no-fund` → `added 30 packages in 6s`；`version=1.0.0`、`private` 未设置、MIT、13 files 与 pack 清单一致。
+- **DSH 安装/卸载实测**：卸载当前 1.0.0 之前的 registry 版 0.3.8-demo 后，插件/依赖/徽标/工具与 skill 均移除，state 数据保留；在 `添加插件` 中用 **npm 官方源 (registry.npmjs.org)**、输入 `live-subscriber` 可安装并启用（约 11 s）。latest 变为 1.0.0 后，插件详情「重新检查」显示「可更新到 1.0.0」，点击更新完成：`已更新到 1.0.0 / 新版本已经开始运行`，当前版本与依赖均为 **1.0.0**；数据（账号爪哇莫斯 UID 1223185756、5 订阅、12 视频、23 动态、4 日报、通知开）完好。
+- **标题/简介/tag 调研（用户 m04937，task-21）**：growth-ops 交付 [`docs/growth/title-desc-tags-research.md`](growth/title-desc-tags-research.md)（407 行；11 个公开 B 站视频 + 1 个同 season 标题快照；12 条主排序标题 + 4 套简介 + 3 组 tag；候选洁净区禁词 0；未核实项 §8 标注）。仅为调研文档，未对外发布、未改 copy-pack。
+- **仍未做**：CI 启用/首跑（无 `.github/workflows/ci.yml`，e2e job 停用）、e2e 重跑、9:16 成片、增长渠道外部发布、GitHub Release 自定义附件；D3–D6 待用户决定。上述不影响 1.0.0 正式版已发布这一事实。
