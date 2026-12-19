@@ -17,7 +17,7 @@ test('manifest: 包元数据、导出入口与随包文件可被 DSH 安装加�
   assert.equal(pkg.name, 'live-subscriber');
   assert.equal(pkg.type, 'module');
   assert.match(pkg.version, /^\d+\.\d+\.\d+(-[a-z0-9.]+)?$/);
-  assert.equal(pkg.private, true, 'demo 包应保持 private，避免误发布');
+  assert.notEqual(pkg.private, true, '正式发布包不应标记 private，避免阻塞发布');
   assert.equal(pkg.exports['.'], './index.js');
   assert.equal(pkg.exports['./client'], './client.js');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');

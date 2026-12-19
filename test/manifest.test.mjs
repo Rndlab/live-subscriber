@@ -28,9 +28,10 @@ function publishedFiles(entry) {
   return out;
 }
 
-test('manifest describes the Live Subscriber demo bundle', () => {
+test('manifest describes the Live Subscriber 1.0.0 release bundle', () => {
   assert.equal(pkg.name, 'live-subscriber');
-  assert.equal(pkg.version, '0.3.8-demo');
+  assert.equal(pkg.version, '1.0.0');
+  assert.notEqual(pkg.private, true);
   assert.match(pkg.description, /Bilibili/i);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');
@@ -89,7 +90,7 @@ test('every published asset exists and is covered by files', () => {
   assert.deepEqual(readdirSync(path.join(root, 'locale')).sort(), ['en.json', 'zh.json']);
 });
 
-test('locale resources describe the demo and stay bilingual', () => {
+test('locale resources describe the release and stay bilingual', () => {
   const en = JSON.parse(read('locale/en.json'));
   const zh = JSON.parse(read('locale/zh.json'));
   for (const [locale, resource] of [['en', en], ['zh', zh]]) {
