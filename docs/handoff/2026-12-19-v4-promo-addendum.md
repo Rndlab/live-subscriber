@@ -61,7 +61,7 @@
 - **npm registry 上的 `0.3.8-demo` 未重新发布**：11:46 发布的 tarball（87.5 kB、shasum `d07af06b…`、`gitHead 9b3182c`、13 files）保持不变；其包内 README 仍是发布前版本（安装段为旧 npm 说明）。本次 README 更新只进入 GitHub 仓库；如要让 npm 包页同步，需要下一次版本发布（同版本不可覆盖）。
 - `promo/recordings/`、`promo/out/`、`promo/.tools/` 仍被 `.gitignore` 忽略；`promo/recordings/v4/raw/` 含私有侧栏/真实信息，仅本机内部保存，不外发、不提交；交付 clips/stills/shot-list 位于被忽略的 `promo/recordings/v4/`（本机证据）。
 - 旧 v3 交付（14,779,952 B、`D8B90F73…`、49.6 s、旧封面）与 draft-2（8FE6…）均已被取代；Git 历史中仍有旧提交记录。`promo/archive/v3/` 保留旧文档/验证/旧 4b 历史，供追溯。
-- **提交与推送**：v4 交付提交为 `42cccfc85bf5f9a9fdc3d30ca5a48a8dc5301570`（`feat: ship v4 live-replay promo and DSH add-plugin flow`，父 `55167b3`，478 files changed, +5846/−287），已进入 `main` 并推送到 `origin/main`；2026-12-19 14:18 以 `git ls-remote origin refs/heads/main` 核对为同一 SHA，后续文档回填提交 `171472293679b5f13b5f27d78d8a382aed9b5474`。首次推送遇 GitHub HTTP 408 / 连接重置，重试成功。**v4.1 交付以独立提交记录（见 `git log` 与 release-readiness §12）**；v4 交付提交始终是 `42cccfc…`。
+- **提交与推送**：v4 交付提交为 `42cccfc85bf5f9a9fdc3d30ca5a48a8dc5301570`（`feat: ship v4 live-replay promo and DSH add-plugin flow`，父 `55167b3`，478 files changed, +5846/−287），已进入 `main` 并推送到 `origin/main`；2026-12-19 14:18 以 `git ls-remote origin refs/heads/main` 核对为同一 SHA，后续文档回填提交 `171472293679b5f13b5f27d78d8a382aed9b5474`。首次推送遇 GitHub HTTP 408 / 连接重置，重试成功。**v4.1 交付提交为 `ad0e64f1c36578d26609cb5a8a32266c0cf41ed7`**（`chore: ship v4.1 promo with plugin intro in first two scenes`，父 `1714722`，211 files changed, +1217/−512），2026-12-19 15:26 提交、15:27 推送 `origin/main`（`1714722..ad0e64f`）；本文件/README/release-readiness 的 SHA 回填为随后的纯文档提交（HEAD 以 `git log -1` / `git ls-remote` 为准）。v4 交付提交始终是 `42cccfc…`。
 
 ## 7. 仍未做 / 开放项
 
