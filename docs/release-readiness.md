@@ -369,5 +369,6 @@
 
 - 本地（Node v22.20.0 / npm 10.9.3，v4 README 更新后）：`npm test` **76 pass / 0 fail / 0 skipped**；`npm run check:package` 通过：**13 files, 86 kB tarball (`npm pack --dry-run --json`: 87,818 B / unpacked 303,630 B / 13 entries), `live-subscriber-0.3.8-demo.tgz`, `0.3.8-demo`, publishable (private not set)**；`git diff --check` 干净。
 - **npm 未重发**：registry 上的 `0.3.8-demo` 仍为 11:46 发布物（87.5 kB、shasum `d07af06b…`、`gitHead 9b3182c`、13 files），其包内 README 仍是发布前安装说明；本次 README 更新只进入 GitHub。若要让 npm 包页同步，需要下一次版本发布（同版本不可覆盖）；未改 dist-tag。
+- **Git 提交与推送**：v4 交付提交 `42cccfc85bf5f9a9fdc3d30ca5a48a8dc5301570`（`feat: ship v4 live-replay promo and DSH add-plugin flow`，父 `55167b3`，478 files changed, +5846/−287）已推送 `origin/main`；`git ls-remote origin refs/heads/main` 核对为同一 SHA（2026-12-19 14:18）。首次推送遇 GitHub HTTP 408 / 连接重置，重试成功。`promo/recordings/`、`promo/out/`、`promo/.tools/` 被忽略，未提交。
 - 本轮提交仅包含 README/docs/promo 与证据归档，**未改产品代码**（`client.js`、`lib/**`、`index.js`、`package.json`、`scripts/check-package.mjs` 与上一提交一致）。
 - 仍未做/开放项：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 v4 成片、增长文档 A1–A14 的对外发布/渠道授权、素材外发（`promo/recordings/v4/` 本地保留，raw 含私有侧栏/真实信息，不提交不外发）；D3、D4、D5（含 9:16）、D6 仍待用户决定。

@@ -1,7 +1,7 @@
 # Live Subscriber 团队交接索引（2026-12-19 最新 · 登录引导 + v4 直播回放宣传片 + DSH 添加插件流程）
 
 > 生成时间：2026-12-19 00:47（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
-> **当前状态（2026-12-19 14:15 更新）：第二轮用户需求已完成并交付；未登录引导已实现并装机联调；按用户 13:35 的 5 点反馈重制的 v4 16:9 宣传片（41.9 s，直播回放主场景 + DSH 添加插件真机流程）与两版封面已交付；DSH 添加插件流程已真实安装成功，当前 desktop profile 的 `live-subscriber` 来源为 npm registry `0.3.8-demo`（非 link），5 订阅/4 日报数据完好；根 README 安装段已改为 DSH 添加插件流程。GitHub 已推送 `origin/main`（v4 交付已提交并推送）；npm 已公开发布 [`live-subscriber@0.3.8-demo`](https://www.npmjs.com/package/live-subscriber)（dist-tag `latest`，`private` 已移除；v4 未重发 npm，包内 README 为发布前快照）；npm 账号已启用 passkey 2FA，临时发布 token 已撤销。仍然未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 v4 成片。** 详见 [v4 补记](2026-12-19-v4-promo-addendum.md)、[发布补记](2026-12-19-publication-addendum.md) 与 `docs/release-readiness.md` §11–§12。
+> **当前状态（2026-12-19 14:18 更新）：第二轮用户需求已完成并交付；未登录引导已实现并装机联调；按用户 13:35 的 5 点反馈重制的 v4 16:9 宣传片（41.9 s，直播回放主场景 + DSH 添加插件真机流程）与两版封面已交付；DSH 添加插件流程已真实安装成功，当前 desktop profile 的 `live-subscriber` 来源为 npm registry `0.3.8-demo`（非 link），5 订阅/4 日报数据完好；根 README 安装段已改为 DSH 添加插件流程。GitHub 已推送 `origin/main`：v4 交付提交 **`42cccfc`**（`feat: ship v4 live-replay promo and DSH add-plugin flow`），`git ls-remote` 已核对；npm 已公开发布 [`live-subscriber@0.3.8-demo`](https://www.npmjs.com/package/live-subscriber)（dist-tag `latest`，`private` 已移除；v4 未重发 npm，包内 README 为发布前快照）；npm 账号已启用 passkey 2FA，临时发布 token 已撤销。仍然未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 v4 成片。** 详见 [v4 补记](2026-12-19-v4-promo-addendum.md)、[发布补记](2026-12-19-publication-addendum.md) 与 `docs/release-readiness.md` §11–§12。
 
 ## 0. 先读这几份（权威顺序）
 
@@ -81,6 +81,7 @@
 
 - **基线**：`76804b5`（12-18 第二轮交接完成，父 `369e37a`）。**本轮主交付提交 C1**：`719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`）；**C2**：`9b3182cb110b76277231600c175e55f7c01a93cb`（`docs: record final handoff commit for 0.3.8-demo`，npm `gitHead`），两者均已推送到 `origin/main` 与 `origin/feature/login-guidance-promo-v3`。**C3** 为发布记录/`private` 移除/README 与交接补记提交（`chore: publish 0.3.8-demo to npm and record release`），在 C2 之后推送；最终 HEAD/远端以 `git log -1`、`git ls-remote origin` 为准。`promo/recordings`、`promo/out`、`promo/.tools` 仍被忽略。
 - **已推送（2026-12-19 11:15–11:20 / C3 随后）**：通过 Edge 已登录 GitHub 的 GCM OAuth 完成；旧 `origin/main=369e37a` 已快进至 `9b3182c`；新分支 `feature/login-guidance-promo-v3` 已推送 `719a4e3`。详见 [发布补记](2026-12-19-publication-addendum.md)。
+- **v4 交付提交（2026-12-19 14:16–14:18）**：`42cccfc85bf5f9a9fdc3d30ca5a48a8dc5301570`（`feat: ship v4 live-replay promo and DSH add-plugin flow`，父 `55167b3`，478 files changed, +5846/−287）已推送 `origin/main`；`git ls-remote origin refs/heads/main` 核对为同一 SHA。首次 push 遇 GitHub HTTP 408 / 连接重置，重试成功。v4 内容见 [v4 补记](2026-12-19-v4-promo-addendum.md)、`promo/README.md` 与 `docs/release-readiness.md` §12。
 - **忽略物（仅本机）**：`promo/recordings/`（含 v4 raw/clips/stills/logs，raw 含私有侧栏/真实信息）、`promo/out/`（中间产物/旧 4b 归档/lead 审片帧）、`promo/.tools/`（ffmpeg/ffprobe/node 工具）、`node_modules/`。`.gitignore` 已包含这些项。v4 提交包含 `promo/verify/v4/`、`promo/src/v4/`、`promo/scripts/*v4*`、两版新封面与 16:9 成片、`promo/README.md`、`promo/storyboard-v4.md`/`storyboard.md`、`promo/checks/`、`promo/archive/v3/`（旧证据归档）；`promo/recordings/v4/` 为本地证据不进 git。
 - **账号状态**：真实登录与数据在本机 `~/.dsh/live-subscriber/`；如后续演示/他人使用，勿把该目录或 raw/未遮素材提交或外发。B 站登录 Cookie 在 DSH 凭据库，不在仓库/业务数据。
 
