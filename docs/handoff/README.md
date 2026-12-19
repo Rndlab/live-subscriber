@@ -1,25 +1,25 @@
-# Live Subscriber 团队交接索引（2026-12-19 最新 · 1.0.0 正式版发布 + 登录引导 + v4.1 宣传片 + v4.2 精简封面 + DSH 添加插件流程）
+# Live Subscriber 团队交接索引（2026-12-19 最新 · 1.0.0 正式版发布 + 登录引导 + v4.1 宣传片 + v4.2 精简封面 + 中文字幕稿 + DSH 添加插件流程）
 
-> 生成时间：2026-12-19 00:47；最近更新：2026-12-19 17:05（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
-> **当前状态（2026-12-19 17:05 更新）：`live-subscriber@1.0.0` 正式版已发布。** 用户 m04901 要求的 npm/GitHub 更新已完成：npm [`live-subscriber@1.0.0`](https://www.npmjs.com/package/live-subscriber)（`latest`，发布 `2026-12-19T07:46:36.707Z`，13 files / 88,022 B / shasum `2c57271b…`）；`main` 已推送 `e565e69`（`chore: release live-subscriber 1.0.0`），annotated tag `v1.0.0` 与 GitHub Release [`live-subscriber 1.0.0`](https://github.com/Rndlab/live-subscriber/releases/tag/v1.0.0)（**Latest**，published `2026-12-19T07:47:37Z`）已创建；临时发布 token 已撤销并删除。Node 22.23.5 下 `npm test` **76/76**、`check:package` 通过（13 files / 86 kB / 1.0.0 / publishable）；干净安装 1.0.0 通过。DSH desktop profile 已由「添加插件」真机安装的 `0.3.8-demo` 经插件详情「更新到 1.0.0」升级为 **1.0.0**（5 订阅/12 视频/23 动态/4 日报数据完好）；用户 m04827 的卸载→npm 官方源重装已实测通过。v4.1 成片（**44.3 s / 17,131,511 B / `75D6E6B1…`**）与两版 **v4.2 精简封面**（`9343F7CC…408B` 636,864 B / `11BAC3EB…E236` 728,155 B）为当前宣传物料（封面于 17:00 精简，成片未改，见 §9）。用户 m04937→m05165 的标题/简介/tag 调研已由 task-22 交付 **v2**（`docs/growth/title-desc-tags-research.md` 736 行 / 105,438 B + `title-desc-tags-research-samples.csv` 123 行 / 68,257 B；123 条公开样本、916 条评论；首推 P2/P4/P9；首发 tag A 组不含 `直播回放`/`live-subscriber`；11 样本的 v1 结论已作废）。仍然未做：CI 启用/首跑、e2e 重跑、9:16 成片、增长渠道外部发布。详见 **[1.0.0 发布补记](2026-12-19-v1.0.0-release-addendum.md)**、[v4 补记](2026-12-19-v4-promo-addendum.md)、[首发补记](2026-12-19-publication-addendum.md) 与 `docs/release-readiness.md` §11–§13。
+> 生成时间：2026-12-19 00:47；最近更新：2026-12-19 17:12（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
+> **当前状态（2026-12-19 17:12 更新）：`live-subscriber@1.0.0` 正式版已发布。** 用户 m04901 要求的 npm/GitHub 更新已完成：npm [`live-subscriber@1.0.0`](https://www.npmjs.com/package/live-subscriber)（`latest`，发布 `2026-12-19T07:46:36.707Z`，13 files / 88,022 B / shasum `2c57271b…`）；`main` 已推送 `e565e69`（`chore: release live-subscriber 1.0.0`），annotated tag `v1.0.0` 与 GitHub Release [`live-subscriber 1.0.0`](https://github.com/Rndlab/live-subscriber/releases/tag/v1.0.0)（**Latest**，published `2026-12-19T07:47:37Z`）已创建；临时发布 token 已撤销并删除。Node 22.23.5 下 `npm test` **76/76**、`check:package` 通过（13 files / 86 kB / 1.0.0 / publishable）；干净安装 1.0.0 通过。DSH desktop profile 已由「添加插件」真机安装的 `0.3.8-demo` 经插件详情「更新到 1.0.0」升级为 **1.0.0**（5 订阅/12 视频/23 动态/4 日报数据完好）；用户 m04827 的卸载→npm 官方源重装已实测通过。v4.1 成片（**44.3 s / 17,131,511 B / `75D6E6B1…`**）与两版 **v4.2 精简封面**（`9343F7CC…408B` 636,864 B / `11BAC3EB…E236` 728,155 B）为当前宣传物料（封面于 17:00 精简，成片未改，见 §9）；**中文字幕稿 17:10 追加**：`promo/final/` 新增 19 条 `zh.srt`/`zh.vtt`、供其他 agent 直接读取的全稿 `.transcript.zh.md`、内嵌中文软字幕附加版 `.zh-subtitled.mp4`（default=0），入口 `promo/final/README.md`，主成片未重编码（见 §10）。用户 m04937→m05165 的标题/简介/tag 调研已由 task-22 交付 **v2**（`docs/growth/title-desc-tags-research.md` 736 行 / 105,438 B + `title-desc-tags-research-samples.csv` 123 行 / 68,257 B；123 条公开样本、916 条评论；首推 P2/P4/P9；首发 tag A 组不含 `直播回放`/`live-subscriber`；11 样本的 v1 结论已作废）。仍然未做：CI 启用/首跑、e2e 重跑、9:16 成片、增长渠道外部发布。详见 **[1.0.0 发布补记](2026-12-19-v1.0.0-release-addendum.md)**、[v4 补记](2026-12-19-v4-promo-addendum.md)、[首发补记](2026-12-19-publication-addendum.md) 与 `docs/release-readiness.md` §11–§13。
 
 ## 0. 先读这几份（权威顺序）
 
 | 顺序 | 文档 | 用途 |
 |---|---|---|
 | 0 | [`2026-12-19-v1.0.0-release-addendum.md`](2026-12-19-v1.0.0-release-addendum.md)（**最新追加，1.0.0 权威**） | 1.0.0 版本变更与提交、Node 22 验证、npm 发布、tag/GitHub Release、临时 token 撤销、DSH 升级/卸载重装实测、标题调研要点、仍未做；覆盖旧发布记录冲突处 |
-| 1 | [`2026-12-19-v4-promo-addendum.md`](2026-12-19-v4-promo-addendum.md)（v4/v4.1 权威） | 用户 5 点反馈→v4 成片/封面、真实 DSH 添加插件流程安装验证、README 安装段更新、验收与返工史；**§8 记录用户 15:12 追加的首两屏插件说明（v4.1）**；覆盖下文 v3/`link:`/85 kB 等旧结论 |
+| 1 | [`2026-12-19-v4-promo-addendum.md`](2026-12-19-v4-promo-addendum.md)（v4/v4.1 权威） | 用户 5 点反馈→v4 成片/封面、真实 DSH 添加插件流程安装验证、README 安装段更新、验收与返工史；**§8 记录用户 15:12 追加的首两屏插件说明（v4.1）、§9 封面精简（v4.2）、§10 中文字幕与全稿（17:10）**；覆盖下文 v3/`link:`/85 kB 等旧结论 |
 | 2 | **本文件** `docs/handoff/README.md` | 最新交接入口：本轮变动、最终交付、验证、限制、Git/未完成项、红线 |
 | 3 | [`2026-12-19-resume-checkpoint.md`](2026-12-19-resume-checkpoint.md) | 本轮续作快照：需求、团队、开发/录屏/视频/增长/lead 全过程、最终证据与恢复顺序（00:42 时点） |
 | 4 | [`2026-12-19-team-state-v3.json`](2026-12-19-team-state-v3.json) | 机器可读状态（schema `live-subscriber.team-handoff.v3`，00:47 时点；1.0.0 发布事实以顺序 0 为准） |
 | 5 | [`2026-12-19-publication-addendum.md`](2026-12-19-publication-addendum.md)（0.3.8-demo 首发权威历史） | GitHub 首次推送、npm 首发 `0.3.8-demo`、`0.0.0-stage` 占位、2FA/passkey、临时 token 撤销、当时仍待办；1.0.0 已取代其 npm latest/Release 待办结论 |
 | 6 | [`docs/qa/login-guidance-performance.md`](../qa/login-guidance-performance.md) | 登录引导/徽标轮询的性能、边界、实测与未覆盖项 |
 | 7 | [`docs/release-readiness.md`](../release-readiness.md)（§9–§10 历史 + **§11–§13 发布记录**） | 发布就绪审计：本轮复验、限制、发布事实与遗留项 |
-| 8 | `promo/README.md`、`promo/storyboard.md` / `promo/storyboard-v4.md`、`promo/checks/**`、`promo/verify/v4/**`、`promo/archive/v3/**` | **v4.1 成片 + v4.2 精简封面**规格、哈希、分镜、重建、禁用词/抽帧证据；v3/4b 已归档 `promo/archive/v3/`、失效草稿 `promo/archive/v4-draft/` 只作历史 |
+| 8 | `promo/README.md`、`promo/final/README.md`、`promo/storyboard.md` / `promo/storyboard-v4.md`、`promo/checks/**`、`promo/verify/v4/**`、`promo/archive/v3/**` | **v4.1 成片 + v4.2 精简封面 + 中文字幕稿**规格、哈希、分镜、重建、禁用词/抽帧/字幕证据；`final/README.md` 是交付物索引，字幕自检 `checks/subtitles-v4.md/.json`；v3/4b 已归档 `promo/archive/v3/`、失效草稿 `promo/archive/v4-draft/` 只作历史 |
 | 9 | `docs/growth/**`（含 `video-brief-v4.md`、**`title-desc-tags-research.md`**、`title-desc-tags-research-samples.csv`）、`promo/recordings/v4/**`（本地保留） | v4 增长口径与最终回执、12-19 直播回放/DSH 添加流程录屏时间码与隐私审计、1.0.0 标题/简介/tag 调研 v2（recordings 不进 git） |
 | 10 | 历史：`2026-12-18-handoff-index.md`、`2026-12-18-resume-checkpoint.md`、`2026-12-18-team-state-v2.json`、`2026-12-18-team-checkpoint.md`、`2026-12-18-team-state.json` | 12-18 首轮/交接轮归档；其中的成片哈希、任务号、成员状态均为历史，不代表当前 |
 
-> 如果只记一件事：**`live-subscriber@1.0.0` 正式版已发布 —— npm `latest`=1.0.0（15:46:36 +08，13 files / 88,022 B）、GitHub `main`=`e565e69`、annotated tag `v1.0.0`、Release [`live-subscriber 1.0.0`](https://github.com/Rndlab/live-subscriber/releases/tag/v1.0.0)（Latest）；临时发布 token 已撤销，干净安装 1.0.0 与 DSH 内「更新到 1.0.0」均已实测通过，5 订阅/12 视频/23 动态/4 日报数据完好。当前宣传物料仍为 v4.1 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`（17,131,511 B / 44.300 s / 1329 帧）与两版 v4.2 精简封面（636,864 B / 728,155 B）；封面与文档随本轮提交推送。尚未做：CI 启用/首跑、e2e 重跑、9:16 成片。** `promo/recordings/`（含 raw/真实录屏）与 `promo/out/` 被 `.gitignore` 忽略，只在本机；不要外传 raw。
+> 如果只记一件事：**`live-subscriber@1.0.0` 正式版已发布 —— npm `latest`=1.0.0（15:46:36 +08，13 files / 88,022 B）、GitHub `main`=`e565e69`、annotated tag `v1.0.0`、Release [`live-subscriber 1.0.0`](https://github.com/Rndlab/live-subscriber/releases/tag/v1.0.0)（Latest）；临时发布 token 已撤销，干净安装 1.0.0 与 DSH 内「更新到 1.0.0」均已实测通过，5 订阅/12 视频/23 动态/4 日报数据完好。当前宣传物料仍为 v4.1 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`（17,131,511 B / 44.300 s / 1329 帧）与两版 v4.2 精简封面（636,864 B / 728,155 B），并已附带 19 条中文字幕 SRT/VTT、全稿 `transcript.zh.md` 与内嵌软字幕附加版；封面/字幕与文档随本轮提交推送。尚未做：CI 启用/首跑、e2e 重跑、9:16 成片。** `promo/recordings/`（含 raw/真实录屏）、`promo/out/` 与 `promo/.tools/` 被 `.gitignore` 忽略，只在本机；不要外传 raw。
 
 ## 1. 本轮（2026-12-18 22:24–12-19 00:42）结论速览
 
@@ -124,6 +124,14 @@
 - 新文件/哈希：`promo/final/cover.png` **636,864 B · `9343F7CC…408B`**（1920×1080，17:00:16）；`promo/final/cover-9x16.png` **728,155 B · `11BAC3EB…E236`**（1080×1920，17:00:17）；旧 `43B1E028…9AFA`（689,257 B）/ `F56C1846…E585`（784,141 B）仅历史。
 - 审计：`checks/cover-v4-layout.json` ok=true / issues 0（16:9 art 59.26%/11.11%；9:16 41.82%/17.5%）；Lead read_image 目检通过；`factcheck-v4` req 116/116、absent 74/74、failed 0、overlay/doc forbidden 0、coverAuditOk=true；`verify` 103/103、overall_ok=true。成片未重渲染，仍为 v4.1 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧。
 - 提交与状态：`12884a4a96f72eb08eac2d409e193d724b531b82`（`chore: simplify promo covers and sync acceptance docs`，25 files；已推送 `origin/main`；本行 SHA 回填以随后纯文档提交记录）；未重发 npm、未改 1.0.0 包；B 站投稿/封面替换待用户确认，未执行。
+
+## 10. 中文字幕与全稿（2026-12-19 17:10 追加；用户 m05426）
+
+- **用户 m05426**：「另外视频要附带中文字幕，使其他agent也能获取到字幕」。
+- **交付**（`promo/final/`；入口 [`promo/final/README.md`](../../promo/final/README.md)）：`live-subscriber-promo-16x9-1080p.zh.srt`（1,461 B / `228D443E…5AD39` / 19 条）；`.zh.vtt`（1,500 B / `281FF949…142AC`）；`.transcript.zh.md`（13,965 B / `10758E36…7B4B`；速览 + 19 条逐句字幕 + 8 场景全部画面文字）；`.zh-subtitled.mp4`（17,133,322 B / `F24DE9F3…BBB28`；与主成片同视频/音频流 + 中文 `mov_text` 软字幕轨 default=0）。主成片未重编码：仍 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 17,131,511 B / 44.300 s / 1329 帧。
+- **事实**：成片无旁白（音轨为原创配乐），底部字幕共 19 条并已烧录；画面身份标/S1–S2 说明句/栏目标题/真实界面标签/片尾 CTA 未逐字进底部字幕，已收进全稿 §2（锚点 23/23）。字幕 #1 结束从 2.940 调为 2.880 s 以消除 S1 两拍 0.06 s 的交叉淡出重叠；其余与成片一致。
+- **实现/自检**：新增 `promo/src/v4/transcript.zh.json`、`promo/scripts/subtitles-v4.mjs`；`checks/subtitles-v4.json` → `overall_ok=true`（19 cue、23/23 锚点、SRT/VTT 回读一致、公开文稿禁词 0；内嵌版 9 项全 true：packet md5 与主成片一致、回读字幕与 sidecar 一致、全解码 0 错误、faststart）。`factcheck-v4` 在 README 更新后重跑 `ok=true / failed 0 / req 116/116 / absent 74/74 / coverAuditOk=true`。详见 [`2026-12-19-v4-promo-addendum.md`](2026-12-19-v4-promo-addendum.md) §10 与 `docs/release-readiness.md` §12.8。
+- **状态**：未改产品代码/版本，未重发 npm，未改 GitHub Release/封面/成片；B 站投稿/封面替换仍待用户确认（m05429），未执行。
 
 ---
 

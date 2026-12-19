@@ -1,10 +1,12 @@
-# v4 宣传片与 DSH 添加插件流程补记（2026-12-19 13:35–15:23；含 v4.1 首两屏修订与 v4.2 精简封面）
+# v4 宣传片与 DSH 添加插件流程补记（2026-12-19 13:35–17:10；含 v4.1 首两屏修订、v4.2 精简封面与中文字幕稿）
 
 > 本文是 `2026-12-19` 凌晨交付/发布快照的**追加记录**：记录用户对 v3 成片的 5 点反馈、v4 重制、DSH 添加插件流程的真实安装验证，以及 README 安装说明的更新。`2026-12-19-resume-checkpoint.md`、`2026-12-19-team-state-v3.json`、`2026-12-19-publication-addendum.md` 中关于 v3 成片、`link:` 安装、85 kB 打包数字的时点结论保留为历史；**当前成片/封面与安装事实以本文和 `docs/release-readiness.md` §12 为准**。
 >
 > **v4.1 追加（2026-12-19 15:19 生效，当前成片）**：按用户 15:12 补充要求（m04543），S1/S2 首两屏加入「DeepSeek Harness 插件 · live-subscriber」身份标识与「这是插件要解决的问题」说明句；S1 0–6.0 s、S2 6.0–10.2 s，S3–S8 整体后移 2.4 s，总长 **44.300 s / 1329 帧 / 17,131,511 B / `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`**。旧 v4 41.9 s `A331BEA9…` 被取代，仅作历史；详见 §8。
 >
 > **v4.2 封面精简（2026-12-19 17:00，当前封面）**：用户 m05433「封面文字信息太多了 精简一下」→ 两版封面压缩为 4 组/5 行并重渲染（详见 §9）；成片仍为 v4.1 44.3 s 未改。§2 表格封面行已切 v4.2；旧封面 `43B1E028…9AFA` / `F56C1846…E585` 仅历史。
+>
+> **中文字幕稿（2026-12-19 17:10，当前字幕交付）**：用户 m05426「另外视频要附带中文字幕，使其他agent也能获取到字幕」→ 新增 SRT 19 条、VTT、供其他 agent 直接读取的中文全稿 `.transcript.zh.md`，以及带内嵌中文软字幕轨的附加版 `.zh-subtitled.mp4`（default=0）。**主成片未重编码**（仍 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧）；详见 §10、`promo/checks/subtitles-v4.md` 与 `promo/final/README.md`。
 
 ## 1. 用户反馈（原文，2026-12-19 13:35–13:37）
 
@@ -91,3 +93,17 @@
 - **审计**：`checks/cover-v4-layout.json` ok=true（16:9 art 高 59.26%/面积 11.11%，字号 54/122/46/60；9:16 art 高 41.82%/面积 17.50%，字号 50/92/44/52；banned 0，无重叠/溢出/截断）；Lead read_image 目检两版通过；`factcheck-v4` 重跑 `ok=true failed=0 overlayForbidden=0 docForbidden=0 req=116/116 absent=74/74 coverAuditOk=true`；`verify/v4/final-16x9/report.json` 重跑 `overall_ok=true`、103/103 帧（封面值已更新），成片仍 **17,131,511 B / `75D6E6B1…8643` / 44.300 s / 1329 帧**，未重渲染。
 - **说明**：早期 v4.1 文档中“封面未改/未重渲染”是 15:20 时点事实；自 17:00 起当前封面以 §9 为准。B 站投稿/封面替换仍待用户确认，未执行。
 - **提交**：`12884a4a96f72eb08eac2d409e193d724b531b82`（`chore: simplify promo covers and sync acceptance docs`，25 files，已推送 `origin/main`）；本行 SHA 回填随后以纯文档提交记录。
+
+## 10. 中文字幕与全稿（2026-12-19 17:10 追加；用户 m05426）
+
+- **反馈原文**：「另外视频要附带中文字幕，使其他agent也能获取到字幕」。目标：让其他 agent 不依赖视频画面/音频也能准确获取片中全部文字，同时给视频补齐可机读中文字幕。
+- **成片事实**：v4.1 音轨为原创程序化配乐，**无旁白配音**；画面底部字幕共 **19 条**（不是 20 条：S2 已压为单句），已烧录进主成片。另有一些文字只在画面上：S1/S2 顶部身份标与说明句、S2 品牌/tagline、S3–S7 栏目标题/meta/真实界面标签、S8 CTA/页脚等。
+- **交付**（全部在 `promo/final/`，入口 `promo/final/README.md`）：
+  - `live-subscriber-promo-16x9-1080p.zh.srt` — 1,461 B，`228D443E1BF5D4462FA8C6BA0585DBD12DC49827133177EE780CE12033C5AD39`；UTF-8，19 条，成片绝对时间（0.340 s 起）。
+  - `live-subscriber-promo-16x9-1080p.zh.vtt` — 1,500 B，`281FF9499EB43DA0F4B816D764BA9D53CDD8E08350A9C73FBE508D1BCE9142AC`。
+  - `live-subscriber-promo-16x9-1080p.transcript.zh.md` — 13,965 B，`10758E3605C3019A7874998B1AC9BF6102BB03896E529BC26F30123C58F07B4B`；§0 速览、§1 19 条逐句字幕、§2 8 个场景全部画面文字、§3 给其他 agent 的读取说明。
+  - `live-subscriber-promo-16x9-1080p.zh-subtitled.mp4` — 17,133,322 B，`F24DE9F3E43B5E9B520502AB8BC754038D9E74EEC6BB7D168257110EFB6BBB28`；与主成片同视频/音频流（`-c copy`）+ 一条 `mov_text` 中文软字幕轨（`zho`，handler「简体中文」，default=0，forced=0，38 帧/19 条）。**附加文件**，主成片仍为日常发布版本。
+- **实现**：新增 `promo/src/v4/transcript.zh.json`（全稿数据源）与 `promo/scripts/subtitles-v4.mjs`（`node scripts/subtitles-v4.mjs`；`--no-embed` 只出文字稿）。SRT/VTT 由 `timeline.json` 的 19 条底部字幕换算成片绝对时间；只把 #1 结束时间 2.940 → 2.880 s，消除 S1 两拍 0.06 s 的交叉淡出重叠；其余 18 条字句/时间与成片一致。软字幕版用 `-c:v copy -c:a copy -c:s mov_text` 追加字幕轨；ffmpeg ticket #9056（`-disposition:s:0 0` 不生效）故仅清字幕 `trak` 的 `tkhd` enabled 位（trackId 3，0x000003 → 0x000002）让 default=0，媒体数据未动。未改 stage/timeline/成片/封面。
+- **验证**：`promo/checks/subtitles-v4.json`（generatedAt `2026-12-19T09:09:51.842Z`）`overall_ok=true`；`cueCount=19`、画面锚点 23/23、SRT/VTT 回读一致、公开文稿禁词 0；内嵌版 9/9 全 true（duration、videoFieldsEqual、audioFieldsEqual、subtitleStream、packetMd5Equal、extractedMatchesSrt、subtitleExtractClean、decodeClean、faststart）。视频 packet md5 `582358e5e10735b204ddb2ba20cee4d4`、音频 `c25227be1458e75a824f24d962efef7c` 与主成片一致；回读字幕与 sidecar 逐字节一致；全解码 exit 0 / stderr 0 B。可读版 `promo/checks/subtitles-v4.md`、回读 SRT `promo/checks/subtitles-v4-extracted.srt`。
+- **Lead 复核**：核对 `final/README.md`、`transcript.zh.md`、`checks/subtitles-v4.md` 与 JSON；`factcheck-v4` 在 README 更新后重跑 `ok=true failed=0 overlayForbidden=0 docForbidden=0 req=116/116 absent=74/74 coverAuditOk=true`（`promo/README.md` 已补字幕说明；grep 禁词扫描 `final/README.md` 与 transcript 均 0 命中）；成片/封面 SHA 与大小未变；调试生成的临时 mp4/脚本已从忽略目录 `promo/out/v4/` 清理。
+- **范围**：仅 `promo/**`（新增字幕源/脚本/成品/自检与 README/验收说明）与 `docs/**`（本补记、handoff README、release-readiness §12.8）；未改产品代码/包版本，未重发 npm，未改 GitHub Release，未动封面/成片；B 站投稿/封面替换仍待用户确认（m05429）。

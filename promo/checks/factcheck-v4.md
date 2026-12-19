@@ -1,6 +1,6 @@
 # factcheck-v4 PASS
 
-- generated: 2026-12-19T09:00:26.673Z
+- generated: 2026-12-19T09:11:40.769Z
 - mode: v4 S7 = real install recording
 - authored overlay copy chars: film 1217 / cover 108
 - forbidden overlay hits: 0

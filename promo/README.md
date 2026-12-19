@@ -1,21 +1,27 @@
-# Live Subscriber · v4.1 宣传片（16:9 主片 + 两版 v4.2 精简封面）
+# Live Subscriber · v4.1 宣传片（16:9 主片 + 两版 v4.2 精简封面 + 中文字幕稿）
 
 > 版本：**v4.1（2026-12-19 15:19 终稿：首两屏加插件身份标与说明句）**。v4 初稿（41.9 s，`A331BE…`）与返工废稿（`EA54318E…`）、v3 与更早 4b 的成片、哈希与口径全部作废，仅作历史归档。
 > v4.1 变更（task-18）：S1 0.0–6.0 s、S2 6.0–10.2 s；首两屏顶部新增插件身份标「DeepSeek Harness 插件 · live-subscriber」；S1 两拍痛点后出现说明句「这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。」（副句随拍 A 淡出）；S2 说明句为「没刷到的直播回放，／就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。」，字幕压为 1 句；总长 44.3 s / 1329 帧；S3–S8 整体后移 2.4 s，内部画面/字幕/遮罩不变；封面两版当时未动（随后于 17:00 精简为 v4.2，见 §7）。
 > 本轮回应 2026-12-19 13:35–13:37 用户五点反馈：①强调 B 站关注/时间线淹没真正关心的内容；②首要场景=昨天直播回放的内容总结，其次普通投稿；③录屏界面太宽太长；④去掉旧免责/关系说明；⑤安装方式改为介绍 DSH 添加插件流程。
 > **封面 v4.2（2026-12-19 17:00 重渲染）**：按用户 m05433「封面文字信息太多了 精简一下」，两版封面由 7 组/8 行压到 4 组/5 行：删去 kicker、四步安装说明与页脚；主标题改为「关注 UP 主的更新，／读成图文日报。」，副文案改为「直播回放、投稿、动态都能读。」；成片仍为 v4.1（44.3 s），未重渲染。
+> **中文字幕追加（2026-12-19 17:10）**：按用户 m05426「另外视频要附带中文字幕，使其他agent也能获取到字幕」，新增 `final/live-subscriber-promo-16x9-1080p.zh.srt`（19 条）、`.zh.vtt`、`.transcript.zh.md`（速览 + 19 条逐句字幕 + 8 个场景全部画面文字，供其他 agent 直接读取）与 `.zh-subtitled.mp4`（带内嵌中文软字幕轨的附加版，`default=0`）。**主成片字节未改**（仍为 `75D6E6B1…8643`）；软字幕版与主成片的视频/音频 packet md5 一致。详见 §6.5、`final/README.md` 与 `checks/subtitles-v4.md`。
 
 ## 1. 交付物
 
 | 文件 | 规格 | 大小 (B) | SHA-256 |
 |---|---|---|---|
 | `final/live-subscriber-promo-16x9-1080p.mp4` | 1920×1080 · 30 fps · 44.3 s · 1329 帧 · H.264 High L4.2 yuv420p + AAC-LC 48 kHz stereo ~207k | 17,131,511 | `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` |
+| `final/live-subscriber-promo-16x9-1080p.zh-subtitled.mp4` | 附加版：与主成片同视频/音频流（stream copy）+ 中文 `mov_text` 软字幕轨（19 条，`zho`，default=0，38 帧） | 17,133,322 | `F24DE9F3E43B5E9B520502AB8BC754038D9E74EEC6BB7D168257110EFB6BBB28` |
+| `final/live-subscriber-promo-16x9-1080p.zh.srt` | 底部字幕 SRT · UTF-8 · 19 条 · 成片绝对时间 | 1,461 | `228D443E1BF5D4462FA8C6BA0585DBD12DC49827133177EE780CE12033C5AD39` |
+| `final/live-subscriber-promo-16x9-1080p.zh.vtt` | WebVTT · 与 SRT 同 19 条 | 1,500 | `281FF9499EB43DA0F4B816D764BA9D53CDD8E08350A9C73FBE508D1BCE9142AC` |
+| `final/live-subscriber-promo-16x9-1080p.transcript.zh.md` | 中文字幕全稿（速览 + 逐句字幕 + 8 场景全部画面文字） | 13,965 | `10758E3605C3019A7874998B1AC9BF6102BB03896E529BC26F30123C58F07B4B` |
 | `final/cover.png` | 1920×1080 PNG · v4.2 精简封面（17:00） | 636,864 | `9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B` |
 | `final/cover-9x16.png` | 1080×1920 PNG · v4.2 精简竖版封面（与 16:9 同骨架同文案） | 728,155 | `11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236` |
 
+- 交付物索引（给其他 agent/读者的一页入口）：`final/README.md`。
 - 母版流水线：`out/v4/v4-16x9-1080p.mp4`（与 `final/` 同字节）；屏幕素材 `out/v4/screens/<shot>/`；配乐 `out/v4/audio.wav`；帧 `out/v4/frames/`。
 - **9:16 成片：本轮未交付**（best-effort 让位于真实安装流程 S7 与 16:9 终版；竖版封面已交付）。
-- 证据：`verify/v4/final-16x9/`（报告、ffprobe、解码/音频日志、103 张抽帧与 7 张 contact sheet、`recheck-v41-0-10s.jpg` 首两屏 16 帧复检图）、`checks/cover-v4-layout.json`、`checks/factcheck-v4.json/.md`、`checks/v4-acceptance.md`。
+- 证据：`verify/v4/final-16x9/`（报告、ffprobe、解码/音频日志、103 张抽帧与 7 张 contact sheet、`recheck-v41-0-10s.jpg` 首两屏 16 帧复检图）、`checks/cover-v4-layout.json`、`checks/factcheck-v4.json/.md`、`checks/subtitles-v4.json/.md`、`checks/subtitles-v4-extracted.srt`、`checks/v4-acceptance.md`。
 - 素材与制作说明：`storyboard-v4.md`；历史：v4 初稿 41.9 s（`A331BE…`，16,215,154 B，1257 帧）已被 v4.1 取代，仅历史；`archive/v3/`、`archive/v4-draft/`、`out/archive-4b/`。
 
 ## 2. 用户五点反馈 → v4 落点
@@ -166,6 +172,13 @@
 
 > **v4.1 追加验收（task-18，lead/growth 15:16–15:18 预览复核通过）**：S1 0.0–6.0s：badge 0.04s 起可见（100–1018×62–131；36/37px 文字 + 46px 图标），拍 A + 副句（0.84–2.86s）→ 拍 B（3.10s 起）+ 说明句（2.45s 淡入、2.91s 全亮至 6.0s；100–998×738–913；底→胶囊 51px）；副句与说明不共存（仅 2.62–3.04 的 0.2s 级 crossfade）。S2 6.0–10.2s：同位置 badge 延续；logo/主标/tagline 加速入场（约 6.4s 就位）；说明句「没刷到的直播回放，／就是…」0.20s 淡入（104–1529×762–920；tagline↔说明 26px；说明↔立绘 63px；说明底↔胶囊 44px）；底部字幕仅 1 句。禁词 0 命中（见 §6.3）。
 
+### 6.5 中文字幕与全稿（2026-12-19 17:10 追加；用户 m05426）
+- 交付：`final/live-subscriber-promo-16x9-1080p.zh.srt`（1,461 B，19 条，UTF-8，成片绝对时间 0.340–44.120 s）、`.zh.vtt`（1,500 B，同内容）、`.transcript.zh.md`（13,965 B；§0 速览、§1 19 条逐句字幕、§2 八个场景全部画面文字、§3 其他 agent 读取说明）、`.zh-subtitled.mp4`（17,133,322 B；内嵌 `mov_text` 软字幕轨 + 主成片同视频/音频流）；索引 `final/README.md`。
+- 字幕来源：`src/v4/timeline.json` 的底部字幕 19 条，场景相对时间换算为绝对时间（场景 start 见 §3 时间表）；只将 #1 结束时间 2.940 → **2.880 s**，消除 S1 两拍字幕 0.06 s 的交叉淡出重叠；其余 18 条的时间与字句与成片一致。
+- 全稿文字：来自 `src/v4/transcript.zh.json`；除 19 条底部字幕外，逐场景收录身份标、S1/S2 说明句、S2 品牌/tagline、S3–S7 栏目标题/meta/真实界面标签、S8 CTA/页脚等未入底部字幕的画面文字；必现锚点 23/23。**成片音轨为原创配乐，无旁白配音**；画面底部字幕已烧录进主成片，SRT/VTT 是这 19 条的可机读版本。
+- 内嵌版：`cd promo; node scripts/subtitles-v4.mjs` 生成（对主成片 `-c copy` + 软字幕轨；仅清除字幕 `trak` 的 `tkhd` enabled 位使 default=0；ffmpeg ticket #9056 / `-disposition:s:0 0` 不生效）；视频 packet md5 `582358e5…`、音频 packet md5 `c25227be…` 与主成片一致；视频/音频字段一致；extracted SRT 与 sidecar 逐字节一致；全解码干净；faststart。自检 `checks/subtitles-v4.json` → `overall_ok=true`（9 项全 true；见 `checks/subtitles-v4.md`）。
+- 脚本只读主成片，不覆盖主成片；主成片哈希仍 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧。软字幕版只交付上表这一份，调试中生成的临时文件已清理。
+
 ## 7. 封面（v4.2 精简版；2026-12-19 17:00 重渲染）
 - 用户 m05433 反馈「封面文字信息太多了 精简一下」：由 7 组/8 行压缩为 4 组/5 行；删去 kicker、四步安装说明与页脚。
 - 文案（两版同骨架）：品牌 Live Subscriber +「开源 MIT」pill；主标题两行「关注 UP 主的更新，／读成图文日报。」；副文案「直播回放、投稿、动态都能读。」；CTA 胶囊「DSH 添加插件：live-subscriber」；立绘完整置右。无旧声明、无旧 CTA、无版本/导出/价格词。
@@ -188,6 +201,7 @@ node scripts/render-v4.mjs --workers=3 --out=out/v4/v4-16x9-1080p.mp4   # 每 wo
 node scripts/cover-v4.mjs               # 两版封面 -> final/cover*.png + checks/cover-v4-layout.json
 node scripts/verify.mjs --video=final/live-subscriber-promo-16x9-1080p.mp4 --out=verify/v4/final-16x9 --label=v4.1-16x9-final --covers=final/cover.png,final/cover-9x16.png --times=<103 点，见 report.md> --tail-start=41.3 --tail-end=44.3
 node scripts/factcheck-v4.mjs           # -> checks/factcheck-v4.json/.md
+node scripts/subtitles-v4.mjs           # -> final/*.zh.srt/.zh.vtt/.transcript.zh.md/.zh-subtitled.mp4 + checks/subtitles-v4.*（默认不重编码视频；只读主成片）
 node scripts/contact_sheet.py verify/v4/final-16x9/frames verify/v4/final-16x9/contact-sheet --cols=4 --per-sheet=16 --thumb-h=270   # python；103 帧 → contact-sheet-1..7
 ```
 - 重建动画/标题/字幕/配乐/封面与 `verify` 只依赖 `src/v4/`、`scripts/`、`out/`；**重建 S3–S7 真实镜头需要本地 `recordings/v4/clips/`**（录制素材不提交，raw 仅内部）。`recordings/v4/` 为本地制作素材，不纳入仓库；对外只发 `final/`、`checks/`、`verify/` 与文档。
@@ -202,6 +216,8 @@ node scripts/contact_sheet.py verify/v4/final-16x9/frames verify/v4/final-16x9/c
 - 真实界面中文里存在全角/半角混排（如 `live-subscriber`、`DeepSeek Harness`、`【直播回放】`），字幕/标题遵循 UI 原文；字幕引号统一「」。
 - 真实日报若在录制后被重新生成导致数字/顺序变化：本片以录制时画面（12-19 日报：4/2/3；乃琳 274 / 灰泽满 216 / 投稿 221）为准；README 与 storyboard 已同步。
 - 本轮未演示导出/聚合/周报月报/追新/回填/订阅；S3–S7 仅消费既有真实数据与已录流程。
+- 字幕是**成片底部叙事字幕的逐句整理**（19 条，SRT 直接取 timeline），不是旁白逐字稿——成片无旁白。画面中另有 8 场景的说明句/身份标/真实界面文字，底部字幕未逐字覆盖，需完整文字请用 `final/…transcript.zh.md`（其中包含这些文字）。
+- 内嵌软字幕版是附加文件，不是新的成片版本；日常发布用主成片（已带烧录底部字幕）即可；软字幕轨默认不选中（default=0），如需同时显示可在播放器字幕菜单关闭。若其他平台/工具只认硬字幕，请用主成片而非 sidecar 判断观看效果。
 - v4.1 首两屏的说明句与副句为 crossfade 过渡：t≈2.62–3.04 副句淡出、t≈2.45–2.91 说明句淡入、拍 A 淡出至 3.04、拍 B 自 3.10 入场；t=2.80 为过渡帧（两行残影可见），非稳定阅读帧。稳定态：0.84–2.62（拍 A + 副句）、3.30–6.0（拍 B + 说明句）。
 
 ## 10. 发布口径
@@ -222,14 +238,14 @@ node scripts/contact_sheet.py verify/v4/final-16x9/frames verify/v4/final-16x9/c
 ## 12. 目录速查
 ```
 promo/
-├─ final/            live-subscriber-promo-16x9-1080p.mp4 · cover.png · cover-9x16.png
+├─ final/            live-subscriber-promo-16x9-1080p.mp4 · .zh-subtitled.mp4 · .zh.srt · .zh.vtt · .transcript.zh.md · cover.png · cover-9x16.png · README.md
 ├─ README.md         （本文件）
 ├─ storyboard-v4.md  （v4.1 终稿：分镜/字幕/时间表/遮罩/核对）
 ├─ storyboard.md     （指向 storyboard-v4.md 的索引）
-├─ checks/           cover-v4-layout.json · factcheck-v4.json/.md · v4-acceptance.md
+├─ checks/           cover-v4-layout.json · factcheck-v4.json/.md · subtitles-v4.json/.md · subtitles-v4-extracted.srt · v4-acceptance.md
 ├─ verify/v4/        final-16x9/{report.json,report.md,ffprobe.json,atoms.json,logs,frames(103),contact-sheet-1..7,recheck-v41-0-10s.jpg,audio-tail-*.png} · README.md
-├─ src/v4/           stage.html/.css/.js · timeline.json/.js · screens.json/.js · cover-v4.html · cover.css · dafeiyu-art.png
-├─ scripts/          prep-dafeiyu.py · prep-screens-v4.mjs · build-timeline-v4.mjs · shot-v4.mjs · render-v4.mjs · make-audio-v4.mjs · cover-v4.mjs · verify.mjs · contact_sheet.py · factcheck-v4.mjs · verify-v3/factcheck-v3/…（历史脚本保留）
+├─ src/v4/           stage.html/.css/.js · timeline.json/.js · transcript.zh.json · screens.json/.js · cover-v4.html · cover.css · dafeiyu-art.png
+├─ scripts/          prep-dafeiyu.py · prep-screens-v4.mjs · build-timeline-v4.mjs · shot-v4.mjs · render-v4.mjs · make-audio-v4.mjs · cover-v4.mjs · subtitles-v4.mjs · verify.mjs · contact_sheet.py · factcheck-v4.mjs · verify-v3/factcheck-v3/…（历史脚本保留）
 ├─ recordings/v4/    本地制作素材（raw/clips/stills/logs/README/AUDIT/shot-list-v4.md；不提交、不外发 raw）
 ├─ out/v4/           screens/ · frames/ · audio.wav · v4-16x9-1080p.mp4 · preview/（v4.1 静帧）· dev/
 ├─ archive/          v3/ · v4-draft/

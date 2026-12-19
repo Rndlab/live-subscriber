@@ -1,10 +1,12 @@
-# v4.1 验收记录（16:9 主片 + 两版封面；封面于 2026-12-19 17:00 精简为 v4.2）
+# v4.1 验收记录（16:9 主片 + 两版封面 + 中文字幕稿；封面于 2026-12-19 17:00 精简为 v4.2；字幕于 17:10 追加）
 
 > 版本：**v4.1-final（2026-12-19 15:19）**，task-18 首两屏改版后的终稿；v4 初稿（41.9 s，`A331BE…`）与返工废稿（`EA54318E…`）仅历史，不交付。
 > 本文件与 `README.md`、`storyboard-v4.md`、`verify/v4/final-16x9/`、`checks/factcheck-v4.*` 为终稿口径。
+> 中文字幕追加（2026-12-19 17:10，用户 m05426）：主成片未重编码，仍为下表 `75D6E6B1…8643`；新增 sidecar SRT/VTT、全稿与内嵌软字幕附加版，见 §8。
 
 - 最终成片：`final/live-subscriber-promo-16x9-1080p.mp4` — **17,131,511 B · SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`** · **44.300 s / 1329 帧 / 1920×1080 @ 30 fps** · H.264 High L4.2 yuv420p（2,877,745 bps，bt709/tv）+ AAC-LC 48 kHz stereo（207,370 bps，2078 帧）· 容器 3,093,726 bps · faststart · mtime 2026-12-19 15:19:06。
 - 两版封面（**v4.2 精简版**；2026-12-19 17:00:16–17 重渲染，成片未改）：`final/cover.png` **1920×1080，636,864 B，`9343F7CCF208564B9851C7793B4864ED3A5225724BF787D9005970AE65D1408B`**；`final/cover-9x16.png` **1080×1920，728,155 B，`11BAC3EBE3AA8626B2EA2D1781A327CF2116EB24A566F4FFA6EEEC415D3BE236`**。旧封面 `43B1E028…9AFA`（689,257 B）/ `F56C1846…E585`（784,141 B）仅历史（见 §7）。
+- 中文字幕与全稿（**2026-12-19 17:10 追加**；用户 m05426）：`final/live-subscriber-promo-16x9-1080p.zh.srt` 1,461 B `228D443E…5AD39`（19 条）；`.zh.vtt` 1,500 B `281FF949…142AC`；`.transcript.zh.md` 13,965 B `10758E36…7B4B`；`.zh-subtitled.mp4` 17,133,322 B `F24DE9F3…BBB28`（内嵌中文软字幕轨，default=0；视频/音频 packet 与主成片一致）。详见 §8 与 `checks/subtitles-v4.md`。
 - 证据索引：`verify/v4/final-16x9/report.json`（`checks.overall_ok=true`）、`report.md`、`ffprobe.json`、`atoms.json`、`decode-full.log`、`frames/`（103 张）、`contact-sheet-1..7.jpg`、`recheck-v41-0-10s.jpg`（final 本体 16 帧复检）、`audio-tail-waveform.png`、`audio-tail-spectrum.png`；`checks/factcheck-v4.json/.md`；`checks/cover-v4-layout.json`。
 
 ## 1. 技术自检（verify/v4/final-16x9/report.json，对 final 副本运行，exit 0）
@@ -92,3 +94,17 @@
 - 重渲染：`cd promo; node scripts/cover-v4.mjs`（Lead 实跑 exit 0）。`final/cover.png` 1920×1080 **636,864 B · `9343F7CC…408B`**（17:00:16）；`final/cover-9x16.png` 1080×1920 **728,155 B · `11BAC3EB…E236`**（17:00:17）。旧 `43B1E028…9AFA`（689,257 B）/ `F56C1846…E585`（784,141 B）仅历史。
 - `checks/cover-v4-layout.json` ok=true（16:9 art 高 59.26%/面积 11.11%，fonts 54/122/46/60；9:16 高 41.82%/面积 17.50%，fonts 50/92/44/52；issues 0）；Lead read_image 目检两版通过（标题/副文案/CTA 清晰，立绘完整，低密度）。
 - `checks/factcheck-v4.json` 重跑（generatedAt `2026-12-19T09:00:26.673Z`）：`ok=true failed=0 overlayForbidden=0 docForbidden=0 req=116/116 absent=74/74 coverAuditOk=true`；`verify/v4/final-16x9/report.json` 重跑（`2026-12-19T09:01:19.999Z`）：`overall_ok=true`、103/103 帧；成片仍 `17,131,511 B / 75D6E6B1…8643 / 44.300 s / 1329 帧`，未重渲染。
+
+## 8. 中文字幕与全稿（2026-12-19 17:10 追加；用户 m05426）
+
+- **需求**：用户 m05426「另外视频要附带中文字幕，使其他agent也能获取到字幕」。
+- **交付**（全部在 `final/`，入口 `final/README.md`）：
+  - `live-subscriber-promo-16x9-1080p.zh.srt` — 1,461 B，`228d443e1bf5d4462fa8c6ba0585dbd12dc49827133177ee780ce12033c5ad39`；UTF-8，19 条，成片绝对时间；`00:00:00,340` 起、`00:00:44,120` 止。
+  - `live-subscriber-promo-16x9-1080p.zh.vtt` — 1,500 B，`281ff9499eb43da0f4b816d764ba9d53cdd8e08350a9c73fbe508d1bce9142ac`；WebVTT，与 SRT 同 19 条。
+  - `live-subscriber-promo-16x9-1080p.transcript.zh.md` — 13,965 B，`10758e3605c3019a7874998b1ac9bf6102bb03896e529bc26f30123c58f07b4b`；§0 速览、§1 19 条逐句字幕、§2 8 场景全部画面文字（身份标/S1–S2 说明句/栏目标题/meta/真实界面标签/S8 CTA/页脚）、§3 其他 agent 读取说明。
+  - `live-subscriber-promo-16x9-1080p.zh-subtitled.mp4` — 17,133,322 B，`f24de9f3e43b5e9b520502ab8bc754038d9e74eec6bb7d168257110efb6bbb28`；与主成片同视频/音频流（stream copy）+ 中文 `mov_text` 软字幕轨（language=`zho`、handler=`简体中文`、default=0、forced=0、38 帧/19 条）。
+- **来源与一致性**：字幕由 `src/v4/timeline.json` 底部字幕换算绝对时间（场景 start + 相对 at）；全稿文字来自 `src/v4/transcript.zh.json`。字幕 19 条非 20：S2 已压为单句；仅 #1 结束时间 2.940 → 2.880 s（消除 S1 两拍 0.06 s 交叉淡出重叠），其余时间与字句与成片一致；成片无旁白配音，音轨为原创配乐。
+- **脚本**：`promo/scripts/subtitles-v4.mjs`（先生成文字稿与 SRT/VTT；再加软轨生成内嵌版；校验后写 `checks/subtitles-v4.json/.md` 与 `checks/subtitles-v4-extracted.srt`）。Lead 实跑 exit 0；只读主成片，不覆盖主成片。
+- **自检结果**（`checks/subtitles-v4.json`，generatedAt `2026-12-19T09:09:51.842Z` → 以 JSON 为准；`checks/subtitles-v4.md` 可读版）：`overall_ok=true`；19 条字幕；SRT/VTT 回读逐条一致；必现画面锚点 23/23；公开文稿禁词 0；内嵌版 9 项检查全 true（duration / videoFieldsEqual / audioFieldsEqual / subtitleStream / packetMd5Equal / extractedMatchesSrt / subtitleExtractClean / decodeClean / faststart）。视频 packet md5 `582358e5e10735b204ddb2ba20cee4d4`、音频 `c25227be1458e75a824f24d962efef7c` 与主成片一致；回读字幕与 sidecar SRT 逐字节一致；全解码 exit 0 / stderr 0 B。
+- **未回归**：主成片字节未改（17,131,511 B / `75D6E6B1…8643` / 44.300 s / 1329 帧）；两版封面未改；`factcheck-v4` 扫描的 `README.md`/`storyboard-v4.md` 未改声明词；`final/README.md` 为新增交付索引（不含禁用承诺词）。
+- **范围**：未改产品代码/包版本/成片画面与配乐；未重发 npm；未做 9:16 成片；B 站投稿/封面替换仍待用户确认。提交与推送状态以 `git log -1` / `git ls-remote` 为准。

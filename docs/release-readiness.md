@@ -15,6 +15,8 @@
 
 > **1.0.0 正式版状态（lead，2026-12-19 16:00）**：用户 m04901 要求的 npm/GitHub 更新已完成。`live-subscriber@1.0.0` 已发布到 npm（`latest`，`2026-12-19T07:46:36.707Z`，13 files / 88,022 B / shasum `2c57271b…`），`main` 已推送 **`e565e69`**（`chore: release live-subscriber 1.0.0`），annotated tag **`v1.0.0`** 与 GitHub Release [`live-subscriber 1.0.0`](https://github.com/Rndlab/live-subscriber/releases/tag/v1.0.0)（Latest）已创建；临时发布 token 已撤销。Node 22.23.5 下 `npm test` 76/76、`check:package` 通过；干净安装与 DSH 内「更新到 1.0.0」均通过，5 订阅/12 视频/23 动态/4 日报数据完好。**仍为 NO-GO 的事项仅限未做的 CI/e2e/9:16 等，不涉及本次 1.0.0 版本发布**；详见 **§13** 与 [1.0.0 发布补记](handoff/2026-12-19-v1.0.0-release-addendum.md)。§11–§12 中 npm 仍为 0.3.8-demo、无 tag/Release、DSH 安装 0.3.8-demo 等均为当时记录。
 
+> **中文字幕稿状态（lead，2026-12-19 17:10）**：按用户 m05426「另外视频要附带中文字幕，使其他agent也能获取到字幕」，`promo/final/` 新增 19 条中文字幕 `live-subscriber-promo-16x9-1080p.zh.srt` / `.zh.vtt`、全稿 `live-subscriber-promo-16x9-1080p.transcript.zh.md`（速览 + 逐句字幕 + 8 场景全部画面文字）与内嵌中文软字幕附加版 `.zh-subtitled.mp4`（`mov_text`，default=0）；主成片未重编码，仍 **`75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧**；两版 v4.2 封面未改。详见 **§12.8**、[v4 补记](handoff/2026-12-19-v4-promo-addendum.md) §10 与 `promo/final/README.md`。
+
 ## 1. 结论
 
 **质量结论：代码达到「发布候选（release candidate）」质量，本轮未发现尚未关闭的高置信代码缺陷。**
@@ -403,6 +405,18 @@
 - 验证：`cover-v4-layout.json` ok=true（16:9 art 59.26%/11.11%，fonts 54/122/46/60；9:16 41.82%/17.5%，fonts 50/92/44/52；issues 0）；Lead read_image 目检两版通过；`factcheck-v4` 重跑 ok=true / req 116/116 / absent 74/74 / failed 0 / coverAuditOk=true；`verify/v4/final-16x9/report.*` 重跑 overall_ok=true / 103 帧。成片未重渲染，仍为 v4.1 `17,131,511 B / 75D6E6B1…8643 / 44.300 s / 1329 帧`。
 - 范围：仅 `promo/**` 封面相关源码/脚本/成品/审计与文档；未改产品代码、未重发 npm、未动 GitHub Release；B 站投稿/封面替换待用户确认，未执行。
 - 提交：`12884a4a96f72eb08eac2d409e193d724b531b82`（`chore: simplify promo covers and sync acceptance docs`，25 files，已推送 `origin/main`）；SHA 回填见随后的纯文档提交。
+
+### 12.8 中文字幕与全稿（2026-12-19 17:10；用户 m05426）
+
+- **用户要求**：「另外视频要附带中文字幕，使其他agent也能获取到字幕」。
+- **交付**（`promo/final/`，入口 `promo/final/README.md`）：
+  - `live-subscriber-promo-16x9-1080p.zh.srt` — 1,461 B / `228D443E1BF5D4462FA8C6BA0585DBD12DC49827133177EE780CE12033C5AD39`；UTF-8，19 条，成片绝对时间。
+  - `live-subscriber-promo-16x9-1080p.zh.vtt` — 1,500 B / `281FF9499EB43DA0F4B816D764BA9D53CDD8E08350A9C73FBE508D1BCE9142AC`；与 SRT 同 19 条。
+  - `live-subscriber-promo-16x9-1080p.transcript.zh.md` — 13,965 B / `10758E3605C3019A7874998B1AC9BF6102BB03896E529BC26F30123C58F07B4B`；§0 速览、§1 逐句字幕、§2 八场景全部画面文字、§3 其他 agent 读取说明。
+  - `live-subscriber-promo-16x9-1080p.zh-subtitled.mp4` — 17,133,322 B / `F24DE9F3E43B5E9B520502AB8BC754038D9E74EEC6BB7D168257110EFB6BBB28`；主成片同视频/音频流（`-c copy`）+ 中文 `mov_text` 软字幕轨（`zho`，handler「简体中文」，default=0，forced=0，38 帧）。
+- **内容边界**：成片音轨为原创配乐，**无旁白**；底部字幕共 19 条且已烧录进主成片（S2 为单句）；画面另有身份标、S1/S2 说明句、栏目标题、meta、真实界面标签、S8 CTA/页脚等，已逐场景收进全稿 §2（必现锚点 23/23）。SRT 由 `timeline.json` 换算绝对时间，仅将 #1 结束 2.940 → 2.880 s 以消除 0.06 s 交叉淡出重叠，其余与成片一致。
+- **实现/验证**：新增 `promo/src/v4/transcript.zh.json`、`promo/scripts/subtitles-v4.mjs`；`cd promo; node scripts/subtitles-v4.mjs` 实跑 exit 0；`promo/checks/subtitles-v4.json`（generatedAt `2026-12-19T09:09:51.842Z`）`overall_ok=true`：19 条字幕、SRT/VTT 回读一致、锚点 23/23、公开文稿禁词 0；内嵌版 9/9 全 true（duration / videoFieldsEqual / audioFieldsEqual / subtitleStream / packetMd5Equal / extractedMatchesSrt / subtitleExtractClean / decodeClean / faststart）。视频 packet md5 `582358e5…`、音频 `c25227be…` 与主成片一致；回读字幕与 sidecar 逐字节一致；全解码 exit 0 / stderr 0 B；faststart。可读版 `promo/checks/subtitles-v4.md`。
+- **未回归与范围**：主成片仍 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧（未重编码）；两版封面未改；`promo/README.md`、`promo/checks/v4-acceptance.md`、v4 补记、handoff README 与本节已同步；`factcheck-v4` 在 README 更新后重跑 `ok=true failed=0 overlayForbidden=0 docForbidden=0 req=116/116 absent=74/74 coverAuditOk=true`。未改产品代码/包版本、未重发 npm、未改 GitHub Release、未做 9:16；B 站投稿/封面替换待用户确认（m05429），未执行。提交与推送以 `git log -1` / `git ls-remote` 为准。
 
 ## 13. 1.0.0 正式版发布记录（2026-12-19 15:38–16:00）
 
