@@ -417,6 +417,7 @@
 - **内容边界**：成片音轨为原创配乐，**无旁白**；底部字幕共 19 条且已烧录进主成片（S2 为单句）；画面另有身份标、S1/S2 说明句、栏目标题、meta、真实界面标签、S8 CTA/页脚等，已逐场景收进全稿 §2（必现锚点 23/23）。SRT 由 `timeline.json` 换算绝对时间，仅将 #1 结束 2.940 → 2.880 s 以消除 0.06 s 交叉淡出重叠，其余与成片一致。
 - **实现/验证**：新增 `promo/src/v4/transcript.zh.json`、`promo/scripts/subtitles-v4.mjs`；`cd promo; node scripts/subtitles-v4.mjs` 实跑 exit 0；`promo/checks/subtitles-v4.json`（generatedAt `2026-12-19T09:09:51.842Z`）`overall_ok=true`：19 条字幕、SRT/VTT 回读一致、锚点 23/23、公开文稿禁词 0；内嵌版 9/9 全 true（duration / videoFieldsEqual / audioFieldsEqual / subtitleStream / packetMd5Equal / extractedMatchesSrt / subtitleExtractClean / decodeClean / faststart）。视频 packet md5 `582358e5…`、音频 `c25227be…` 与主成片一致；回读字幕与 sidecar 逐字节一致；全解码 exit 0 / stderr 0 B；faststart。可读版 `promo/checks/subtitles-v4.md`。
 - **未回归与范围**：主成片仍 `75D6E6B1…8643` / 17,131,511 B / 44.300 s / 1329 帧（未重编码）；两版封面未改；`promo/README.md`、`promo/checks/v4-acceptance.md`、v4 补记、handoff README 与本节已同步；`factcheck-v4` 在 README 更新后重跑 `ok=true failed=0 overlayForbidden=0 docForbidden=0 req=116/116 absent=74/74 coverAuditOk=true`。未改产品代码/包版本、未重发 npm、未改 GitHub Release、未做 9:16；B 站投稿/封面替换待用户确认（m05429），未执行。提交与推送以 `git log -1` / `git ls-remote` 为准。
+- **提交**：`9a22fa44ccbdded1f79d160714d90a9b7dbe36f2`（`feat: add Chinese subtitles and full transcript for promo`，2026-12-19 17:12，17 files，已推送 `origin/main`）；本节回填的后续纯文档提交以 `git log -1` 为准。
 
 ## 13. 1.0.0 正式版发布记录（2026-12-19 15:38–16:00）
 

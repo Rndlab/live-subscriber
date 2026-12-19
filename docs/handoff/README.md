@@ -132,6 +132,7 @@
 - **事实**：成片无旁白（音轨为原创配乐），底部字幕共 19 条并已烧录；画面身份标/S1–S2 说明句/栏目标题/真实界面标签/片尾 CTA 未逐字进底部字幕，已收进全稿 §2（锚点 23/23）。字幕 #1 结束从 2.940 调为 2.880 s 以消除 S1 两拍 0.06 s 的交叉淡出重叠；其余与成片一致。
 - **实现/自检**：新增 `promo/src/v4/transcript.zh.json`、`promo/scripts/subtitles-v4.mjs`；`checks/subtitles-v4.json` → `overall_ok=true`（19 cue、23/23 锚点、SRT/VTT 回读一致、公开文稿禁词 0；内嵌版 9 项全 true：packet md5 与主成片一致、回读字幕与 sidecar 一致、全解码 0 错误、faststart）。`factcheck-v4` 在 README 更新后重跑 `ok=true / failed 0 / req 116/116 / absent 74/74 / coverAuditOk=true`。详见 [`2026-12-19-v4-promo-addendum.md`](2026-12-19-v4-promo-addendum.md) §10 与 `docs/release-readiness.md` §12.8。
 - **状态**：未改产品代码/版本，未重发 npm，未改 GitHub Release/封面/成片；B 站投稿/封面替换仍待用户确认（m05429），未执行。
+- **提交**：`9a22fa44ccbdded1f79d160714d90a9b7dbe36f2`（`feat: add Chinese subtitles and full transcript for promo`，17:12，17 files，已推送 `origin/main`）；回填提交以 `git log -1` 为准。
 
 ---
 

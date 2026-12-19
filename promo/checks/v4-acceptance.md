@@ -107,4 +107,4 @@
 - **脚本**：`promo/scripts/subtitles-v4.mjs`（先生成文字稿与 SRT/VTT；再加软轨生成内嵌版；校验后写 `checks/subtitles-v4.json/.md` 与 `checks/subtitles-v4-extracted.srt`）。Lead 实跑 exit 0；只读主成片，不覆盖主成片。
 - **自检结果**（`checks/subtitles-v4.json`，generatedAt `2026-12-19T09:09:51.842Z` → 以 JSON 为准；`checks/subtitles-v4.md` 可读版）：`overall_ok=true`；19 条字幕；SRT/VTT 回读逐条一致；必现画面锚点 23/23；公开文稿禁词 0；内嵌版 9 项检查全 true（duration / videoFieldsEqual / audioFieldsEqual / subtitleStream / packetMd5Equal / extractedMatchesSrt / subtitleExtractClean / decodeClean / faststart）。视频 packet md5 `582358e5e10735b204ddb2ba20cee4d4`、音频 `c25227be1458e75a824f24d962efef7c` 与主成片一致；回读字幕与 sidecar SRT 逐字节一致；全解码 exit 0 / stderr 0 B。
 - **未回归**：主成片字节未改（17,131,511 B / `75D6E6B1…8643` / 44.300 s / 1329 帧）；两版封面未改；`factcheck-v4` 扫描的 `README.md`/`storyboard-v4.md` 未改声明词；`final/README.md` 为新增交付索引（不含禁用承诺词）。
-- **范围**：未改产品代码/包版本/成片画面与配乐；未重发 npm；未做 9:16 成片；B 站投稿/封面替换仍待用户确认。提交与推送状态以 `git log -1` / `git ls-remote` 为准。
+- **范围**：未改产品代码/包版本/成片画面与配乐；未重发 npm；未做 9:16 成片；B 站投稿/封面替换仍待用户确认。提交 `9a22fa44ccbdded1f79d160714d90a9b7dbe36f2`（`feat: add Chinese subtitles and full transcript for promo`，17:12，17 files，已推送 `origin/main`）。
