@@ -292,7 +292,7 @@
 ### 11.1 授权与执行
 
 - 用户指示：Edge 已登录 GitHub，推进 npm 发布；随后用户选择「直接操作帮我启用2fa」，并在 npm 网页登录/邮箱验证中提供 OTP。
-- GitHub：经 GCM 浏览器 OAuth（Edge 已登录 `Rndlab`，用户完成 sudo 确认）推送成功；`origin/main` 与 `origin/feature/login-guidance-promo-v3` 均已更新，远端 `origin/main` 从 `369e37a` 快进至 `9b3182c`（C1 `719a4e3`、C2 `9b3182c`）。本发布记录及私有限制移除等改动作为 C3 在 C2 后提交并推送（最终 SHA 以 `git log -1`/`git ls-remote` 为准）。
+- GitHub：经 GCM 浏览器 OAuth（Edge 已登录 `Rndlab`，用户完成 sudo 确认）推送成功；`origin/main` 与 `origin/feature/login-guidance-promo-v3` 均已更新，远端 `origin/main` 从 `369e37a` 快进至 `9b3182c`（C1 `719a4e3`、C2 `9b3182c`），随后发布记录/`private` 移除/文档同步作为 **C3 `1f319eb`** 推送。最终 SHA 以 `git log -1`/`git ls-remote` 为准。
 - npm：发布前 `package.json` 移除 `"private": true`；`scripts/check-package.mjs` 门禁改为断言 `private` 未设置并输出 `publishable`；本地 `npm test` 76/76、`npm run check:package` 通过（13 files / 85 kB / `0.3.8-demo` / `publishable`）。
 - 首次以网页登录 session token 执行 `npm publish --access public --tag latest` 被 registry 以 **E403** 拒绝（要求 2FA 或 bypass-2FA granular token）；启用 2FA 后再试报 **EOTP**（账号仅有 security key/passkey，无 TOTP 可传 `--otp`）。最终以 7 天有效的 granular access token（Bypass 2FA、Read and write (publish and stage)、All packages）发布：**exit 0，`+ live-subscriber@0.3.8-demo`**。
 

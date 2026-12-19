@@ -14,11 +14,11 @@
 |---|---|
 | 远端 | `origin` → `https://github.com/Rndlab/live-subscriber.git` |
 | 认证 | Git Credential Manager 2.0.886 浏览器 OAuth（Edge 已登录 `Rndlab`；用户完成授权与 sudo 确认） |
-| `origin/main` | `9b3182cb110b76277231600c175e55f7c01a93cb`（`docs: record final handoff commit for 0.3.8-demo`，父 `719a4e3`） |
+| `origin/main`（发布前） | `9b3182cb110b76277231600c175e55f7c01a93cb`（`docs: record final handoff commit for 0.3.8-demo`，父 `719a4e3`）；已快进至 C3 `1f319eb` |
 | `origin/feature/login-guidance-promo-v3` | `719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`） |
 | 上轮记录 | 旧 `origin/main` 为 `369e37a`；现已快进至 `9b3182c` |
 
-> 本补记、发布记录与后续文档同步作为 C3 提交在 `9b3182c` 之后推送；最终 `main`/远端 SHA 以 `git log -1`、`git ls-remote origin` 为准。发布代码对应 `9b3182c`（npm `gitHead` 同此值）。
+> 本补记、发布记录与后续文档同步作为 **C3 `1f319ebe89c0cfd079258dca12b6986306e6be01`**（`chore: publish 0.3.8-demo to npm and record release`）在 `9b3182c` 之后提交并推送；其后可能还有仅更新 C3 SHA 的文档校正提交，最终 `main`/远端 SHA 以 `git log -1`、`git ls-remote origin` 为准。发布代码对应 `9b3182c`（npm `gitHead` 同此值）。
 
 ## 3. npm 发布（已完成）
 

@@ -543,13 +543,13 @@
   "githubUpload": {
     "pushed": true,
     "branchPushed": "feature/login-guidance-promo-v3",
-    "originMain": "9b3182cb110b76277231600c175e55f7c01a93cb",
+    "originMain": "1f319ebe89c0cfd079258dca12b6986306e6be01",
     "newCommit": "9b3182cb110b76277231600c175e55f7c01a93cb",
     "localBranch": "feature/login-guidance-promo-v3",
     "featureCommit": "719a4e36fa92b46244e38bd02f64f8740de0e626",
     "pushedAt": "2026-12-19T11:15:00+08:00",
     "auth": "GCM 浏览器 OAuth（Edge 已登录 Rndlab + 用户 sudo 确认）",
-    "note": "origin/main 369e37a → 9b3182c（C1 719a4e3 + C2 9b3182c）；feature 分支推送 719a4e3。发布记录/私有标记移除/文档同步为 C3，在 C2 后提交并推送；最终 HEAD 以 git log -1 / git ls-remote 为准。"
+    "note": "origin/main 369e37a → 9b3182c（C1 719a4e3 + C2 9b3182c）→ C3 1f319eb（发布记录/private 移除/文档同步）；feature 分支推送 719a4e3。随后可能还有仅更新 C3 SHA 的文档校正提交；最终 HEAD 以 git log -1 / git ls-remote 为准。"
   },
   "publication": {
     "date": "2026-12-19",
