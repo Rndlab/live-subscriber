@@ -1,7 +1,7 @@
 # Live Subscriber 团队交接索引（2026-12-19 最新 · 登录引导 + v3 真实录屏宣传片）
 
 > 生成时间：2026-12-19 00:47（Asia/Shanghai，下同）｜ 环境：`D:\project\live-subscriber`（Windows）
-> **当前状态：第二轮用户需求已完成并进入本地收尾——未登录引导已实现并装机联调；真实界面录屏的 v3 16:9 宣传片已交付；lead 已终验并做本地提交；尚未推 GitHub；发布仍为 NO-GO（`private: true` / `0.3.8-demo` / 未 npm publish）。**
+> **当前状态（2026-12-19 11:50 更新）：第二轮用户需求已完成并交付；未登录引导已实现并装机联调；真实界面录屏的 v3 16:9 宣传片已交付；GitHub 已推送 `origin/main`（含 `9b3182c`）；npm 已公开发布 [`live-subscriber@0.3.8-demo`](https://www.npmjs.com/package/live-subscriber)（dist-tag `latest`，`private` 已移除）；npm 账号已启用 passkey 2FA，临时发布 token 已撤销。仍然未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑。** 详见 [发布补记](2026-12-19-publication-addendum.md) 与 `docs/release-readiness.md` §11。
 
 ## 0. 先读这几份（权威顺序）
 
@@ -10,13 +10,14 @@
 | 1 | **本文件** `docs/handoff/README.md` | 最新交接入口：本轮变动、最终交付、验证、限制、Git/未完成项、红线 |
 | 2 | [`2026-12-19-resume-checkpoint.md`](2026-12-19-resume-checkpoint.md) | 本轮续作快照：需求、团队、开发/录屏/视频/增长/lead 全过程、最终证据与恢复顺序 |
 | 3 | [`2026-12-19-team-state-v3.json`](2026-12-19-team-state-v3.json) | 机器可读状态（schema `live-subscriber.team-handoff.v3`），与快照一一对应 |
-| 4 | [`docs/qa/login-guidance-performance.md`](../qa/login-guidance-performance.md) | 登录引导/徽标轮询的性能、边界、实测与未覆盖项 |
-| 5 | [`docs/release-readiness.md`](../release-readiness.md)（§9 历史 + **§10 本轮**） | 发布就绪审计：本轮复验、限制、NO-GO |
-| 6 | `promo/README.md`、`promo/storyboard.md`、`promo/storyboard-v3.md`、`promo/verify/v3/**`、`promo/checks/**` | v3 成片/封面规格、哈希、分镜、重建、禁用词/抽帧证据；旧 4b 只作历史 |
-| 7 | `docs/growth/**`（含 `video-brief-v3.md`）、`promo/recordings/README.md`（本地保留） | 增长口径与最终回执、录屏时间码/隐私审计（recordings 不进 git） |
-| 8 | 历史：`2026-12-18-handoff-index.md`、`2026-12-18-resume-checkpoint.md`、`2026-12-18-team-state-v2.json`、`2026-12-18-team-checkpoint.md`、`2026-12-18-team-state.json` | 12-18 首轮/交接轮归档；其中的成片哈希、任务号、成员状态均为历史，不代表当前 |
+| 4 | [`2026-12-19-publication-addendum.md`](2026-12-19-publication-addendum.md)（**权威追加**） | GitHub 推送、npm 首发 `0.3.8-demo`、`0.0.0-stage` 占位、2FA/passkey、临时 token 撤销、仍待办；覆盖旧快照的「未推送/未发布」时点结论 |
+| 5 | [`docs/qa/login-guidance-performance.md`](../qa/login-guidance-performance.md) | 登录引导/徽标轮询的性能、边界、实测与未覆盖项 |
+| 6 | [`docs/release-readiness.md`](../release-readiness.md)（§9–§10 历史 + **§11 发布记录**） | 发布就绪审计：本轮复验、限制、发布事实与遗留项 |
+| 7 | `promo/README.md`、`promo/storyboard.md`、`promo/storyboard-v3.md`、`promo/verify/v3/**`、`promo/checks/**` | v3 成片/封面规格、哈希、分镜、重建、禁用词/抽帧证据；旧 4b 只作历史 |
+| 8 | `docs/growth/**`（含 `video-brief-v3.md`）、`promo/recordings/README.md`（本地保留） | 增长口径与最终回执、录屏时间码/隐私审计（recordings 不进 git） |
+| 9 | 历史：`2026-12-18-handoff-index.md`、`2026-12-18-resume-checkpoint.md`、`2026-12-18-team-state-v2.json`、`2026-12-18-team-checkpoint.md`、`2026-12-18-team-state.json` | 12-18 首轮/交接轮归档；其中的成片哈希、任务号、成员状态均为历史，不代表当前 |
 
-> 如果只记一件事：**本轮成果只在本机本地提交，远端 `origin/main` 仍是 `369e37a`；发布未获授权且未执行。** 新环境先按 §6 推送/携带工作树，再继续。`promo/recordings/`（含 raw/真实录屏）与 `promo/out/` 被 `.gitignore` 忽略，只在本机；不要外传 raw。
+> 如果只记一件事：**本轮成果已推送到 GitHub `origin/main`（含 `9b3182c`），并已发布 `live-subscriber@0.3.8-demo` 到 npm（`latest`）；尚未做 GitHub Release/tag、CI 启用、e2e 重跑。** `promo/recordings/`（含 raw/真实录屏）与 `promo/out/` 被 `.gitignore` 忽略，只在本机；不要外传 raw。
 
 ## 1. 本轮（2026-12-18 22:24–12-19 00:42）结论速览
 
@@ -36,7 +37,7 @@
   - **v3 9:16 本轮不做/不交付**；旧 4b 9:16 仅归档在 `promo/out/archive-4b/`（本地忽略），不得当 v3。旧 4b 两版 mp4 与旧封面哈希全部失效。
   - 录屏证据：`promo/recordings/` 仅本地保留（raw 含私有侧栏/未遮昵称，绝不外传）；`promo/verify/v3/`、`promo/checks/`、`promo/src/v3/`、`promo/scripts/*v3*` 随提交留证。
 - **增长文档（growth-ops）**：`docs/growth/**` 6 份补入 v3 最终回执与实录事实；新增 `video-brief-v3.md`；所有对外动作/渠道/标题/发布仍为**待用户逐项授权的建议**，本轮未执行任何外部动作（无小红书渠道/文案）。
-- **Git / 发布**：lead 已把全部改动做**本地提交** `719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，`719a4e3`），本地分支 `feature/login-guidance-promo-v3` 指向同一提交；随后仅回填 C1 SHA 与最终时间戳的文档收尾提交 C2 为当前 HEAD（`git log -1` 核对），见 §5；**未 push**（本环境无可用 GitHub 凭据；远端 `origin/main` 仍 `369e37a`）。**未 npm publish、未 GitHub Release、未任何平台发布/互动**；`private: true`、`0.3.8-demo` 未变；**发布结论 NO-GO**（详见 §4/§5 与 release-readiness §10）。
+- **Git / 发布（2026-12-19 11:50 更新）**：交付提交 C1 `719a4e36fa92b46244e38bd02f64f8740de0e626`、C2 `9b3182cb110b76277231600c175e55f7c01a93cb` 已推送到 `origin/main` 与 `origin/feature/login-guidance-promo-v3`；npm 已发布 `live-subscriber@0.3.8-demo`（`latest`，`private` 已移除，13 文件/87.5 kB tarball，shasum `d07af06b…`，`gitHead=9b3182c`）。npm 账号 `banyoutai` 已启用 passkey 2FA（`Rndlab Windows Hello`）；一次性 granular token 发布后已撤销。详见 [发布补记](2026-12-19-publication-addendum.md) 与 release-readiness §11。**未做 GitHub Release/tag、CI 启用、e2e 重跑或任何平台发布/互动。**
 
 ## 2. 各工作线最终状态
 
@@ -47,7 +48,7 @@
 | 改版·录屏 | ui-recorder | **完成**（task-11） | 真实 DSH 桌面 R0/R1/R2b/R3/R6 raw + masked clips + `promo/recordings/{README,shot-list,AUDIT}.md`；仅本地，不进 git；已清理探针/罗翔隔离目录 |
 | 改版·视频 v3 | video-finisher | **完成**（task-9） | `promo/final/` 3 件；`promo/src/v3/`、`promo/scripts/*v3*`、`promo/checks/`、`promo/verify/v3/`、`promo/README.md`、`promo/storyboard*.md` |
 | 改版·整合/终验 | lead | **完成**（task-10） | 抽帧/隐私/哈希/解码复验、打回返修 S4 遮罩 + S5 证据缺口、文档/交接、本地提交 |
-| 发布/推送/CI/e2e | — | **未做/保持停止** | 无 npm publish、无 GitHub Release、无 push、无 CI（仍仅归档草案）；e2e 按用户既有决定未重启、未重跑 |
+| 发布/推送/CI/e2e | lead + 用户 | **部分完成** | **已做**：GitHub push（main/feature）、npm 发布 `0.3.8-demo@latest`、npm 2FA passkey、临时 token 撤销、registry 干净安装验证；**未做**：GitHub Release/tag、CI 启用/首跑（仍仅归档草案）、e2e 重跑 |
 
 ## 3. 共享任务板（本轮新增，持久化镜像见 state-v3 `tasks`）
 
@@ -71,23 +72,23 @@
 - **真实界面客观残留（不遮/不删）**：R3 摘要 264 字/5 要点/3 静态亮点（00:02、01:50、03:41）；R6 帮助小字「…需要调用 DSH 默认模型撰写周期摘要。」仍可见（非模型行，未遮）；R6 聚合说明含「DSH 默认模型」；R3/R6 真实正文含 DeepSeek/Meta/Gemini 等公开新闻词——均为真实 UI/真实新闻内容，不宣称「模型字样 0 处」。
 - **S5 证据修复（本轮三次返修）**：23:54 首版（13,926,753 B / `ebfd12b0…`）在 R1 候选行 vx/简介、R3/R6 模型行/导出遮罩有残留且 R1 成功镜头缺第 4 张卡，lead 打回；00:16 出 49.0s 版（14,100,513 B / `b22d93c6…` / 1470 帧），video 自检又发现 25.1–27.7s 字幕称「展开总结，摘要和要点一眼看清」时画面仍停在折叠态、摘要/要点在视口下；lead 要求修复；返修中 lead 再发现末尾 29.5–32.8s 模型行/字幕来源/原视频链接复现，要求延长遮罩覆盖静止段并修正视图切点。最终 r2（14,779,952 B / `d8b90f73…` / 49.6s / 1488 帧）于 00:34:32 落盘；lead 独立抽帧确认 25.2/25.6 滚动中、26.0 起摘要已展开并与字幕匹配、29.5–32.9 摘要/5 要点/3 亮点完整且无模型/来源残留后才签收。旧 49.0s 版作废仅历史。
 - **S3 与 S5 数字不同但均为真实**：S3 是 R0 在回填前 22:20 记录的真实 12-17 日报（0 视频/1 动态/1 UP，千问APP）；S5 是 R2b 真实回填 3 天并重生成后的 12-17（1 视频/2 动态/2 UP，23:27）。均未加「演示数据」，非种子数据。
-- **npm 未发布**：片尾 CTA「npm 搜索 live-subscriber / 安装到 DeepSeek Harness」是**发布时目标引导**，不等于已发布/已上架；发布前必须解除 `private`、定版本/凭据/渠道、实测可搜可装，并复核片尾/文档；未就绪不得带 CTA 发布。`docs/growth/` 中的对外文案/计划均待用户逐项授权。
-- **未推送/未启用 CI/未做 e2e**：e2e 线仍处用户停止状态，未在最终代码重跑；CI 仍仅 `docs/handoff/assets/ci-workflow.draft.yml` 归档草案，仓库无 `.github/`。真实 DSH 安装/重载已验证，但未跑 `npm ci` 全新装入、Linux、GitHub Actions。
+- **npm 已发布（2026-12-19 更新）**：`live-subscriber@0.3.8-demo` 已发布于 npm 公共 registry，`latest` 指向它；`package.json` 已移除 `private`，打包门禁改为防止误标 private；已做干净安装验证（仓库外空目录 `npm install live-subscriber@0.3.8-demo`）。npm 为新包自动创建的 `0.0.0-stage` 占位版本仍可见，非源码替换。片尾 CTA「npm 搜索 live-subscriber / 安装到 DeepSeek Harness」现与实际一致，但 `npm search` 索引截至 11:48 尚未收录（新包索引延迟），以包页/registry 为准。`docs/growth/` 中的对外文案/计划仍待用户逐项授权。
+- **已推送/未启用 CI/未做 e2e**：`origin/main` 已推送（含 `9b3182c`，发布记录提交为 C3）；e2e 线仍处用户停止状态，未在最终代码重跑；CI 仍仅 `docs/handoff/assets/ci-workflow.draft.yml` 归档草案，仓库无 `.github/`；GitHub Release/tag 未创建。真实 DSH 安装/重载已验证，但未跑 `npm ci` 全新装入、Linux、GitHub Actions。
 - **录屏与真实账号数据**：`promo/recordings/`、`promo/out/` 不进 git；raw 含私有侧栏/未遮昵称，绝不外传；clips 中账号昵称已白遮、左栏已裁，仅含公开 UP 信息与自有操作；如未来对外分发 clip，须再次按 `promo/recordings/AUDIT.md` 复核。
 
 ## 5. Git / 推送 / 恢复
 
-- **基线**：`76804b5`（12-18 第二轮交接完成，父 `369e37a`）。**本轮主交付提交 C1**：`719a4e36fa92b46244e38bd02f64f8740de0e626`（`719a4e3`，`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`），父 `76804b5`；`main` 与本地分支 `feature/login-guidance-promo-v3` 均指向 C1。**当前 HEAD 为 C2**：仅回填 C1 完整 SHA 与最终时间戳的文档收尾提交（`docs: record final handoff commit for 0.3.8-demo`，父 `719a4e3`），以 `git log -1` 为准；提交后工作树 clean、`promo/recordings`、`promo/out`、`promo/.tools` 仍被忽略。
-- **未推送**：本环境无可用 GitHub 凭据（`git push --dry-run` 会触发设备登录；已确认不可非交互使用），本轮未再尝试推送；`origin/main` 仍 `369e37a`。有凭据环境恢复：`git push origin main feature/login-guidance-promo-v3`（先 `git log -1` 核对提交）。
+- **基线**：`76804b5`（12-18 第二轮交接完成，父 `369e37a`）。**本轮主交付提交 C1**：`719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`）；**C2**：`9b3182cb110b76277231600c175e55f7c01a93cb`（`docs: record final handoff commit for 0.3.8-demo`，npm `gitHead`），两者均已推送到 `origin/main` 与 `origin/feature/login-guidance-promo-v3`。**C3** 为发布记录/`private` 移除/README 与交接补记提交（`chore: publish 0.3.8-demo to npm and record release`），在 C2 之后推送；最终 HEAD/远端以 `git log -1`、`git ls-remote origin` 为准。`promo/recordings`、`promo/out`、`promo/.tools` 仍被忽略。
+- **已推送（2026-12-19 11:15–11:20 / C3 随后）**：通过 Edge 已登录 GitHub 的 GCM OAuth 完成；旧 `origin/main=369e37a` 已快进至 `9b3182c`；新分支 `feature/login-guidance-promo-v3` 已推送 `719a4e3`。详见 [发布补记](2026-12-19-publication-addendum.md)。
 - **忽略物（仅本机）**：`promo/recordings/`（约 130 MiB，raw+clips+stills+logs）、`promo/out/`（约 1.9 GiB 中间产物/旧 4b 归档/lead 审片帧）、`promo/.tools/`（ffmpeg/ffprobe/node 工具）、`node_modules/`。`.gitignore` 已包含这些项。提交包含 `promo/verify/v3/`、`promo/src/v3/`、`promo/scripts/*v3*`、两版封面与最终 mp4，以及 `promo/checks/`、`promo/README.md`、`promo/storyboard-v3.md` 等。
 - **账号状态**：真实登录与数据在本机 `~/.dsh/live-subscriber/`；如后续演示/他人使用，勿把该目录或 raw/未遮素材提交或外发。B 站登录 Cookie 在 DSH 凭据库，不在仓库/业务数据。
 
 ## 6. 新环境最短路径
 
 1. 本机：`cd D:\project\live-subscriber; git status --short; git log -1`；读本文件、resume checkpoint、state-v3。另一机器：有凭据方先 push，或直接携带整机仓库（含未跟踪但本机忽略的素材时另行评估）。Node 22 在 `D:\project\.tools\node-v22.20.0-win-x64`（新 shell 需前置 PATH）。
-2. 复验：`npm test`（预期 76/76）、`npm run check:package`（13 files/85 kB/0.3.8-demo/private=true；raw pack size 87,375 B）；视频重建/验收看 `promo/README.md` 与 `promo/verify/v3/final-16x9/report.md`；promo 的 ffmpeg/ffprobe 在 `promo/.tools/bin/`（本机可用；不进 git）。
+2. 复验：`npm test`（预期 76/76）、`npm run check:package`（预期 13 files/85 kB/0.3.8-demo/publishable，private 未设置）；视频重建/验收看 `promo/README.md` 与 `promo/verify/v3/final-16x9/report.md`；promo 的 ffmpeg/ffprobe 在 `promo/.tools/bin/`（本机可用；不进 git）。
 3. 当前 DSH 已加载本工作树（profile `desktop` link）；若改代码，参考 `docs/qa`/`plugin_manager set_plugin include:live-subscriber` 重载（不要重启整个 DSH）。真实账号已登录；要重演登录/录制流程见 `promo/recordings/README.md` + `AUDIT.md`（本地）。
-4. 下一步需用户逐项决定：是否授权推送本轮提交；是否 npm 发布/定版本（发布前先解除 private、实测可搜可装并更新片尾/文档）；是否启用 CI；是否恢复 e2e；是否继续 9:16 v3；是否执行任何增长/外部发布。**不要默认发布、不要默认恢复 e2e、不要外传 raw/账号数据。**
+4. 下一步需用户逐项决定：是否创建 GitHub Release/tag；是否启用 CI（需 workflow scope/网页端 + 批准 + 首跑）；是否恢复 e2e；是否补做 9:16 v3/R5 提醒；是否按 A1–A14 执行任何增长/外部发布。**push 与 npm 发布已由用户授权并完成；不要默认做 GitHub Release、不要默认恢复 e2e、不要外传 raw/账号数据。**
 
 ---
 

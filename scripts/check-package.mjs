@@ -40,9 +40,9 @@ for (const relativePath of shipped) {
   assert.ok(!forbidden.some((pattern) => pattern.test(relativePath)), `tarball must not ship internal file: ${relativePath}`);
 }
 
-// The demo stays non-publishable until a maintainer explicitly removes `private`
-// and follows docs/release-readiness.md. Fail loudly if that guard is dropped.
-assert.equal(pkg.private, true, 'package.json must stay private until the release checklist is signed off');
+// This package is published to npm. Fail loudly if it is accidentally made
+// private again (which would block `npm publish`), or if the e2e entry is lost.
+assert.notEqual(pkg.private, true, 'package.json must not set private:true for the published package');
 assert.deepEqual(pkg.scripts?.['test:e2e'], 'node --test "test/e2e/*.test.mjs"');
 
-console.log(`package check passed: ${shipped.length} files, ${Math.round(pack.size / 1024)} kB tarball (${pack.filename}), version ${pack.version}, private=true`);
+console.log(`package check passed: ${shipped.length} files, ${Math.round(pack.size / 1024)} kB tarball (${pack.filename}), version ${pack.version}, publishable (private not set)`);

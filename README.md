@@ -2,7 +2,7 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 B 站 UP 主订阅与直播日报插件。
 
-> **状态：`0.3.8-demo`（第一版 demo 扩展）。** 已实现 B 站扫码登录与 Cookie 刷新、统一订阅输入框（数字 UID 直接订阅、用户名/昵称搜索候选确认后订阅）、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及由底部栏徽标打开的日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片、v2 本地数据存储和 DSH 内底部栏通知。未登录或登录失效时，任意标签页首屏会显示醒目的登录引导，主按钮直达账号页并自动获取登录二维码（二维码过期会自动换新），受保护操作被禁用并提示先登录，底部徽标也会显示登录状态提示。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、用户名搜索、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
+> **状态：`0.3.8-demo`（第一版 demo 扩展，已发布到 npm 公共注册表 [`live-subscriber`](https://www.npmjs.com/package/live-subscriber)）。** 已实现 B 站扫码登录与 Cookie 刷新、统一订阅输入框（数字 UID 直接订阅、用户名/昵称搜索候选确认后订阅）、手动追新/回填（含自动检查单独的直播回放合集/列表）、普通投稿与 UP 主动态收录、B 站字幕获取与自动重试、使用 DSH 当前默认模型总结（无可用字幕时仅按标题与时长生成标题速览），以及由底部栏徽标打开的日报/订阅/账号页、4 个对话工具、日报 Markdown 导出、周报/月报聚合、订阅对象头像与加粗排版、默认折叠的总结/动态卡片、v2 本地数据存储和 DSH 内底部栏通知。未登录或登录失效时，任意标签页首屏会显示醒目的登录引导，主按钮直达账号页并自动获取登录二维码（二维码过期会自动换新），受保护操作被禁用并提示先登录，底部徽标也会显示登录状态提示。自动化测试使用模拟的 B 站/模型接口；真实账号的登录、用户名搜索、回放合集追新/回填、字幕获取、默认模型总结、动态同步与新版日报/周报排版已验证。B 站接口和风控可能随时变化。
 
 需求与边界见 [`docs/requirements.md`](docs/requirements.md)。
 
@@ -39,15 +39,21 @@
 
 ## 安装
 
-本仓库目前**不发布到 npm**，`private: true`。获取源码后：
+已发布到 npm 公共注册表：`live-subscriber@0.3.8-demo`（MIT）。可直接从 npm 安装：
 
 ```powershell
-npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登录二维码
+npm install live-subscriber
 ```
 
-然后在 DeepSeek Harness 的插件管理器中从本地目录安装/启用 `live-subscriber`（DSH 会将该目录链接进当前 profile）。若修改代码后插件没有生效，在插件管理器里重新启用一次；Web Client 开发时支持热更新。
+也可以获取本仓库源码后安装运行期依赖（只安装 `qrcode`，用于生成登录二维码）：
 
-当前开发者机器的本地路径是 `D:\lyw\live-subscriber`。其他机器请使用自己的仓库路径。
+```powershell
+npm install --omit=dev
+```
+
+然后在 DeepSeek Harness 的插件管理器中安装/启用 `live-subscriber`（可使用 npm 包名，或从本地源码目录安装——DSH 会将该目录链接进当前 profile）。若修改代码后插件没有生效，在插件管理器里重新启用一次；Web Client 开发时支持热更新。
+
+当前开发机的源码路径是 `D:\project\live-subscriber`，其他机器请使用自己的路径。
 
 安装后：
 
@@ -133,7 +139,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 - **新用户登录引导**：未登录或登录失效时，任意非账号标签页（日报、订阅等）首屏显示醒目的提示卡与主 CTA；点击主按钮切到「账号」页并由账号页自动发起扫码（无需再点一次），直接进入「账号」页同样自动出码；二维码过期后自动换新，自动换码失败时保留错误并可手动重试；添加/搜索订阅、立即追新/回填、生成日报/聚合等受保护动作被禁用并提示先登录；底部徽标在未登录/登录失效时显示红点与相应提示，已登录时保持普通 `Live Subscriber`。中英文案均已补齐。
 - **低开销的徽标登录提示**：复用原有的 2 秒 `notifications.next` 轮询附带 3 个布尔值的 `auth` 摘要，不新增轮询或 RPC；实测单次响应仅增加 67–69 bytes，服务端每轮多 1 次凭据读取，`nextNotification()` 的返回形状不变。测试次数、实测数据与未覆盖边界见 [登录引导与徽标轮询性能验证](docs/qa/login-guidance-performance.md)。
 - **复验记录**：Node 22.20.0 下 `npm test` 76/76 通过、`npm run check:package` 通过；当前 DSH 已登录态只读核验徽标、面板与日报/订阅/账号三个标签页正常，无登录警告；未登录/失效路径仅有自动化测试与组件级验证，**未做真实 DSH 退出登录后的首屏实拍或完整手工 UI 回归**；真实 DSH 账号页扫码登录链路已由用户手动走通，详见 docs/qa/login-guidance-performance.md。
-- **样式与兼容**：`TICKER_CSS` 自带徽标登录提示红点样式（与主面板样式重复声明，保证徽标先于主面板挂载时也有完整样式）；`docs/qa/login-guidance-performance.md` 为本轮新增验证文档。CI 与发布状态未变：仍无生效 CI，未执行发布。
+- **样式与兼容**：`TICKER_CSS` 自带徽标登录提示红点样式（与主面板样式重复声明，保证徽标先于主面板挂载时也有完整样式）；`docs/qa/login-guidance-performance.md` 为本轮新增验证文档。CI 仍未启用；npm 公共包已于 2026-12-19 发布 `0.3.8-demo`（见 Roadmap 与 [发布就绪审计](docs/release-readiness.md) 的发布记录），GitHub Release 尚未创建。
 
 ## 开发
 
@@ -141,7 +147,7 @@ npm install --omit=dev      # 只安装运行期依赖 qrcode，用于生成登�
 npm install
 npm test               # 5 个单测文件（node --test，不访问网络）
 npm run test:e2e       # 端到端套件（本地模拟 B 站/模型服务，见 test/e2e/）
-npm run check:package  # 发布 tarball 门禁（npm pack --dry-run + private 保护）
+npm run check:package  # 发布 tarball 门禁（npm pack --dry-run + 必需文件 / 禁止误标 private 保护）
 ```
 
 当前 5 个单元测试文件共 76 个测试，全部通过（2026-12-18 复验：Node 22 `npm test` 76/76，`npm run check:package` 通过）；端到端套件另有独立入口 `npm run test:e2e`，用例数量随业务场景演进，以实际运行输出为准（最近一次本地结果见 [发布就绪审计](docs/release-readiness.md)）：
@@ -199,7 +205,7 @@ live-subscriber/
 - **文案走 locale**：可见文字用 `ctx.locale.register` 注册的 `en` / `zh` 词典与 `t()` 读取；新增语言时保证 key 对齐。
 - **资源回收**：Host 的工具、RPC、skill、登录会话清理，以及 Client 的词典与槽位注册都通过 `ctx.effect(...)` / `ctx.slots.inject(...)` 挂到插件生命周期。
 - **通知与后台轮询**：Host 注入 `timer`，通过 `ctx.timer.interval` 每 60 秒查询公开直播状态、每 180 秒在已开启通知且已登录有订阅时同步提醒所需的新投稿/动态元数据；Client 通过 `notifications.next` / `notifications.dismiss` / `notifications.config` RPC 显示或停止底部栏通知。`notifications.next` 同时携带由凭据与账号状态派生的 `auth` 摘要（`hasCredential` / `needsRelogin` / `signedIn` 三个布尔值，不含账号详情），供底部徽标显示未登录或登录失效提示；它不触发额外轮询，也不改变原有通知队列语义。关闭通知后轮询立即变为空操作并清空当前与排队通知；Host 卸载时经 `ctx.effect` 回收定时器。
-- **发布清单**：`package.json` 的 `files` 列出运行期必需资产（`index.js`、`client.js`、`lib`、`skills` 等）；新增运行期文件时同步加入，并由测试兜底。`npm run check:package` 会对 `npm pack --dry-run` 的真实文件清单做门禁，确认必需资产齐全、测试/文档/推广物料未混入 tarball、`private` 仍为 `true`。完整发布阻塞与需用户授权事项见 [发布就绪审计](docs/release-readiness.md)，本次未执行任何发布、推送或 GitHub Release 操作。
+- **发布清单**：`package.json` 的 `files` 列出运行期必需资产（`index.js`、`client.js`、`lib`、`skills` 等）；新增运行期文件时同步加入，并由测试兜底。`npm run check:package` 会对 `npm pack --dry-run` 的真实文件清单做门禁，确认必需资产齐全、测试/文档/推广物料未混入 tarball、且 `private` 未被误标为 `true`（保持可发布态）。发布记录与后续事项见 [发布就绪审计](docs/release-readiness.md)；`live-subscriber@0.3.8-demo` 已于 2026-12-19 发布到 npm，GitHub Release/tag 与 CI 尚未完成。
 
 ## Roadmap
 
@@ -223,7 +229,8 @@ live-subscriber/
 - [x] B 站用户名搜索候选并确认订阅（同时保留 UID 订阅）；底部胶囊空闲时仅显示 `Live Subscriber`，不再附“打开日报”
 - [x] 订阅页合并为单一输入框：数字 UID 直接订阅，用户名/昵称关键词搜索候选后确认订阅
 - [x] 新用户登录引导：未登录/登录失效时任意标签页首屏醒目提示与主 CTA、点击直达账号页并自动出码、二维码过期自动换新、受保护动作门控与提示、底部徽标登录状态提示（中英文）
-- [ ] 版本发布流程（npm / GitHub Release）：`private: true` 尚未解除，版本仍为 `0.3.8-demo`，需用户拍板后按 [发布就绪审计](docs/release-readiness.md) 执行
+- [x] npm 发布：`live-subscriber@0.3.8-demo`（MIT，dist-tag `latest`）已于 2026-12-19 发布到 npm 公共注册表；`private` 已移除，包门禁改为防止误标 private
+- [ ] GitHub Release / tag：尚未创建（仓库与提交已推送到 `origin/main`）
 - [ ] GitHub Actions CI：仓库当前没有 `.github/workflows/ci.yml`，也无生效 CI；唯一副本是归档草案 [docs/handoff/assets/ci-workflow.draft.yml](docs/handoff/assets/ci-workflow.draft.yml)（未推送、未在 GitHub 运行；`e2e` job 已按停线现状注释停用）。启用需带 `workflow` scope 的授权（或网页端操作）+ 用户批准，并在 GitHub 上完成首次运行验证（含 Linux）；恢复 `e2e` job 另需用户明确同意、补齐套件并稳定通过
 
 ## English

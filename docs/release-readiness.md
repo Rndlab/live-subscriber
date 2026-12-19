@@ -9,6 +9,8 @@
 
 > **终验归档（lead，2026-12-18 晚）**：§9 是 plugin-dev 收尾时点的复验记录；其后 lead 已把全部团队产出统一做**本地提交（未推送）**。本文 §9 中的“未提交/未推送/本轮无 commit”均指开发角色收尾时点，最终状态以 [交接索引](handoff/README.md)、[续作与再交接快照](handoff/2026-12-18-resume-checkpoint.md) 与下文 **§9.8** 为准。
 
+> **发布后状态（lead，2026-12-19 11:50）**：本文 §1–§10 的「NO-GO / private: true / 未 npm publish / 未 push」均为发布前的历史结论。2026-12-19 用户授权后，GitHub 已推送（`origin/main` 快进到 `9b3182c`），**`live-subscriber@0.3.8-demo` 已发布到 npm 公共 registry 且 `latest` 指向它**，npm 账号已启用 passkey 2FA、一次性发布 token 已撤销；详见文末新增的 **§11 发布记录** 与 [发布补记](handoff/2026-12-19-publication-addendum.md)。仍未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑；这些仍是开放项。
+
 ## 1. 结论
 
 **质量结论：代码达到「发布候选（release candidate）」质量，本轮未发现尚未关闭的高置信代码缺陷。**
@@ -282,3 +284,46 @@
 - **发布结论仍为 NO-GO**：上述限制未闭合前不得 npm publish / GitHub Release / 平台发布。本轮完成的是本地产品改动、本机安装与真实联调、v3 16:9 成片与交接收尾。
 - **本地提交**：主交付提交 C1 = `719a4e36fa92b46244e38bd02f64f8740de0e626`（`chore: ship login guidance and v3 screen-recorded promo for 0.3.8-demo`，父 `76804b5`）；随后仅回填 C1 SHA/最终时间戳的交接文档收尾提交 C2 为当前 HEAD（`git log -1` 核对）；`main` 与本地分支 `feature/login-guidance-promo-v3` 均指向 C1，当前 HEAD 为仅回填 C1 SHA/最终时间戳的 C2 文档收尾提交；**未推送**，`origin/main` 仍 `369e37a`。详见 [2026-12-19 续作与交接快照](handoff/2026-12-19-resume-checkpoint.md) 与 `docs/handoff/2026-12-19-team-state-v3.json`。
 - **复现入口**：开发/测试见 README“开发与测试”；v3 成片重建/验收见 `promo/README.md`、`promo/storyboard.md`；真实录屏流程与限制见 `promo/recordings/README.md`、`AUDIT.md`（本地保留）；登录引导性能/边界见 `docs/qa/login-guidance-performance.md`。
+
+## 11. 发布记录（2026-12-19 11:45–11:55，发布后补记）
+
+> 本节由 lead 在用户授权后补记；覆盖 §1–§10 的发布前时点结论。详版含 2FA/PIN/恢复码/临时 token 处置见 [发布补记](handoff/2026-12-19-publication-addendum.md)。
+
+### 11.1 授权与执行
+
+- 用户指示：Edge 已登录 GitHub，推进 npm 发布；随后用户选择「直接操作帮我启用2fa」，并在 npm 网页登录/邮箱验证中提供 OTP。
+- GitHub：经 GCM 浏览器 OAuth（Edge 已登录 `Rndlab`，用户完成 sudo 确认）推送成功；`origin/main` 与 `origin/feature/login-guidance-promo-v3` 均已更新，远端 `origin/main` 从 `369e37a` 快进至 `9b3182c`（C1 `719a4e3`、C2 `9b3182c`）。本发布记录及私有限制移除等改动作为 C3 在 C2 后提交并推送（最终 SHA 以 `git log -1`/`git ls-remote` 为准）。
+- npm：发布前 `package.json` 移除 `"private": true`；`scripts/check-package.mjs` 门禁改为断言 `private` 未设置并输出 `publishable`；本地 `npm test` 76/76、`npm run check:package` 通过（13 files / 85 kB / `0.3.8-demo` / `publishable`）。
+- 首次以网页登录 session token 执行 `npm publish --access public --tag latest` 被 registry 以 **E403** 拒绝（要求 2FA 或 bypass-2FA granular token）；启用 2FA 后再试报 **EOTP**（账号仅有 security key/passkey，无 TOTP 可传 `--otp`）。最终以 7 天有效的 granular access token（Bypass 2FA、Read and write (publish and stage)、All packages）发布：**exit 0，`+ live-subscriber@0.3.8-demo`**。
+
+### 11.2 发布结果（registry 实测）
+
+| 项 | 值 |
+|---|---|
+| 包/版本 | `live-subscriber@0.3.8-demo`，public，MIT，maintainer `banyoutai <dave113@qq.com>` |
+| `dist-tags.latest` | `0.3.8-demo` |
+| 发布时间（UTC） | `2026-12-19T03:46:15.818Z`（= 11:46:15 +08） |
+| tarball | `https://registry.npmjs.org/live-subscriber/-/live-subscriber-0.3.8-demo.tgz` |
+| shasum / integrity | `d07af06bd781e562d2c4f9c59411bec2dc9ce980` / `sha512-swxbh4o9YgsPW57z3Fip5NmSSRegOeGPO7oesLI8MTGzICGAj1gdAPrrJm8hVqc0sF+MW9Hy2xEitFYahbQuGw==` |
+| 文件数 / 解包大小 | 13 / 302,909 B（tarball 87.5 kB） |
+| `gitHead` | `9b3182cb110b76277231600c175e55f7c01a93cb` |
+| 包页面 | `https://www.npmjs.com/package/live-subscriber` |
+
+- 独立核对：`npm view live-subscriber version dist-tags.latest dist.shasum gitHead` 返回 `0.3.8-demo` / `0.3.8-demo` / `d07af06b…` / `9b3182cb…`；在仓库外空目录 `npm install live-subscriber@0.3.8-demo` 成功（`added 30 packages in 9s`，安装后 `version=0.3.8-demo`、`private` 未设置）。
+- **`0.0.0-stage` 说明**：npm 对新包首发会自动创建 `0.0.0-stage` 临时占位版本（两个文件的 holding package）。发布后最初 `npm view` 曾短暂只显示它；随后真实版本上线并成为 `latest`。registry 现有两版本 `0.0.0-stage, 0.3.8-demo`，不是源码被替换或发布失败。
+- `npm search live-subscriber` 在 11:48 时搜索索引尚未收录（新包索引延迟）；以包页/registry 与干净安装为准确认。未据此宣称搜索已命中。
+
+### 11.3 凭据与安全处置
+
+- npm 账号 `banyoutai` 已启用 2FA（`Enabled for authorization and publishing`），已注册 1 个 passkey/security key：`Rndlab Windows Hello`（Microsoft 密码管理器）。
+- 6 位 PIN 仅在仓库外 `D:\project\.npm-2fa-pin.txt`；5 个 recovery codes 仅在仓库外 `D:\project\.npm-2fa-recovery-codes.txt`；**不入库、不外传**，由用户自行离线保管。
+- 一次性发布 token `live-subscriber publish 2026-12-19` 于发布成功后立即从 npm Access Tokens 删除：页面显示 `deleted 1 token`、`Rows 1 to 0 of 0`；用旧 token `npm whoami` 返回 E401；仓库外 token 文件已删除。当前账号无 granular token 留存。
+- 后续发布建议走 Trusted Publishing（OIDC）或 `stage publish` + 维护者 2FA 审批；npm 正在收紧 bypass 2FA 直接发布，不应再依赖此类 token。
+
+### 11.4 发布后仍未做 / 开放决策
+
+- 未创建 GitHub Release/tag；未启用/推送 `.github/workflows/ci.yml`（仓库仍无 `.github/`，仅归档草案）；GitHub Actions 未首跑。
+- e2e 线保持用户停止状态，未在最终代码重跑；真实 DSH 未登录首屏实拍/完整手工 UI 回归未做。
+- v3 9:16 未做、真实 R5 提醒未录；视频其余限制见 `promo/README.md`。
+- 增长文档 A1–A14 的对外发布/渠道/标题等仍未逐项授权；本次 npm 发布与 GitHub push 不等于授权内容平台发布或互动。
+- 开放决策：D1（push）与 D2（npm 发布）已由用户授权并完成；D3（CI/e2e）、D4（增长对外发布）、D5（9:16/R5）、D6（素材外发）仍待用户决定。

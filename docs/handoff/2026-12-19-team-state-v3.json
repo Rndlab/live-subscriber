@@ -2,8 +2,8 @@
   "schema": "live-subscriber.team-handoff.v3",
   "generatedAt": "2026-12-19T00:47:00+08:00",
   "generatedBy": "lead",
-  "status": "local_delivery_complete_push_pending",
-  "headline": "第二轮用户需求已交付：未登录引导已实现并在本机 DSH 真实登录联调；真实界面录屏 v3 16:9 宣传片与两版封面定稿；本地提交完成但未推送 GitHub；npm 未发布、发布仍 NO-GO、e2e 保持停止。",
+  "status": "published_npm_pushed_github",
+  "headline": "第二轮用户需求已交付：未登录引导已实现并在本机 DSH 真实登录联调；真实界面录屏 v3 16:9 宣传片与两版封面定稿；GitHub 已推送（origin/main 9b3182c + feature 分支 719a4e3）；npm 已发布 live-subscriber@0.3.8-demo（latest）；npm 账号已启用 passkey 2FA，临时 bypass token 已撤销；GitHub Release/tag、CI、e2e 仍未做。2026-12-19 11:50 由发布补记更新（原 00:47 快照的未推送/未发布结论仅历史）。",
   "requirements": [
     {
       "id": "R1",
@@ -91,13 +91,13 @@
     },
     {
       "id": "C5",
-      "rule": "发布结论 NO-GO；未解除 private、未改版本、未 npm publish/GitHub Release；片尾 npm CTA 为发布时目标，不代表已发布/已上架。",
-      "status": "active"
+      "rule": "原发布 NO-GO/private:true 快照已被 2026-12-19 用户授权覆盖：private 已移除，live-subscriber@0.3.8-demo 已发布 npm 且为 latest，GitHub 已 push；片尾 npm CTA 与现状一致。未创建 GitHub Release/tag。",
+      "status": "superseded_by_authorized_release"
     },
     {
       "id": "C6",
-      "rule": "无 GitHub 可用凭据：本轮不推送；CI 启用需 workflow scope 或网页端 + 用户批准 + GitHub 首跑；仓库当前无 .github/ 生效 workflow。",
-      "status": "active"
+      "rule": "GitHub push 已由用户授权并经 Edge 已登录凭据完成；CI 启用仍需 workflow scope 或网页端 + 用户批准 + GitHub 首跑；仓库当前无 .github/ 生效 workflow。",
+      "status": "partially_superseded"
     },
     {
       "id": "C7",
@@ -525,8 +525,8 @@
     "R5 真实提醒/通知复现（S7 金句版）",
     "R3 时间点点击跳转（仅静态文本）",
     "全片人耳听审（配乐仅响度/峰值/波形/频谱核验）",
-    "真实 npm 发布/npm 搜索可装/npm 上架（片尾 CTA 为目标引导，未发布）",
-    "GitHub push/CI Actions/Linux 首跑",
+    "npm search 索引收录（11:48 检查尚未命中；registry/包页与干净安装已验证 0.3.8-demo 可安装）",
+    "GitHub Actions/CI 启用与首跑、Linux 首次运行（仓库仍无 .github/ 生效 workflow；GitHub push 已完成）",
     "e2e 套件在最终代码上的重跑（保持用户停止）",
     "全量手工 UI 回归与真实 credential store 长时轮询压力（见 docs/qa）"
   ],
@@ -541,25 +541,69 @@
     "S5 真实界面残留：R6 帮助小字含「DSH 默认模型」；“亮点”为静态展示不可点击（文案仅说“回看更方便”）；真实截图中新闻正文含 DeepSeek/Meta/Gemini 等公开词"
   ],
   "githubUpload": {
-    "pushed": false,
-    "branchPushed": null,
-    "originMain": "369e37a",
-    "newCommit": "719a4e3",
+    "pushed": true,
+    "branchPushed": "feature/login-guidance-promo-v3",
+    "originMain": "9b3182cb110b76277231600c175e55f7c01a93cb",
+    "newCommit": "9b3182cb110b76277231600c175e55f7c01a93cb",
     "localBranch": "feature/login-guidance-promo-v3",
-    "note": "本环境无可用 GitHub 凭据；本轮未推送。恢复命令：git push origin main feature/login-guidance-promo-v3"
+    "featureCommit": "719a4e36fa92b46244e38bd02f64f8740de0e626",
+    "pushedAt": "2026-12-19T11:15:00+08:00",
+    "auth": "GCM 浏览器 OAuth（Edge 已登录 Rndlab + 用户 sudo 确认）",
+    "note": "origin/main 369e37a → 9b3182c（C1 719a4e3 + C2 9b3182c）；feature 分支推送 719a4e3。发布记录/私有标记移除/文档同步为 C3，在 C2 后提交并推送；最终 HEAD 以 git log -1 / git ls-remote 为准。"
+  },
+  "publication": {
+    "date": "2026-12-19",
+    "authorizedBy": "user（Edge 已登录 GitHub，授权 push 并推进 npm 发布；授权直接启用 2FA 并提供 npm OTP）",
+    "registry": "https://registry.npmjs.org/",
+    "npmAccount": "banyoutai",
+    "name": "live-subscriber",
+    "version": "0.3.8-demo",
+    "distTag": "latest",
+    "access": "public",
+    "license": "MIT",
+    "publishedAtUTC": "2026-12-19T03:46:15.818Z",
+    "tarball": "https://registry.npmjs.org/live-subscriber/-/live-subscriber-0.3.8-demo.tgz",
+    "shasum": "d07af06bd781e562d2c4f9c59411bec2dc9ce980",
+    "integrity": "sha512-swxbh4o9YgsPW57z3Fip5NmSSRegOeGPO7oesLI8MTGzICGAj1gdAPrrJm8hVqc0sF+MW9Hy2xEitFYahbQuGw==",
+    "fileCount": 13,
+    "unpackedSize": 302909,
+    "gitHead": "9b3182cb110b76277231600c175e55f7c01a93cb",
+    "packageUrl": "https://www.npmjs.com/package/live-subscriber",
+    "registryVersions": ["0.0.0-stage", "0.3.8-demo"],
+    "placeholderNote": "0.0.0-stage 是 npm 为新包首发自动创建的临时占位版本（2 文件 holding package），非源码替换/发布失败；0.3.8-demo 上线后 latest 指向它。",
+    "cleanInstall": "仓库外空目录 npm install live-subscriber@0.3.8-demo → added 30 packages in 9s；version=0.3.8-demo，private 未设置",
+    "npmSearchIndexed": false,
+    "twoFactor": {
+      "enabled": true,
+      "method": "security key / passkey（Microsoft 密码管理器）",
+      "securityKeyName": "Rndlab Windows Hello",
+      "pinFile": "D:\\project\\.npm-2fa-pin.txt（仓库外，仅本机）",
+      "recoveryCodesFile": "D:\\project\\.npm-2fa-recovery-codes.txt（仓库外，仅本机）",
+      "note": "PIN/恢复码未入库；用户自行离线保管。"
+    },
+    "granularToken": {
+      "name": "live-subscriber publish 2026-12-19",
+      "permissions": "Bypass 2FA; Read and write (publish and stage); All packages; 7 天有效（原定 2026-12-26 过期）",
+      "revoked": true,
+      "evidence": "Access Tokens 页面 deleted 1 token / Rows 1 to 0 of 0；旧 token npm whoami E401；仓库外 token 文件已删除"
+    },
+    "codeChanges": ["package.json 移除 private:true", "scripts/check-package.mjs 改为防止误标 private 并输出 publishable", "README.md 安装/状态/发布清单同步", "docs/release-readiness.md §11、docs/handoff/2026-12-19-publication-addendum.md、handoff README 与 state-v3 发布补记"],
+    "notDone": ["GitHub Release/tag", "CI 启用/推送/首跑", "e2e 重跑", "任何内容平台发布或互动"]
   },
   "openDecisions": [
     {
       "id": "D1",
       "question": "是否授权 push 本轮本地提交到 GitHub？",
       "owner": "user",
-      "status": "pending"
+      "status": "completed",
+      "resolution": "已授权并推送；origin/main 9b3182c，feature 719a4e3（2026-12-19）"
     },
     {
       "id": "D2",
       "question": "是否 npm 发布（解除 private、确定版本/凭据/日期/渠道、实测可搜可装并复核片尾 CTA）？",
       "owner": "user",
-      "status": "pending"
+      "status": "completed",
+      "resolution": "已授权并发布 live-subscriber@0.3.8-demo（latest）；private 已移除；干净安装验证通过；npm 账号已启用 passkey 2FA；临时 bypass token 已撤销（2026-12-19）"
     },
     {
       "id": "D3",
@@ -589,7 +633,7 @@
   "resumeOrder": [
     "在本机核对 git log -1 / git status --short；读 docs/handoff/README.md → 2026-12-19-resume-checkpoint.md → 本 JSON",
     "复验：npm test（76/76）、npm run check:package；promo/verify/v3/final-16x9/report.md；需要时读 promo/README.md 重建命令（ffmpeg/ffprobe 在 promo/.tools/bin，本机）",
-    "如继续发布：先向用户确认 D1/D2/D3；发布前解除 private、实际 npm 发布并验证可搜可装，随后更新片尾/文档（未发布不得宣称已发布）",
+    "发布已完成：npm live-subscriber@0.3.8-demo（latest）+ GitHub push；发布详情见 docs/handoff/2026-12-19-publication-addendum.md 与 release-readiness §11；后续不要再以 bypass token 发布，建议 Trusted Publishing/stage 流程；GitHub Release/tag 与 CI 仍需用户决定",
     "如继续增长：读 docs/growth/** 与授权清单；任何外部动作需用户逐项授权，不恢复小红书，不刷量/不诱导 Agent 互动",
     "如继续视频：9:16 v3 未做；R5 真实提醒需真实触发后另录；promo/recordings 仅本地且 raw 不外传",
     "如继续开发：改 client/lib 后按 plugin_manager set_plugin include:live-subscriber 重载并跑单测；e2e 仅在用户明确同意后恢复"

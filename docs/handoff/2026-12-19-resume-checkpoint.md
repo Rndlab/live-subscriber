@@ -3,6 +3,8 @@
 > 时间：2026-12-18 晚—2026-12-19 凌晨（Asia/Shanghai）。基线：2026-12-18 晚团队交接的本地提交 `76804b5`。本快照记录之后由用户追加的一轮工作；最终本地提交 SHA 见 §7，机器可读状态见 [2026-12-19-team-state-v3.json](2026-12-19-team-state-v3.json)。
 >
 > 本文只陈述本轮实际验证过的事实。历史快照（含宣传片 4a/4b、9:16 动画版、旧哈希与旧发布口径）保留在 [2026-12-18-resume-checkpoint.md](2026-12-18-resume-checkpoint.md) 等文件中；其中与 v3 成片冲突的素材规格/哈希一律以本文和 `promo/README.md` 为准。
+>
+> **发布后追注（2026-12-19 11:50）**：本文是 00:45 的凌晨快照；其中“未 push / npm 未发布 / private:true / NO-GO”为当时状态。其后用户授权并已完成 GitHub push（`origin/main` 9b3182c、feature 719a4e3）与 npm 发布 `live-subscriber@0.3.8-demo`（latest），`private` 已移除，账号已启用 passkey 2FA 且一次性 token 已撤销。最新事实以 [发布补记](2026-12-19-publication-addendum.md)、[交接索引](README.md) 与 `docs/release-readiness.md` §11 为准；GitHub Release/tag、CI、e2e 仍未做。
 
 ## 0. 本轮用户要求
 
