@@ -1,5 +1,7 @@
 # Live Subscriber 宣传片 v4 执行 Brief（直播回放优先 · 窄而聚焦 · DSH 添加插件 CTA）
 
+> **🔁 v4.1 修订（2026-12-19 15:22，Asia/Shanghai；task-19；现行执行口径，supersedes 本文 v4.0 中与首两屏/终稿数值相关的项；§0–§10 其余继续有效，旧值仅历史）**：首两屏增加身份标与说明句——S1 badge `DeepSeek Harness 插件 · live-subscriber`（≤0.4s 出现）、S1 说明 `这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。`（2.45s 起，副句淡出后出现；S1 说明不出现在 A 拍）；S2 保持原主标/副文案/tagline，说明改 `没刷到的直播回放，／就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。`（置于 tagline 之后、≥20px 且颜色分级），S2 字幕压 1 句 `把昨晚的直播，整理成图文总结。`。时间线：**S1 0–6.0 / S2 6.0–10.2 / S3 10.2–15.0 / S4 15.0–19.8 / S5 19.8–25.8 / S6 25.8–30.0 / S7 30.0–39.5 / S8 39.5–44.3**。终稿 `promo/final/live-subscriber-promo-16x9-1080p.mp4` = **17,131,511 B / SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300s / 1329 帧**；verify/factcheck 全绿。**旧 v4.0 `A331BEA9…` / 16,215,154 B / 41.900s / 1257 帧仅作被取代历史**；`EA54318E…` 作废、`8FE63FD4…` 草稿历史；封面未改、9:16 成片本轮不交付。红线不变（0 旧免责/关系声明及变体、0 npm/免费/导出/自动/模型等；用户立绘仅装饰；其他第三方角色美术仍禁；不发布/不登录/不外部互动）。
+
 > 版本：**v4（2026-12-19 13:40 起，Asia/Shanghai；draft-2，13:45 按 lead 字号/文案口径确认更新）** ｜ 作者：growth-ops ｜ 状态：**v4 新视频唯一执行口径**
 > **Supersedes**：本文件与 `video-brief-v3.md`、`dafeiyu-video-checklist.md`、`video-brief.md` 及 `dafeiyu-playbook.md` §14/§15、`launch-plan.md` §14/§16、`copy-pack.md` §14、`market-research.md` §9/§10 的冲突项。**旧文件全部保留为历史，不删不改写旧历史；自 v4 起，新公开物料只按本文件与 `copy-pack.md` §15 执行。**
 > 依据：用户 2026-12-19 13:35–13:37 对 v3 成片的 5 点反馈（原文由 lead task-14 转述，见 §0）；lead 核实的真实数据（12-19 日报含 12-18 晚直播回放真实摘要）；DSH 官方插件管理文档 `dsh-client-ui-plugin-manager` README.zh 的添加插件流程。
@@ -232,7 +234,9 @@
 
 ---
 
-## 9. 配套文档、复核记录与待回填项
+## 9. 配套文档、复核记录与历史回填（v4.0 历史）
+
+> **v4.1 历史说明（2026-12-19 15:22）**：本节起以下 v4.0 回执（`A331BEA9…` / 16,215,154 B / 41.900s / 1257 帧 / 41.9s 时间线）已被 **v4.1 终稿**取代——现行终稿为 **17,131,511 B / `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` / 44.300s / 1329 帧**，时间线与首两屏变动见 §11 与 `promo/src/v4/timeline.json`。下文旧数值仅作被取代历史，不得引用为当前交付；draft/作废记录（`EA54318E…`、`8FE63FD4…`）继续有效。
 
 - **配套更新（v4，仅增补/不改旧历史）**：`video-brief-v3.md` 顶部标 superseded by v4；`dafeiyu-video-checklist.md` 顶部标 v4 supersedes 旧清单并指向本文；`dafeiyu-playbook.md` §15、`launch-plan.md` §17、`copy-pack.md` §15、`market-research.md` §11。
 - **回填结果（2026-12-19 14:13 完成）**：**终稿 = `promo/final/live-subscriber-promo-16x9-1080p.mp4`：16,215,154 B，SHA-256 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B`，41.900s / 1257 帧 / 1920×1080@30fps / H.264 High L4.2 yuv420p + AAC-LC 48 kHz stereo**（mtime 2026-12-19 14:10:02；`promo/out/v4/v4-16x9-1080p.mp4` 同字节）。配套已落盘：`promo/README.md`、`promo/storyboard-v4.md`/`promo/storyboard.md`（同内容）、`promo/checks/factcheck-v4.json/.md`、`promo/checks/v4-acceptance.md`、`promo/checks/cover-v4-layout.json`、`promo/verify/v4/final-16x9/report.md`（overall_ok=true）。**9:16 成片本轮未交付**（竖版封面已交付）。**作废/历史**：draft-2 39s（`8FE63FD4…C4EE1`，16,789,396 B）S7 为字卡；`EA54318E3281C95963EF7D97ABA80084EE59971BC48AAAE17D64913A9E4E6B12`（13,908,383 B）旧 S7 字卡 DOM 残留盖住 0–27.6s——两者均作废、不交付（仅 39s 草稿在 `promo/archive/v4-draft/` 留档；EA54318E 不归档），**不得引用为交付 hash**。
@@ -265,5 +269,59 @@
 - **v4 终稿回执（2026-12-19 14:14，Asia/Shanghai）**：终稿 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B` / 16,215,154 B / 41.900s / 1257 帧；`EA54318E…`（旧 S7 字卡 DOM 残留盖住 0–27.6s）与 `8FE63FD4…`（39s 字卡 draft）均作废/草稿历史，不交付（仅 39s 草稿在 `promo/archive/v4-draft/` 留档；EA54318E 不归档）；lead 14:13 终审签收、偏差全接受不重渲染；growth-ops 独立抽 39 帧复核通过；§9 回执与偏差理由已更新。执行口径不变。
 - **v4-draft-2.2（2026-12-19 14:03，Asia/Shanghai）**：补记 draft-2 首版成片复核（`8FE63FD4…C4EE1` / 16,789,396 B / 39.0s / 1170 帧）；通过内容/低密度/合规/立绘完整性；**S7 纯排版字卡按 lead 口径列“待替换·暂不合格”，本版不放行最终成片**；列非阻断小修与待验证项（见 §9）。无执行口径变化。
 - **v4-draft-1（2026-12-19 13:40 起）**：按用户 12-19 13:35–13:37 五点反馈 + lead task-14 新建；supersedes v3 全部冲突项；直播回放优先、窄而聚焦、去旧声明、DSH 添加插件 CTA；V4-1..V4-10；必现/禁用词；封面/片尾/简介候选；待 final 回填。
-- **v4-draft-2.1（2026-12-19 13:50，Asia/Shanghai）**：自查修正——① §7.3 简介候选删去“示例中直播回放为有字幕场次，个别无字幕回放仅提供标题速览”一句（与反馈⑤/§6.2 禁内部原理及“标题速览/无字幕”冲突）；② 配套 6 份文档的 v4 横幅与增补章节曾误留旧“非官方·非联名/来源小字”要求，已按用户第④点纠正为“公开物料 0 次出现旧免责/关系声明及变体、来源仅留 README/内部记录”；③ 已更正发给 video-finisher 的口径（其 draft-1 零旧声明方向正确）。其余待回填项见 §9。
-- **v4-draft-2（2026-12-19 13:45，Asia/Shanghai）**：按 lead 13:44 口径确认更新——S1「真正关心的内容」、S3 去“就能”用「昨晚的直播回放，今天读图文总结。」、S6 公开字幕/画面不出现“官方”二字、S7 删“免费”、封面加痛点 kicker；**正文字号：1080p 成片摘要/要点/亮点目标 ≥28–30px（建议 30–38px）、硬下限 24px、标题更大；不达标局部放大/拆镜，宁 40–42s（总片 ≤45s）**。同步 video-finisher；配套 6 份文档加 v4 横幅/增补章节（playbook §15、launch-plan §17、copy-pack §15、market-research §11、video-brief-v3 §9、checklist 顶部）。**待 video-finisher draft-2 与成片落盘后复核；旧 §9 待回填项完成后另记。**
+- **v4-draft-2.1（2026-12-19 13:50，Asia/Shanghai）**：自查修正——① §7.3 简介候选删去“示例中直播回放为有字幕场次，个别无字幕回放仅提供标题速览”一句（与反馈⑤/§6.2 禁内部原理及“标题速览/无字幕”冲突）；② 配套 6 份文档的 v4 横幅与增补章节曾误留旧“非官方·非联名/来源小字”要求，已按用户第④点纠正为“公开物料 0 次出现旧免责/关系声明及变体、来源仅留 README/内部记录”；③ 已更正发给 video-finisher 的口径（其 draft-1 零旧声明方向正确）。其余回填项见 §9。
+- **v4-draft-2（2026-12-19 13:45，Asia/Shanghai）**：按 lead 13:44 口径确认更新——S1「真正关心的内容」、S3 去“就能”用「昨晚的直播回放，今天读图文总结。」、S6 公开字幕/画面不出现“官方”二字、S7 删“免费”、封面加痛点 kicker；**正文字号：1080p 成片摘要/要点/亮点目标 ≥28–30px（建议 30–38px）、硬下限 24px、标题更大；不达标局部放大/拆镜，宁 40–42s（总片 ≤45s）**。同步 video-finisher；配套 6 份文档加 v4 横幅/增补章节（playbook §15、launch-plan §17、copy-pack §15、market-research §11、video-brief-v3 §9、checklist 顶部）。**当时待 video-finisher draft-2 与成片落盘后复核；旧 §9 回填项完成后另记（已完成，见 §11）。**
+
+---
+
+## 11. v4.1 修订与终稿回执（task-19，2026-12-19 15:22，Asia/Shanghai）
+
+### 11.1 触发与执行口径
+- **触发**：lead 15:14 预审 v4.0 终稿（`A331BEA9…`）指出：① 开场只讲 B 站信息流痛点，没立马讲清“这是什么插件/为什么出现”；② S2 副文案出现“直播回放”，随后 tagline 又以“昨晚的直播”开头，呼应重复。要求先出 v4.1 预览再全量；不得影响已通过的内容。
+- **lead 15:16 裁定（接受方案 A）**：
+  - S1 保持 `这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。`，并在说明出现时淡出副句；副句不得与说明同屏（crossfade 瞬时除外）。
+  - S2 用 `没刷到的直播回放，／就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。`，放在 tagline 之后，与 tagline 间距 ≥20px、颜色分级；底部字幕只压 1 句。
+  - 身份标 `DeepSeek Harness 插件 · live-subscriber` 须 ≤0.4s 出现；S1 0–6.0、S2 6.0–10.2，总约 44.3s。
+  - lead 15:18 目检 15:17 预览通过：S1 说明 2.45s 后出现、副句已淡出、不挤；S2 两行说明句成立、字幕压 1 句、与立绘无明显重叠，可放行；S2 两个间距微调“能顺手做就做、不阻塞渲染”。
+- **实现**：`promo/src/v4/timeline.json`、`stage.html`、`stage.js`（final 先备份至 `promo/archive/v4.0-final/`）；S7 仍为 R7 真机实录（版本行/第三方插件已遮罩/紧裁），S8 未改；封面两版未改。
+
+### 11.2 时间线与逐镜复核（growth-ops 独立抽帧 final 23 张 + 预览 14 张）
+- 时间线（timeline/video 一致）：**S1 0–6.0 / S2 6.0–10.2 / S3 10.2–15.0 / S4 15.0–19.8 / S5 19.8–25.8 / S6 25.8–30.0 / S7 30.0–39.5 / S8 39.5–44.3**。
+- **S1**：badge 0.04–0.38 淡入（t0.3 已可见，≤0.4s）；标题 A `B 站关注越来越多，时间线越刷越长。` + 副句 `刷了半天，想看的直播回放却没刷到。`（副句 0.84–2.62 + 0.24 淡出；t1.6/2.4 可见，无说明同屏）；title A 出 2.78–3.04、title B `真正关心的，反而被淹没了。` 进 3.10–3.44；说明 eout 2.45–2.91 淡入并保持至 S1 末（t2.8 为副句淡出×说明淡入 crossfade，t3.6/5.6 仅 badge+标题 B+说明+字幕，4 层不挤）；字幕 A 0.34–2.94、B 2.88–5.92；说明在 S1 有效可读约 3.1–3.3s（2.7 已近全亮→5.76 开始淡出），并在 S2 再次完整展示 4.0s，满足“说明句停留 ≥3s”。
+- **S2**：t6.2 建构（badge/logo/标题首行入场），t6.6 已完整呈现并保持到 10.0（video 布局实测约 6.4s 就位）；六层=badge→logo `Live Subscriber`→主标 `直播回放，也能总结成图文日报。`→tagline `昨晚的直播，今天看总结。`→说明框两行→底部字幕 1 句 `把昨晚的直播，整理成图文总结。`。间距（video 15:23 布局实测）：**tagline↔说明 26px（≥20px）、说明↔立绘 63px、说明底↔字幕 44px**；说明框文字 44–46px、不折行、不压立绘；字幕仅 1 句。lead 已目检通过。S1 说明底→字幕 51px。
+- **S3–S8**：与 v4.0 复核结论一致（S3 乃琳回放 274 字/5 要点/3 亮点；S4 要点+亮点时间点；S5 灰泽满回放 216 字/5 要点/3 亮点 + 字幕 `亮点标了时间点，回去直接看。`；S6 普通投稿 221 字；S7 R7 真机安装 30.0–39.5，`0.3.8-demo`/第三方插件遮罩有效；S8 片尾 39.5–44.3，npm 不出现、CTA 为 DSH 添加插件流程、无 `免费`、无旧声明）。转场溶解约 0.3s（t10.3 S2→S3、t30.1→30.3 S6→S7、t39.7 S7→S8 正常）。
+
+### 11.3 终稿回执（2026-12-19 15:20 video-finisher 回执；growth-ops 对 final 独立核 hash/ffprobe）
+- **成片**：`promo/final/live-subscriber-promo-16x9-1080p.mp4`（=`promo/out/v4/v4-16x9-1080p.mp4`）→ **17,131,511 B；SHA-256 `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643`；44.300 s；1329 帧；1920×1080@30fps；H.264 High L4.2 yuv420p bt709 + AAC-LC 48 kHz stereo（2078 音频帧）；容器 3,093,726 bps（视频 2,877,745 / 音频 207,370）；mtime 2026-12-19 15:19:06**。
+- **verify（`promo/verify/v4/final-16x9/report.md/.json`，label `v4.1-16x9-final`，2026-12-19T07:19:19.977Z，overall_ok=true）**：解码 PASS（exit 0、stderr 0B）；faststart PASS（ftyp@0+32 > moov@32+47082 > free@47114+8 > mdat@47122+17084389）；103/103 帧；EBU R128 **I −16.8 LUFS / LRA 6.2 LU / TP −1.0 dBFS**；尾部 41.3–44.3s mean −19.0 dB / max −2.8 dB；静音 44.001→44.3093s（0.308s）；AAC 流 44.3s。
+- **lead 独立验收（2026-12-19 15:23）**：lead 复核 final=out 同字节、解码 exit 0/日志 0B、R128 −16.8 LUFS / TP −1.0 dBFS、51 帧目检通过；确认 17,131,511 B / `75D6E6B1…8643` / 44.300s / 1329 帧、时间线 S1–S8 与 factcheck（ok=true/failed=0/overlayForbidden=0/docForbidden=0/required 120/120/absent 74/74/coverAuditOk=true）。**v4.1 终稿验收通过。**
+- **封面（未改）**：`promo/final/cover.png` 1920×1080，689,257 B，SHA-256 `43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA`；`cover-9x16.png` 1080×1920，784,141 B，SHA-256 `F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585`；`promo/checks/cover-v4-layout.json` ok=true。
+- **历史**：旧 v4.0 终稿 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B` / 16,215,154 B / 41.900s / 1257 帧 **仅作被取代历史**（lead 15:14 预审后的 v4.1 替换对象），不用于交付/发布；`EA54318E…` 作废、`8FE63FD4…` 39s 草稿历史。**9:16 成片本轮不交付**（竖版封面已交）。
+- **文档回填**：`promo/README.md`、`promo/storyboard-v4.md`/`storyboard.md`、`promo/checks/factcheck-v4.*`、`promo/checks/v4-acceptance.md`、`promo/verify/v4/final-16x9/*` 由 video-finisher 同步为 v4.1；`docs/growth/**` 由 growth-ops 同步（本文 §11、`copy-pack.md` §16、`dafeiyu-playbook.md` §16、`launch-plan.md` §18、`market-research.md` §12、`video-brief-v3.md` §10、`dafeiyu-video-checklist.md` §7）；README/handoff/release-readiness 由 lead 更新。
+
+### 11.4 V4-1..V4-10 复验（含 v4.1 变化）
+- **V4-1 痛点与身份**：通过。S1 标题 A/B 保留「关注越来越多/时间线越刷越长/真正关心的反而被淹没」原词；badge ≤0.4s 交代 `DeepSeek Harness 插件 · live-subscriber`；说明句 2.45s 起点明“这些是插件要解决的问题”；S2 以 `没刷到的直播回放，就是…要解决的问题` 明确回指痛点，避免“这些”指代 tagline。
+- **V4-2 低密度/每屏一件事**：通过（lead 目检）。S1 分时呈现：0.5s 仅 badge+标题+字幕，1.6/2.4 为标题+副句+字幕，t3.6 起为标题 B+说明+字幕；S2 虽为 6 层（badge/logo/主标/tagline/说明/字幕 1 句），但以字号与颜色分级（说明框独立底+左侧金条、tagline 弱化灰蓝）、间距 26px（tagline↔说明）/63px（说明↔立绘）/44px（说明底↔字幕）、首屏不叠层，仍可读；无多列、无 chips、无内部参数。lead 15:18 目检通过。
+- **V4-3 直播回放优先**：通过（按 lead 14:13 已接受口径延续；v4.1 各镜时长未变）。直播回放镜 S3–S5 = 10.2–25.8 共 **15.6s**（≥12s；S3 乃琳摘要、S4 乃琳要点+亮点同属乃琳回放、S5 灰泽满）；普通投稿 S6 = 25.8–30.0 共 **4.2s**（≤5s，且不到直播一半）；S3–S6 核心功能 15.6/19.8=78.8%。功能演示 S3–S7 共 29.3s，直播占比 15.6/29.3=**53.2%**，低于建议 55%——原因是真实 S7 安装实录 9.5s 计入分母；lead 14:13 已接受（不构成开发/安装挤占主场景），v4.1 未改变；lead 15:23 确认终值。
+- **V4-4 投稿次要**：通过。仅 S6（25.8–30.0，4.2s）出现乃琳Queen 普通投稿《你！好快的改嫁！》221 字/5 要点/3 亮点；字幕 `普通投稿，也能总结成图文日报。`、`摘要、要点，一眼看清。`；先直播（10.2–25.8）后投稿（25.8–30.0）。
+- **V4-5 真实数据与诚实措辞**：通过。S3 乃琳Queen《【直播回放】【突击】丝之歌我来啦！！！！！ 2026年12月18日22点场》274 字/5 要点/3 亮点 09:48、1:47:28、1:58:29；S5 灰泽满Hazel《【直播回放】人狼村...三周目... 2026年12月18日20点场》216 字/5 要点/3 亮点 08:49、1:46:53、1:53:10；S6 投稿 221 字/5 要点/3 亮点 00:44、01:08、01:49；均来自 12-19 真实日报（生成于 12-19 00:49–03:58 等，详见 `promo/README.md` 与日报 JSON）。不写“自动/实时/每场/所有直播/逐字/保证”；瓶子君无字幕回放未出镜。
+- **V4-6 真实录屏**：通过。S3–S7 全为 DSH + Live Subscriber 实机录屏（R3/R6/R1/R2b/R7）；动画仅 S1/S2/S8 的排版与贴图装饰；S7 30.0–39.5 为 R7 真机添加插件流程（插件页→添加插件→输入 live-subscriber→安装→已安装→立即启用→底部 Live Subscriber），真实弹窗中的 `版本 0.3.8-demo` 与第三方插件列表已遮罩/紧裁，抽帧 30.3/34.4/36.3 均无残留。
+- **V4-7 窄而聚焦/字号**：通过。S3 乃琳摘要 7 行完整、5 条要点+3 亮点时间点全列；S4 同；S5 摘要 6 行+5 要点+3 亮点；S6 摘要+5 要点+3 亮点；t9.6/13.5/19.8/21.5/24.1/26.8 抽帧确认正文清晰可读、卡片无被裁/硬切；单卡放大、无宽面板长铺。
+- **V4-8 真实性/零旧口径**：通过。factcheck-v4（15:21:56 重跑）见 §11.6；成片/封面/字幕/新文案 0 旧免责/关系词、0 npm/免费/导出/自动/0.3.8-demo/模型/只读/标题速览/无字幕/官方/联名/授权/代言；`DeepSeek Harness 插件` 仅作类别/宿主事实（lead 15:16 批准），未与“官方/推荐/合作/认证”连用。
+- **V4-9 素材与公开边界**：通过。仅用户提供立绘（S1/S2/S8+两版封面）作装饰、不裁关键部位、不改画为官方素材；公开物料不写来源/免责小字；README 保留“用户提供、仅作装饰、版权/授权由用户确认”；其他第三方角色美术未用；旧“原创通用鱼/未使用第三方角色美术”未用；公开物料 0 次旧免责/关系声明及变体；不主动提官方关系。
+- **V4-10 安装 CTA、封面、交付合规**：通过。S8 39.5–44.3 主 CTA `插件 → 添加插件 → 输入 live-subscriber`、`→ 点「安装」，再点「立即启用」`、`打开 DeepSeek Harness，在左侧「插件」里添加。`；`开源 MIT · GitHub: Rndlab/live-subscriber`；无 npm 搜索/免费/已发布/已上架/官方市场/一键安装；两版封面未改（低密度、立绘完整、无导出/旧声明）；9:16 成片未交付如实记录。
+
+### 11.5 公开/内部边界与素材
+- 公开物料（成片/封面/标题/简介/置顶/动态/其他渠道/FAQ）按用户第④点：**0 次出现旧免责/关系声明及任何变体**（`非官方/非联名/不代表/代言/授权/联名/官方/合作/推荐/背书/认证/同款` 等），不主动提官方关系；`DeepSeek Harness 插件` 仅类别/宿主事实、可与 `开源插件` 连用，**不得扩写官方/推荐/合作/认证**。公开措辞边界与新增公开句见 `copy-pack.md` §16。
+- 用户提供立绘 m00964 仅装饰（S1/S2/S8/封面）；公开物料不出现来源小字；README/内部记录“用户提供、仅装饰、版权/授权由用户确认”；不改画成官方素材、不裁关键部位；其他第三方角色美术仍禁。
+- npm 已由 lead 于 12-19 核实 `live-subscriber@0.3.8-demo` 发布且 latest，但公开物料不写 npm 搜索/已发布/已上架/官方市场/版本号；`免费` 不写；导出/Markdown 不演示、不复提；模型/字幕来源/ASR/只读/标题速览/无字幕/4 工具/Cookie/额度/风控等内部实现不写。
+- 小红书完全排除；不刷量、不诱导 Agent 互动、不联系真实用户/不采集个人信息；本轮不发布/不登录/不外部互动。
+
+### 11.6 自动校验（v4.1 终版，`promo/checks/factcheck-v4.json/.md`，2026-12-19T07:21:56.536Z）
+- **factcheck-v4 PASS**：mode `v4 S7 = real install recording`；authored overlay chars **film 1217 / cover 195**；**forbidden overlay hits 0**；**forbidden doc hits（relation words / old CTA / 免费）0**；**required 120/120 ok（must 81）**；**absent-in-overlay 74/74**；**cover layout audit ok true**。`promo/checks/v4-acceptance.md` 15:22:24 已更新（16,027 B）。
+- growth-ops 独立扫描（对 `promo/src/v4/timeline.json`、`stage.html`、`stage.js`、`screens.js` 及成片字幕/抽帧）：旧免责/关系/官方/联名/授权/代言、npm/导出/免费/自动/模型/只读/无字幕/demo、以及 `0.3.8-demo` 在成片画面/覆盖层均 0 命中；R7 原始素材中的 `版本 0.3.8-demo`、第三方插件名在成片时间线/遮罩帧不可见（抽帧 30.3/34.4/36.3 复核）。`promo/checks/factcheck-v4.md` 为最终权威计数。
+
+### 11.7 待核实与变更记录
+- **签收与遗留**：① **已签收**：lead 15:18 目检预览放行、15:23 独立验收 final 通过（final=out 同字节、51 帧目检、解码 0、R128 −16.8/TP −1.0）；video 15:23 全套回执（promo/README、storyboard、checks、verify 均改 v4.1）；② 仍待发布前逐项确认（非本轮阻断）：README/简介/置顶等公开渠道合入前以 `copy-pack.md` §16 复核并由 lead/用户确认；③ 9:16 成片本轮不交付（竖版封面已交）；④ 模型/额度/成本/真实用户数据等仍不写进公开物料；⑤ 两版封面若要补 `DeepSeek Harness 插件 · live-subscriber` 需另出图并重新 audit，本轮未改。v4.1 新章节的终稿数值与回执均已回填，无未完成占位。
+- **来源**：lead 15:14 预审/15:16 裁定/15:18 目检（消息）；video-finisher 15:17 预览、m02100（15:20）终值回执；`promo/src/v4/timeline.json`/`stage.html`/`stage.js`；`promo/verify/v4/final-16x9/report.md`；`promo/checks/factcheck-v4.*`；`promo/checks/v4-acceptance.md`；`promo/final/` 文件实算。
+- **变更**：2026-12-19 15:22 新增 §11 并加顶部 v4.1 横幅；15:24 补 lead 15:23 独立验收通过、factcheck 15:22 最终计数与 video 15:23 全套回执。旧 v4.0 `A331BEA9…`/16,215,154 B/41.900s/1257 帧标为被取代历史（仅历史，不交付）；现行终稿 `75D6E6B1…8643` / 17,131,511 B / 44.300s / 1329 帧。旧 §0–§10 保留历史；执行口径以顶部横幅 + §11 为准。

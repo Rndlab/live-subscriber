@@ -7,16 +7,16 @@
   {
     "type": "moov",
     "offset": 32,
-    "size": 44662
+    "size": 47082
   },
   {
     "type": "free",
-    "offset": 44694,
+    "offset": 47114,
     "size": 8
   },
   {
     "type": "mdat",
-    "offset": 44702,
-    "size": 16170452
+    "offset": 47122,
+    "size": 17084389
   }
 ]

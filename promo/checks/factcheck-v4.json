@@ -1,11 +1,11 @@
 {
   "kind": "factcheck-v4",
-  "generatedAt": "2026-12-19T06:12:36.193Z",
+  "generatedAt": "2026-12-19T07:22:36.206Z",
   "mode": "v4 S7 = real install recording",
   "ok": true,
   "failed": [],
   "overlayCopy": {
-    "filmChars": 1047,
+    "filmChars": 1217,
     "coverChars": 195,
     "forbiddenHits": [],
     "docForbiddenHits": []
@@ -68,6 +68,42 @@
     {
       "scope": "film",
       "s": "真正关心的，反而被淹没了。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "DeepSeek Harness 插件 · live-subscriber",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "没刷到的直播回放，",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "v4.1 首两屏身份标与说明块各 2 处（S1/S2 同位置同规格）",
+      "must": "must",
+      "ok": true
+    },
+    {
+      "scope": "film",
+      "s": "v4.1 时间线：S1 0–6.0、S2 6.0–10.2、总长 44.3s（S3–S8 整体 +2.4s 顺延）",
       "must": "must",
       "ok": true
     },
@@ -638,6 +674,36 @@
     {
       "scope": "docs",
       "s": "1257",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "44.3",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "1329",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "v4.1",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "DeepSeek Harness 插件",
+      "must": "info",
+      "ok": true
+    },
+    {
+      "scope": "docs",
+      "s": "没刷到的直播回放",
       "must": "info",
       "ok": true
     },

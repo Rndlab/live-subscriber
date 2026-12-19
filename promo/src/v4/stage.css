@@ -70,8 +70,31 @@ body{font-family:'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;co
 .s2-title{margin-top:30px;font-size:102px;line-height:1.17;font-weight:800;letter-spacing:.012em;color:#F8FAFF}
 .s2-title .line{display:block;white-space:nowrap}
 .s2-tag{margin-top:34px;font-size:52px;line-height:1.4;font-weight:600;color:#C9D8F4;letter-spacing:.02em;white-space:nowrap}
-.art-s2{right:96px;top:392px;width:278px;height:494px}
+.art-s2{right:70px;top:396px;width:258px;height:458px}
 .art-s2 .art-glow{width:640px;height:640px}
+
+/* ================= v4.1 plugin identity + explanation (S1 / S2) ================= */
+.plug-badge{position:absolute;left:100px;top:62px;z-index:8;display:inline-flex;align-items:center;gap:16px;
+  padding:10px 28px 11px 11px;border-radius:999px;background:rgba(6,11,26,.78);border:1.5px solid rgba(255,208,138,.54);
+  box-shadow:0 10px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);white-space:nowrap;will-change:transform,opacity}
+.plug-badge .pb-mark{width:46px;height:46px;border-radius:13px;box-shadow:0 6px 18px rgba(70,120,255,.4), inset 0 1px 0 rgba(255,255,255,.35)}
+.plug-badge .pb-a{font-size:36px;font-weight:800;letter-spacing:.02em;color:#FFEBCB;line-height:1.2}
+.plug-badge .pb-sep{font-size:36px;font-weight:700;color:rgba(255,223,170,.6);margin:0 2px;line-height:1.2}
+.plug-badge .pb-b{font-size:37px;font-weight:800;letter-spacing:.01em;color:#FFD38A;font-family:'Cascadia Mono','Consolas','Microsoft YaHei UI',monospace;line-height:1.2}
+
+.plug-explain{position:absolute;left:100px;top:746px;z-index:8;padding:18px 36px 20px 40px;border-radius:22px;
+  background:linear-gradient(90deg,rgba(8,13,30,.86),rgba(10,16,36,.72) 72%,rgba(12,18,40,.42));
+  border:1.5px solid rgba(255,208,138,.30);box-shadow:0 18px 46px rgba(0,0,0,.34);white-space:nowrap;will-change:transform,opacity}
+.plug-explain::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:7px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#FFD48C,#FF9FB2);box-shadow:0 0 16px rgba(255,180,110,.55)}
+.plug-explain .pe-line{font-size:46px;line-height:1.42;font-weight:700;letter-spacing:.018em;color:#FBEFD8}
+.plug-explain .pe-line + .pe-line{margin-top:2px}
+.plug-explain b{font-weight:800;color:#FFD38A}
+.plug-explain .pe-mono{font-family:'Cascadia Mono','Consolas','Microsoft YaHei UI',monospace;letter-spacing:-.005em;color:#FFD98E}
+#s2Explain{left:104px}
+#s2Explain{top:762px;padding:15px 26px 17px 36px}
+#s2Explain .pe-line{font-size:44px;line-height:1.38;letter-spacing:.012em}
+#s2Explain .pe-mono{font-size:40px;letter-spacing:-.01em}
+#s1Explain{top:738px}
 
 /* ================= Real scenes (grounded close-ups) ================= */
 .real{z-index:8}

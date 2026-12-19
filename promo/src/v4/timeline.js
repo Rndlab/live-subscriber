@@ -1,22 +1,22 @@
 window.__V4_TL__ = {
-  "version": "v4-final",
+  "version": "v4.1",
   "fps": 30,
-  "duration": 41.9,
+  "duration": 44.3,
   "scenes": [
     {
       "id": "s1",
       "kind": "anim",
       "start": 0,
-      "end": 4.6,
+      "end": 6,
       "subs": [
         [
-          0.32,
-          2.32,
+          0.34,
+          2.94,
           "B 站关注越来越多，时间线越刷越长。"
         ],
         [
-          2.52,
-          4.46,
+          2.88,
+          5.92,
           "真正关心的，反而被淹没了。"
         ]
       ]
@@ -24,17 +24,12 @@ window.__V4_TL__ = {
     {
       "id": "s2",
       "kind": "anim",
-      "start": 4.6,
-      "end": 7.8,
+      "start": 6,
+      "end": 10.2,
       "subs": [
         [
-          0.3,
-          1.42,
-          "Live Subscriber。"
-        ],
-        [
-          1.52,
-          3.04,
+          0.28,
+          4.12,
           "把昨晚的直播，整理成图文总结。"
         ]
       ]
@@ -42,8 +37,8 @@ window.__V4_TL__ = {
     {
       "id": "s3",
       "kind": "real",
-      "start": 7.8,
-      "end": 12.6,
+      "start": 10.2,
+      "end": 15,
       "kicker": "01 · 直播回放",
       "titleHtml": "昨晚的直播回放，<br><em>今天读图文总结。</em>",
       "titleSize": 84,
@@ -106,8 +101,8 @@ window.__V4_TL__ = {
     {
       "id": "s4",
       "kind": "real",
-      "start": 12.6,
-      "end": 17.4,
+      "start": 15,
+      "end": 19.8,
       "kicker": "02 · 直播回放",
       "titleHtml": "要点和亮点，<br><em>一眼找到重点。</em>",
       "titleSize": 88,
@@ -143,8 +138,8 @@ window.__V4_TL__ = {
     {
       "id": "s5",
       "kind": "real",
-      "start": 17.4,
-      "end": 23.4,
+      "start": 19.8,
+      "end": 25.8,
       "kicker": "03 · 另一场直播回放",
       "titleHtml": "另一场直播回放，<br><em>也有摘要和亮点。</em>",
       "titleSize": 84,
@@ -218,8 +213,8 @@ window.__V4_TL__ = {
     {
       "id": "s6",
       "kind": "real",
-      "start": 23.4,
-      "end": 27.6,
+      "start": 25.8,
+      "end": 30,
       "kicker": "04 · 普通投稿",
       "titleHtml": "普通投稿，<br><em>也能读图文总结。</em>",
       "titleSize": 84,
@@ -261,8 +256,8 @@ window.__V4_TL__ = {
     {
       "id": "s7",
       "kind": "real",
-      "start": 27.6,
-      "end": 37.1,
+      "start": 30,
+      "end": 39.5,
       "kicker": "05 · 装进 DeepSeek Harness",
       "titleHtml": "在 DSH 里，<br>添加<em>这个插件</em>。",
       "titleSize": 76,
@@ -404,8 +399,8 @@ window.__V4_TL__ = {
     {
       "id": "s8",
       "kind": "anim",
-      "start": 37.1,
-      "end": 41.9,
+      "start": 39.5,
+      "end": 44.3,
       "subs": [
         [
           0.42,

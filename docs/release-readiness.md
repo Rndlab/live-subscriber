@@ -330,9 +330,9 @@
 - 增长文档 A1–A14 的对外发布/渠道/标题等仍未逐项授权；本次 npm 发布与 GitHub push 不等于授权内容平台发布或互动。
 - 开放决策：D1（push）与 D2（npm 发布）已由用户授权并完成；D3（CI/e2e）、D4（增长对外发布）、D5（9:16/R5）、D6（素材外发）仍待用户决定。
 
-## 12. v4 宣传片与 DSH 添加流程验证（2026-12-19 13:35–14:15）
+## 12. v4 / v4.1 宣传片与 DSH 添加流程验证（2026-12-19 13:35–15:23）
 
-> 本节由 lead 在用户对 v3 的 5 点反馈后追加；覆盖 §11 中 v3 成片、`link:` 安装与 85 kB 打包数字的时点结论。完整原文/落点/返工史见 [v4 补记](handoff/2026-12-19-v4-promo-addendum.md)。
+> 本节由 lead 在用户对 v3 的 5 点反馈后追加；覆盖 §11 中 v3 成片、`link:` 安装与 85 kB 打包数字的时点结论。完整原文/落点/返工史见 [v4 补记](handoff/2026-12-19-v4-promo-addendum.md)。**§12.2–§12.5 是 v4（41.9 s）的时点快照；用户 15:12 追加首两屏插件说明后，v4.1（44.3 s / `75D6E6B1…`）为当前成片，见 §12.6；两版封面未变。**
 
 ### 12.1 用户反馈与执行
 
@@ -341,6 +341,8 @@
 - 文档已更新：`README.md` 安装段（DSH 添加插件流程）、`docs/growth/**` 6 份增补 + 新增 `video-brief-v4.md`（含最终回执）、`promo/README.md`/`storyboard-v4.md`/`checks/**`/`verify/v4/**`、`docs/handoff/2026-12-19-v4-promo-addendum.md` 与 `docs/handoff/README.md`；旧 v3/4b 证据归档 `promo/archive/v3/`，失效草稿 `promo/archive/v4-draft/`。
 
 ### 12.2 成效物（`promo/final/`，权威）
+
+> **以下三行为 v4（41.9 s）历史快照，已被 §12.6 的 v4.1 成片取代；两版封面哈希不变。**
 
 | 文件 | 规格 | 大小 / SHA-256 |
 |---|---|---|
@@ -367,8 +369,27 @@
 
 ### 12.5 本地复验、发布与开放项
 
+> 以下为 v4 交付时点记录；v4.1 的复验与提交见 §12.6。
+
 - 本地（Node v22.20.0 / npm 10.9.3，v4 README 更新后）：`npm test` **76 pass / 0 fail / 0 skipped**；`npm run check:package` 通过：**13 files, 86 kB tarball (`npm pack --dry-run --json`: 87,818 B / unpacked 303,630 B / 13 entries), `live-subscriber-0.3.8-demo.tgz`, `0.3.8-demo`, publishable (private not set)**；`git diff --check` 干净。
 - **npm 未重发**：registry 上的 `0.3.8-demo` 仍为 11:46 发布物（87.5 kB、shasum `d07af06b…`、`gitHead 9b3182c`、13 files），其包内 README 仍是发布前安装说明；本次 README 更新只进入 GitHub。若要让 npm 包页同步，需要下一次版本发布（同版本不可覆盖）；未改 dist-tag。
 - **Git 提交与推送**：v4 交付提交 `42cccfc85bf5f9a9fdc3d30ca5a48a8dc5301570`（`feat: ship v4 live-replay promo and DSH add-plugin flow`，父 `55167b3`，478 files changed, +5846/−287）已推送 `origin/main`；`git ls-remote origin refs/heads/main` 核对为同一 SHA（2026-12-19 14:18）。首次推送遇 GitHub HTTP 408 / 连接重置，重试成功。`promo/recordings/`、`promo/out/`、`promo/.tools/` 被忽略，未提交。
 - 本轮提交仅包含 README/docs/promo 与证据归档，**未改产品代码**（`client.js`、`lib/**`、`index.js`、`package.json`、`scripts/check-package.mjs` 与上一提交一致）。
 - 仍未做/开放项：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 v4 成片、增长文档 A1–A14 的对外发布/渠道授权、素材外发（`promo/recordings/v4/` 本地保留，raw 含私有侧栏/真实信息，不提交不外发）；D3、D4、D5（含 9:16）、D6 仍待用户决定。
+
+### 12.6 v4.1 首两屏插件说明修订（当前成片，2026-12-19 15:12–15:23）
+
+- **追加要求（用户 m04543）**：视频第一屏和第二屏都要加上说明——这些是 DeepSeek Harness 插件【live-subscriber】要解决的问题；要让观众立马明白这是插件的宣传视频。
+- **当前成片（`promo/final/`，权威，2026-12-19 15:19:06）**：
+
+| 文件 | 规格 | 大小 / SHA-256 |
+|---|---|---|
+| `live-subscriber-promo-16x9-1080p.mp4`（v4.1） | **44.300 s · 1329 帧** · 1920×1080@30 · H.264 High L4.2 yuv420p bt709/tv + AAC-LC 48k stereo | **17,131,511 B** · `75D6E6B16D8D73696846656CA8FC924E69EF509FD3097B3E4064CB3355518643` |
+| `cover.png`（未改） | 1920×1080 | 689,257 B · `43B1E028C74CB45E0682BB9CC83302DD11C0686348C7163EE0CA96AA9DE29AFA` |
+| `cover-9x16.png`（未改） | 1080×1920 | 784,141 B · `F56C1846F1AC021A2FB238F895C235C8715075CB7791A7DEC3D9E3A4E9DBE585` |
+
+- **首两屏落点**：S1 0.0–6.0 s：0.04 s 起顶部身份标「DeepSeek Harness 插件 · live-subscriber」；拍 A 痛点+副句（0.84–2.86 s）→ 拍 B「真正关心的，／反而被淹没了。」；2.45 s 淡入、2.91 s 全亮至 6.0 的说明句「这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。」；副句随拍 A 淡出。S2 6.0–10.2 s：同位置身份标 + wordmark + 主标 + tagline；说明句「没刷到的直播回放，／就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。」（采用 growth 方案 A：先行词清楚，避免「这些」就近指代 tagline）；底部字幕压为单句。S3–S8 整体后移 2.4 s：S3 10.2–15.0、S4 15.0–19.8、S5 19.8–25.8、S6 25.8–30.0、S7 30.0–39.5（真机流程，无回归）、S8 39.5–44.3；直播 15.6 s / 投稿 4.2 s / 安装 9.5 s 不变。两版封面未重渲染。
+- **Lead 独立验收（对 final 本身）**：`ffprobe` 44.300 s / 1329 帧 / 1920×1080 / 30 fps / H.264 High L4.2 / yuv420p bt709 tv / 视频 2,877,745 bps + AAC LC 48 kHz stereo 207,370 bps（2078 帧）/ 容器 3,093,726 bps；`ffmpeg -v error -i final -f null -` exit 0、stderr 0 B；EBU R128 **I −16.8 LUFS / LRA 6.2 LU / TP −1.0 dBFS**；尾部 41.3–44.3 s mean −19.0 dB / max −2.8 dB；静音仅 44.001→44.309 s；faststart `ftyp@0 → moov@32+47,082 → free@47,114 → mdat@47,122`。Lead 从 final 抽 51 帧（`promo/out/lead-review-v4/final3/`，gitignored）逐段目检 S1 身份标/拍 A/说明/拍 B→S2 说明与字幕→S3–S6 摘要/要点/亮点→S7 真机各态→S8 完整与收黑；`promo/final` 3 件哈希/大小复核一致，`promo/out/v4/v4-16x9-1080p.mp4` 与 final 同字节。
+- **工具自检与增长复核**：`promo/verify/v4/final-16x9/report.json` → `overall_ok=true`（103 帧 + contact-sheet-1..7 + `recheck-v41-0-10s.jpg` 目检）；`promo/checks/factcheck-v4.json` → `ok=true, failed=0, overlayForbidden=0, docForbidden=0, required 120/120, absentInOverlay 74/74, coverAuditOk=true`；`checks/cover-v4-layout.json` 未变（ok）。growth-ops 首两屏预览预审通过并完成 7 份 `docs/growth/**`（含 `video-brief-v4.md`）终稿回执；公开候选/成片旧声明、官方/联名/npm/免费/demo/0.3.8-demo/导出等禁词 0 命中。
+- **返工历史（仅历史，不交付）**：draft-2 39.0 s `8FE63FD4…`（纯排版 S7 字卡）→ `promo/archive/v4-draft/`；41.9 s 首渲染 `EA54318E…`（旧 S7 DOM 残留）作废；修正为 v4 `A331BEA966B22E15A25CE7B0E840947A2C86E500B7B222F9A48C44B25426497B`（16,215,154 B / 41.900 s / 1257 帧）并交付至 15:19，随后被 v4.1 取代；v4.1 在 S1/S2 加说明并整体顺延 2.4 s，重渲染为 `75D6E6B1…`。
+- **提交与状态**：v4.1 为独立文档/素材提交（见本文件顶部与 `git log`），仅改 `docs/**`、`promo/**`，未改产品代码；npm 未重发、仍为 11:46 的 `0.3.8-demo`；`origin/main` 以 `git ls-remote` 为准。仍未做：GitHub Release/tag、CI 启用/首跑、e2e 重跑、9:16 成片、增长对外发布/渠道授权、素材外发（`promo/recordings/v4/` 本地保留）。D3、D4、D5（含 9:16）、D6 待用户决定。

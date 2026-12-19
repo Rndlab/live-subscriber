@@ -66,22 +66,28 @@
   // ---------- S1: pain point, two beats ----------
   function animS1(t) {
     const sc = animById('s1'); const u = t - sc.start;
-    const oA = ramp(u, 0.05, 0.34) * (1 - ramp(u, 2.30, 0.24));
-    const oB = ramp(u, 2.46, 0.32);
+    const oA = ramp(u, 0.05, 0.34) * (1 - ramp(u, 2.78, 0.26));
+    const oB = ramp(u, 3.10, 0.34);
     const A = $('s1A'), B = $('s1B');
     A.style.opacity = String(oA);
     B.style.opacity = String(oB);
     A.style.transform = `translateY(${(1 - eout(ramp(u, 0.05, 0.5))) * 30}px)`;
-    B.style.transform = `translateY(${(1 - eout(ramp(u, 2.46, 0.5))) * 30}px)`;
+    B.style.transform = `translateY(${(1 - eout(ramp(u, 3.10, 0.5))) * 30}px)`;
     $('s1AL1').style.opacity = String(eout(ramp(u, 0.10, 0.46)));
     $('s1AL2').style.opacity = String(eout(ramp(u, 0.24, 0.46)));
-    $('s1BL1').style.opacity = String(eout(ramp(u, 2.52, 0.46)));
-    $('s1BL2').style.opacity = String(eout(ramp(u, 2.66, 0.46)));
+    $('s1BL1').style.opacity = String(eout(ramp(u, 3.16, 0.46)));
+    $('s1BL2').style.opacity = String(eout(ramp(u, 3.30, 0.46)));
     const sub = $('s1Sub');
-    const so = eout(ramp(u, 2.82, 0.46)) * (1 - ramp(u, 4.64, 0.2));
+    // "刷了半天…" rides with beat A, then fades out as the plugin explanation enters (no 4-layer stack)
+    const so = eout(ramp(u, 0.84, 0.46)) * (1 - ramp(u, 2.62, 0.24));
     sub.style.opacity = String(so);
-    sub.style.transform = `translateY(${(1 - eout(ramp(u, 2.82, 0.5))) * 16}px)`;
-    const a = eout(ramp(u, 0.30, 0.72));
+    sub.style.transform = `translateY(${(1 - eout(ramp(u, 0.84, 0.5))) * 16}px)`;
+    // v4.1 plugin identity: badge from the very start, explanation under the pain point
+    let a = eout(ramp(u, 0.04, 0.34));
+    const badge = $('s1Badge'); badge.style.opacity = String(a); badge.style.transform = `translateY(${(1 - a) * 12}px)`;
+    a = eout(ramp(u, 2.45, 0.46));
+    const ex = $('s1Explain'); ex.style.opacity = String(a); ex.style.transform = `translateY(${(1 - a) * 18}px)`;
+    a = eout(ramp(u, 0.30, 0.72));
     const art = $('s1Art');
     art.style.opacity = String(a);
     art.style.transform = `translate(${(1 - a) * 74}px, ${Math.sin(t * 1.35 + 0.5) * 8}px) scale(${0.955 + 0.045 * a})`;
@@ -93,17 +99,22 @@
   // ---------- S2: brand + promise ----------
   function animS2(t) {
     const sc = animById('s2'); const u = t - sc.start;
-    let a = eout(ramp(u, 0.06, 0.46));
+    let a = eout(ramp(u, 0.02, 0.30));
     const brand = $('s2Brand'); brand.style.opacity = String(a); brand.style.transform = `translateY(${(1 - a) * 24}px) scale(${0.965 + 0.035 * a})`;
-    a = ramp(u, 0.30, 0.42);
+    a = ramp(u, 0.10, 0.32);
     const bar = $('s2Bar'); bar.style.opacity = String(a); bar.style.transform = `scaleX(${0.2 + 0.8 * eout(a)})`;
-    $('s2L1').style.opacity = String(eout(ramp(u, 0.36, 0.46)));
-    $('s2L1').style.transform = `translateY(${(1 - eout(ramp(u, 0.36, 0.5))) * 28}px)`;
-    $('s2L2').style.opacity = String(eout(ramp(u, 0.52, 0.46)));
-    $('s2L2').style.transform = `translateY(${(1 - eout(ramp(u, 0.52, 0.5))) * 28}px)`;
-    a = eout(ramp(u, 0.86, 0.46));
+    $('s2L1').style.opacity = String(eout(ramp(u, 0.12, 0.38)));
+    $('s2L1').style.transform = `translateY(${(1 - eout(ramp(u, 0.12, 0.42))) * 28}px)`;
+    $('s2L2').style.opacity = String(eout(ramp(u, 0.22, 0.42)));
+    $('s2L2').style.transform = `translateY(${(1 - eout(ramp(u, 0.22, 0.46))) * 28}px)`;
+    a = eout(ramp(u, 0.26, 0.36));
     const tag = $('s2Tag'); tag.style.opacity = String(a); tag.style.transform = `translateY(${(1 - a) * 18}px)`;
-    a = eout(ramp(u, 0.18, 0.64));
+    // v4.1 plugin identity: same badge position as S1 + explanation under the tagline
+    a = eout(ramp(u, 0.02, 0.26));
+    const badge = $('s2Badge'); badge.style.opacity = String(a); badge.style.transform = `translateY(${(1 - a) * 12}px)`;
+    a = eout(ramp(u, 0.20, 0.48));
+    const ex = $('s2Explain'); ex.style.opacity = String(a); ex.style.transform = `translateY(${(1 - a) * 18}px)`;
+    a = eout(ramp(u, 0.06, 0.44));
     const art = $('s2Art');
     art.style.opacity = String(a);
     art.style.transform = `translate(${(1 - a) * 46}px, ${Math.sin(t * 1.2 + 1.0) * 7}px)`;

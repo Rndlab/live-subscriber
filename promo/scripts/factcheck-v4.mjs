@@ -85,6 +85,14 @@ const need = (scope, text, s, must = true) => req.push({ scope, s, must, ok: has
 // film: pain point
 ['B 站关注越来越多，', '时间线越刷越长。', '真正关心的，', '反而被淹没了。', '刷了半天，想看的直播回放却没刷到。',
   'B 站关注越来越多，时间线越刷越长。', '真正关心的，反而被淹没了。'].forEach((s) => need('film', filmCopy, s));
+// film: v4.1 plugin identity (top badge on both S1 + S2) and the two explanation sentences
+['DeepSeek Harness 插件 · live-subscriber',
+  '这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。',
+  '没刷到的直播回放，', '就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。'].forEach((s) => need('film', filmCopy, s));
+const s1sc = timeline.scenes.find((x) => x.id === 's1');
+const s2sc = timeline.scenes.find((x) => x.id === 's2');
+req.push({ scope: 'film', s: 'v4.1 首两屏身份标与说明块各 2 处（S1/S2 同位置同规格）', must: true, ok: (stageHtml.match(/class="plug-badge"/g) || []).length === 2 && (stageHtml.match(/class="plug-explain"/g) || []).length === 2 && stageHtml.includes('id="s1Badge"') && stageHtml.includes('id="s2Badge"') && stageHtml.includes('id="s1Explain"') && stageHtml.includes('id="s2Explain"') });
+req.push({ scope: 'film', s: 'v4.1 时间线：S1 0–6.0、S2 6.0–10.2、总长 44.3s（S3–S8 整体 +2.4s 顺延）', must: true, ok: timeline.version === 'v4.1' && !!s1sc && s1sc.start === 0 && s1sc.end === 6.0 && !!s2sc && s2sc.start === 6.0 && s2sc.end === 10.2 && Math.abs(timeline.duration - 44.3) < 1e-6 });
 // film: brand promise
 ['Live Subscriber', '直播回放，', '也能总结成图文日报。', '昨晚的直播，今天看总结。', '把昨晚的直播，整理成图文总结。'].forEach((s) => need('film', filmCopy, s));
 // film: S3 nalin summary
@@ -112,7 +120,7 @@ req.push({ scope: 'film', s: 'S7 真实弹窗三态均带自遮罩（警告框/�
 // docs (info-level; filled by README/storyboard)
 ['16:9', '直播回放', '乃琳Queen', '灰泽满Hazel', '274', '216', '221', '00:44', '01:08', '01:49', '09:48', '1:47:28', '1:58:29', '08:49', '1:46:53', '1:53:10',
   '自遮罩', '遮', '脉冲', 'drawMouse', '没有系统光标', 'v3', '4b', '历史', 'B 站关注越来越多',
-  '41.9', '1257', '添加插件', '立即启用', '已安装', '警告框', '英文简介', '版本行', '真实录屏']
+  '41.9', '1257', '44.3', '1329', 'v4.1', 'DeepSeek Harness 插件', '没刷到的直播回放', '添加插件', '立即启用', '已安装', '警告框', '英文简介', '版本行', '真实录屏']
   .forEach((s) => need('docs', docsCopy, s, false));
 
 // ---- expected absent from overlay copy (explicit absent checks, v4) ----

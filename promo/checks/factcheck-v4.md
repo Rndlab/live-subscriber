@@ -1,11 +1,11 @@
 # factcheck-v4 PASS
 
-- generated: 2026-12-19T06:12:36.193Z
+- generated: 2026-12-19T07:22:36.206Z
 - mode: v4 S7 = real install recording
-- authored overlay copy chars: film 1047 / cover 195
+- authored overlay copy chars: film 1217 / cover 195
 - forbidden overlay hits: 0
 - forbidden doc hits (relation words / old CTA / 免费): 0
-- required: 109/109 ok (must 75)
+- required: 120/120 ok (must 81)
 - absent-in-overlay checks: 74/74
 - cover layout audit ok: true
 
@@ -17,6 +17,12 @@
 - [x] (film) 刷了半天，想看的直播回放却没刷到。
 - [x] (film) B 站关注越来越多，时间线越刷越长。
 - [x] (film) 真正关心的，反而被淹没了。
+- [x] (film) DeepSeek Harness 插件 · live-subscriber
+- [x] (film) 这些，就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。
+- [x] (film) 没刷到的直播回放，
+- [x] (film) 就是 DeepSeek Harness 插件「live-subscriber」要解决的问题。
+- [x] (film) v4.1 首两屏身份标与说明块各 2 处（S1/S2 同位置同规格）
+- [x] (film) v4.1 时间线：S1 0–6.0、S2 6.0–10.2、总长 44.3s（S3–S8 整体 +2.4s 顺延）
 - [x] (film) Live Subscriber
 - [x] (film) 直播回放，
 - [x] (film) 也能总结成图文日报。
@@ -112,6 +118,11 @@
 - [x] (docs, info) B 站关注越来越多
 - [x] (docs, info) 41.9
 - [x] (docs, info) 1257
+- [x] (docs, info) 44.3
+- [x] (docs, info) 1329
+- [x] (docs, info) v4.1
+- [x] (docs, info) DeepSeek Harness 插件
+- [x] (docs, info) 没刷到的直播回放
 - [x] (docs, info) 添加插件
 - [x] (docs, info) 立即启用
 - [x] (docs, info) 已安装
