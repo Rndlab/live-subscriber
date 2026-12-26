@@ -111,7 +111,7 @@ window.__ModuleLoader__.load({
         aggregateTitle: '周报 / 月报聚合', aggregateHint: '将所选自然周（周一起）或自然月内已有的日报聚合成一份周期报告，只统计到当天。需要调用 DSH 默认模型撰写周期摘要。', aggregateDateLabel: '聚合依据日期（落在所选周期内）', periodWeek: '自然周（周一起）', periodMonth: '自然月', aggregateButton: '生成周报/月报', aggregating: '正在生成聚合…', aggregateResult: '聚合结果', aggregateGenerated: '聚合报告已生成。',
         roundupWeek: '周报', roundupMonth: '月报', aggregateSummaryTitle: '周期摘要', aggregatePointsTitle: '周期要点', aggregateSourcesTitle: '来源日报', aggregateStatDays: '已生成日报', viewMarkdownSource: '查看 Markdown 源文',
         reportGenerated: '日报已生成。', viewReportFailed: '读取日报失败。',
-        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新内容：普通投稿、单独存放直播回放的合集与列表，以及收录开关开启时的 UP 主动态。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按发布日期生成或更新对应日期的日报。',
+        subsTitle: '订阅管理', subsHint: '添加后从此刻开始只追新内容：普通投稿、单独存放直播回放的合集与列表，以及收录开关开启时的 UP 主动态。需要补最近几天时，请手动点某个订阅的“回填最近 3 天”，回填后会自动按日报归属日期生成或更新对应日期的日报（普通投稿和动态按 B 站发布时间；直播回放按标题里的真实直播日期）。',
         addTitle: '添加订阅', accountInputLabel: 'UP 主 UID 或用户名', accountInputPlaceholder: '输入数字 UID（如 2），或用户名 / 昵称关键词', accountInputHint: '输入数字 UID 并添加会直接订阅；输入用户名或昵称关键词会搜索候选，确认是目标账号后再点「订阅」。', filterModeLabel: '收录规则',
         modeKeywords: '按关键词识别', modeAll: '收录全部投稿', modeCollection: '只跟指定合集', keywordsLabel: '关键词（逗号或换行分隔）', seasonLabel: '合集 ID',
         defaultKeywordsNote: '默认关键词：直播回放、录播、直播录像、直播实录、字幕版、全程回放。匹配标题、简介、标签和分区。',
@@ -125,7 +125,7 @@ window.__ModuleLoader__.load({
         goAccount: '去账号页登录', syncNow: '立即追新', syncing: '同步中…', backfillBtn: '回填最近 3 天', editFilters: '编辑规则', save: '保存', cancel: '取消',
         remove: '取消订阅', removeConfirm: '确定取消订阅这个 UP 主吗？已有历史日报会保留。', removed: '已取消订阅。', saved: '已保存。',
         lastSync: '上次同步', neverSynced: '还没同步', lastError: '上次错误', noKeywords: '无关键词', subscriptionAdded: '已添加订阅。', syncFailed: '同步失败', syncPartial: '同步完成',
-        reportsUpdated: '已按发布日期生成/更新日报', reportDatesFailed: '以下日期的日报生成失败', backfillNoReports: '回填窗口内没有可归入日报的已收录视频或动态，本次没有生成日报。',
+        reportsUpdated: '已按日报归属日期生成/更新日报', reportDatesFailed: '以下日期的日报生成失败', backfillNoReports: '回填窗口内没有可归入日报的已收录视频或动态，本次没有生成日报。',
         invalidUid: '请输入有效的数字 UID。', invalidSeason: '合集订阅需要填写数字合集 ID。', saving: '正在保存…',
         accountTitle: 'B 站账号', accountHint: '使用手机 B 站 App 扫码登录。Cookie 只保存在本机 DSH 凭据库，由插件在需要时向 B 站刷新，页面和工具都不会返回或显示它。',
         notLoggedInHint: '进入账号页后会自动获取登录二维码，请用手机 B 站 App 扫码并确认；二维码过期可点击下方按钮重新获取。', loginExpiredAutoHint: '正在下方自动重新获取登录二维码，请用手机 B 站 App 扫码并确认；已有日报和订阅仍可查看。', scanTitle: '使用 B 站 App 扫码登录',
@@ -177,6 +177,9 @@ window.__ModuleLoader__.load({
       .ls-btn:disabled{opacity:.5;cursor:not-allowed;}
       .ls-btn-primary{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:#fff;}
       .ls-btn-primary:hover:not(:disabled){filter:brightness(1.08);}
+      .ls-btn-spinner{width:13px;height:13px;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ls-btn-spin .7s linear infinite;}
+      @keyframes ls-btn-spin{to{transform:rotate(360deg);}}
+      @media (prefers-reduced-motion:reduce){.ls-btn-spinner{animation:none;}}
       .ls-btn-danger{color:var(--dsw-alias-state-danger-primary,#d33);}
       .ls-muted{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
       .ls-chip{display:inline-flex;align-items:center;border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:1px 9px;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-base);}
@@ -801,7 +804,9 @@ window.__ModuleLoader__.load({
               h('label', { className: 'ls-label', htmlFor: 'ls-report-date' }, t('dateLabel')),
               h('input', { id: 'ls-report-date', className: 'ls-input', type: 'date', value: date, max: status.today || status.yesterday, onChange: (event) => setDate(event.target.value) })),
             h('button', { type: 'button', className: 'ls-btn', disabled: loading || generating, onClick: () => loadReport(date) }, loading ? t('reportLoading') : t('viewReport')),
-            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading || !signedIn, title: signedIn ? undefined : t('reportLoginNeeded'), onClick: onGenerate }, generating ? t('generating') : t('generateReport')),
+            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', disabled: generating || loading || !signedIn, 'aria-busy': generating ? 'true' : undefined, title: signedIn ? undefined : t('reportLoginNeeded'), onClick: onGenerate },
+              generating ? h('span', { className: 'ls-btn-spinner', 'aria-hidden': 'true' }) : null,
+              generating ? t('generating') : t('generateReport')),
             h('button', { type: 'button', className: 'ls-btn', disabled: exporting || !report, onClick: onExport }, exporting ? t('exporting') : t('exportMarkdown'))),
           status.today && date === status.today ? h('p', { className: 'ls-muted', style: { margin: '8px 0 0' } }, t('todayHint')) : null,
           generating ? h('p', { className: 'ls-muted', style: { margin: '10px 0 0' } }, t('generatingHint')) : null,

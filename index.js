@@ -102,7 +102,7 @@ function formatSync(result) {
     if (!reports.length) {
       lines.push('回填窗口内没有可归入日报的已收录视频或动态，本次没有生成日报。');
     } else if (succeeded.length) {
-      lines.push(`已按发布日期生成或更新日报：${succeeded.map((report) => `${report.date}（${report.newVideos} 条视频${report.newDynamics ? `、${report.newDynamics} 条动态` : ''}）`).join('、')}`);
+      lines.push(`已按日报归属日期生成或更新日报：${succeeded.map((report) => `${report.date}（${report.newVideos} 条视频${report.newDynamics ? `、${report.newDynamics} 条动态` : ''}）`).join('、')}`);
     }
     if (failed.length) {
       lines.push('以下日期的日报生成失败：');
@@ -193,7 +193,7 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_sync',
-      description: '立即检查已订阅 UP 主的新投稿、单独存放的直播回放合集/列表，以及收录开关开启时的 UP 主动态：mode=new 只追最近一次基线之后的新内容；mode=backfill 才回填最近 days 天（默认 3 天，仅用户明确要求回填时使用）。可按 mid 限定单个订阅。keywords/all 会先同步普通投稿，再自动扫描名称含直播回放/录播等的小合集或列表；普通视频按关键词过滤（回放合集内免关键词过滤），动态不按关键词过滤。同步时会先处理到期或恢复字幕的视频摘要，并安排无字幕视频的指数退避重试；不下载视频或音频，不做本地 ASR。回填完成后会按内容发布日期（Asia/Shanghai）自动生成或更新对应自然日的日报（包括今天截至生成时刻的版本），并在结果中列出实际日期；有字幕的视频按字幕总结，无可用字幕的视频会根据标题、UP 主与时长生成自然的简要标题速览，动态直接按原文进入日报与速览。',
+      description: '立即检查已订阅 UP 主的新投稿、单独存放的直播回放合集/列表，以及收录开关开启时的 UP 主动态：mode=new 只追最近一次基线之后的新内容；mode=backfill 才回填最近 days 天（默认 3 天，仅用户明确要求回填时使用）。可按 mid 限定单个订阅。keywords/all 会先同步普通投稿，再自动扫描名称含直播回放/录播等的小合集或列表；普通视频按关键词过滤（回放合集内免关键词过滤），动态不按关键词过滤。同步时会先处理到期或恢复字幕的视频摘要，并安排无字幕视频的指数退避重试；不下载视频或音频，不做本地 ASR。回填完成后会按日报归属日期自动生成或更新对应自然日的日报（包括今天截至生成时刻的版本；普通投稿和动态按 B 站发布时间，直播回放优先按标题中的真实直播日期、无可用日期时回退到发布日），并在结果中列出实际日期；有字幕的视频按字幕总结，无可用字幕的视频会根据标题、UP 主与时长生成自然的简要标题速览，动态直接按原文进入日报与速览。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {
@@ -207,7 +207,7 @@ export function apply(ctx) {
     },
     {
       name: 'live_subscriber_report',
-      description: '生成、读取、导出或聚合 Live Subscriber 的图文日报。action=generate 会先追新并处理到期字幕重试，再用 B 站自身字幕（优先中文 AI/ASR，其次已有中文 CC）和 DSH 当前默认模型总结视频、把 UP 主动态按原文纳入日报；action=get 读取已有日报；action=export 导出该日期 Markdown；action=aggregate 把已有日报聚合成周报/月报（period=week/month，date 指定周期内任意一天，默认今天，只统计到当天，可用 DSH 默认模型写周期摘要）。date 用 YYYY-MM-DD，generate/get/export 默认昨天；可以选择今天或过去的日期，今天为 00:00 至生成时刻的当日版本，不能选择未来日期。没有可用字幕的视频仍会安排字幕自动重试，并根据标题、UP 主与时长用默认模型生成自然的简要标题速览；无视频无动态的日期不会调用模型。',
+      description: '生成、读取、导出或聚合 Live Subscriber 的图文日报。action=generate 会先追新并处理到期字幕重试，再用 B 站自身字幕（优先中文 AI/ASR，其次已有中文 CC）和 DSH 当前默认模型总结视频、把 UP 主动态按原文纳入日报；action=get 读取已有日报；action=export 导出该日期 Markdown；action=aggregate 把已有日报聚合成周报/月报（period=week/month，date 指定周期内任意一天，默认今天，只统计到当天，可用 DSH 默认模型写周期摘要）。date 用 YYYY-MM-DD，generate/get/export 默认昨天；可以选择今天或过去的日期，今天为 00:00 至生成时刻的当日版本，不能选择未来日期。日报归属：普通投稿和动态按 B 站发布时间（Asia/Shanghai），直播回放优先按标题中的真实直播日期（回放合集/列表或标题明确的直播回放；无可用日期时回退到发布日），界面仍显示真实投稿时间。没有可用字幕的视频仍会安排字幕自动重试，并根据标题、UP 主与时长用默认模型生成自然的简要标题速览；无视频无动态的日期不会调用模型。',
       parameters: {
         type: 'object', additionalProperties: false,
         properties: {

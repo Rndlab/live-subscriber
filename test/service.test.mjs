@@ -6,8 +6,8 @@ import test from 'node:test';
 import { BiliError } from '../lib/bilibili.js';
 import {
   CREDENTIAL_KEY, DEFAULT_KEYWORDS, LiveSubscriberService, NOTIFICATION_TTL_MS, SUBTITLE_RETRY_DELAYS_MS, TITLE_BRIEF_PROMPT_VERSION, isReplayCollection,
-  normalizeFilters, normalizeReportDate, parseAggregateOutput, parseBriefOutput, parseSummaryOutput, reportPeriodRange, shanghaiDate,
-  todayShanghai, transcriptForModel, yesterdayShanghai,
+  normalizeFilters, normalizeReportDate, parseAggregateOutput, parseBriefOutput, parseSummaryOutput, replayDateFromTitle,
+  reportDateForVideo, reportPeriodRange, shanghaiDate, todayShanghai, transcriptForModel, yesterdayShanghai,
 } from '../lib/service.js';
 import { JsonStore, emptyState } from '../lib/store.js';
 
@@ -183,6 +183,29 @@ test('date, filter, transcript and summary parsing helpers follow the documented
   assert.throws(() => reportPeriodRange('year', '2026-12-15', NOW), (error) => error.code === 'BAD_PERIOD');
   assert.deepEqual(parseAggregateOutput('```json\n{"summary":" 周期摘要 ","points":["要点一","要点二"]}\n```'), { summary: '周期摘要', points: ['要点一', '要点二'] });
   assert.throws(() => parseAggregateOutput('{"summary":""}'), (error) => error.code === 'MODEL_BAD_OUTPUT');
+});
+
+test('replay titles use the livestream date while regular uploads keep their publication date', () => {
+  const replayPub = Date.UTC(2026, 11, 17, 16, 49, 0) / 1000; // 2026-12-18 00:49 in Asia/Shanghai
+  const replayCollection = { kind: 'series', id: '336577', title: '直播回放' };
+  assert.equal(replayDateFromTitle('【直播回放】泰拉瑞亚final 再见了 所有的泰拉瑞亚 2026年12月17日20点场', replayPub), '2026-12-17');
+  assert.equal(replayDateFromTitle('【直播回放】圣诞大餐 2026年12月25日20点场', Date.UTC(2026, 11, 26, 1, 0, 0) / 1000), '2026-12-25');
+  assert.equal(replayDateFromTitle('【直播回放】跨年场 12月31日20点场', Date.UTC(2026, 0, 1, 1, 0, 0) / 1000), '2025-12-31');
+  assert.equal(replayDateFromTitle('【直播回放】2026-12-17 20:00', replayPub), '2026-12-17');
+  assert.equal(replayDateFromTitle('【直播回放】2026/12/17 20:00', replayPub), '2026-12-17');
+  assert.equal(replayDateFromTitle('【直播回放】12月17日20点场', replayPub), '2026-12-17');
+  assert.equal(replayDateFromTitle('【直播回放】2026年12月17日20点场（下次12月24日）', replayPub), '2026-12-17');
+  assert.equal(replayDateFromTitle('【直播回放】2026年12月10日回顾与2026年12月17日20点场', replayPub), '2026-12-17');
+  assert.equal(replayDateFromTitle('【直播回放】2026年2月30日20点场', replayPub), null);
+  assert.equal(replayDateFromTitle('【直播回放】没有日期', replayPub), null);
+  assert.equal(replayDateFromTitle('【直播回放】2026年12月17日20点场', 0), null);
+
+  const replay = { title: '【直播回放】泰拉瑞亚final 再见了 所有的泰拉瑞亚 2026年12月17日20点场', pubdate: replayPub, replayCollection };
+  assert.equal(reportDateForVideo(replay), '2026-12-17');
+  assert.equal(reportDateForVideo({ ...replay, replayCollection: undefined }), '2026-12-17', 'a clear replay title is enough without collection metadata');
+  assert.equal(reportDateForVideo({ title: '普通投稿：2026年12月17日回顾', pubdate: replayPub }), '2026-12-18');
+  assert.equal(reportDateForVideo({ ...replay, title: '【直播回放】没有日期' }), '2026-12-18');
+  assert.equal(reportDateForVideo({ ...replay, pubdate: 0 }), null);
 });
 
 test('QR login stores only the grant in credentials and logout removes it', async (t) => {
@@ -568,6 +591,70 @@ test('generateReport summarizes yesterday videos through the default model, then
   assert.match(llm.calls[3].messages[0].content[0].text, /下面是 2026-12-15/);
   assert.equal((await service.getReport({ date: '2026-12-15' })).report.items[0].bvid, 'BVTODAY');
   assert.equal((await service.getReport({ date: '2026-12-16' }).catch((error) => error.code)), 'BAD_DATE');
+});
+
+test('generateReport files a replay by its livestream title date while preserving its publication time', async (t) => {
+  const selection = { provider: 'deepseek', model: 'deepseek-chat' };
+  const llm = fakeLlm(() => JSON.stringify({ points: ['回放按直播日期归档', '普通投稿按发布日期归档'] }));
+  const cached = { summary: '已有摘要', points: ['要点一'], highlights: [], model: null };
+  const state = {
+    version: 1, account: null, subscriptions: [subscription()], reports: {},
+    videos: {
+      BVREPLAY: video('BVREPLAY', {
+        title: '【直播回放】泰拉瑞亚final 再见了 所有的泰拉瑞亚 2026年12月14日20点场',
+        pubdate: TODAY_PUB, summary: cached,
+        replayCollection: { kind: 'series', id: '336577', title: '直播回放' },
+      }),
+      BVREGULAR: video('BVREGULAR', { title: '普通投稿：2026年12月13日回顾', pubdate: YESTERDAY_PUB, summary: cached }),
+      BVTODAYREGULAR: video('BVTODAYREGULAR', { title: '普通投稿：2026年12月14日回顾', pubdate: TODAY_PUB, summary: cached }),
+    },
+  };
+  const service = new LiveSubscriberService(makeCtx({ llm, selection }), { dataDir: await makeDir(t), now: () => NOW, initialState: state });
+  service._syncInternal = async () => ({
+    mode: 'new', days: 3, added: 0, checked: 0, dynamicsAdded: 0, dynamicsChecked: 0, results: [],
+    subtitleRetry: { checked: 0, ready: 0, none: 0, error: 0, readyDates: [] },
+  });
+
+  const yesterday = await service.generateReport({ date: YESTERDAY });
+  assert.deepEqual(yesterday.report.items.map((item) => item.bvid).sort(), ['BVREGULAR', 'BVREPLAY']);
+  const replayItem = yesterday.report.items.find((item) => item.bvid === 'BVREPLAY');
+  assert.equal(replayItem.title, '【直播回放】泰拉瑞亚final 再见了 所有的泰拉瑞亚 2026年12月14日20点场');
+  assert.equal(replayItem.pubdate, TODAY_PUB, 'the real publication timestamp remains available for display');
+  assert.equal(replayItem.summaryStatus, 'ok');
+  assert.match(llm.calls[0].messages[0].content[0].text, /下面是 2026-12-14/);
+
+  const today = await service.generateReport({ date: '2026-12-15' });
+  assert.deepEqual(today.report.items.map((item) => item.bvid), ['BVTODAYREGULAR'], 'a regular upload is not filed by a date written in its title');
+  assert.equal(today.report.items[0].pubdate, TODAY_PUB);
+  assert.equal(service.state.reports[YESTERDAY].items.find((item) => item.bvid === 'BVREPLAY').pubdate, TODAY_PUB);
+});
+
+test('backfill creates a next-day replay report on its livestream date', async (t) => {
+  const llm = fakeLlm(() => JSON.stringify({ points: ['回放速览'] }));
+  const cached = { summary: '回放已有摘要', points: ['要点一'], highlights: [], model: null };
+  const state = {
+    version: 1, account: null, subscriptions: [subscription()], reports: {},
+    videos: {
+      BVREPLAY: video('BVREPLAY', {
+        title: '【直播回放】泰拉瑞亚final 再见了 所有的泰拉瑞亚 2026年12月14日20点场',
+        pubdate: TODAY_PUB, summary: cached,
+        replayCollection: { kind: 'series', id: '336577', title: '直播回放' },
+      }),
+    },
+  };
+  const service = new LiveSubscriberService(makeCtx({ llm }), { dataDir: await makeDir(t), now: () => NOW, initialState: state });
+  service._syncInternal = async (input) => ({
+    mode: input?.mode ?? 'backfill', days: input?.days ?? 3, added: 0, checked: 0, skipped: 1,
+    results: [{ mid: 42, ok: true, added: 0, checked: 0, pages: 1, replayCollections: [], warnings: [] }],
+  });
+
+  const result = await service.sync({ mid: 42, mode: 'backfill', days: 3 });
+  assert.equal(result.added, 0);
+  assert.deepEqual(result.reports.map((report) => [report.date, report.ok, report.newVideos]), [[YESTERDAY, true, 1]]);
+  assert.deepEqual(Object.keys(service.state.reports), [YESTERDAY], 'the replay is not also filed under its upload day');
+  assert.equal(service.state.reports[YESTERDAY].items[0].bvid, 'BVREPLAY');
+  assert.equal(service.state.reports[YESTERDAY].items[0].pubdate, TODAY_PUB);
+  assert.equal(service.state.reports['2026-12-15'], undefined);
 });
 
 test('backfill generates or refreshes reports even when no new uploads were added', async (t) => {
@@ -1077,6 +1164,65 @@ test('subtitle retry backoff resumes when due and refreshes an existing daily re
   assert.match(llm.calls[2].messages[0].content[0].text, /请为下面这条/);
   assert.doesNotMatch(llm.calls[2].messages[0].content[0].text, /暂无可用字幕/);
   assert.equal((await service.getStatus()).retryQueue.total, 0);
+});
+
+test('subtitle retry resolves and refreshes the livestream-date report for a next-day replay', async (t) => {
+  const credentials = makeCredentials({ [CREDENTIAL_KEY]: { kind: 'grant', payload: { cookies: { SESSDATA: 'secret' } } } });
+  const nowMs = Date.UTC(2026, 11, 18, 4, 0, 0); // 2026-12-18 12:00 in Asia/Shanghai
+  const liveDate = '2026-12-17';
+  const replayPub = Date.UTC(2026, 11, 17, 16, 49, 0) / 1000; // 2026-12-18 00:49 in Asia/Shanghai
+  const selection = { provider: 'deepseek-account', model: 'deepseek-flash' };
+  const llm = fakeLlm((options) => {
+    const prompt = options.messages?.[0]?.content?.[0]?.text ?? '';
+    if (prompt.includes('请为下面这条')) {
+      return JSON.stringify({ summary: '恢复字幕后生成的直播回放摘要。', points: ['要点一', '要点二'], highlights: [] });
+    }
+    return JSON.stringify({ points: ['恢复字幕后更新的速览'] });
+  });
+  const service = new LiveSubscriberService(makeCtx({ credentials, llm, selection }), {
+    dataDir: await makeDir(t), now: () => nowMs,
+    initialState: {
+      version: 1, account: null, subscriptions: [subscription({ baselineAt: Math.floor(nowMs / 1000) - 2 * DAY })],
+      videos: {
+        BVWAIT: video('BVWAIT', {
+          title: '【直播回放】泰拉瑞亚final 再见了 所有的泰拉瑞亚 2026年12月17日20点场',
+          pubdate: replayPub, cid: 777,
+          replayCollection: { kind: 'series', id: '336577', title: '直播回放' },
+          subtitle: { status: 'pending' }, summary: null,
+        }),
+      },
+      reports: {
+        [liveDate]: { date: liveDate, generatedAt: 1, overview: { newVideos: 0, newDynamics: 0, streamers: 0, points: ['旧速览'] }, items: [] },
+      },
+    },
+  });
+  service._newClient = () => ({
+    async uploadsPage() { return []; },
+    async collectionDirectory() { return { items: [], page: { total: 0 } }; },
+    async dynamicsPage() { return { items: [], offset: '', hasMore: false }; },
+    async subtitleMeta() { return [{ lan: 'ai-zh', lan_doc: 'AI 字幕', subtitle_url: 'https://example.test/sub.json' }]; },
+    async subtitleBody() { return [{ from: 1, to: 2, text: '直播里聊了测试话题。' }]; },
+  });
+  service._syncInternal = async () => ({
+    mode: 'new', days: 1, added: 0, checked: 0, dynamicsAdded: 0, dynamicsChecked: 0, results: [],
+    subtitleRetry: await service._retryDueSubtitles(),
+  });
+
+  const result = await service.sync({ mode: 'new' });
+  assert.equal(result.subtitleRetry.ready, 1);
+  assert.deepEqual(result.subtitleRetry.readyDates, [liveDate], 'a recovered subtitle must refresh the livestream-date report');
+  assert.equal(result.retryReports?.length, 1);
+  assert.equal(result.retryReports[0].date, liveDate);
+  assert.equal(result.retryReports[0].ok, true);
+  assert.equal(result.retryReports[0].newVideos, 1);
+  const refreshed = (await service.getReport({ date: liveDate })).report;
+  assert.equal(refreshed.items.length, 1);
+  assert.equal(refreshed.items[0].bvid, 'BVWAIT');
+  assert.equal(refreshed.items[0].summaryStatus, 'ok');
+  assert.equal(refreshed.items[0].summary, '恢复字幕后生成的直播回放摘要。');
+  assert.equal(refreshed.items[0].pubdate, replayPub);
+  assert.equal(service.state.videos.BVWAIT.subtitle.status, 'ready');
+  assert.equal(service.state.reports['2026-12-18'], undefined, 'the retry must not create an upload-date report');
 });
 
 test('subtitle retry backs off exponentially, stops after the final delay and can be forced manually', async (t) => {

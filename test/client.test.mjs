@@ -1488,6 +1488,85 @@ test('report generation and aggregation that return AUTH_REQUIRED refresh the sh
   harness.unmount();
 });
 
+test('generate report button shows a spinner and busy state while a report is being generated', async () => {
+  const harness = interactiveReact();
+  const client = loadClientDefinition().factory(() => harness.React);
+  const { ReportsTab } = client.__test;
+  const t = (key) => `t:${key}`;
+  let finishGenerate;
+  let generateStarted = false;
+  const rpcCalls = [];
+  const notifications = [];
+  const refreshed = [];
+  const ctx = {
+    get(name) {
+      if (name !== 'connection') return undefined;
+      return { rpc: { async call(channel, endpoint, payload) {
+        rpcCalls.push({ channel, endpoint, payload });
+        if (endpoint === 'report.get') return { ok: true, value: { report: null } };
+        if (endpoint === 'report.generate') {
+          generateStarted = true;
+          return new Promise((resolve) => { finishGenerate = () => resolve({ ok: true, value: { report: null } }); });
+        }
+        throw new Error(`unexpected endpoint ${endpoint}`);
+      } } };
+    },
+  };
+  const status = {
+    hasCredential: true, account: { mid: 1, uname: '测试账号' }, subscriptions: [], reports: [],
+    defaultModel: { provider: 'deepseek', model: 'deepseek-chat' }, yesterday: '2026-12-17', today: '2026-12-18',
+  };
+  const props = {
+    t, ctx, status,
+    refresh: async (options) => { refreshed.push(options ?? {}); },
+    notify: (type, text) => notifications.push({ type, text }),
+  };
+  const render = () => expandTree(harness.render(ReportsTab, props));
+  const buttonByText = (tree, text) => findNodes(tree, (node) => node.type === 'button' && textOf(node) === text)[0];
+  render();
+  await flush();
+  let tree = render();
+  await flush();
+  tree = render();
+  assert.equal(nodesByClass(tree, 'ls-btn-spinner').length, 0);
+  const idle = buttonByText(tree, 't:generateReport');
+  assert.equal(idle.props.disabled, false);
+  assert.equal(idle.props['aria-busy'], undefined);
+
+  const pending = idle.props.onClick();
+  await flush();
+  assert.equal(generateStarted, true);
+  assert.ok(finishGenerate);
+  tree = render();
+  const busy = buttonByText(tree, 't:generating');
+  assert.ok(busy, 'the generate button switches to its loading label');
+  assert.equal(busy.props.disabled, true);
+  assert.equal(busy.props['aria-busy'], 'true');
+  const spinner = nodesByClass(tree, 'ls-btn-spinner');
+  assert.equal(spinner.length, 1);
+  assert.equal(spinner[0].props['aria-hidden'], 'true');
+  assert.ok(nodesByClass(busy, 'ls-btn-spinner').length === 1, 'the spinner lives inside the generate button');
+  assert.ok(textOf(tree).includes('t:generatingHint'));
+  assert.equal(buttonByText(tree, 't:viewReport').props.disabled, true, 'other report actions stay disabled while generating');
+  assert.ok(rpcCalls.some((call) => call.endpoint === 'report.generate' && call.payload.date === '2026-12-17'));
+
+  finishGenerate();
+  await pending;
+  await flush();
+  tree = render();
+  assert.equal(nodesByClass(tree, 'ls-btn-spinner').length, 0);
+  const done = buttonByText(tree, 't:generateReport');
+  assert.equal(done.props.disabled, false);
+  assert.equal(done.props['aria-busy'], undefined);
+  assert.ok(!textOf(tree).includes('t:generatingHint'));
+  assert.ok(notifications.some((entry) => entry.type === 'info' && entry.text === 't:emptyDay'));
+  assert.deepEqual(plain(refreshed), [{ silent: true }]);
+  assert.match(source, /\.ls-btn-spinner\{[^}]*animation:ls-btn-spin \.7s linear infinite;/);
+  assert.match(source, /@keyframes ls-btn-spin\{to\{transform:rotate\(360deg\);\}\}/);
+  assert.match(source, /@media \(prefers-reduced-motion:reduce\)\{\.ls-btn-spinner\{animation:none;\}\}/);
+  harness.unmount();
+});
+
 test('the page leads with a sign-in hero on reports and subscriptions, and its CTA opens the Account tab', async () => {
   const harness = interactiveReact();
   const client = loadClientDefinition().factory(() => harness.React);
